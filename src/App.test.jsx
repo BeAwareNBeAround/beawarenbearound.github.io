@@ -49,7 +49,17 @@ const audio = () => window.MockAudioInstances.at(-1);
 const emit = (instance, type) => act(() => { instance.emit(type); });
 const settle = (thunk) => act(async () => { thunk(); });
 
-const upperButton = (name) => screen.getByRole('button', { name, exact: true });
+const UPPER_BUTTON_NAMES = {
+  守: '守 守候計時',
+  望: '望 望清環境',
+  相: '相 相助側臥',
+  助: '助 適時求助',
+  C: 'C Calmly',
+  A: 'A Area',
+  R: 'R Roll',
+  E: 'E Emergency',
+};
+const upperButton = (key) => screen.getByRole('button', { name: UPPER_BUTTON_NAMES[key] ?? key, exact: true });
 // The page-level status line is the only live announcement path.
 const statusLine = () => document.querySelector('.status');
 const playlistRow = (index) => screen.getByRole('button', { name: `${['守', '望', '相', '助'][index]} ${INSTRUCTIONS_ZH_HK[index]}` });
@@ -57,6 +67,44 @@ const playlistRow = (index) => screen.getByRole('button', { name: `${['守', '�
 const playlistRowEl = (index) => document.querySelector(`.playlist-row-${index + 1}`);
 const rowBadge = (index) => playlistRowEl(index).querySelector('.playlist-playing-badge');
 const clickPosts = (counter) => counter.requests.filter((request) => request.method === 'POST' && request.body && request.body.action === 'click');
+
+test('renders localized 4-button subtitles while keeping guide tiles single-character', () => {
+  renderApp();
+
+  const readButtons = () => Array.from(document.querySelectorAll('.grid .btn-toy')).map((btn) => ({
+    char: btn.querySelector('.btn-toy-char')?.textContent,
+    sub: btn.querySelector('.btn-toy-sub')?.textContent,
+  }));
+  const readTiles = () => Array.from(document.querySelectorAll('.playlist-tile')).map((tile) => tile.textContent);
+
+  expect(readButtons()).toEqual([
+    { char: '守', sub: '守候計時' },
+    { char: '望', sub: '望清環境' },
+    { char: '相', sub: '相助側臥' },
+    { char: '助', sub: '適時求助' },
+  ]);
+  expect(readTiles()).toEqual(['守', '望', '相', '助']);
+
+  fireEvent.click(screen.getByRole('button', { name: '語言' }));
+  fireEvent.click(screen.getByRole('menuitem', { name: '简体' }));
+  expect(readButtons()).toEqual([
+    { char: '守', sub: '守候计时' },
+    { char: '望', sub: '观察环境' },
+    { char: '相', sub: '护头侧卧' },
+    { char: '助', sub: '及时求助' },
+  ]);
+  expect(readTiles()).toEqual(['守', '望', '相', '助']);
+
+  fireEvent.click(screen.getByRole('button', { name: '语言' }));
+  fireEvent.click(screen.getByRole('menuitem', { name: 'EN' }));
+  expect(readButtons()).toEqual([
+    { char: 'C', sub: 'Calmly' },
+    { char: 'A', sub: 'Area' },
+    { char: 'R', sub: 'Roll' },
+    { char: 'E', sub: 'Emergency' },
+  ]);
+  expect(readTiles()).toEqual(['C', 'A', 'R', 'E']);
+});
 
 test('renders the application heading', () => {
   renderApp();
@@ -519,7 +567,7 @@ test('loading and error statuses are localized in English', async () => {
   fireEvent.click(screen.getByRole('button', { name: '語言' }));
   fireEvent.click(screen.getByRole('menuitem', { name: 'EN' }));
 
-  fireEvent.click(screen.getByRole('button', { name: 'R', exact: true }));
+  fireEvent.click(upperButton('R'));
 
   expect(statusLine()).toHaveTextContent('Loading…');
 
@@ -628,11 +676,11 @@ test('renders the English education status with its action identifier', () => {
   fireEvent.click(screen.getByRole('button', { name: '語言' }));
   fireEvent.click(screen.getByRole('menuitem', { name: 'EN' }));
 
-  fireEvent.click(screen.getByRole('button', { name: 'C', exact: true }));
+  fireEvent.click(upperButton('C'));
 
   emit(audio(), 'playing');
 
   expect(audio().src).toBe('./resources/track1-en.mp3');
   expect(screen.getByText('Playing education step 1...')).toBeInTheDocument();
-  expect(screen.getByRole('button', { name: 'C', exact: true })).toHaveClass('playing');
+  expect(upperButton('C')).toHaveClass('playing');
 });

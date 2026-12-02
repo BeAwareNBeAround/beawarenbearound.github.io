@@ -7,7 +7,7 @@ const languageStates = [
   {
     selector: '繁體',
     brandTitle: '腦癎錦囊',
-    action: '守',
+    action: '守 守候計時',
     panelHeading: '如何安裝至手機',
     loadingStatus: '載入中…',
     educationStatus: '播放教育步驟 1...',
@@ -16,7 +16,7 @@ const languageStates = [
   {
     selector: '简体',
     brandTitle: '癫痫锦囊',
-    action: '守',
+    action: '守 守候计时',
     panelHeading: '如何安装至手机',
     loadingStatus: '加载中…',
     educationStatus: '播放教育步骤 1...',
@@ -25,7 +25,7 @@ const languageStates = [
   {
     selector: 'EN',
     brandTitle: 'EFHK Epilepsy Toolkit',
-    action: 'C',
+    action: 'C Calmly',
     panelHeading: 'How to Install',
     loadingStatus: 'Loading…',
     educationStatus: 'Playing education step 1...',

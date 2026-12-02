@@ -30,11 +30,15 @@ function renderHeader(initialLocale = 'zh-HK', extraProps = {}) {
   return { onLanguageChange, ...render(<Harness />) };
 }
 
-test('renders the sticky app-header banner with the EFHK logo and localized brand title without a mode dropdown', () => {
+test('renders the sticky app-header banner with an inner container, the EFHK logo, and localized brand title without a mode dropdown', () => {
   renderHeader('zh-HK');
 
   const banner = screen.getByRole('banner');
   expect(banner).toHaveClass('app-header');
+  const inner = banner.querySelector('.app-header-inner');
+  expect(inner).not.toBeNull();
+  expect(inner).toContainElement(screen.getByRole('link', { name: /腦癎錦囊/ }));
+  expect(inner).toContainElement(screen.getByRole('button', { name: '語言' }));
   expect(screen.getByRole('img', { name: '香港腦癇基金會' })).toHaveClass('app-header-logo');
   expect(screen.getByText('腦癎錦囊')).toHaveClass('app-header-title');
   expect(screen.queryByText('Epilepsy Foundation of Hong Kong')).not.toBeInTheDocument();
