@@ -8,8 +8,7 @@ import TagCloud from '../components/diary/TagCloud';
 import usePageBodyClass from '../hooks/usePageBodyClass';
 import { useEditingEntry } from '../hooks/useEditingEntry';
 import { useUnsavedChanges } from '../hooks/useUnsavedGuard';
-import { markEntrySaved } from '../utils/entrySavedNotice';
-import { navigateWithViewTransition } from '../utils/viewTransition';
+import { navigateAfterSave, navigateBackFromEditor, useSavedFlash } from '../hooks/useSavedFlash';
 import { auraTagOptions, patternOptions, severityOptions, triggerTagOptions } from '../utils/entryPresentation';
 import { addEntry, updateEntry } from '../services/diaryEntries';
 import { localNowValue } from '../utils/localNowValue';
@@ -29,9 +28,9 @@ export default function EventLogPage({ variant = 'seizure' }) {
   const [notes, setNotes] = useState('');
   const [isDirty, setIsDirty] = useState(false);
   const [leaveConfirmOpen, setLeaveConfirmOpen] = useState(false);
-  const [saveCount, setSaveCount] = useState(0);
   const [errorCount, setErrorCount] = useState(0);
   useUnsavedChanges(isDirty);
+  const { showSavedFlash } = useSavedFlash();
 
   // Edit mode (?edit=<id>): the seed runs in the hook's load chain, before
   // `settled` flips and the form renders.
@@ -44,12 +43,6 @@ export default function EventLogPage({ variant = 'seizure' }) {
     setTriggers(found.data.triggers);
     setNotes(found.data.notes);
   });
-
-  useEffect(() => {
-    if (!saveCount) return undefined;
-    const timer = setTimeout(() => setSaveCount(0), 2000);
-    return () => clearTimeout(timer);
-  }, [saveCount]);
 
   useEffect(() => {
     if (!errorCount) return undefined;
@@ -85,33 +78,19 @@ export default function EventLogPage({ variant = 'seizure' }) {
         // id/type/createdAt stay immutable; the service bumps updatedAt.
         await updateEntry(editingEntry.id, payload);
         setIsDirty(false);
-        // Back to the detail view that Edit came from; it hosts the toast.
-        if (location.state?.fromDetail) {
-          markEntrySaved(editingEntry.id);
-          navigateWithViewTransition(navigate, -1, 'vt-slide-out-right');
-        } else {
-          navigateWithViewTransition(navigate, `/diary/entry/${editingEntry.id}`, 'vt-slide-out-right', { replace: true, state: { saved: true } });
-        }
+        navigateAfterSave({ navigate, location, editingEntry, showSavedFlash });
         return;
       }
-      await addEntry({ type: isHeadache ? 'headache' : 'seizure', ...payload });
+      const savedEntry = await addEntry({ type: isHeadache ? 'headache' : 'seizure', ...payload });
       setIsDirty(false);
-      setSaveCount((count) => count + 1);
+      navigateAfterSave({ navigate, location, savedEntry, showSavedFlash });
     } catch {
       setErrorCount((count) => count + 1);
     }
   }
   function leaveToMenu() {
     setLeaveConfirmOpen(false);
-    if (editingEntry) {
-      if (location.state?.fromDetail) {
-        navigateWithViewTransition(navigate, -1, 'vt-slide-out-right');
-        return;
-      }
-      navigateWithViewTransition(navigate, `/diary/entry/${editingEntry.id}`, 'vt-slide-out-right', { replace: true });
-      return;
-    }
-    navigateWithViewTransition(navigate, '/diary/event', 'vt-slide-out-right');
+    navigateBackFromEditor({ navigate, location, editingEntry });
   }
   function handleBack() {
     if (isDirty) {
@@ -229,7 +208,6 @@ export default function EventLogPage({ variant = 'seizure' }) {
           onConfirm={leaveToMenu}
         />
       )}
-      {saveCount > 0 && <div role="status" className="event-log-toast">{t({ id: 'diary.eventLog.saved', message: 'Entry saved!' })}</div>}
       {errorCount > 0 && <div role="status" className="event-log-toast">{t({ id: 'diary.eventLog.saveError', message: 'Could not save the record. Storage is unavailable on this device.' })}</div>}
     </SubViewLayout>
   );

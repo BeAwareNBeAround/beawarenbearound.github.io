@@ -36,6 +36,10 @@ body.page-report-a .controls button:focus-visible, body.page-report-b .controls 
   body.page-report-b .a4-portrait { page: report-portrait; }
 }
 
+.saved-flash-toast { position: fixed; bottom: calc(80px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 12px; max-width: calc(100vw - 24px); background: #1c1c1e; color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 13px; font-weight: 600; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22); z-index: 3000; }
+.saved-flash-edit-btn { border: 1px solid #ff9800; background: transparent; color: #ffb74d; border-radius: 6px; padding: 3px 10px; font: inherit; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.saved-flash-edit-btn:hover, .saved-flash-edit-btn:focus-visible { background: rgba(255, 152, 0, 0.16); color: #fff; }
+
 /* Directional View Transitions for sub-view navigation (sliding from/to the right) */
 @keyframes vtSlideFromRight {
   from { transform: translateX(100%); }

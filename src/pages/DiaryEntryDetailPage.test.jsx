@@ -374,7 +374,7 @@ test('from /diary/entries?date=2026-09-15: detail → Edit → Back → Back pre
   expect(screen.getByTestId('location').textContent).toBe('/diary/entries?date=2026-09-15');
 });
 
-test('from /diary: detail → Edit → Save → shows saved toast on detail → Back returns to /diary', async () => {
+test('from /diary: detail → Edit → Save → shows saved flash with Edit button on detail → Back returns to /diary', async () => {
   getEntry.mockResolvedValue(entries.seizure);
   renderDetail({ path: '/diary/entry/e1', from: '/diary' });
 
@@ -387,10 +387,52 @@ test('from /diary: detail → Edit → Save → shows saved toast on detail → 
     await Promise.resolve();
   });
 
-  await screen.findByRole('button', { name: 'Edit' });
+  await screen.findByText('Record time');
   expect(screen.getByTestId('location').textContent).toBe('/diary/entry/e1');
-  expect(screen.getByRole('status')).toHaveTextContent('Entry saved!');
+  const status = screen.getByRole('status');
+  expect(status).toHaveTextContent('Seizure record saved');
+  expect(within(status).getByRole('button', { name: 'Edit' })).toBeInTheDocument();
 
+  fireEvent.click(screen.getByRole('button', { name: '← Back' }));
+  expect(screen.getByTestId('location').textContent).toBe('/diary');
+});
+
+test('create from 新增記錄 (/diary → /diary/event → medication) redirects to /diary with flash [Edit] that opens edit form and pops back to /diary', async () => {
+  getEntry.mockResolvedValue({ ...entries.medication, id: 'stub-entry' });
+  activateLocale('en');
+  vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, json: async () => ({ status: 'success', metrics: {} }) })));
+  render(
+    <I18nProvider i18n={i18n}>
+      <MemoryRouter initialEntries={['/diary']}>
+        <Location />
+        <AppRoutes />
+      </MemoryRouter>
+    </I18nProvider>,
+  );
+
+  fireEvent.click(document.querySelector('#fabRecord'));
+  expect(screen.getByTestId('location').textContent).toBe('/diary/event');
+  fireEvent.click(document.querySelector('#btn-meds'));
+  expect(screen.getByTestId('location').textContent).toBe('/diary/event/medication');
+
+  await screen.findByRole('button', { name: 'Save' });
+  fireEvent.change(screen.getByLabelText('Medication name'), { target: { value: 'Keppra' } });
+  await act(async () => {
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+    await Promise.resolve();
+  });
+
+  // Special case: opened from 新增記錄 -> redirected straight to /diary with flash + [Edit]
+  expect(screen.getByTestId('location').textContent).toBe('/diary');
+  const status = screen.getByRole('status');
+  expect(status).toHaveTextContent('Medication record saved');
+  fireEvent.click(within(status).getByRole('button', { name: 'Edit' }));
+
+  // Flash [Edit] opens the newly created entry in edit mode
+  expect(screen.getByTestId('location').textContent).toBe('/diary/event/medication?edit=stub-entry');
+  await screen.findByRole('button', { name: 'Save' });
+
+  // Pressing Back from that edit form pops cleanly back to /diary
   fireEvent.click(screen.getByRole('button', { name: '← Back' }));
   expect(screen.getByTestId('location').textContent).toBe('/diary');
 });

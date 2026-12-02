@@ -27,11 +27,9 @@ test('diary entries journey creates, reviews, edits, and deletes a stored entry'
   await page.getByLabel('輸入自訂狀況...').fill(marker);
   await page.getByLabel('健康狀況備註').fill('journey notes');
   await page.getByRole('button', { name: '儲存', exact: true }).click();
-  await expect(page.getByRole('status')).toHaveText('記錄已儲存！');
-  await page.getByRole('button', { name: '← 返回' }).click();
-  await expect(page).toHaveURL(/\/diary\/event$/);
-  await page.getByRole('button', { name: '← 返回' }).click();
   await expect(page).toHaveURL(/\/diary$/);
+  await expect(page.getByRole('status')).toContainText('生理及健康已儲存');
+  await expect(page.getByRole('status').getByRole('button', { name: '編輯' })).toBeVisible();
 
   // 2. The dashboard shows five cards (capped) with the new entry first: its
   //    record time is "now", newer than the pinned 2026-09 seeds.
@@ -51,7 +49,7 @@ test('diary entries journey creates, reviews, edits, and deletes a stored entry'
   await expect(page.getByText('journey notes')).toBeVisible();
 
   // 4. Edit reopens the health form pre-filled.
-  await page.getByRole('button', { name: '編輯' }).click();
+  await page.locator('header').getByRole('button', { name: '編輯' }).click();
   await expect(page).toHaveURL(new RegExp(`/diary/event/health\\?edit=${entryPath.split('/').pop()}$`));
   await expect(page.getByRole('button', { name: '女性生理期' })).toHaveAttribute('aria-pressed', 'true');
   // The seeded custom item is the only custom input on the form.
@@ -62,7 +60,7 @@ test('diary entries journey creates, reviews, edits, and deletes a stored entry'
   await page.getByLabel('輸入自訂狀況...').fill(editedMarker);
   await page.getByRole('button', { name: '儲存', exact: true }).click();
   await expect(page).toHaveURL(new RegExp(`${entryPath}$`));
-  await expect(page.getByRole('status')).toHaveText('記錄已儲存！');
+  await expect(page.getByRole('status')).toContainText('生理及健康已儲存');
   await expect(page.getByText(editedMarker)).toBeVisible();
 
   // 6. Full list carries every entry exactly once (5 seeds + 1 created).
@@ -250,7 +248,8 @@ test('back navigation after opening or saving record editor returns to Diary wit
   await page.locator('#med-notes').fill('updated med note');
   await page.getByRole('button', { name: '儲存', exact: true }).click();
   await expect(page).toHaveURL(/\/diary\/entry\/med-back-nav-1$/);
-  await expect(page.getByRole('status')).toHaveText('記錄已儲存！');
+  await expect(page.getByRole('status')).toContainText('服藥記錄已儲存');
+  await expect(page.getByRole('status').getByRole('button', { name: '編輯' })).toBeVisible();
   await expect(page.getByText('updated med note')).toBeVisible();
   await page.getByRole('button', { name: '← 返回' }).click();
   await expect(page).toHaveURL(/\/diary$/);
@@ -258,7 +257,7 @@ test('back navigation after opening or saving record editor returns to Diary wit
   // 3. Browser Back from editor returns naturally to single record view, then to Diary.
   await page.locator('.recent-entries-list .recent-entry-card').first().click();
   await expect(page).toHaveURL(/\/diary\/entry\/med-back-nav-1$/);
-  await page.getByRole('button', { name: '編輯' }).click();
+  await page.locator('header').getByRole('button', { name: '編輯' }).click();
   await expect(page).toHaveURL(/\/diary\/event\/medication\?edit=med-back-nav-1$/);
   await page.goBack();
   await expect(page).toHaveURL(/\/diary\/entry\/med-back-nav-1$/);

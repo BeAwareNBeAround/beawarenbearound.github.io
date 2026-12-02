@@ -8,6 +8,9 @@ import { flushPendingPwaReload, setPwaReloadGuard } from './services/pwa';
 import { useAutoHideChrome } from './hooks/useAutoHideChrome';
 import { useClickCounter } from './hooks/useClickCounter';
 import { UnsavedGuardContext } from './hooks/useUnsavedGuard';
+import { SAVED_FLASH_DURATION_MS, SavedFlashContext } from './hooks/useSavedFlash';
+import { EDIT_ROUTES, entryTypeTitle } from './utils/entryPresentation';
+import { navigateWithViewTransition } from './utils/viewTransition';
 import { AppHeader } from './components/AppHeader';
 import { BottomNav } from './components/BottomNav';
 import ConfirmDialog from './components/diary/ConfirmDialog';
@@ -51,6 +54,24 @@ export function AppRoutes() {
   const [emergencyQuitOpen, setEmergencyQuitOpen] = useState(false);
   const dirtyRef = useRef(false);
   const [pendingNav, setPendingNav] = useState(null);
+  const [savedFlash, setSavedFlash] = useState(null);
+  const flashKeyRef = useRef(0);
+
+  const savedFlashApi = useMemo(() => ({
+    showSavedFlash({ id, type }) {
+      flashKeyRef.current += 1;
+      setSavedFlash({ key: flashKeyRef.current, id, type });
+    },
+    clearSavedFlash() {
+      setSavedFlash(null);
+    },
+  }), []);
+
+  useEffect(() => {
+    if (!savedFlash) return undefined;
+    const timer = setTimeout(() => setSavedFlash(null), SAVED_FLASH_DURATION_MS);
+    return () => clearTimeout(timer);
+  }, [savedFlash]);
 
   const unsavedGuard = useMemo(() => ({
     setDirty(flag) {
@@ -106,7 +127,10 @@ export function AppRoutes() {
     navigate('/');
   }
 
+  const savedFlashType = savedFlash ? entryTypeTitle(savedFlash.type) : '';
+
   return (
+    <SavedFlashContext.Provider value={savedFlashApi}>
     <UnsavedGuardContext.Provider value={unsavedGuard}>
     <main className={isReport ? 'main--report' : undefined}>
       {!isReport && !isSubView && <AppHeader
@@ -139,6 +163,26 @@ export function AppRoutes() {
         <Route path="/emergency" element={<EmergencyPage language={language} />} />
       </Routes>
       {!isReport && !isEmergency && <BottomNav hidden={chromeHidden} />}
+      {savedFlash && (
+        <div role="status" className="saved-flash-toast">
+          <span className="saved-flash-text">
+            {t({ id: 'diary.flash.saved', message: `${savedFlashType} saved` })}
+          </span>
+          {savedFlash.id && EDIT_ROUTES[savedFlash.type] && (
+            <button
+              type="button"
+              className="saved-flash-edit-btn"
+              onClick={() => {
+                const target = `${EDIT_ROUTES[savedFlash.type]}?edit=${savedFlash.id}`;
+                setSavedFlash(null);
+                navigateWithViewTransition(navigate, target, 'vt-slide-in-right', { state: { fromFlash: true } });
+              }}
+            >
+              {t({ id: 'diary.entry.edit', message: 'Edit' })}
+            </button>
+          )}
+        </div>
+      )}
       {pendingNav && (
         <ConfirmDialog
           id="navUnsavedConfirmModal"
@@ -168,6 +212,7 @@ export function AppRoutes() {
       )}
     </main>
     </UnsavedGuardContext.Provider>
+    </SavedFlashContext.Provider>
   );
 }
 

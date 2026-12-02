@@ -14,6 +14,14 @@ export const ENTRY_ICONS = {
   sideEffects: '😵‍💫',
 };
 
+export const EDIT_ROUTES = {
+  seizure: '/diary/event/seizure',
+  headache: '/diary/event/headache',
+  medication: '/diary/event/medication',
+  sideEffects: '/diary/event/side-effects',
+  health: '/diary/event/health',
+};
+
 export function medicationSlotLabel(slot) {
   switch (slot) {
     case 'morning':

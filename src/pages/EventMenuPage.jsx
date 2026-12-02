@@ -1,5 +1,5 @@
 import { t } from '@lingui/core/macro';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import SubViewLayout from '../components/SubViewLayout';
 import usePageBodyClass from '../hooks/usePageBodyClass';
 import { navigateWithViewTransition } from '../utils/viewTransition';
@@ -7,6 +7,7 @@ import '../styles/event-log.css';
 
 export default function EventMenuPage() {
   const navigate = useNavigate();
+  const location = useLocation();
   usePageBodyClass('page-event-log');
 
   const menuItems = [
@@ -45,7 +46,9 @@ export default function EventMenuPage() {
   return (
     <SubViewLayout
       title={t({ id: 'diary.eventLog.title', message: 'New Entry' })}
-      onBack={() => navigateWithViewTransition(navigate, '/diary', 'vt-slide-out-right')}
+      onBack={() => (location.state?.fromDiary
+        ? navigateWithViewTransition(navigate, -1, 'vt-slide-out-right')
+        : navigateWithViewTransition(navigate, '/diary', 'vt-slide-out-right'))}
     >
       <div className="event-menu-list">
         {menuItems.map((item) => (
@@ -54,7 +57,9 @@ export default function EventMenuPage() {
             type="button"
             id={item.id}
             className="event-menu-btn"
-            onClick={() => navigateWithViewTransition(navigate, item.path, 'vt-slide-in-right')}
+            onClick={() => navigateWithViewTransition(navigate, item.path, 'vt-slide-in-right', {
+              state: { fromEventMenu: true, eventMenuFromDiary: Boolean(location.state?.fromDiary) },
+            })}
           >
             <span className="event-menu-icon" aria-hidden="true">{item.icon}</span>
             <span className="event-menu-label">{item.label}</span>

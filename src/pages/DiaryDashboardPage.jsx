@@ -61,7 +61,7 @@ export default function DiaryDashboardPage() {
     && monthModalYear.month === todayParts.monthIndex,
   );
   const openEventMenu = useCallback(
-    () => navigateWithViewTransition(navigate, '/diary/event', 'vt-slide-in-right'),
+    () => navigateWithViewTransition(navigate, '/diary/event', 'vt-slide-in-right', { state: { fromDiary: true } }),
     [navigate],
   );
   const openEntriesList = useCallback(

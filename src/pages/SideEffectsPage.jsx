@@ -7,8 +7,7 @@ import TagCloud from '../components/diary/TagCloud';
 import usePageBodyClass from '../hooks/usePageBodyClass';
 import { useEditingEntry } from '../hooks/useEditingEntry';
 import { useUnsavedChanges } from '../hooks/useUnsavedGuard';
-import { markEntrySaved } from '../utils/entrySavedNotice';
-import { navigateWithViewTransition } from '../utils/viewTransition';
+import { navigateAfterSave, navigateBackFromEditor, useSavedFlash } from '../hooks/useSavedFlash';
 import { sideEffectTagOptions } from '../utils/entryPresentation';
 import { addEntry, updateEntry } from '../services/diaryEntries';
 import { localNowValue } from '../utils/localNowValue';
@@ -27,9 +26,9 @@ export default function SideEffectsPage() {
   const [notes, setNotes] = useState('');
   const [isDirty, setIsDirty] = useState(false);
   const [leaveConfirmOpen, setLeaveConfirmOpen] = useState(false);
-  const [saveCount, setSaveCount] = useState(0);
   const [errorCount, setErrorCount] = useState(0);
   useUnsavedChanges(isDirty);
+  const { showSavedFlash } = useSavedFlash();
 
   // Edit mode (?edit=<id>): stored built-in ids go straight into `selected`,
   // stored custom labels re-enter the working catalog as custom tags so they
@@ -40,12 +39,6 @@ export default function SideEffectsPage() {
     setCustomTags(found.data.selected.filter((item) => item.label).map((item) => ({ id: item.id, label: item.label })));
     setNotes(found.data.notes);
   });
-
-  useEffect(() => {
-    if (!saveCount) return undefined;
-    const timer = setTimeout(() => setSaveCount(0), 2000);
-    return () => clearTimeout(timer);
-  }, [saveCount]);
 
   useEffect(() => {
     if (!errorCount) return undefined;
@@ -100,18 +93,12 @@ export default function SideEffectsPage() {
         // id/type/createdAt stay immutable; the service bumps updatedAt.
         await updateEntry(editingEntry.id, { time: eventTime, data });
         setIsDirty(false);
-        // Back to the detail view that Edit came from; it hosts the toast.
-        if (location.state?.fromDetail) {
-          markEntrySaved(editingEntry.id);
-          navigateWithViewTransition(navigate, -1, 'vt-slide-out-right');
-        } else {
-          navigateWithViewTransition(navigate, `/diary/entry/${editingEntry.id}`, 'vt-slide-out-right', { replace: true, state: { saved: true } });
-        }
+        navigateAfterSave({ navigate, location, editingEntry, showSavedFlash });
         return;
       }
-      await addEntry({ type: 'sideEffects', time: eventTime, data });
+      const savedEntry = await addEntry({ type: 'sideEffects', time: eventTime, data });
       setIsDirty(false);
-      setSaveCount((count) => count + 1);
+      navigateAfterSave({ navigate, location, savedEntry, showSavedFlash });
     } catch {
       setErrorCount((count) => count + 1);
     }
@@ -119,15 +106,7 @@ export default function SideEffectsPage() {
 
   function leaveToMenu() {
     setLeaveConfirmOpen(false);
-    if (editingEntry) {
-      if (location.state?.fromDetail) {
-        navigateWithViewTransition(navigate, -1, 'vt-slide-out-right');
-        return;
-      }
-      navigateWithViewTransition(navigate, `/diary/entry/${editingEntry.id}`, 'vt-slide-out-right', { replace: true });
-      return;
-    }
-    navigateWithViewTransition(navigate, '/diary/event', 'vt-slide-out-right');
+    navigateBackFromEditor({ navigate, location, editingEntry });
   }
 
   function handleBack() {
@@ -238,7 +217,6 @@ export default function SideEffectsPage() {
           onConfirm={leaveToMenu}
         />
       )}
-      {saveCount > 0 && <div role="status" className="event-log-toast">{t({ id: 'diary.eventLog.saved', message: 'Entry saved!' })}</div>}
       {errorCount > 0 && <div role="status" className="event-log-toast">{t({ id: 'diary.eventLog.saveError', message: 'Could not save the record. Storage is unavailable on this device.' })}</div>}
     </SubViewLayout>
   );

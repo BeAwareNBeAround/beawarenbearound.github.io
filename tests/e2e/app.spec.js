@@ -110,14 +110,11 @@ test('event menu and seizure log replace top header, warn on unsaved changes, an
   await expectConfirmShell(page, { title: '尚未儲存', cancelLabel: '繼續編輯', confirmLabel: '確定離開' });
   await page.getByRole('button', { name: '繼續編輯' }).click();
   await expect(page.getByRole('dialog')).toHaveCount(0);
-  await page.getByRole('button', { name: '儲存', exact: true }).click();
-  await expect(page.getByRole('status')).toHaveText('記錄已儲存！');
-  await expect(page.getByRole('status')).toHaveCount(0);
   const subheaderBounds = await page.locator('.diary-subheader').boundingBox();
-  await page.getByRole('button', { name: '← 返回' }).click();
-  await expect(page).toHaveURL(/\/diary\/event$/);
-  await page.getByRole('button', { name: '← 返回' }).click();
+  await page.getByRole('button', { name: '儲存', exact: true }).click();
   await expect(page).toHaveURL(/\/diary$/);
+  await expect(page.getByRole('status')).toContainText('腦癇記錄已儲存');
+  await expect(page.getByRole('status').getByRole('button', { name: '編輯' })).toBeVisible();
   const appHeaderBounds = await page.locator('.app-header').boundingBox();
   expect(subheaderBounds.x).toBe(appHeaderBounds.x);
   expect(subheaderBounds.width).toBe(appHeaderBounds.width);
@@ -225,9 +222,11 @@ test('complete diary journey includes recent entries, 5-icon event menu, sub-vie
   await page.getByRole('button', { name: '完成管理' }).click();
   await expect(page.getByRole('button', { name: '視力模糊' })).toBeVisible();
   await page.getByRole('button', { name: '儲存', exact: true }).click();
-  await page.getByRole('button', { name: '← 返回' }).click();
+  await expect(page).toHaveURL(/\/diary$/);
+  await expect(page.getByRole('status')).toContainText('副作用已儲存');
 
   // 5. Physiology & health view
+  await page.locator('#fabRecord').click();
   await page.locator('#btn-health').click();
   await expect(page).toHaveURL(/\/diary\/event\/health$/);
   await expect(page.getByRole('button', { name: '女性生理期' })).toBeVisible();

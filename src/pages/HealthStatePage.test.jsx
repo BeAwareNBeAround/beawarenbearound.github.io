@@ -12,6 +12,7 @@ vi.mock('../services/diaryEntries', () => ({
   updateEntry: vi.fn(async () => undefined),
   deleteEntry: vi.fn(async () => undefined),
   listEntries: vi.fn(async () => []),
+  listEntriesByDateRange: vi.fn(async () => []),
   listRecent: vi.fn(async () => []),
 }));
 
@@ -91,18 +92,19 @@ test('toggles health condition tags, adds/removes custom health items, and warns
   expect(screen.getByTestId('location')).toHaveTextContent('/diary/event');
 });
 
-test('saving shows toast and clears dirty state', async () => {
+test('saving redirects to /diary and shows 10s flash toast with Edit button', async () => {
   renderApp('en');
   vi.useFakeTimers();
   fireEvent.click(screen.getByRole('button', { name: 'Surgery' }));
   await act(async () => {
     fireEvent.click(screen.getByRole('button', { name: 'Save' }));
   });
-  expect(screen.getByRole('status')).toHaveTextContent('Entry saved!');
-  act(() => vi.advanceTimersByTime(2000));
+  expect(screen.getByTestId('location').textContent).toBe('/diary');
+  const status = screen.getByRole('status');
+  expect(status).toHaveTextContent('Physiology and health saved');
+  expect(within(status).getByRole('button', { name: 'Edit' })).toBeInTheDocument();
+  act(() => vi.advanceTimersByTime(10000));
   expect(screen.queryByRole('status')).not.toBeInTheDocument();
-  fireEvent.click(screen.getByRole('button', { name: '← Back' }));
-  expect(screen.getByTestId('location')).toHaveTextContent('/diary/event');
   vi.useRealTimers();
 });
 
@@ -171,5 +173,5 @@ test('saving an edited health entry updates it in place with tag ids and custom 
   });
   expect(addEntry).not.toHaveBeenCalled();
   expect(screen.getByTestId('location').textContent).toBe('/diary/entry/h1');
-  expect(screen.getByTestId('location-state')).toHaveTextContent('{"saved":true}');
+  expect(screen.getByRole('status')).toHaveTextContent('生理及健康已儲存');
 });

@@ -12,6 +12,7 @@ vi.mock('../services/diaryEntries', () => ({
   updateEntry: vi.fn(async () => undefined),
   deleteEntry: vi.fn(async () => undefined),
   listEntries: vi.fn(async () => []),
+  listEntriesByDateRange: vi.fn(async () => []),
   listRecent: vi.fn(async () => []),
 }));
 
@@ -109,12 +110,12 @@ test('warns on unsaved changes when leaving and saves cleanly with toast', async
   await act(async () => {
     fireEvent.click(screen.getByRole('button', { name: '儲存' }));
   });
-  expect(screen.getByRole('status')).toHaveTextContent('記錄已儲存！');
-  act(() => vi.advanceTimersByTime(2000));
+  expect(screen.getByTestId('location').textContent).toBe('/diary');
+  const status = screen.getByRole('status');
+  expect(status).toHaveTextContent('副作用已儲存');
+  expect(within(status).getByRole('button', { name: '編輯' })).toBeInTheDocument();
+  act(() => vi.advanceTimersByTime(10000));
   expect(screen.queryByRole('status')).not.toBeInTheDocument();
-
-  fireEvent.click(screen.getByRole('button', { name: '← 返回' }));
-  expect(screen.getByTestId('location')).toHaveTextContent('/diary/event');
   vi.useRealTimers();
 });
 

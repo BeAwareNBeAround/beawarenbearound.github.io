@@ -8,6 +8,7 @@ import MedicationPhoto from '../components/diary/MedicationPhoto';
 import usePageBodyClass from '../hooks/usePageBodyClass';
 import { useEditingEntry } from '../hooks/useEditingEntry';
 import { useUnsavedChanges } from '../hooks/useUnsavedGuard';
+import { navigateAfterSave, navigateBackFromEditor, useSavedFlash } from '../hooks/useSavedFlash';
 import { addEntry, updateEntry } from '../services/diaryEntries';
 import { listMedications } from '../services/medications';
 import {
@@ -18,7 +19,6 @@ import {
 } from '../utils/medicationDisplay';
 import { defaultSlotForHour, deriveDailySlotsForDate } from '../utils/medicationSchedule';
 import { localNowValue } from '../utils/localNowValue';
-import { markEntrySaved } from '../utils/entrySavedNotice';
 import { navigateWithViewTransition } from '../utils/viewTransition';
 import '../styles/event-log.css';
 import '../styles/medication-event.css';
@@ -85,10 +85,10 @@ export default function MedicationEventPage() {
   const [notes, setNotes] = useState('');
   const [isDirty, setIsDirty] = useState(false);
   const [leaveConfirmOpen, setLeaveConfirmOpen] = useState(false);
-  const [saveCount, setSaveCount] = useState(0);
   const [errorCount, setErrorCount] = useState(0);
 
   const { requestNavigation } = useUnsavedChanges(isDirty);
+  const { showSavedFlash } = useSavedFlash();
 
   // Load baseline medications from IndexedDB.
   useEffect(() => {
@@ -118,12 +118,6 @@ export default function MedicationEventPage() {
     setNotes(found.data.notes ?? '');
     setCustomItems(hydrateItemsFromEntry(found.data.items));
   });
-
-  useEffect(() => {
-    if (!saveCount) return undefined;
-    const timer = setTimeout(() => setSaveCount(0), 2000);
-    return () => clearTimeout(timer);
-  }, [saveCount]);
 
   useEffect(() => {
     if (!errorCount) return undefined;
@@ -283,17 +277,12 @@ export default function MedicationEventPage() {
       if (editingEntry) {
         await updateEntry(editingEntry.id, { time: eventTime, data });
         setIsDirty(false);
-        if (location.state?.fromDetail) {
-          markEntrySaved(editingEntry.id);
-          navigateWithViewTransition(navigate, -1, 'vt-slide-out-right');
-        } else {
-          navigateWithViewTransition(navigate, `/diary/entry/${editingEntry.id}`, 'vt-slide-out-right', { replace: true, state: { saved: true } });
-        }
+        navigateAfterSave({ navigate, location, editingEntry, showSavedFlash });
         return;
       }
-      await addEntry({ type: 'medication', time: eventTime, data });
+      const savedEntry = await addEntry({ type: 'medication', time: eventTime, data });
       setIsDirty(false);
-      setSaveCount((c) => c + 1);
+      navigateAfterSave({ navigate, location, savedEntry, showSavedFlash });
     } catch {
       setErrorCount((c) => c + 1);
     }
@@ -301,15 +290,7 @@ export default function MedicationEventPage() {
 
   function leaveToMenu() {
     setLeaveConfirmOpen(false);
-    if (editingEntry) {
-      if (location.state?.fromDetail) {
-        navigateWithViewTransition(navigate, -1, 'vt-slide-out-right');
-        return;
-      }
-      navigateWithViewTransition(navigate, `/diary/entry/${editingEntry.id}`, 'vt-slide-out-right', { replace: true });
-      return;
-    }
-    navigateWithViewTransition(navigate, '/diary/event', 'vt-slide-out-right');
+    navigateBackFromEditor({ navigate, location, editingEntry });
   }
 
   function handleBack() {
@@ -684,7 +665,6 @@ export default function MedicationEventPage() {
           onConfirm={leaveToMenu}
         />
       )}
-      {saveCount > 0 && <div role="status" className="event-log-toast">{t({ id: 'diary.eventLog.saved', message: 'Entry saved!' })}</div>}
       {errorCount > 0 && <div role="status" className="event-log-toast">{t({ id: 'diary.eventLog.saveError', message: 'Could not save the record. Storage is unavailable on this device.' })}</div>}
     </SubViewLayout>
   );

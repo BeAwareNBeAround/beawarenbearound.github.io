@@ -12,6 +12,7 @@ vi.mock('../services/diaryEntries', () => ({
   updateEntry: vi.fn(async () => undefined),
   deleteEntry: vi.fn(async () => undefined),
   listEntries: vi.fn(async () => []),
+  listEntriesByDateRange: vi.fn(async () => []),
   listRecent: vi.fn(async () => []),
 }));
 
@@ -174,17 +175,25 @@ test('aura and trigger selections survive language changes and no aura stays exc
   expect(none).toHaveAttribute('aria-pressed', 'true');
 });
 
-test.each([['zh-HK', '儲存', '記錄已儲存！'], ['zh-CN', '保存', '记录已保存！'], ['en', 'Save', 'Entry saved!']])('announces save temporarily in %s', async (locale, save, message) => {
+test.each([
+  ['zh-HK', '儲存', '腦癇記錄已儲存', '編輯'],
+  ['zh-CN', '保存', '癫痫记录已保存', '编辑'],
+  ['en', 'Save', 'Seizure record saved', 'Edit'],
+])('announces save temporarily for 10s with an Edit button in %s and redirects to /diary', async (locale, save, message, editLabel) => {
   renderApp(locale);
   vi.useFakeTimers();
   // act() flushes the async save handler and its render synchronously, so
-  // the toast is present without waitFor polling (which deadlocks under fake
-  // timers).
+  // the flash toast is present without waitFor polling (which deadlocks under fake timers).
   await act(async () => {
     fireEvent.click(screen.getByRole('button', { name: save }));
   });
-  expect(screen.getByRole('status')).toHaveTextContent(message);
-  act(() => vi.advanceTimersByTime(2000));
+  expect(screen.getByTestId('location').textContent).toBe('/diary');
+  const status = screen.getByRole('status');
+  expect(status).toHaveTextContent(message);
+  expect(within(status).getByRole('button', { name: editLabel })).toBeInTheDocument();
+  act(() => vi.advanceTimersByTime(9999));
+  expect(screen.getByRole('status')).toBeInTheDocument();
+  act(() => vi.advanceTimersByTime(1));
   expect(screen.queryByRole('status')).not.toBeInTheDocument();
   vi.useRealTimers();
 });
@@ -310,9 +319,9 @@ test('saving an edited seizure updates the same entry and lands on the detail vi
   });
   expect(addEntry).not.toHaveBeenCalled();
   expect(screen.getByTestId('location').textContent).toBe('/diary/entry/e1');
-  expect(screen.getByTestId('location-state')).toHaveTextContent('{"saved":true}');
-  // The detail view (now mounted) hosts the saved toast, not the form.
-  expect(screen.getByRole('status')).toHaveTextContent('Entry saved!');
+  const status = screen.getByRole('status');
+  expect(status).toHaveTextContent('Seizure record saved');
+  expect(within(status).getByRole('button', { name: 'Edit' })).toBeInTheDocument();
 });
 
 test('an unknown edit id falls back to create-mode defaults and drops the edit param', async () => {

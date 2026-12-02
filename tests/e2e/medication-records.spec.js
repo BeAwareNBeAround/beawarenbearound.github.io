@@ -70,14 +70,19 @@ test.describe('Medication records journey (PLAN18 / M25)', () => {
     await page.locator('.med-status-btn').nth(1).click();
     await page.locator('#med-notes').fill('Taken after breakfast');
     await page.locator('.subview-action-btn').click();
-    await expect(page.getByRole('status')).toBeVisible();
-
-    // 3. Verify in Diary Recent 5
-    await page.locator('.subview-back-btn').click();
-    await page.locator('.subview-back-btn').click();
+    // 3. Redirects straight to Diary with flash toast + [Edit] link, and Recent 5 shows the new entry.
     await expect(page).toHaveURL(/\/diary$/);
+    const flash = page.getByRole('status');
+    await expect(flash).toContainText('服藥記錄已儲存');
+    await expect(flash.getByRole('button', { name: '編輯' })).toBeVisible();
     await expect(page.locator('.recent-entry-card')).toHaveCount(1);
     await expect(page.locator('.recent-entry-icon').first()).toHaveText('💊');
+
+    // Clicking [Edit] in the flash message opens the created record in edit mode, and Back returns to Diary.
+    await flash.getByRole('button', { name: '編輯' }).click();
+    await expect(page).toHaveURL(/\/diary\/event\/medication\?edit=/);
+    await page.locator('.subview-back-btn').click();
+    await expect(page).toHaveURL(/\/diary$/);
 
     // 4. Go to All Entries -> test type filter bar
     await page.locator('.see-all-btn').click();

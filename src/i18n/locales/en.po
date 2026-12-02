@@ -152,7 +152,7 @@ msgstr "{0} Dose"
 #. js-lingui-explicit-id
 #. placeholder {0}: s.meds.length
 #. placeholder {1}: s.defaultTime
-#: src/pages/MedicationEventPage.jsx:422
+#: src/pages/MedicationEventPage.jsx:403
 msgid "medication.log.slotCount"
 msgstr "{0} med(s) · {1}"
 
@@ -161,6 +161,11 @@ msgstr "{0} med(s) · {1}"
 #: src/components/diary/MedicationFormDialog.jsx:423
 msgid "medication.field.slotTime"
 msgstr "{0} Time"
+
+#. js-lingui-explicit-id
+#: src/App.jsx:169
+msgid "diary.flash.saved"
+msgstr "{savedFlashType} saved"
 
 #. js-lingui-explicit-id
 #: src/pages/ReportLevelAPage.jsx:71
@@ -193,7 +198,7 @@ msgid "profile.addAura"
 msgstr "+ Add custom aura"
 
 #. js-lingui-explicit-id
-#: src/pages/HealthStatePage.jsx:152
+#: src/pages/HealthStatePage.jsx:131
 msgid "diary.healthState.addCustom"
 msgstr "+ Add custom condition"
 
@@ -208,7 +213,7 @@ msgid "profile.addInvestigation"
 msgstr "+ Add investigation"
 
 #. js-lingui-explicit-id
-#: src/pages/MedicationEventPage.jsx:610
+#: src/pages/MedicationEventPage.jsx:591
 msgid "medication.log.addAnother"
 msgstr "+ Add medication"
 
@@ -218,12 +223,12 @@ msgid "profile.addMed"
 msgstr "+ Add medication"
 
 #. js-lingui-explicit-id
-#: src/pages/SideEffectsPage.jsx:209
+#: src/pages/SideEffectsPage.jsx:188
 msgid "diary.sideEffects.addBtn"
 msgstr "+ Add side effect"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:189
+#: src/utils/entryPresentation.js:197
 msgid "diary.recent.moreCount"
 msgstr "+{count} more"
 
@@ -383,7 +388,7 @@ msgid "diary.hub.donate"
 msgstr "💖 Donate"
 
 #. js-lingui-explicit-id
-#: src/pages/EventLogPage.jsx:217
+#: src/pages/EventLogPage.jsx:196
 msgid "diary.eventLog.videoHelp"
 msgstr "💡 If you just made an emergency recording, the video will be attached below automatically."
 
@@ -604,7 +609,7 @@ msgid "action.safe"
 msgstr "A"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:107
+#: src/utils/entryPresentation.js:115
 msgid "diary.eventLog.aura.abdominal"
 msgstr "Abdominal (discomfort/rising sensation)"
 
@@ -649,7 +654,7 @@ msgid "report.fixture.1ef47edf35"
 msgstr "Age of Onset"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:119
+#: src/utils/entryPresentation.js:127
 msgid "diary.eventLog.trigger.alcohol"
 msgstr "Alcohol"
 
@@ -665,7 +670,7 @@ msgstr "All"
 
 #. js-lingui-explicit-id
 #: src/pages/DiaryEntriesPage.jsx:100
-#: src/pages/DiaryEntryDetailPage.jsx:114
+#: src/pages/DiaryEntryDetailPage.jsx:108
 msgid "diary.entries.title"
 msgstr "All entries"
 
@@ -680,16 +685,16 @@ msgid "setup.androidLabel"
 msgstr "Android:"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryEntryDetailPage.jsx:250
+#: src/pages/DiaryEntryDetailPage.jsx:244
 msgid "diary.entry.deletePrompt"
 msgstr "Are you sure you want to delete this entry? It will be permanently removed from this device."
 
 #. js-lingui-explicit-id
-#: src/App.jsx:146
-#: src/pages/EventLogPage.jsx:225
-#: src/pages/HealthStatePage.jsx:178
-#: src/pages/MedicationEventPage.jsx:680
-#: src/pages/SideEffectsPage.jsx:234
+#: src/App.jsx:190
+#: src/pages/EventLogPage.jsx:204
+#: src/pages/HealthStatePage.jsx:157
+#: src/pages/MedicationEventPage.jsx:661
+#: src/pages/SideEffectsPage.jsx:213
 msgid "diary.eventLog.unsavedPrompt"
 msgstr "Are you sure you want to leave without saving?"
 
@@ -710,7 +715,7 @@ msgid "medication.card.prnDoseFormatted"
 msgstr "As needed {formatted}"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:104
+#: src/utils/entryPresentation.js:112
 msgid "diary.eventLog.aura.auditory"
 msgstr "Auditory (e.g. ringing/noise)"
 
@@ -720,17 +725,17 @@ msgid "profile.a3"
 msgstr "Auditory (voices/music)"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryEntryDetailPage.jsx:149
+#: src/pages/DiaryEntryDetailPage.jsx:143
 msgid "diary.entry.auras"
 msgstr "Auras"
 
 #. js-lingui-explicit-id
-#: src/pages/EventLogPage.jsx:198
+#: src/pages/EventLogPage.jsx:177
 msgid "diary.eventLog.auras"
 msgstr "Auras (select all that apply)"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:108
+#: src/utils/entryPresentation.js:116
 msgid "diary.eventLog.aura.autonomic"
 msgstr "Autonomic (palpitations/sweating)"
 
@@ -768,7 +773,7 @@ msgstr "Be Aware n' Be Around"
 #: src/components/diary/MedicationFormDialog.jsx:26
 #: src/components/diary/MedicationSection.jsx:24
 #: src/pages/MedicationEventPage.jsx:31
-#: src/utils/entryPresentation.js:26
+#: src/utils/entryPresentation.js:34
 msgid "medication.slot.bedtime"
 msgstr "Bedtime"
 
@@ -798,7 +803,7 @@ msgid "profile.remarkPlaceholder"
 msgstr "Brief description..."
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:121
+#: src/utils/entryPresentation.js:129
 msgid "diary.eventLog.trigger.light"
 msgstr "Bright/flashing lights"
 
@@ -835,13 +840,13 @@ msgid "action.stayShort"
 msgstr "Calmly"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:163
+#: src/App.jsx:207
 msgid "emergency.quitCancel"
 msgstr "Cancel"
 
 #. js-lingui-explicit-id
 #: src/components/diary/MedicationSection.jsx:241
-#: src/pages/DiaryEntryDetailPage.jsx:251
+#: src/pages/DiaryEntryDetailPage.jsx:245
 msgid "diary.entry.deleteCancel"
 msgstr "Cancel"
 
@@ -907,17 +912,17 @@ msgid "diary.close"
 msgstr "Close"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:69
+#: src/utils/entryPresentation.js:77
 msgid "diary.headacheLog.cluster"
 msgstr "Cluster / repeated headaches"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:73
+#: src/utils/entryPresentation.js:81
 msgid "diary.eventLog.cluster"
 msgstr "Cluster / repeated seizures"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:93
+#: src/utils/entryPresentation.js:101
 msgid "diary.healthState.urti"
 msgstr "Cold (URTI)"
 
@@ -932,7 +937,7 @@ msgid "profile.auras"
 msgstr "Common seizure auras"
 
 #. js-lingui-explicit-id
-#: src/pages/SideEffectsPage.jsx:166
+#: src/pages/SideEffectsPage.jsx:145
 msgid "diary.sideEffects.commonTitle"
 msgstr "Common side effects (select all that apply)"
 
@@ -957,10 +962,10 @@ msgid "profile.contact1"
 msgstr "Contact 1"
 
 #. js-lingui-explicit-id
-#: src/pages/EventLogPage.jsx:233
-#: src/pages/HealthStatePage.jsx:186
-#: src/pages/MedicationEventPage.jsx:688
-#: src/pages/SideEffectsPage.jsx:242
+#: src/pages/EventLogPage.jsx:211
+#: src/pages/HealthStatePage.jsx:164
+#: src/pages/MedicationEventPage.jsx:668
+#: src/pages/SideEffectsPage.jsx:220
 msgid "diary.eventLog.saveError"
 msgstr "Could not save the record. Storage is unavailable on this device."
 
@@ -1011,7 +1016,7 @@ msgid "profile.date"
 msgstr "Date"
 
 #. js-lingui-explicit-id
-#: src/pages/MedicationEventPage.jsx:395
+#: src/pages/MedicationEventPage.jsx:376
 msgid "medication.log.dateAndSlot"
 msgstr "Date and time slot"
 
@@ -1026,7 +1031,7 @@ msgid "medication.change.decreased"
 msgstr "Decrease dose (↓)"
 
 #. js-lingui-explicit-id
-#: src/pages/EventLogPage.jsx:174
+#: src/pages/EventLogPage.jsx:153
 msgid "diary.eventLog.decrease"
 msgstr "Decrease seizure count"
 
@@ -1037,7 +1042,7 @@ msgstr "Default amount"
 
 #. js-lingui-explicit-id
 #: src/components/diary/MedicationSection.jsx:242
-#: src/pages/DiaryEntryDetailPage.jsx:252
+#: src/pages/DiaryEntryDetailPage.jsx:246
 msgid "diary.entry.deleteConfirm"
 msgstr "Delete"
 
@@ -1048,12 +1053,12 @@ msgid "medication.action.delete"
 msgstr "Delete"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryEntryDetailPage.jsx:241
+#: src/pages/DiaryEntryDetailPage.jsx:235
 msgid "diary.entry.delete"
 msgstr "Delete entry"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryEntryDetailPage.jsx:249
+#: src/pages/DiaryEntryDetailPage.jsx:243
 msgid "diary.entry.deleteTitle"
 msgstr "Delete entry?"
 
@@ -1078,7 +1083,7 @@ msgid "nav.diary"
 msgstr "Diary"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:80
+#: src/utils/entryPresentation.js:88
 msgid "diary.sideEffects.dizziness"
 msgstr "Dizziness/unsteadiness"
 
@@ -1088,12 +1093,12 @@ msgid "profile.doctor"
 msgstr "Doctor name"
 
 #. js-lingui-explicit-id
-#: src/pages/SideEffectsPage.jsx:173
+#: src/pages/SideEffectsPage.jsx:152
 msgid "diary.sideEffects.manageDone"
 msgstr "Done"
 
 #. js-lingui-explicit-id
-#: src/pages/MedicationEventPage.jsx:564
+#: src/pages/MedicationEventPage.jsx:545
 msgid "medication.log.doseLabel"
 msgstr "Dose"
 
@@ -1113,7 +1118,7 @@ msgid "medication.unit.drop"
 msgstr "drop"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:79
+#: src/utils/entryPresentation.js:87
 msgid "diary.sideEffects.drowsiness"
 msgstr "Drowsiness/fatigue"
 
@@ -1135,7 +1140,7 @@ msgstr "e.g. 10"
 
 #. js-lingui-explicit-id
 #: src/components/diary/MedicationFormDialog.jsx:416
-#: src/pages/MedicationEventPage.jsx:571
+#: src/pages/MedicationEventPage.jsx:552
 msgid "medication.field.dosePlaceholder"
 msgstr "e.g. 500"
 
@@ -1170,7 +1175,8 @@ msgid "report.fixture.3d4c6cd105"
 msgstr "Echocardiogram"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryEntryDetailPage.jsx:117
+#: src/App.jsx:181
+#: src/pages/DiaryEntryDetailPage.jsx:111
 msgid "diary.entry.edit"
 msgstr "Edit"
 
@@ -1278,7 +1284,7 @@ msgid "report.fixture.27eefa5237"
 msgstr "End date"
 
 #. js-lingui-explicit-id
-#: src/pages/HealthStatePage.jsx:169
+#: src/pages/HealthStatePage.jsx:148
 msgid "diary.healthState.notesPlaceholder"
 msgstr "Enter any additional physiological or health remarks..."
 
@@ -1288,7 +1294,7 @@ msgid "profile.auraPlaceholder"
 msgstr "Enter custom aura..."
 
 #. js-lingui-explicit-id
-#: src/pages/HealthStatePage.jsx:151
+#: src/pages/HealthStatePage.jsx:130
 msgid "diary.healthState.customPlaceholder"
 msgstr "Enter custom condition..."
 
@@ -1298,7 +1304,7 @@ msgid "profile.allergiesPlaceholder"
 msgstr "Enter medication allergies..."
 
 #. js-lingui-explicit-id
-#: src/pages/SideEffectsPage.jsx:206
+#: src/pages/SideEffectsPage.jsx:185
 msgid "diary.sideEffects.addPlaceholder"
 msgstr "Enter new side effect..."
 
@@ -1323,11 +1329,7 @@ msgid "diary.entry.deleted"
 msgstr "Entry deleted"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryEntryDetailPage.jsx:258
-#: src/pages/EventLogPage.jsx:232
-#: src/pages/HealthStatePage.jsx:185
-#: src/pages/MedicationEventPage.jsx:687
-#: src/pages/SideEffectsPage.jsx:241
+#: src/pages/DiaryEntryDetailPage.jsx:252
 msgid "diary.eventLog.saved"
 msgstr "Entry saved!"
 
@@ -1370,7 +1372,7 @@ msgid "diary.hub"
 msgstr "Epilepsy Foundation of Hong Kong Resource Centre"
 
 #. js-lingui-explicit-id
-#: src/pages/EventLogPage.jsx:169
+#: src/pages/EventLogPage.jsx:148
 msgid "diary.eventLog.estimatedCount"
 msgstr "Estimated number of seizures"
 
@@ -1378,7 +1380,7 @@ msgstr "Estimated number of seizures"
 #: src/components/diary/MedicationFormDialog.jsx:25
 #: src/components/diary/MedicationSection.jsx:23
 #: src/pages/MedicationEventPage.jsx:30
-#: src/utils/entryPresentation.js:24
+#: src/utils/entryPresentation.js:32
 msgid "medication.slot.evening"
 msgstr "Evening"
 
@@ -1408,13 +1410,13 @@ msgid "report.fixture.5b4fadcf5c"
 msgstr "Export date: 2026-09-20 | Page: 3 / 3"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryEntryDetailPage.jsx:233
-#: src/pages/SideEffectsPage.jsx:216
+#: src/pages/DiaryEntryDetailPage.jsx:227
+#: src/pages/SideEffectsPage.jsx:195
 msgid "diary.sideEffects.notes"
 msgstr "Extra observations / notes"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:95
+#: src/utils/entryPresentation.js:103
 msgid "diary.healthState.stress"
 msgstr "Extreme sadness/stress"
 
@@ -1424,7 +1426,7 @@ msgid "report.fixture.79efc63abc"
 msgstr "Family History"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:117
+#: src/utils/entryPresentation.js:125
 msgid "diary.eventLog.trigger.illness"
 msgstr "Fever/cold"
 
@@ -1474,17 +1476,17 @@ msgid "report.fixture.434b94fc8b"
 msgstr "Focal Impaired Awareness (FIAS), Secondary GTCS"
 
 #. js-lingui-explicit-id
-#: src/pages/EventLogPage.jsx:215
+#: src/pages/EventLogPage.jsx:194
 msgid "diary.eventLog.notesPlaceholder"
 msgstr "For example: left hand twitching, confused for about 2 minutes..."
 
 #. js-lingui-explicit-id
-#: src/pages/SideEffectsPage.jsx:225
+#: src/pages/SideEffectsPage.jsx:204
 msgid "diary.sideEffects.notesPlaceholder"
 msgstr "For example: occurred 2 hours after taking medication..."
 
 #. js-lingui-explicit-id
-#: src/pages/MedicationEventPage.jsx:666
+#: src/pages/MedicationEventPage.jsx:647
 msgid "medication.log.notesPlaceholder"
 msgstr "For example: taken after meal, or delayed while travelling..."
 
@@ -1529,7 +1531,7 @@ msgid "medication.color.green"
 msgstr "Green"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:81
+#: src/utils/entryPresentation.js:89
 msgid "diary.sideEffects.tremor"
 msgstr "Hand tremor"
 
@@ -1539,42 +1541,42 @@ msgid "report.fixture.ed147a309e"
 msgstr "Hand tremor gradually improved."
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryEntryDetailPage.jsx:227
-#: src/pages/EventLogPage.jsx:138
+#: src/pages/DiaryEntryDetailPage.jsx:221
+#: src/pages/EventLogPage.jsx:117
 msgid "diary.headacheLog.notes"
 msgstr "Headache description / notes"
 
 #. js-lingui-explicit-id
-#: src/pages/EventLogPage.jsx:129
-#: src/pages/EventMenuPage.jsx:22
-#: src/utils/entryPresentation.js:40
+#: src/pages/EventLogPage.jsx:108
+#: src/pages/EventMenuPage.jsx:23
+#: src/utils/entryPresentation.js:48
 msgid "diary.headache"
 msgstr "Headache record"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryEntryDetailPage.jsx:138
-#: src/pages/EventLogPage.jsx:135
+#: src/pages/DiaryEntryDetailPage.jsx:132
+#: src/pages/EventLogPage.jsx:114
 msgid "diary.headacheLog.severityPattern"
 msgstr "Headache severity and pattern"
 
 #. js-lingui-explicit-id
-#: src/pages/EventLogPage.jsx:132
+#: src/pages/EventLogPage.jsx:111
 msgid "diary.headacheLog.time"
 msgstr "Headache time"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryEntryDetailPage.jsx:234
-#: src/pages/HealthStatePage.jsx:160
+#: src/pages/DiaryEntryDetailPage.jsx:228
+#: src/pages/HealthStatePage.jsx:139
 msgid "diary.healthState.notes"
 msgstr "Health condition notes"
 
 #. js-lingui-explicit-id
-#: src/pages/HealthStatePage.jsx:145
+#: src/pages/HealthStatePage.jsx:124
 msgid "diary.healthState.selectTitle"
 msgstr "Health conditions (select all that apply)"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryEntryDetailPage.jsx:170
+#: src/pages/DiaryEntryDetailPage.jsx:164
 msgid "diary.entry.healthTitle"
 msgstr "Health conditions recorded"
 
@@ -1625,7 +1627,7 @@ msgid "medication.change.increased"
 msgstr "Increase dose (↑)"
 
 #. js-lingui-explicit-id
-#: src/pages/EventLogPage.jsx:186
+#: src/pages/EventLogPage.jsx:165
 msgid "diary.eventLog.increase"
 msgstr "Increase seizure count"
 
@@ -1640,7 +1642,7 @@ msgid "faq.answer3"
 msgstr "Install this PWA or add it to your home screen after a successful first load."
 
 #. js-lingui-explicit-id
-#: src/pages/MedicationEventPage.jsx:431
+#: src/pages/MedicationEventPage.jsx:412
 msgid "medication.log.intakeStatus"
 msgstr "Intake status"
 
@@ -1671,16 +1673,16 @@ msgid "diary.calendar.late"
 msgstr "Late: {late}"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:148
-#: src/pages/EventLogPage.jsx:227
-#: src/pages/HealthStatePage.jsx:180
-#: src/pages/MedicationEventPage.jsx:682
-#: src/pages/SideEffectsPage.jsx:236
+#: src/App.jsx:192
+#: src/pages/EventLogPage.jsx:206
+#: src/pages/HealthStatePage.jsx:159
+#: src/pages/MedicationEventPage.jsx:663
+#: src/pages/SideEffectsPage.jsx:215
 msgid "diary.eventLog.leave"
 msgstr "Leave"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:162
+#: src/App.jsx:206
 msgid "emergency.quitPrompt"
 msgstr "Leaving Emergency Mode will stop the seizure timer and voice guide."
 
@@ -1715,7 +1717,7 @@ msgid "report.fixture.0ac4da82de"
 msgstr "Major event:"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:60
+#: src/utils/entryPresentation.js:68
 msgid "diary.eventLog.major"
 msgstr "Major seizure"
 
@@ -1730,7 +1732,7 @@ msgid "report.fixture.af4d7b397c"
 msgstr "Male / 45 years"
 
 #. js-lingui-explicit-id
-#: src/pages/SideEffectsPage.jsx:174
+#: src/pages/SideEffectsPage.jsx:153
 msgid "diary.sideEffects.manage"
 msgstr "Manage side effects"
 
@@ -1767,7 +1769,7 @@ msgstr "Medication (green=taken/orange=late/yellow=missed)"
 
 #. js-lingui-explicit-id
 #. placeholder {0}: idx + 1
-#: src/pages/MedicationEventPage.jsx:534
+#: src/pages/MedicationEventPage.jsx:515
 msgid "medication.log.itemNumber"
 msgstr "Medication {0}"
 
@@ -1795,7 +1797,7 @@ msgstr "Medication missed"
 
 #. js-lingui-explicit-id
 #: src/components/diary/MedicationFormDialog.jsx:286
-#: src/pages/MedicationEventPage.jsx:549
+#: src/pages/MedicationEventPage.jsx:530
 msgid "medication.field.name"
 msgstr "Medication name"
 
@@ -1810,9 +1812,9 @@ msgid "medication.photo.label"
 msgstr "Medication photo (optional)"
 
 #. js-lingui-explicit-id
-#: src/pages/EventMenuPage.jsx:28
-#: src/pages/MedicationEventPage.jsx:333
-#: src/utils/entryPresentation.js:42
+#: src/pages/EventMenuPage.jsx:29
+#: src/pages/MedicationEventPage.jsx:314
+#: src/utils/entryPresentation.js:50
 msgid "diary.meds"
 msgstr "Medication record"
 
@@ -1829,12 +1831,12 @@ msgid "report.medTaken"
 msgstr "Medication taken"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryEntryDetailPage.jsx:197
+#: src/pages/DiaryEntryDetailPage.jsx:191
 msgid "medication.detail.items"
 msgstr "Medications taken"
 
 #. js-lingui-explicit-id
-#: src/pages/MedicationEventPage.jsx:461
+#: src/pages/MedicationEventPage.jsx:442
 msgid "medication.log.slotMeds"
 msgstr "Medications taken (tap photo to zoom)"
 
@@ -1844,17 +1846,17 @@ msgid "profile.l7"
 msgstr "Memory decline"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:82
+#: src/utils/entryPresentation.js:90
 msgid "diary.sideEffects.memory"
 msgstr "Memory/concentration decline"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:92
+#: src/utils/entryPresentation.js:100
 msgid "diary.healthState.period"
 msgstr "Menstrual period"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:118
+#: src/utils/entryPresentation.js:126
 msgid "diary.eventLog.trigger.menstruation"
 msgstr "Menstruation"
 
@@ -1864,12 +1866,12 @@ msgid "profile.t4"
 msgstr "Menstruation"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:57
+#: src/utils/entryPresentation.js:65
 msgid "diary.headacheLog.minor"
 msgstr "Mild/moderate headache"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:61
+#: src/utils/entryPresentation.js:69
 msgid "diary.eventLog.minor"
 msgstr "Minor seizure"
 
@@ -1889,7 +1891,7 @@ msgid "report.fixture.7cd9ffdbc5"
 msgstr "Missed evening dose"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:115
+#: src/utils/entryPresentation.js:123
 msgid "diary.eventLog.trigger.medication"
 msgstr "Missed medication"
 
@@ -1919,7 +1921,7 @@ msgid "diary.calendar.monthLabel"
 msgstr "Month"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:83
+#: src/utils/entryPresentation.js:91
 msgid "diary.sideEffects.mood"
 msgstr "Mood swings/irritability"
 
@@ -1927,7 +1929,7 @@ msgstr "Mood swings/irritability"
 #: src/components/diary/MedicationFormDialog.jsx:23
 #: src/components/diary/MedicationSection.jsx:21
 #: src/pages/MedicationEventPage.jsx:28
-#: src/utils/entryPresentation.js:20
+#: src/utils/entryPresentation.js:28
 msgid "medication.slot.morning"
 msgstr "Morning"
 
@@ -1982,7 +1984,7 @@ msgid "report.fixture.cc8b6b96d2"
 msgstr "Name:"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:85
+#: src/utils/entryPresentation.js:93
 msgid "diary.sideEffects.gi"
 msgstr "Nausea/GI upset"
 
@@ -1992,7 +1994,7 @@ msgid "emergency.step3Desc"
 msgstr "Never put anything in their mouth or restrain them. Gently roll onto their side without force as soon as safe."
 
 #. js-lingui-explicit-id
-#: src/pages/EventMenuPage.jsx:47
+#: src/pages/EventMenuPage.jsx:48
 msgid "diary.eventLog.title"
 msgstr "New Entry"
 
@@ -2012,12 +2014,12 @@ msgid "report.fixture.7b7a8d3ca9"
 msgstr "Nil (no family history of epilepsy)"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:101
+#: src/utils/entryPresentation.js:109
 msgid "diary.eventLog.aura.none"
 msgstr "No Aura"
 
 #. js-lingui-explicit-id
-#: src/pages/MedicationEventPage.jsx:345
+#: src/pages/MedicationEventPage.jsx:326
 msgid "medication.log.noBaselineTitle"
 msgstr "No baseline medications set up yet"
 
@@ -2060,7 +2062,7 @@ msgstr "No structural defect"
 #: src/components/diary/MedicationFormDialog.jsx:24
 #: src/components/diary/MedicationSection.jsx:22
 #: src/pages/MedicationEventPage.jsx:29
-#: src/utils/entryPresentation.js:22
+#: src/utils/entryPresentation.js:30
 msgid "medication.slot.noon"
 msgstr "Noon"
 
@@ -2120,8 +2122,8 @@ msgid "report.fixture.a753d9b93e"
 msgstr "Note: No specific trigger; seizure at the office."
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryEntryDetailPage.jsx:231
-#: src/pages/MedicationEventPage.jsx:660
+#: src/pages/DiaryEntryDetailPage.jsx:225
+#: src/pages/MedicationEventPage.jsx:641
 msgid "medication.log.notes"
 msgstr "Notes (optional)"
 
@@ -2250,7 +2252,7 @@ msgid "profile.phoneExample"
 msgstr "Phone (include country code, e.g. 85298765432)"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:103
+#: src/utils/entryPresentation.js:111
 msgid "diary.eventLog.aura.sensory"
 msgstr "Physical sensations (e.g. numbness/tingling)"
 
@@ -2260,13 +2262,13 @@ msgid "profile.a1"
 msgstr "Physical sensations (tingling/numbness)"
 
 #. js-lingui-explicit-id
-#: src/pages/HealthStatePage.jsx:123
+#: src/pages/HealthStatePage.jsx:102
 msgid "diary.healthTitle"
 msgstr "Physiological and health conditions"
 
 #. js-lingui-explicit-id
-#: src/pages/EventMenuPage.jsx:40
-#: src/utils/entryPresentation.js:44
+#: src/pages/EventMenuPage.jsx:41
+#: src/utils/entryPresentation.js:52
 msgid "diary.health"
 msgstr "Physiology and health"
 
@@ -2357,7 +2359,7 @@ msgid "profile.a6"
 msgstr "Psychological (déjà vu/fear/illusion)"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:105
+#: src/utils/entryPresentation.js:113
 msgid "diary.eventLog.aura.psychic"
 msgstr "Psychological (e.g. fear/déjà vu)"
 
@@ -2382,17 +2384,17 @@ msgid "faq.question4"
 msgstr "Q3: How does the counter work?"
 
 #. js-lingui-explicit-id
-#: src/pages/MedicationEventPage.jsx:498
+#: src/pages/MedicationEventPage.jsx:479
 msgid "medication.log.quickTitle"
 msgstr "Quick medication entry"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:164
+#: src/App.jsx:208
 msgid "emergency.quitConfirm"
 msgstr "Quit"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:161
+#: src/App.jsx:205
 msgid "emergency.quitTitle"
 msgstr "Quit Emergency Mode?"
 
@@ -2418,20 +2420,20 @@ msgid "diary.recentEntries"
 msgstr "Recent entries"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryEntryDetailPage.jsx:125
+#: src/pages/DiaryEntryDetailPage.jsx:119
 msgid "diary.entry.notFound"
 msgstr "Record not found on this device."
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryEntryDetailPage.jsx:129
-#: src/pages/HealthStatePage.jsx:132
-#: src/pages/MedicationEventPage.jsx:644
-#: src/pages/SideEffectsPage.jsx:152
+#: src/pages/DiaryEntryDetailPage.jsx:123
+#: src/pages/HealthStatePage.jsx:111
+#: src/pages/MedicationEventPage.jsx:625
+#: src/pages/SideEffectsPage.jsx:131
 msgid "diary.recordTime"
 msgstr "Record time"
 
 #. js-lingui-explicit-id
-#: src/pages/MedicationEventPage.jsx:495
+#: src/pages/MedicationEventPage.jsx:476
 msgid "medication.log.recordedMedsTitle"
 msgstr "Recorded medications"
 
@@ -2439,8 +2441,8 @@ msgstr "Recorded medications"
 #: src/components/diary/MedicationSection.jsx:120
 #: src/pages/DiaryDashboardPage.jsx:119
 #: src/pages/DiaryEntriesPage.jsx:140
-#: src/pages/DiaryEntryDetailPage.jsx:123
-#: src/pages/DiaryEntryDetailPage.jsx:259
+#: src/pages/DiaryEntryDetailPage.jsx:117
+#: src/pages/DiaryEntryDetailPage.jsx:253
 msgid "diary.recordsUnavailable"
 msgstr "Records unavailable — this device could not open its diary storage."
 
@@ -2461,7 +2463,7 @@ msgid "profile.remark"
 msgstr "Remark"
 
 #. js-lingui-explicit-id
-#: src/pages/SideEffectsPage.jsx:183
+#: src/pages/SideEffectsPage.jsx:162
 msgid "diary.sideEffects.removePrefix"
 msgstr "Remove"
 
@@ -2474,7 +2476,7 @@ msgstr "Remove"
 
 #. js-lingui-explicit-id
 #. placeholder {0}: idx + 1
-#: src/pages/MedicationEventPage.jsx:539
+#: src/pages/MedicationEventPage.jsx:520
 msgid "medication.log.removeItem"
 msgstr "Remove medication {0}"
 
@@ -2515,19 +2517,19 @@ msgid "report.period"
 msgstr "Report period"
 
 #. js-lingui-explicit-id
-#: src/pages/MedicationEventPage.jsx:385
+#: src/pages/MedicationEventPage.jsx:366
 msgid "medication.log.modePrn"
 msgstr "Rescue / Extra"
 
 #. js-lingui-explicit-id
-#: src/pages/MedicationEventPage.jsx:497
+#: src/pages/MedicationEventPage.jsx:478
 msgid "medication.log.prnTitle"
 msgstr "Rescue / extra medication"
 
 #. js-lingui-explicit-id
 #: src/components/diary/MedicationFormDialog.jsx:338
-#: src/pages/DiaryEntryDetailPage.jsx:187
-#: src/utils/entryPresentation.js:170
+#: src/pages/DiaryEntryDetailPage.jsx:181
+#: src/utils/entryPresentation.js:178
 msgid "medication.schedule.prn"
 msgstr "Rescue / PRN"
 
@@ -2578,10 +2580,10 @@ msgid "report.sat"
 msgstr "Sat"
 
 #. js-lingui-explicit-id
-#: src/pages/EventLogPage.jsx:146
-#: src/pages/HealthStatePage.jsx:126
-#: src/pages/MedicationEventPage.jsx:337
-#: src/pages/SideEffectsPage.jsx:146
+#: src/pages/EventLogPage.jsx:125
+#: src/pages/HealthStatePage.jsx:105
+#: src/pages/MedicationEventPage.jsx:318
+#: src/pages/SideEffectsPage.jsx:125
 msgid "diary.eventLog.save"
 msgstr "Save"
 
@@ -2611,13 +2613,13 @@ msgid "medication.field.scheduleType"
 msgstr "Schedule type"
 
 #. js-lingui-explicit-id
-#: src/pages/MedicationEventPage.jsx:374
+#: src/pages/MedicationEventPage.jsx:355
 msgid "medication.log.modeScheduled"
 msgstr "Scheduled dose"
 
 #. js-lingui-explicit-id
 #: src/components/diary/MedicationFormDialog.jsx:294
-#: src/pages/MedicationEventPage.jsx:556
+#: src/pages/MedicationEventPage.jsx:537
 msgid "medication.field.namePlaceholder"
 msgstr "Search library or enter name / appearance..."
 
@@ -2628,8 +2630,8 @@ msgid "report.seizureDay"
 msgstr "Seizure day"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryEntryDetailPage.jsx:229
-#: src/pages/EventLogPage.jsx:139
+#: src/pages/DiaryEntryDetailPage.jsx:223
+#: src/pages/EventLogPage.jsx:118
 msgid "diary.eventLog.notes"
 msgstr "Seizure description / notes"
 
@@ -2654,20 +2656,20 @@ msgid "report.fixture.6b9307910c"
 msgstr "Seizure frequency halved, but breakthrough seizures continued."
 
 #. js-lingui-explicit-id
-#: src/pages/EventLogPage.jsx:130
-#: src/pages/EventMenuPage.jsx:16
-#: src/utils/entryPresentation.js:49
+#: src/pages/EventLogPage.jsx:109
+#: src/pages/EventMenuPage.jsx:17
+#: src/utils/entryPresentation.js:57
 msgid "diary.seizure"
 msgstr "Seizure record"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryEntryDetailPage.jsx:139
-#: src/pages/EventLogPage.jsx:136
+#: src/pages/DiaryEntryDetailPage.jsx:133
+#: src/pages/EventLogPage.jsx:115
 msgid "diary.eventLog.severityPattern"
 msgstr "Seizure severity and pattern"
 
 #. js-lingui-explicit-id
-#: src/pages/EventLogPage.jsx:133
+#: src/pages/EventLogPage.jsx:112
 msgid "diary.eventLog.time"
 msgstr "Seizure time"
 
@@ -2704,7 +2706,7 @@ msgid "diary.calendar.selectYear"
 msgstr "Select year"
 
 #. js-lingui-explicit-id
-#: src/pages/MedicationEventPage.jsx:357
+#: src/pages/MedicationEventPage.jsx:338
 msgid "medication.log.setupProfile"
 msgstr "Set up baseline medications ➔"
 
@@ -2715,7 +2717,7 @@ msgid "playlist.settings"
 msgstr "Settings"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:56
+#: src/utils/entryPresentation.js:64
 msgid "diary.headacheLog.major"
 msgstr "Severe headache"
 
@@ -2745,14 +2747,14 @@ msgid "profile.l3"
 msgstr "Shopping"
 
 #. js-lingui-explicit-id
-#: src/pages/EventMenuPage.jsx:34
-#: src/pages/SideEffectsPage.jsx:143
-#: src/utils/entryPresentation.js:46
+#: src/pages/EventMenuPage.jsx:35
+#: src/pages/SideEffectsPage.jsx:122
+#: src/utils/entryPresentation.js:54
 msgid "diary.sideEffects"
 msgstr "Side effects"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryEntryDetailPage.jsx:171
+#: src/pages/DiaryEntryDetailPage.jsx:165
 msgid "diary.entry.sideEffectsTitle"
 msgstr "Side effects recorded"
 
@@ -2773,22 +2775,22 @@ msgid "medication.card.since"
 msgstr "Since {0}"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:68
+#: src/utils/entryPresentation.js:76
 msgid "diary.headacheLog.single"
 msgstr "Single headache"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:72
+#: src/utils/entryPresentation.js:80
 msgid "diary.eventLog.single"
 msgstr "Single seizure"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:84
+#: src/utils/entryPresentation.js:92
 msgid "diary.sideEffects.rash"
 msgstr "Skin rash/allergy"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:114
+#: src/utils/entryPresentation.js:122
 msgid "diary.eventLog.trigger.sleep"
 msgstr "Sleep deprivation"
 
@@ -2803,7 +2805,7 @@ msgid "profile.a4"
 msgstr "Smell (unpleasant smells)"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:106
+#: src/utils/entryPresentation.js:114
 msgid "diary.eventLog.aura.smellTaste"
 msgstr "Smell/taste (unpleasant smells)"
 
@@ -2813,7 +2815,7 @@ msgid "resource.social.title"
 msgstr "Social media"
 
 #. js-lingui-explicit-id
-#: src/pages/MedicationEventPage.jsx:486
+#: src/pages/MedicationEventPage.jsx:467
 msgid "medication.log.partialNote"
 msgstr "Some medications in this slot are unchecked — this slot will be marked as incomplete (yellow) until the remaining dose is logged."
 
@@ -2856,11 +2858,11 @@ msgid "report.fixture.252475c9cb"
 msgstr "Status:"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:147
-#: src/pages/EventLogPage.jsx:226
-#: src/pages/HealthStatePage.jsx:179
-#: src/pages/MedicationEventPage.jsx:681
-#: src/pages/SideEffectsPage.jsx:235
+#: src/App.jsx:191
+#: src/pages/EventLogPage.jsx:205
+#: src/pages/HealthStatePage.jsx:158
+#: src/pages/MedicationEventPage.jsx:662
+#: src/pages/SideEffectsPage.jsx:214
 msgid "diary.eventLog.stay"
 msgstr "Stay"
 
@@ -2900,7 +2902,7 @@ msgid "medication.action.stop"
 msgstr "Stop"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:116
+#: src/utils/entryPresentation.js:124
 msgid "diary.eventLog.trigger.stress"
 msgstr "Stress/tension"
 
@@ -2936,7 +2938,7 @@ msgid "report.sun"
 msgstr "Sun"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:94
+#: src/utils/entryPresentation.js:102
 msgid "diary.healthState.surgery"
 msgstr "Surgery"
 
@@ -2962,16 +2964,16 @@ msgid "report.taken"
 msgstr "Taken"
 
 #. js-lingui-explicit-id
-#: src/pages/MedicationEventPage.jsx:456
-#: src/pages/MedicationEventPage.jsx:636
-#: src/utils/entryPresentation.js:33
+#: src/pages/MedicationEventPage.jsx:437
+#: src/pages/MedicationEventPage.jsx:617
+#: src/utils/entryPresentation.js:41
 msgid "medication.status.late"
 msgstr "Taken late"
 
 #. js-lingui-explicit-id
-#: src/pages/MedicationEventPage.jsx:444
-#: src/pages/MedicationEventPage.jsx:624
-#: src/utils/entryPresentation.js:34
+#: src/pages/MedicationEventPage.jsx:425
+#: src/pages/MedicationEventPage.jsx:605
+#: src/utils/entryPresentation.js:42
 msgid "medication.status.taken"
 msgstr "Taken on time"
 
@@ -3046,7 +3048,7 @@ msgid "report.fixture.09558b2cc6"
 msgstr "Time"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryEntryDetailPage.jsx:182
+#: src/pages/DiaryEntryDetailPage.jsx:176
 msgid "medication.detail.slotStatus"
 msgstr "Time slot and status"
 
@@ -3086,12 +3088,12 @@ msgid "report.fixture.b764971415"
 msgstr "Total seizures in 90 days"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryEntryDetailPage.jsx:157
+#: src/pages/DiaryEntryDetailPage.jsx:151
 msgid "diary.entry.triggers"
 msgstr "Triggers"
 
 #. js-lingui-explicit-id
-#: src/pages/EventLogPage.jsx:202
+#: src/pages/EventLogPage.jsx:181
 msgid "diary.eventLog.triggers"
 msgstr "Triggers (select all that apply)"
 
@@ -3133,7 +3135,7 @@ msgstr "Typical rescue dose"
 #. js-lingui-explicit-id
 #: src/components/diary/MedicationFormDialog.jsx:378
 #: src/components/diary/MedicationFormDialog.jsx:450
-#: src/pages/MedicationEventPage.jsx:577
+#: src/pages/MedicationEventPage.jsx:558
 msgid "medication.field.unit"
 msgstr "Unit"
 
@@ -3143,11 +3145,11 @@ msgid "playlist.unmute"
 msgstr "Unmute"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:145
-#: src/pages/EventLogPage.jsx:224
-#: src/pages/HealthStatePage.jsx:177
-#: src/pages/MedicationEventPage.jsx:679
-#: src/pages/SideEffectsPage.jsx:233
+#: src/App.jsx:189
+#: src/pages/EventLogPage.jsx:203
+#: src/pages/HealthStatePage.jsx:156
+#: src/pages/MedicationEventPage.jsx:660
+#: src/pages/SideEffectsPage.jsx:212
 msgid "diary.eventLog.unsavedTitle"
 msgstr "Unsaved changes"
 
@@ -3167,7 +3169,7 @@ msgid "medication.photo.zoom"
 msgstr "View photo of {alt}"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:102
+#: src/utils/entryPresentation.js:110
 msgid "diary.eventLog.aura.visual"
 msgstr "Visual (e.g. flashing lights/hallucinations)"
 
@@ -3184,7 +3186,7 @@ msgid "playlist.volume"
 msgstr "Volume"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:120
+#: src/utils/entryPresentation.js:128
 msgid "diary.eventLog.trigger.weather"
 msgstr "Weather changes"
 
@@ -3204,7 +3206,7 @@ msgid "report.wed"
 msgstr "Wed"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:86
+#: src/utils/entryPresentation.js:94
 msgid "diary.sideEffects.weight"
 msgstr "Weight change"
 
@@ -3244,6 +3246,6 @@ msgid "medication.color.yellow"
 msgstr "Yellow"
 
 #. js-lingui-explicit-id
-#: src/pages/MedicationEventPage.jsx:346
+#: src/pages/MedicationEventPage.jsx:327
 msgid "medication.log.noBaselineDesc"
 msgstr "You can log this dose right away, or set up your regular medications and photos in your Medical Profile for one-tap check-ins."

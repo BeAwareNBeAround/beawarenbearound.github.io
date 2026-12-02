@@ -5,8 +5,10 @@ import SubViewLayout from '../components/SubViewLayout';
 import ConfirmDialog from '../components/diary/ConfirmDialog';
 import MedicationPhoto from '../components/diary/MedicationPhoto';
 import usePageBodyClass from '../hooks/usePageBodyClass';
+import { useSavedFlash } from '../hooks/useSavedFlash';
 import { navigateWithViewTransition } from '../utils/viewTransition';
 import {
+  EDIT_ROUTES,
   auraTagOptions,
   entryTags,
   entryTypeTitle,
@@ -22,20 +24,11 @@ import { clearEntrySaved, hasEntrySaved } from '../utils/entrySavedNotice';
 import { formatMedicationDose } from '../utils/medicationDisplay';
 import '../styles/entry-detail.css';
 
-// Each record type is edited through its own form route; the detail page's
-// Edit button hands off to it with ?edit=<id> (M19-006 fills the form).
-const EDIT_ROUTES = {
-  seizure: '/diary/event/seizure',
-  headache: '/diary/event/headache',
-  medication: '/diary/event/medication',
-  sideEffects: '/diary/event/side-effects',
-  health: '/diary/event/health',
-};
-
 export default function DiaryEntryDetailPage() {
   const { id } = useParams();
   const navigate = useNavigate();
   const location = useLocation();
+  const { clearSavedFlash } = useSavedFlash();
   usePageBodyClass('page-diary-entry-detail');
   const [entry, setEntry] = useState(null);
   const [status, setStatus] = useState('loading'); // loading | ready | missing | error
@@ -93,6 +86,7 @@ export default function DiaryEntryDetailPage() {
     deleteEntry(entry.id)
       .then(() => {
         setDeleteOpen(false);
+        clearSavedFlash();
         navigateWithViewTransition(navigate, '/diary/entries', 'vt-slide-out-right', { state: { deleted: true } });
       })
       .catch(() => {
