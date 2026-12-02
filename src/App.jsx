@@ -23,6 +23,7 @@ import ReportLevelAPage from './pages/ReportLevelAPage';
 import ReportLevelBPage from './pages/ReportLevelBPage';
 import ResourcePage from './pages/ResourcePage';
 import ResourceSocialPage from './pages/ResourceSocialPage';
+import ResourceCoursesPage from './pages/ResourceCoursesPage';
 import EmergencyPage from './pages/EmergencyPage';
 import { resolveRouterBasename } from './utils/routerBase';
 
@@ -106,6 +107,7 @@ export function AppRoutes() {
         <Route path="/diary/report/level-b" element={<ReportLevelBPage />} />
         <Route path="/resource" element={<ResourcePage />} />
         <Route path="/resource/social" element={<ResourceSocialPage />} />
+        <Route path="/resource/courses" element={<ResourceCoursesPage />} />
         <Route path="/emergency" element={<EmergencyPage language={language} />} />
       </Routes>
       {!isReport && !isEmergency && <BottomNav hidden={chromeHidden} />}

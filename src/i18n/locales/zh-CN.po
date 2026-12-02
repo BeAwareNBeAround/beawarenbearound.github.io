@@ -729,7 +729,7 @@ msgid "action.stayShort"
 msgstr "守候计时"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:117
+#: src/App.jsx:119
 msgid "emergency.quitCancel"
 msgstr "取消"
 
@@ -781,6 +781,7 @@ msgstr "伤风感冒 (URTI)"
 
 #. js-lingui-explicit-id
 #: src/pages/MedicationEventPage.jsx:19
+#: src/pages/ResourceCoursesPage.jsx:20
 msgid "diary.comingSoon"
 msgstr "即将推出"
 
@@ -1403,7 +1404,7 @@ msgid "diary.eventLog.leave"
 msgstr "确定离开"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:116
+#: src/App.jsx:118
 msgid "emergency.quitPrompt"
 msgstr "离开紧急模式将停止发作计时器和语音指引。"
 
@@ -1764,6 +1765,11 @@ msgid "report.fixture.cf20cd9e7a"
 msgstr "刚起床时发生。近期 Valproate 引起的手部震颤越来越明显，导致无法顺利进行精细器械操作，压力极大。"
 
 #. js-lingui-explicit-id
+#: src/pages/ResourceCoursesPage.jsx:14
+msgid "resource.courses.title"
+msgstr "网上课程"
+
+#. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:173
 msgid "setup.androidInstructions"
 msgstr "使用 Chrome 浏览器打开，点击右上角菜单，然后选择「添加到主屏幕」。"
@@ -1949,12 +1955,12 @@ msgid "faq.question4"
 msgstr "Q3: 为什么点击次数没有立即更新？"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:118
+#: src/App.jsx:120
 msgid "emergency.quitConfirm"
 msgstr "退出"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:115
+#: src/App.jsx:117
 msgid "emergency.quitTitle"
 msgstr "退出紧急模式？"
 
@@ -2277,7 +2283,7 @@ msgid "diary.eventLog.aura.smellTaste"
 msgstr "嗅觉/味觉 (不舒服气味)"
 
 #. js-lingui-explicit-id
-#: src/pages/ResourceSocialPage.jsx:15
+#: src/pages/ResourceSocialPage.jsx:67
 msgid "resource.social.title"
 msgstr "社交媒体"
 

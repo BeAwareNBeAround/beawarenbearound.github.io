@@ -111,3 +111,11 @@ test('navigates to the Social media sub-view when clicking Social media', () => 
   expect(screen.getByRole('link', { name: /Facebook/ })).toHaveAttribute('href', 'https://www.facebook.com/EFHK.org');
   expect(screen.getByRole('link', { name: /Instagram/ })).toHaveAttribute('href', 'https://instagram.com/efhkorg');
 });
+
+test('navigates to the Online courses coming-soon sub-view when clicking Online courses', () => {
+  renderResource('zh-HK');
+
+  fireEvent.click(screen.getByRole('button', { name: /📚 網上課程/ }));
+  expect(screen.getByRole('heading', { level: 1, name: '網上課程' })).toBeVisible();
+  expect(screen.getByText('即將推出')).toBeVisible();
+});

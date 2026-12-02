@@ -729,7 +729,7 @@ msgid "action.stayShort"
 msgstr "Calmly"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:117
+#: src/App.jsx:119
 msgid "emergency.quitCancel"
 msgstr "Cancel"
 
@@ -781,6 +781,7 @@ msgstr "Cold (URTI)"
 
 #. js-lingui-explicit-id
 #: src/pages/MedicationEventPage.jsx:19
+#: src/pages/ResourceCoursesPage.jsx:20
 msgid "diary.comingSoon"
 msgstr "Coming soon"
 
@@ -1403,7 +1404,7 @@ msgid "diary.eventLog.leave"
 msgstr "Leave"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:116
+#: src/App.jsx:118
 msgid "emergency.quitPrompt"
 msgstr "Leaving Emergency Mode will stop the seizure timer and voice guide."
 
@@ -1764,6 +1765,11 @@ msgid "report.fixture.cf20cd9e7a"
 msgstr "Occurred on waking. Worsening hand tremor from Valproate made fine instrument work difficult and caused significant stress."
 
 #. js-lingui-explicit-id
+#: src/pages/ResourceCoursesPage.jsx:14
+msgid "resource.courses.title"
+msgstr "Online courses"
+
+#. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:173
 msgid "setup.androidInstructions"
 msgstr "Open in Chrome, use the menu, then select Add to Home screen."
@@ -1949,12 +1955,12 @@ msgid "faq.question4"
 msgstr "Q3: How does the counter work?"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:118
+#: src/App.jsx:120
 msgid "emergency.quitConfirm"
 msgstr "Quit"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:115
+#: src/App.jsx:117
 msgid "emergency.quitTitle"
 msgstr "Quit Emergency Mode?"
 
@@ -2277,7 +2283,7 @@ msgid "diary.eventLog.aura.smellTaste"
 msgstr "Smell/taste (unpleasant smells)"
 
 #. js-lingui-explicit-id
-#: src/pages/ResourceSocialPage.jsx:15
+#: src/pages/ResourceSocialPage.jsx:67
 msgid "resource.social.title"
 msgstr "Social media"
 

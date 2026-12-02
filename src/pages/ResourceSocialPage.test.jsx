@@ -30,11 +30,13 @@ test('renders the Social Media sub-view with SubViewHeader, Back button, Faceboo
   expect(fbLink).toHaveAttribute('href', 'https://www.facebook.com/EFHK.org');
   expect(fbLink).toHaveAttribute('target', '_blank');
   expect(fbLink).toHaveAttribute('rel', 'noopener noreferrer');
+  expect(fbLink.querySelector('svg[data-social-icon="facebook"]')).not.toBeNull();
 
   const igLink = screen.getByRole('link', { name: /Instagram/ });
   expect(igLink).toHaveAttribute('href', 'https://instagram.com/efhkorg');
   expect(igLink).toHaveAttribute('target', '_blank');
   expect(igLink).toHaveAttribute('rel', 'noopener noreferrer');
+  expect(igLink.querySelector('svg[data-social-icon="instagram"]')).not.toBeNull();
 
   expect(container.querySelectorAll('.resource-list .resource-item')).toHaveLength(2);
 });

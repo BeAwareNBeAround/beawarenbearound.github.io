@@ -70,3 +70,45 @@ body.page-resource .resource-item-linktree {
   border-color: #36c950;
   color: #111111;
 }
+
+body.page-resource .resource-item-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+body.page-resource .resource-social-icon {
+  flex-shrink: 0;
+  display: block;
+}
+
+body.page-resource .coming-soon-card {
+  margin: 24px 0;
+  padding: 36px 20px;
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+body.page-resource .coming-soon-icon {
+  font-size: 36px;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--efhk-flame-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body.page-resource .coming-soon-text {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}

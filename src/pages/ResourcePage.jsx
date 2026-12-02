@@ -53,13 +53,13 @@ export default function ResourcePage() {
               </a>
             );
           }
-          if (key === 'social') {
+          if (key === 'social' || key === 'courses') {
             return (
               <button
                 key={key}
                 type="button"
                 className="resource-item"
-                onClick={() => navigateWithViewTransition(navigate, '/resource/social', 'vt-slide-in-right')}
+                onClick={() => navigateWithViewTransition(navigate, `/resource/${key}`, 'vt-slide-in-right')}
               >
                 <span>{hubButtons[key]}</span>
                 <span aria-hidden="true">➔</span>

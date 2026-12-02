@@ -24,6 +24,7 @@ const STATIC_ROUTES = [
   'diary/report/level-b',
   'resource',
   'resource/social',
+  'resource/courses',
   'emergency',
 ];
 
