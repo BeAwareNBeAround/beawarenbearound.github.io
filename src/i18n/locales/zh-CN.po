@@ -138,6 +138,13 @@ msgid "medication.field.slotDose"
 msgstr "{0} 剂量"
 
 #. js-lingui-explicit-id
+#. placeholder {0}: s.meds.length
+#. placeholder {1}: s.defaultTime
+#: src/pages/MedicationEventPage.jsx:309
+msgid "medication.log.slotCount"
+msgstr "{0} 种药物 · {1}"
+
+#. js-lingui-explicit-id
 #. placeholder {0}: slotLabel(s.slot)
 #: src/components/diary/MedicationFormDialog.jsx:326
 msgid "medication.field.slotTime"
@@ -658,6 +665,7 @@ msgstr "确定要删除这条记录吗？它将从此设备永久移除，无法
 #. js-lingui-explicit-id
 #: src/pages/EventLogPage.jsx:209
 #: src/pages/HealthStatePage.jsx:162
+#: src/pages/MedicationEventPage.jsx:528
 #: src/pages/SideEffectsPage.jsx:218
 msgid "diary.eventLog.unsavedPrompt"
 msgstr "您有尚未保存的更改，确定要离开吗？"
@@ -738,6 +746,7 @@ msgstr "Be Aware n' Be Around"
 #. js-lingui-explicit-id
 #: src/components/diary/MedicationFormDialog.jsx:14
 #: src/components/diary/MedicationSection.jsx:22
+#: src/pages/MedicationEventPage.jsx:22
 msgid "medication.slot.bedtime"
 msgstr "睡前"
 
@@ -799,11 +808,6 @@ msgid "action.stayShort"
 msgstr "守候计时"
 
 #. js-lingui-explicit-id
-#: src/components/diary/MedicationFormDialog.jsx:412
-msgid "medication.dialog.cancel"
-msgstr "取消"
-
-#. js-lingui-explicit-id
 #: src/App.jsx:119
 msgid "emergency.quitCancel"
 msgstr "取消"
@@ -812,6 +816,11 @@ msgstr "取消"
 #: src/components/diary/MedicationSection.jsx:215
 #: src/pages/DiaryEntryDetailPage.jsx:185
 msgid "diary.entry.deleteCancel"
+msgstr "取消"
+
+#. js-lingui-explicit-id
+#: src/components/diary/MedicationFormDialog.jsx:412
+msgid "medication.dialog.cancel"
 msgstr "取消"
 
 #. js-lingui-explicit-id
@@ -830,6 +839,12 @@ msgid "counter.label"
 msgstr "点击次数"
 
 #. js-lingui-explicit-id
+#: src/components/FirstAidPlaylist.jsx:332
+#: src/components/InfoPanel.jsx:38
+msgid "dialog.close"
+msgstr "关闭"
+
+#. js-lingui-explicit-id
 #: src/components/diary/MedicationFormDialog.jsx:177
 msgid "medication.dialog.close"
 msgstr "关闭"
@@ -837,12 +852,6 @@ msgstr "关闭"
 #. js-lingui-explicit-id
 #: src/components/diary/MedicationPhoto.jsx:83
 msgid "medication.photo.close"
-msgstr "关闭"
-
-#. js-lingui-explicit-id
-#: src/components/FirstAidPlaylist.jsx:332
-#: src/components/InfoPanel.jsx:38
-msgid "dialog.close"
 msgstr "关闭"
 
 #. js-lingui-explicit-id
@@ -866,7 +875,6 @@ msgid "diary.healthState.urti"
 msgstr "伤风感冒 (URTI)"
 
 #. js-lingui-explicit-id
-#: src/pages/MedicationEventPage.jsx:19
 #: src/pages/ResourceCoursesPage.jsx:20
 msgid "diary.comingSoon"
 msgstr "即将推出"
@@ -899,6 +907,7 @@ msgstr "联系人 1"
 #. js-lingui-explicit-id
 #: src/pages/EventLogPage.jsx:217
 #: src/pages/HealthStatePage.jsx:170
+#: src/pages/MedicationEventPage.jsx:536
 #: src/pages/SideEffectsPage.jsx:226
 msgid "diary.eventLog.saveError"
 msgstr "未能保存记录。此设备的存储空间暂时不可用。"
@@ -950,6 +959,11 @@ msgid "profile.date"
 msgstr "日期 (Date)"
 
 #. js-lingui-explicit-id
+#: src/pages/MedicationEventPage.jsx:282
+msgid "medication.log.dateAndSlot"
+msgstr "日期与服药时段"
+
+#. js-lingui-explicit-id
 #: src/data/mockReportB.js:57
 msgid "report.fixture.1c37b940d2"
 msgstr "出生日期 (DOB) / 年龄"
@@ -965,15 +979,15 @@ msgid "diary.eventLog.decrease"
 msgstr "减少发作次数"
 
 #. js-lingui-explicit-id
-#: src/components/diary/MedicationSection.jsx:144
-#: src/components/diary/MedicationSection.jsx:189
-msgid "medication.action.delete"
-msgstr "删除"
-
-#. js-lingui-explicit-id
 #: src/components/diary/MedicationSection.jsx:216
 #: src/pages/DiaryEntryDetailPage.jsx:186
 msgid "diary.entry.deleteConfirm"
+msgstr "删除"
+
+#. js-lingui-explicit-id
+#: src/components/diary/MedicationSection.jsx:144
+#: src/components/diary/MedicationSection.jsx:189
+msgid "medication.action.delete"
 msgstr "删除"
 
 #. js-lingui-explicit-id
@@ -1022,6 +1036,11 @@ msgid "diary.sideEffects.manageDone"
 msgstr "完成管理"
 
 #. js-lingui-explicit-id
+#: src/pages/MedicationEventPage.jsx:426
+msgid "medication.log.doseLabel"
+msgstr "剂量"
+
+#. js-lingui-explicit-id
 #: src/data/mockReportB.js:93
 msgid "report.fixture.a38b5988c5"
 msgstr "剂量与频率"
@@ -1049,6 +1068,7 @@ msgstr "例如：10"
 
 #. js-lingui-explicit-id
 #: src/components/diary/MedicationFormDialog.jsx:319
+#: src/pages/MedicationEventPage.jsx:433
 msgid "medication.field.dosePlaceholder"
 msgstr "例如：500"
 
@@ -1083,13 +1103,13 @@ msgid "report.fixture.3d4c6cd105"
 msgstr "心脏超声波"
 
 #. js-lingui-explicit-id
-#: src/components/diary/MedicationSection.jsx:135
-msgid "medication.action.edit"
+#: src/pages/DiaryEntryDetailPage.jsx:97
+msgid "diary.entry.edit"
 msgstr "编辑"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryEntryDetailPage.jsx:97
-msgid "diary.entry.edit"
+#: src/components/diary/MedicationSection.jsx:135
+msgid "medication.action.edit"
 msgstr "编辑"
 
 #. js-lingui-explicit-id
@@ -1239,6 +1259,7 @@ msgstr "记录已删除"
 #: src/pages/DiaryEntryDetailPage.jsx:192
 #: src/pages/EventLogPage.jsx:216
 #: src/pages/HealthStatePage.jsx:169
+#: src/pages/MedicationEventPage.jsx:535
 #: src/pages/SideEffectsPage.jsx:225
 msgid "diary.eventLog.saved"
 msgstr "记录已保存！"
@@ -1289,6 +1310,7 @@ msgstr "估计发作次数"
 #. js-lingui-explicit-id
 #: src/components/diary/MedicationFormDialog.jsx:13
 #: src/components/diary/MedicationSection.jsx:21
+#: src/pages/MedicationEventPage.jsx:21
 msgid "medication.slot.evening"
 msgstr "晚上"
 
@@ -1387,6 +1409,11 @@ msgstr "例如：左手抽搐、意识不清约2分钟..."
 #: src/pages/SideEffectsPage.jsx:209
 msgid "diary.sideEffects.notesPlaceholder"
 msgstr "例如：服药后两小时出现..."
+
+#. js-lingui-explicit-id
+#: src/pages/MedicationEventPage.jsx:514
+msgid "medication.log.notesPlaceholder"
+msgstr "例如：饭后服用、外出迟服约两小时..."
 
 #. js-lingui-explicit-id
 #: src/components/diary/MedicationFormDialog.jsx:277
@@ -1530,6 +1557,11 @@ msgid "faq.answer3"
 msgstr "首次成功加载后，安装此 PWA 或加入主屏幕即可离线使用。"
 
 #. js-lingui-explicit-id
+#: src/pages/MedicationEventPage.jsx:318
+msgid "medication.log.intakeStatus"
+msgstr "本次服药情况"
+
+#. js-lingui-explicit-id
 #: src/pages/profileMessages.js:14
 msgid "profile.investigations"
 msgstr "检查报告 (Investigations)"
@@ -1553,6 +1585,7 @@ msgstr "语言"
 #. js-lingui-explicit-id
 #: src/pages/EventLogPage.jsx:211
 #: src/pages/HealthStatePage.jsx:164
+#: src/pages/MedicationEventPage.jsx:530
 #: src/pages/SideEffectsPage.jsx:220
 msgid "diary.eventLog.leave"
 msgstr "确定离开"
@@ -1657,6 +1690,7 @@ msgstr "漏服药物"
 
 #. js-lingui-explicit-id
 #: src/components/diary/MedicationFormDialog.jsx:215
+#: src/pages/MedicationEventPage.jsx:407
 msgid "medication.field.name"
 msgstr "药物名称"
 
@@ -1672,7 +1706,7 @@ msgstr "药物外观照片（选填）"
 
 #. js-lingui-explicit-id
 #: src/pages/EventMenuPage.jsx:28
-#: src/pages/MedicationEventPage.jsx:14
+#: src/pages/MedicationEventPage.jsx:225
 msgid "diary.meds"
 msgstr "服药记录"
 
@@ -1687,6 +1721,11 @@ msgstr "建议药物列表"
 #: src/pages/ReportLevelBPage.jsx:51
 msgid "report.medTaken"
 msgstr "已服药"
+
+#. js-lingui-explicit-id
+#: src/pages/MedicationEventPage.jsx:348
+msgid "medication.log.slotMeds"
+msgstr "已服用的药物（点击照片可放大核对）"
 
 #. js-lingui-explicit-id
 #: src/pages/profileMessages.js:55
@@ -1771,6 +1810,7 @@ msgstr "情绪波动/易怒"
 #. js-lingui-explicit-id
 #: src/components/diary/MedicationFormDialog.jsx:11
 #: src/components/diary/MedicationSection.jsx:19
+#: src/pages/MedicationEventPage.jsx:19
 msgid "medication.slot.morning"
 msgstr "早上"
 
@@ -1855,6 +1895,11 @@ msgid "diary.eventLog.aura.none"
 msgstr "无预兆"
 
 #. js-lingui-explicit-id
+#: src/pages/MedicationEventPage.jsx:237
+msgid "medication.log.noBaselineTitle"
+msgstr "尚未设置常用抗癫痫药物"
+
+#. js-lingui-explicit-id
 #: src/pages/DiaryDashboardPage.jsx:70
 msgid "diary.recent.empty"
 msgstr "尚无记录 — 点击右下角 ✏️ 按钮开始记录。"
@@ -1882,6 +1927,7 @@ msgstr "无结构异常"
 #. js-lingui-explicit-id
 #: src/components/diary/MedicationFormDialog.jsx:12
 #: src/components/diary/MedicationSection.jsx:20
+#: src/pages/MedicationEventPage.jsx:20
 msgid "medication.slot.noon"
 msgstr "中午"
 
@@ -1939,6 +1985,11 @@ msgstr "备注：前一晚漏服药物，生理期前夕。"
 #: src/data/mockReportA.js:37
 msgid "report.fixture.a753d9b93e"
 msgstr "备注：无特殊诱因，办公室发作。"
+
+#. js-lingui-explicit-id
+#: src/pages/MedicationEventPage.jsx:508
+msgid "medication.log.notes"
+msgstr "备注（选填）"
 
 #. js-lingui-explicit-id
 #: src/data/mockReportB.js:313
@@ -2162,6 +2213,11 @@ msgid "faq.question4"
 msgstr "Q3: 为什么点击次数没有立即更新？"
 
 #. js-lingui-explicit-id
+#: src/pages/MedicationEventPage.jsx:383
+msgid "medication.log.quickTitle"
+msgstr "快速记录用药"
+
+#. js-lingui-explicit-id
 #: src/App.jsx:120
 msgid "emergency.quitConfirm"
 msgstr "退出"
@@ -2200,6 +2256,7 @@ msgstr "找不到此记录。"
 #. js-lingui-explicit-id
 #: src/pages/DiaryEntryDetailPage.jsx:109
 #: src/pages/HealthStatePage.jsx:116
+#: src/pages/MedicationEventPage.jsx:492
 #: src/pages/SideEffectsPage.jsx:136
 msgid "diary.recordTime"
 msgstr "记录时间"
@@ -2278,6 +2335,16 @@ msgid "report.period"
 msgstr "报告生成区间"
 
 #. js-lingui-explicit-id
+#: src/pages/MedicationEventPage.jsx:272
+msgid "medication.log.modePrn"
+msgstr "急救 / 额外用药"
+
+#. js-lingui-explicit-id
+#: src/pages/MedicationEventPage.jsx:382
+msgid "medication.log.prnTitle"
+msgstr "急救 / 额外药物"
+
+#. js-lingui-explicit-id
 #: src/components/diary/MedicationFormDialog.jsx:267
 msgid "medication.schedule.prn"
 msgstr "急救 / 需要时 (PRN)"
@@ -2326,6 +2393,7 @@ msgstr "六"
 #. js-lingui-explicit-id
 #: src/pages/EventLogPage.jsx:130
 #: src/pages/HealthStatePage.jsx:110
+#: src/pages/MedicationEventPage.jsx:229
 #: src/pages/SideEffectsPage.jsx:130
 msgid "diary.eventLog.save"
 msgstr "保存"
@@ -2356,7 +2424,13 @@ msgid "medication.field.scheduleType"
 msgstr "用药类型"
 
 #. js-lingui-explicit-id
+#: src/pages/MedicationEventPage.jsx:261
+msgid "medication.log.modeScheduled"
+msgstr "常规服药"
+
+#. js-lingui-explicit-id
 #: src/components/diary/MedicationFormDialog.jsx:223
+#: src/pages/MedicationEventPage.jsx:414
 msgid "medication.field.namePlaceholder"
 msgstr "搜索药物库或输入名称 / 外观描述..."
 
@@ -2436,6 +2510,11 @@ msgstr "发作次数下降，无出疹过敏反应。"
 #: src/pages/DiaryDashboardPage.jsx:94
 msgid "diary.monthTitle"
 msgstr "2026年 9月 记录"
+
+#. js-lingui-explicit-id
+#: src/pages/MedicationEventPage.jsx:244
+msgid "medication.log.setupProfile"
+msgstr "前往设置常用药物 ➔"
 
 #. js-lingui-explicit-id
 #: src/components/FirstAidPlaylist.jsx:264
@@ -2542,6 +2621,11 @@ msgid "resource.social.title"
 msgstr "社交媒体"
 
 #. js-lingui-explicit-id
+#: src/pages/MedicationEventPage.jsx:373
+msgid "medication.log.partialNote"
+msgstr "尚有未勾选的药物 — 日历将自动标记此时段为未完全服药（黄色），直到补服记录完成。"
+
+#. js-lingui-explicit-id
 #: src/components/FirstAidPlaylist.jsx:276
 #: src/components/FirstAidPlaylist.jsx:277
 msgid "playlist.speed"
@@ -2553,13 +2637,13 @@ msgid "playlist.speedOption"
 msgstr "速度 {rate}×"
 
 #. js-lingui-explicit-id
-#: src/components/diary/MedicationFormDialog.jsx:384
-msgid "medication.field.startDate"
+#: src/data/mockReportB.js:90
+msgid "report.fixture.7fd7a227e9"
 msgstr "开始日期"
 
 #. js-lingui-explicit-id
-#: src/data/mockReportB.js:90
-msgid "report.fixture.7fd7a227e9"
+#: src/components/diary/MedicationFormDialog.jsx:384
+msgid "medication.field.startDate"
 msgstr "开始日期"
 
 #. js-lingui-explicit-id
@@ -2582,6 +2666,7 @@ msgstr "状态："
 #. js-lingui-explicit-id
 #: src/pages/EventLogPage.jsx:210
 #: src/pages/HealthStatePage.jsx:163
+#: src/pages/MedicationEventPage.jsx:529
 #: src/pages/SideEffectsPage.jsx:219
 msgid "diary.eventLog.stay"
 msgstr "继续编辑"
@@ -2665,6 +2750,7 @@ msgstr "系统备注："
 #. js-lingui-explicit-id
 #: src/components/diary/MedicationFormDialog.jsx:304
 #: src/components/diary/MedicationFormDialog.jsx:358
+#: src/pages/MedicationEventPage.jsx:456
 msgid "medication.unit.tablet"
 msgstr "粒"
 
@@ -2677,6 +2763,18 @@ msgstr "可拍摄药丸或药盒外观方便核对（仅存储于本机）。"
 #: src/pages/ReportLevelAPage.jsx:81
 msgid "report.taken"
 msgstr "正常"
+
+#. js-lingui-explicit-id
+#: src/pages/MedicationEventPage.jsx:343
+#: src/pages/MedicationEventPage.jsx:484
+msgid "medication.status.late"
+msgstr "迟服"
+
+#. js-lingui-explicit-id
+#: src/pages/MedicationEventPage.jsx:331
+#: src/pages/MedicationEventPage.jsx:472
+msgid "medication.status.taken"
+msgstr "准时已服"
 
 #. js-lingui-explicit-id
 #: src/components/diary/calendarLabel.js:9
@@ -2821,6 +2919,7 @@ msgstr "每次急救参考剂量"
 #. js-lingui-explicit-id
 #: src/components/diary/MedicationFormDialog.jsx:293
 #: src/components/diary/MedicationFormDialog.jsx:352
+#: src/pages/MedicationEventPage.jsx:442
 msgid "medication.field.unit"
 msgstr "单位"
 
@@ -2832,6 +2931,7 @@ msgstr "取消静音"
 #. js-lingui-explicit-id
 #: src/pages/EventLogPage.jsx:208
 #: src/pages/HealthStatePage.jsx:161
+#: src/pages/MedicationEventPage.jsx:527
 #: src/pages/SideEffectsPage.jsx:217
 msgid "diary.eventLog.unsavedTitle"
 msgstr "尚未保存"
@@ -2912,3 +3012,8 @@ msgstr "当有人在公共场所突然发作时，路人常常因惊慌而躲避
 #: src/pages/profileMessages.js:49
 msgid "profile.l1"
 msgstr "工作"
+
+#. js-lingui-explicit-id
+#: src/pages/MedicationEventPage.jsx:238
+msgid "medication.log.noBaselineDesc"
+msgstr "您可以直接记录本次服药，或先到“个人医疗档案”设置日常药物与外观照片，日后即可一键打卡。"
