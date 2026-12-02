@@ -3,20 +3,25 @@
   top: 0;
   z-index: 1000;
   width: 100%;
-  max-width: 450px;
-  margin: 0 auto 18px;
+  margin: 0 0 18px;
+  padding: 0;
   background-color: #ffffff;
-  padding: 10px 16px;
-  border-bottom-left-radius: 12px;
-  border-bottom-right-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
   border-bottom: 3px solid var(--primary-brand);
+  box-sizing: border-box;
+  transition: transform 220ms ease;
+}
+
+.app-header-inner {
+  width: 100%;
+  max-width: var(--page-max-width, 540px);
+  margin: 0 auto;
+  padding: 10px var(--page-inline-padding, 14px);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   box-sizing: border-box;
-  transition: transform 220ms ease;
 }
 
 .app-header.is-hidden {

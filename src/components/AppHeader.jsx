@@ -57,66 +57,68 @@ export function AppHeader({ language, onLanguageChange, onNavigateHome, hidden =
 
   return (
     <header className={`app-header${hidden ? ' is-hidden' : ''}`}>
-      <a href="./" className="app-header-home-link" onClick={handleHomeClick}>
-        <img
-          src={logoUrl}
-          alt={t({ id: 'organization.logoAlt', message: 'Epilepsy Foundation of Hong Kong' })}
-          className="app-header-logo"
-        />
-        <span className="app-header-title">
-          {t({ id: 'header.brandTitle', message: 'EFHK Epilepsy Toolkit' })}
-        </span>
-      </a>
+      <div className="app-header-inner">
+        <a href="./" className="app-header-home-link" onClick={handleHomeClick}>
+          <img
+            src={logoUrl}
+            alt={t({ id: 'organization.logoAlt', message: 'Epilepsy Foundation of Hong Kong' })}
+            className="app-header-logo"
+          />
+          <span className="app-header-title">
+            {t({ id: 'header.brandTitle', message: 'EFHK Epilepsy Toolkit' })}
+          </span>
+        </a>
 
-      <div className="lang-menu" ref={langMenuRef}>
-        <button
-          type="button"
-          className="lang-menu-toggle"
-          aria-label={t({ id: 'language.selectorLabel', message: 'Language' })}
-          aria-haspopup="menu"
-          aria-expanded={langMenuOpen}
-          onClick={() => setLangMenuOpen(!langMenuOpen)}
-        >
-          <svg
-            aria-hidden="true"
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <circle cx="12" cy="12" r="10" />
-            <path d="M2 12h20" />
-            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-          </svg>
-        </button>
-        {langMenuOpen && (
-          <div
-            className="lang-menu-dropdown"
-            role="menu"
+        <div className="lang-menu" ref={langMenuRef}>
+          <button
+            type="button"
+            className="lang-menu-toggle"
             aria-label={t({ id: 'language.selectorLabel', message: 'Language' })}
+            aria-haspopup="menu"
+            aria-expanded={langMenuOpen}
+            onClick={() => setLangMenuOpen(!langMenuOpen)}
           >
-            {Object.entries(APP_LOCALES).map(([code, { selectorLabel }]) => (
-              <button
-                key={code}
-                type="button"
-                role="menuitem"
-                className={`lang-menu-item ${language === code ? 'active' : ''}`}
-                aria-current={language === code ? 'true' : undefined}
-                onClick={() => {
-                  onLanguageChange(code);
-                  setLangMenuOpen(false);
-                }}
-              >
-                {selectorLabel}
-                {language === code && <span aria-hidden="true">✓</span>}
-              </button>
-            ))}
-          </div>
-        )}
+            <svg
+              aria-hidden="true"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <path d="M2 12h20" />
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+            </svg>
+          </button>
+          {langMenuOpen && (
+            <div
+              className="lang-menu-dropdown"
+              role="menu"
+              aria-label={t({ id: 'language.selectorLabel', message: 'Language' })}
+            >
+              {Object.entries(APP_LOCALES).map(([code, { selectorLabel }]) => (
+                <button
+                  key={code}
+                  type="button"
+                  role="menuitem"
+                  className={`lang-menu-item ${language === code ? 'active' : ''}`}
+                  aria-current={language === code ? 'true' : undefined}
+                  onClick={() => {
+                    onLanguageChange(code);
+                    setLangMenuOpen(false);
+                  }}
+                >
+                  {selectorLabel}
+                  {language === code && <span aria-hidden="true">✓</span>}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
     </header>
   );
