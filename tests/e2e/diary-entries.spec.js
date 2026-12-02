@@ -209,3 +209,59 @@ test('diary sub-views apply directional view transitions and fit 320px viewports
     'vt-slide-out-right',
   ]);
 });
+
+test('back navigation after opening or saving record editor returns to Diary without looping (M29)', async ({ page }) => {
+  const medEntry = {
+    id: 'med-back-nav-1',
+    type: 'medication',
+    time: '2026-09-20T09:00',
+    createdAt: '2026-09-20T09:00:00.000Z',
+    updatedAt: '2026-09-20T09:00:00.000Z',
+    data: {
+      mode: 'adhoc',
+      date: '2026-09-20',
+      slot: null,
+      status: 'taken',
+      items: [{ medicationId: null, photoId: null, icon: 'capsule', iconColor: 'blue', name: 'Keppra', dose: '500', unit: 'mg', status: 'taken' }],
+      notes: 'initial med note',
+    },
+  };
+
+  await page.goto('/');
+  await seedDiaryEntries(page, [medEntry, ...journeySeedEntries]);
+  await page.getByRole('link', { name: '日記', exact: true }).click();
+  await expect(page).toHaveURL(/\/diary$/);
+
+  // 1. Exact bug report: Diary → single record → Edit → Back (without saving) → Back → Diary.
+  await page.locator('.recent-entries-list .recent-entry-card').first().click();
+  await expect(page).toHaveURL(/\/diary\/entry\/med-back-nav-1$/);
+  await page.getByRole('button', { name: '編輯' }).click();
+  await expect(page).toHaveURL(/\/diary\/event\/medication\?edit=med-back-nav-1$/);
+  await page.getByRole('button', { name: '← 返回' }).click();
+  await expect(page).toHaveURL(/\/diary\/entry\/med-back-nav-1$/);
+  await page.getByRole('button', { name: '← 返回' }).click();
+  await expect(page).toHaveURL(/\/diary$/);
+
+  // 2. Edit → Save → toast visible on detail → Back → Diary.
+  await page.locator('.recent-entries-list .recent-entry-card').first().click();
+  await expect(page).toHaveURL(/\/diary\/entry\/med-back-nav-1$/);
+  await page.getByRole('button', { name: '編輯' }).click();
+  await expect(page).toHaveURL(/\/diary\/event\/medication\?edit=med-back-nav-1$/);
+  await page.locator('#med-notes').fill('updated med note');
+  await page.getByRole('button', { name: '儲存', exact: true }).click();
+  await expect(page).toHaveURL(/\/diary\/entry\/med-back-nav-1$/);
+  await expect(page.getByRole('status')).toHaveText('記錄已儲存！');
+  await expect(page.getByText('updated med note')).toBeVisible();
+  await page.getByRole('button', { name: '← 返回' }).click();
+  await expect(page).toHaveURL(/\/diary$/);
+
+  // 3. Browser Back from editor returns naturally to single record view, then to Diary.
+  await page.locator('.recent-entries-list .recent-entry-card').first().click();
+  await expect(page).toHaveURL(/\/diary\/entry\/med-back-nav-1$/);
+  await page.getByRole('button', { name: '編輯' }).click();
+  await expect(page).toHaveURL(/\/diary\/event\/medication\?edit=med-back-nav-1$/);
+  await page.goBack();
+  await expect(page).toHaveURL(/\/diary\/entry\/med-back-nav-1$/);
+  await page.goBack();
+  await expect(page).toHaveURL(/\/diary$/);
+});
