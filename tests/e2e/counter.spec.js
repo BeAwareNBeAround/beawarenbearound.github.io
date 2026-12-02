@@ -72,7 +72,9 @@ test('playlist rows count once while transport, settings, and automatic advancem
   await page.keyboard.press('Escape');
   await media.setDuration(30);
   await page.locator('.playlist-seek-range').fill('10');
+  await page.getByRole('button', { name: 'Volume', exact: true }).click();
   await page.getByRole('button', { name: 'Mute', exact: true }).click();
+  await page.keyboard.press('Escape');
 
   // Automatic forward advancement and the terminal stop never count either.
   // Report the resumed playback before ending the track.

@@ -161,23 +161,29 @@ test('seeking is disabled while the duration is unknown and never renders NaN or
   expect(player.seek).not.toHaveBeenCalled();
 });
 
-test('seeking with a known duration calls seek with the slider value and shows both times', () => {
+test('seeking with a known duration calls seek with the slider value and exposes formatted aria-valuetext', () => {
   const { player } = renderPlaylist({ player: createStubPlayer({ duration: 30, currentTime: 7 }) });
 
   const seekSlider = screen.getByRole('slider', { name: 'Playback position' });
   expect(seekSlider).toBeEnabled();
   expect(seekSlider).toHaveAttribute('max', '30');
   expect(seekSlider).toHaveValue('7');
-  expect(screen.getByText('0:07')).toBeInTheDocument();
-  expect(screen.getByText('0:30')).toBeInTheDocument();
+  expect(seekSlider).toHaveAttribute('aria-valuetext', '0:07 / 0:30');
 
   fireEvent.change(seekSlider, { target: { value: '12' } });
   expect(player.seek).toHaveBeenCalledTimes(1);
   expect(player.seek).toHaveBeenCalledWith(12);
 });
 
-test('the volume slider and mute button call setVolume/setMuted with exact values', () => {
+test('the volume popover hides the vertical slider until toggled, then calls setVolume/setMuted with exact values', () => {
   const { player } = renderPlaylist({ player: createStubPlayer({ volume: 0.4 }) });
+
+  expect(screen.queryByRole('slider', { name: 'Volume' })).not.toBeInTheDocument();
+  const volumeToggle = screen.getByRole('button', { name: 'Volume' });
+  expect(volumeToggle).toHaveAttribute('aria-expanded', 'false');
+
+  fireEvent.click(volumeToggle);
+  expect(volumeToggle).toHaveAttribute('aria-expanded', 'true');
 
   const volumeSlider = screen.getByRole('slider', { name: 'Volume' });
   expect(volumeSlider).toHaveValue('0.4');
@@ -188,11 +194,16 @@ test('the volume slider and mute button call setVolume/setMuted with exact value
   fireEvent.click(screen.getByRole('button', { name: 'Mute' }));
   expect(player.setMuted).toHaveBeenCalledTimes(1);
   expect(player.setMuted).toHaveBeenCalledWith(true);
+
+  fireEvent.keyDown(document, { key: 'Escape' });
+  expect(screen.queryByRole('slider', { name: 'Volume' })).not.toBeInTheDocument();
+  expect(volumeToggle).toHaveFocus();
 });
 
-test('the mute button offers unmute while muted', () => {
+test('the mute button inside the volume popover offers unmute while muted', () => {
   const { player } = renderPlaylist({ player: createStubPlayer({ muted: true }) });
 
+  fireEvent.click(screen.getByRole('button', { name: 'Volume' }));
   fireEvent.click(screen.getByRole('button', { name: 'Unmute' }));
   expect(player.setMuted).toHaveBeenCalledTimes(1);
   expect(player.setMuted).toHaveBeenCalledWith(false);
@@ -375,8 +386,7 @@ test('an explicit volumeSupported=true overrides the restricted-platform heurist
   try {
     const { player } = renderPlaylist({ volumeSupported: true });
 
-    expect(screen.getByRole('slider', { name: 'Volume' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Mute' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Volume' })).toBeInTheDocument();
     expect(screen.queryByText("Use your device's volume buttons to adjust the volume.")).not.toBeInTheDocument();
     expect(player.setVolume).not.toHaveBeenCalled();
     expect(player.setMuted).not.toHaveBeenCalled();
@@ -391,7 +401,7 @@ test('control labels and repeat choices are translated in zh-HK', () => {
   // While loading, the play button offers pause.
   expect(screen.getByRole('button', { name: '暫停' })).toBeInTheDocument();
   expect(screen.getByRole('slider', { name: '播放位置' })).toBeInTheDocument();
-  expect(screen.getByRole('slider', { name: '音量' })).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: '音量' })).toBeInTheDocument();
   expect(screen.queryByText('載入中…')).not.toBeInTheDocument();
 
   fireEvent.click(screen.getByRole('button', { name: '播放設定' }));

@@ -101,7 +101,7 @@ test.describe('playlist card states', () => {
       await media.fire('playing');
       await media.setDuration(42);
       await media.setTime(13);
-      await expect(page.locator('.playlist-seek .playlist-time')).toHaveText(['0:13', '0:42']);
+      await expect(page.locator('.playlist-seek-range')).toHaveAttribute('aria-valuetext', '0:13 / 0:42');
       await expect(page).toHaveScreenshot(`${state.prefix}-playing-375.png`, screenshotOptions);
 
       // Selected: the same track paused, so the selected mark shows without the

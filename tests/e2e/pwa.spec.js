@@ -68,5 +68,5 @@ test('plays a cached recording after the service worker activates offline', asyn
   const max = Number(await page.getAttribute('.playlist-seek-range', 'max'));
   expect(Number.isFinite(max)).toBe(true);
   expect(max).toBeGreaterThan(0);
-  await expect(page.locator('.playlist-seek .playlist-time').nth(1)).not.toHaveText('0:00');
+  await expect(page.locator('.playlist-seek-range')).toHaveAttribute('aria-valuetext', /\/ [1-9]|\d+:[0-5]\d$/);
 });

@@ -34,6 +34,7 @@ const LOCALES = [
     repeatOnce: '全部播放一次',
     mute: '靜音',
     unmute: '取消靜音',
+    volume: '音量',
   },
   {
     selector: '简体',
@@ -55,6 +56,7 @@ const LOCALES = [
     repeatOnce: '全部播放一次',
     mute: '静音',
     unmute: '取消静音',
+    volume: '音量',
   },
   {
     selector: 'EN',
@@ -76,6 +78,7 @@ const LOCALES = [
     repeatOnce: 'Play all once',
     mute: 'Mute',
     unmute: 'Unmute',
+    volume: 'Volume',
   },
 ];
 
@@ -179,10 +182,12 @@ test.describe('compact play-all-once contract', () => {
       await media.setDuration(30);
       await page.locator('.playlist-seek-range').fill('12');
       expect((await media.state()).currentTime).toBe(12);
-      await page.getByRole('button', { name: locale.mute, exact: true }).click();
+      await page.getByRole('button', { name: locale.volume, exact: true }).click();
       await page.locator('.playlist-volume-range').fill('0.5');
+      await page.getByRole('button', { name: locale.mute, exact: true }).click();
       expect(await media.state()).toMatchObject({ muted: true, volume: 0.5 });
       await page.getByRole('button', { name: locale.unmute, exact: true }).click();
+      await page.keyboard.press('Escape');
       await openSettings(page, locale);
       const speed = page.locator('.playlist-setting').first().getByRole('button').last();
       await speed.focus();
@@ -243,10 +248,9 @@ test.describe('compact play-all-once contract', () => {
       expect(layout.rowBorderTop).toBe('0px');
       expect(layout.rowBorderRadius).toBe('0px');
       expect(layout.controlsPaddingLeft).toBe(layout.controlsPaddingRight);
-      expect(layout.controlsPaddingBottom).toBe('10px');
       expect(layout.controlsMarginTop).toBe('0px');
-      expect(layout.seekLeft).toBe(layout.tileLeft);
-      expect(layout.seekRight).toBe(layout.tileLeft);
+      expect(layout.seekLeft).toBeGreaterThan(layout.tileLeft);
+      expect(layout.seekRight).toBeGreaterThan(layout.tileLeft);
       expect(layout.titleCenter).toBeCloseTo(layout.stripCenter, 1);
       expect(layout.spinnerRightInset).toBe('8px');
 
@@ -327,13 +331,14 @@ test.describe('deterministic playback', () => {
     await expect(page.getByRole('button', { name: HK.previous, exact: true })).toHaveCount(0);
     await expect(page.getByRole('button', { name: HK.next, exact: true })).toHaveCount(0);
     await expect(page.locator('.playlist-seek-range')).toBeDisabled();
-    await expect(page.locator('.playlist-seek .playlist-time')).toHaveText(['0:00', '0:00']);
     await expect(page.locator('.playlist-playing-badge')).toHaveCount(0);
+    await expect(page.locator('#playlist-volume-panel')).toHaveCount(0);
 
     await openSettings(page, HK);
     await expect(page.getByRole('button', { name: HK.repeatOff, exact: true })).toHaveAttribute('aria-pressed', 'true');
     await expect(page.getByRole('button', { name: '速度 1×', exact: true })).toHaveAttribute('aria-pressed', 'true');
 
+    await page.getByRole('button', { name: HK.volume, exact: true }).click();
     await expect(page.locator('.playlist-volume-range')).toHaveValue('1');
     await expect(page.getByRole('button', { name: HK.mute, exact: true })).toHaveAttribute('aria-pressed', 'false');
     expect(await media.elementCount()).toBe(0);
@@ -420,14 +425,14 @@ test.describe('deterministic playback', () => {
     await media.fire('playing');
     await media.setDuration(40);
     await media.setTime(25);
-    await expect(page.locator('.playlist-seek .playlist-time').first()).toHaveText('0:25');
+    await expect(page.locator('.playlist-seek-range')).toHaveValue('25');
 
     await row(page, 3).click();
     await expect(status(page)).toHaveText(HK.loading);
     const state = await media.state();
     expect(state.currentTime).toBe(0);
     expect(state.playCount).toBe(2);
-    await expect(page.locator('.playlist-seek .playlist-time').first()).toHaveText('0:00');
+    await expect(page.locator('.playlist-seek-range')).toHaveValue('0');
   });
 
   test('repeat all advances 4 to 1 without a counted click', async ({ page }) => {
@@ -528,8 +533,9 @@ test.describe('deterministic playback', () => {
     await expect(page.locator('#playlist-settings-panel')).toHaveCount(0);
     await media.setDuration(30);
     await page.locator('.playlist-seek-range').fill('12');
-    await page.getByRole('button', { name: HK.mute, exact: true }).click();
+    await page.getByRole('button', { name: HK.volume, exact: true }).click();
     await page.locator('.playlist-volume-range').fill('0.5');
+    await page.getByRole('button', { name: HK.mute, exact: true }).click();
 
     expect(clickPosts().map((request) => request.body.action_target)).toEqual(['2']);
     expect(await media.elementCount()).toBe(1);
@@ -555,7 +561,6 @@ test.describe('deterministic playback', () => {
 
     await expect(status(page)).toHaveText(zhCN.default);
     await expect(row(page, 2)).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('.playlist-seek .playlist-time')).toHaveText(['0:00', '0:00']);
     await expect(page.locator('.playlist-seek-range')).toBeDisabled();
 
     // Settings retention is asserted without clicking anything: a click would
@@ -620,19 +625,18 @@ test.describe('deterministic playback', () => {
     await row(page, 1).click();
     await media.fire('playing');
     await expect(page.locator('.playlist-seek-range')).toBeDisabled();
-    await expect(page.locator('.playlist-seek .playlist-time').nth(1)).toHaveText('0:00');
 
     await media.setDuration(30);
     await expect(page.locator('.playlist-seek-range')).toBeEnabled();
     expect(Number(await page.locator('.playlist-seek-range').getAttribute('max'))).toBe(30);
 
     await media.setTime(12);
-    await expect(page.locator('.playlist-seek .playlist-time').first()).toHaveText('0:12');
+    await expect(page.locator('.playlist-seek-range')).toHaveAttribute('aria-valuetext', '0:12 / 0:30');
     await expect(page.locator('.playlist-seek-range')).toHaveValue('12');
 
     await page.locator('.playlist-seek-range').fill('30');
     expect((await media.state()).currentTime).toBe(30);
-    await expect(page.locator('.playlist-seek .playlist-time').first()).toHaveText('0:30');
+    await expect(page.locator('.playlist-seek-range')).toHaveAttribute('aria-valuetext', '0:30 / 0:30');
 
     // The slider itself cannot exceed max, so drive an out-of-range value the
     // way a hostile input would arrive and assert the player clamps it.
@@ -643,7 +647,7 @@ test.describe('deterministic playback', () => {
       input.dispatchEvent(new Event('input', { bubbles: true }));
     });
     expect((await media.state()).currentTime).toBe(30);
-    await expect(page.locator('.playlist-seek .playlist-time').first()).toHaveText('0:30');
+    await expect(page.locator('.playlist-seek-range')).toHaveAttribute('aria-valuetext', '0:30 / 0:30');
   });
 
   test('only persistent errors appear in a non-live player overlay', async ({ page }) => {
@@ -781,7 +785,7 @@ test.describe('responsive and keyboard access', () => {
           // Nothing spills horizontally, and controls stay inside the card.
           const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
           expect(overflow).toBeLessThanOrEqual(1);
-          for (const selector of ['.playlist-transport .playlist-btn', '.playlist-seek-range', '.playlist-volume-range', '.playlist-settings > .playlist-btn']) {
+          for (const selector of ['.playlist-transport .playlist-btn', '.playlist-seek-range', '.playlist-btn-volume', '.playlist-settings > .playlist-btn']) {
             const box = await page.locator(selector).first().boundingBox();
             expect(box.x).toBeGreaterThanOrEqual(cardBox.x - 1);
             expect(box.x + box.width).toBeLessThanOrEqual(cardBox.x + cardBox.width + 1);
@@ -814,19 +818,19 @@ test.describe('responsive and keyboard access', () => {
           await expect(status(page)).toHaveText(locale.paused);
           expect(clickPosts()).toHaveLength(1);
 
-          // Tab order follows the visible compact row, not the old transport.
+          // Tab order follows the single-row playback bar: Play -> Volume -> Settings (seek is disabled until duration loads).
           await page.keyboard.press('Tab');
-          await expect(page.getByRole('button', { name: locale.mute, exact: true })).toBeFocused();
-          await page.keyboard.press('Tab');
-          await expect(page.locator('.playlist-volume-range')).toBeFocused();
+          await expect(page.getByRole('button', { name: locale.volume, exact: true })).toBeFocused();
           await page.keyboard.press('Tab');
           await expect(page.getByRole('button', { name: locale.settings, exact: true })).toBeFocused();
 
           const seekBox = await page.locator('.playlist-seek-range').boundingBox();
           const playBox = await page.locator('.playlist-btn-play').boundingBox();
+          const volumeBox = await page.locator('.playlist-btn-volume').boundingBox();
           const settingsBox = await page.locator('.playlist-settings > .playlist-btn').boundingBox();
-          expect(seekBox.y + seekBox.height).toBeLessThanOrEqual(playBox.y);
-          expect(settingsBox.y).toBe(playBox.y);
+          expect(Math.abs((seekBox.y + seekBox.height / 2) - (playBox.y + playBox.height / 2))).toBeLessThanOrEqual(2);
+          expect(Math.abs(volumeBox.y - playBox.y)).toBeLessThanOrEqual(2);
+          expect(Math.abs(settingsBox.y - playBox.y)).toBeLessThanOrEqual(2);
         });
       }
     });
@@ -866,10 +870,8 @@ test.describe('real recordings in the browser', () => {
     const max = Number(await page.locator('.playlist-seek-range').getAttribute('max'));
     expect(Number.isFinite(max)).toBe(true);
     expect(max).toBeGreaterThan(0);
-    await expect(page.locator('.playlist-seek .playlist-time').nth(1)).not.toHaveText('0:00');
 
     await page.locator('.playlist-seek-range').fill(seekValue(max / 2));
-    await expect(page.locator('.playlist-seek .playlist-time').first()).not.toHaveText('0:00');
     expect(await page.evaluate(() => window.__createdAudio[0].currentTime)).toBeGreaterThan(0);
 
     // Seek close to the end so the natural end event arrives quickly. The max is
