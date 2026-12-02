@@ -6,6 +6,7 @@ import ConfirmDialog from '../components/diary/ConfirmDialog';
 import TagCloud from '../components/diary/TagCloud';
 import usePageBodyClass from '../hooks/usePageBodyClass';
 import { useEditingEntry } from '../hooks/useEditingEntry';
+import { useUnsavedChanges } from '../hooks/useUnsavedGuard';
 import { navigateWithViewTransition } from '../utils/viewTransition';
 import { sideEffectTagOptions } from '../utils/entryPresentation';
 import { addEntry, updateEntry } from '../services/diaryEntries';
@@ -26,6 +27,7 @@ export default function SideEffectsPage() {
   const [leaveConfirmOpen, setLeaveConfirmOpen] = useState(false);
   const [saveCount, setSaveCount] = useState(0);
   const [errorCount, setErrorCount] = useState(0);
+  useUnsavedChanges(isDirty);
 
   // Edit mode (?edit=<id>): stored built-in ids go straight into `selected`,
   // stored custom labels re-enter the working catalog as custom tags so they

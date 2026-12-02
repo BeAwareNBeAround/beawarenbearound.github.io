@@ -217,3 +217,56 @@ test('medications accordion persists added, adjusted, stopped, and deleted medic
     expect(within(medsSection2).queryByText(/Morning 750mg/i)).not.toBeInTheDocument();
   });
 });
+
+test('opening /diary/profile with openSection & highlightSection state auto-expands meds and fades highlight', () => {
+  activateLocale('en');
+  vi.useFakeTimers();
+  try {
+    vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, json: async () => ({ status: 'success', metrics: {} }) })));
+    const { container } = render(
+      <I18nProvider i18n={i18n}>
+        <MemoryRouter initialEntries={[{ pathname: '/diary/profile', state: { openSection: 'meds', highlightSection: 'meds' } }]}>
+          <Location />
+          <AppRoutes />
+        </MemoryRouter>
+      </I18nProvider>,
+    );
+    const medsSection = container.querySelector('[data-testid="accordion-meds"]');
+    expect(medsSection).toHaveClass('active');
+    expect(medsSection).toHaveClass('is-highlighted');
+    act(() => vi.advanceTimersByTime(2000));
+    expect(medsSection).not.toHaveClass('is-highlighted');
+  } finally {
+    vi.useRealTimers();
+  }
+});
+
+test('unsaved edits on ProfilePage block both Back and BottomNav navigation with ConfirmDialog until saved', () => {
+  const { container } = renderApp('en');
+  const basics = open(container, 'basics');
+  fireEvent.change(within(basics).getByLabelText('Doctor name'), { target: { value: 'Dr Lee' } });
+
+  // Clicking Back opens ConfirmDialog; Stay keeps user on /diary/profile
+  fireEvent.click(screen.getByRole('button', { name: '← Back' }));
+  const backDialog = screen.getByRole('dialog');
+  expect(within(backDialog).getByText('Unsaved changes')).toBeVisible();
+  fireEvent.click(within(backDialog).getByRole('button', { name: 'Stay' }));
+  expect(screen.getByTestId('location')).toHaveTextContent('/diary/profile');
+
+  // Clicking a BottomNav tab also opens ConfirmDialog; Leave navigates to /
+  fireEvent.click(screen.getByRole('link', { name: 'First Aid' }));
+  const navDialog = screen.getByRole('dialog');
+  expect(within(navDialog).getByText('Unsaved changes')).toBeVisible();
+  fireEvent.click(within(navDialog).getByRole('button', { name: 'Leave' }));
+  expect(screen.getByTestId('location')).toHaveTextContent('/');
+});
+
+test('saving ProfilePage clears the unsaved-changes guard so Back navigates immediately', () => {
+  const { container } = renderApp('en');
+  const basics = open(container, 'basics');
+  fireEvent.change(within(basics).getByLabelText('Doctor name'), { target: { value: 'Dr Lee' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+  fireEvent.click(screen.getByRole('button', { name: '← Back' }));
+  expect(screen.queryByRole('dialog')).toBeNull();
+  expect(screen.getByTestId('location')).toHaveTextContent('/diary');
+});

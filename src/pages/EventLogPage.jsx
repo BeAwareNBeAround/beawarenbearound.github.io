@@ -7,6 +7,7 @@ import OptionGroup from '../components/diary/OptionGroup';
 import TagCloud from '../components/diary/TagCloud';
 import usePageBodyClass from '../hooks/usePageBodyClass';
 import { useEditingEntry } from '../hooks/useEditingEntry';
+import { useUnsavedChanges } from '../hooks/useUnsavedGuard';
 import { navigateWithViewTransition } from '../utils/viewTransition';
 import { auraTagOptions, patternOptions, severityOptions, triggerTagOptions } from '../utils/entryPresentation';
 import { addEntry, updateEntry } from '../services/diaryEntries';
@@ -28,6 +29,7 @@ export default function EventLogPage({ variant = 'seizure' }) {
   const [leaveConfirmOpen, setLeaveConfirmOpen] = useState(false);
   const [saveCount, setSaveCount] = useState(0);
   const [errorCount, setErrorCount] = useState(0);
+  useUnsavedChanges(isDirty);
 
   // Edit mode (?edit=<id>): the seed runs in the hook's load chain, before
   // `settled` flips and the form renders.

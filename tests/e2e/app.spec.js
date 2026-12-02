@@ -243,6 +243,8 @@ test('complete diary journey includes recent entries, 5-icon event menu, sub-vie
   await expect(contacts.locator('.call-link')).toHaveAttribute('href', 'tel:+85298765432');
   await expect(contacts.locator('.sms-link')).toHaveAttribute('href', /^sms:\+85298765432\?body=/);
   await page.getByRole('button', { name: '← 返回' }).click();
+  await expect(page.getByRole('dialog', { name: '尚未儲存' })).toBeVisible();
+  await page.getByRole('button', { name: '確定離開' }).click();
   for (const [level, sheet] of [['a', 'a4-landscape'], ['b', 'page-container']]) {
     await page.locator(`[data-report="level-${level}"]`).click();
     await expect(page).toHaveURL(new RegExp(`/diary/report/level-${level}$`));

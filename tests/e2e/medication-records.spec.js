@@ -111,4 +111,31 @@ test.describe('Medication records journey (PLAN18 / M25)', () => {
     await expect(page).toHaveURL(/\/diary\/entries$/);
     await expect(page.locator('.recent-entry-card')).toHaveCount(0);
   });
+
+  test('zero-config setup shortcut expands & highlights meds in Profile, and unsaved Profile edits block Back and BottomNav', async ({ page }) => {
+    await page.goto('/diary/event/medication');
+    await page.locator('.med-zero-btn').click();
+    await expect(page).toHaveURL(/\/diary\/profile$/);
+
+    const medsAccordion = page.getByTestId('accordion-meds');
+    await expect(medsAccordion).toHaveClass(/active/);
+    await expect(medsAccordion.locator('.accordion-header')).toHaveAttribute('aria-expanded', 'true');
+
+    // Edit a field in basics without saving -> blocks Back and BottomNav
+    const basicsAccordion = page.getByTestId('accordion-basics');
+    await basicsAccordion.locator('.accordion-header').click();
+    await basicsAccordion.locator('input').first().fill('Dr Wong');
+
+    await page.locator('.subview-back-btn').click();
+    const backDialog = page.locator('dialog.confirm-dialog');
+    await expect(backDialog).toBeVisible();
+    await backDialog.locator('.confirm-cancel-btn').click();
+    await expect(page).toHaveURL(/\/diary\/profile$/);
+
+    await page.locator('.bottom-nav a[href="/resource"]').click();
+    const navDialog = page.locator('dialog.confirm-dialog');
+    await expect(navDialog).toBeVisible();
+    await navDialog.locator('.confirm-destructive-btn').click();
+    await expect(page).toHaveURL(/\/resource$/);
+  });
 });

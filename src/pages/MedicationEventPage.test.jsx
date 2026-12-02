@@ -154,3 +154,29 @@ test('unsaved changes trigger ConfirmDialog on Back', async () => {
   fireEvent.click(within(dialog).getByRole('button', { name: 'Leave' }));
   expect(screen.getByTestId('location')).toHaveTextContent('/diary/event');
 });
+
+test('zero-config setup button navigates to /diary/profile with meds expanded and highlighted', async () => {
+  const { container } = renderMedRoute('/diary/event/medication', 'en');
+  const setupBtn = await screen.findByRole('button', { name: /Set up baseline medications/i });
+  fireEvent.click(setupBtn);
+
+  expect(screen.getByTestId('location')).toHaveTextContent('/diary/profile');
+  const medsSection = container.querySelector('[data-testid="accordion-meds"]');
+  expect(medsSection).toHaveClass('active');
+  expect(medsSection).toHaveClass('is-highlighted');
+});
+
+test('unsaved changes on MedicationEventPage also block BottomNav navigation', async () => {
+  renderMedRoute('/diary/event/medication', 'en');
+  const nameInput = await screen.findByLabelText(/Medication name/i);
+  fireEvent.change(nameInput, { target: { value: 'Draft med' } });
+
+  fireEvent.click(screen.getByRole('link', { name: 'Resource' }));
+  const dialog = screen.getByRole('dialog');
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Stay' }));
+  expect(screen.getByTestId('location')).toHaveTextContent('/diary/event/medication');
+
+  fireEvent.click(screen.getByRole('link', { name: 'Resource' }));
+  fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Leave' }));
+  expect(screen.getByTestId('location')).toHaveTextContent('/resource');
+});

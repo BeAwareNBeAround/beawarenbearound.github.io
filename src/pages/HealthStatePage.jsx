@@ -7,6 +7,7 @@ import ConfirmDialog from '../components/diary/ConfirmDialog';
 import TagCloud from '../components/diary/TagCloud';
 import usePageBodyClass from '../hooks/usePageBodyClass';
 import { useEditingEntry } from '../hooks/useEditingEntry';
+import { useUnsavedChanges } from '../hooks/useUnsavedGuard';
 import { navigateWithViewTransition } from '../utils/viewTransition';
 import { healthTagOptions } from '../utils/entryPresentation';
 import { addEntry, updateEntry } from '../services/diaryEntries';
@@ -24,6 +25,7 @@ export default function HealthStatePage() {
   const [leaveConfirmOpen, setLeaveConfirmOpen] = useState(false);
   const [saveCount, setSaveCount] = useState(0);
   const [errorCount, setErrorCount] = useState(0);
+  useUnsavedChanges(isDirty);
 
   // Edit mode (?edit=<id>): stored custom item texts become working-catalog
   // items with fresh ids (stored custom items are plain texts, so new ids are

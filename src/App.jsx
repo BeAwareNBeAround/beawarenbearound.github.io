@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { t } from '@lingui/core/macro';
 import { useLingui } from '@lingui/react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
@@ -6,6 +6,7 @@ import { activateLocale, i18n } from './i18n/setup';
 import { getInstallId } from './services/install';
 import { useAutoHideChrome } from './hooks/useAutoHideChrome';
 import { useClickCounter } from './hooks/useClickCounter';
+import { UnsavedGuardContext } from './hooks/useUnsavedGuard';
 import { AppHeader } from './components/AppHeader';
 import { BottomNav } from './components/BottomNav';
 import ConfirmDialog from './components/diary/ConfirmDialog';
@@ -47,6 +48,24 @@ export function AppRoutes() {
     || normalizedPath.startsWith('/resource/');
   const chromeHidden = useAutoHideChrome();
   const [emergencyQuitOpen, setEmergencyQuitOpen] = useState(false);
+  const dirtyRef = useRef(false);
+  const [pendingNav, setPendingNav] = useState(null);
+
+  const unsavedGuard = useMemo(() => ({
+    setDirty(flag) {
+      dirtyRef.current = Boolean(flag);
+    },
+    isDirty() {
+      return dirtyRef.current;
+    },
+    requestNavigation(proceed) {
+      if (dirtyRef.current) {
+        setPendingNav(() => proceed);
+        return;
+      }
+      proceed();
+    },
+  }), []);
   // Captured once at app load so tab switches never change the tracked URL.
   const [targetUrl] = useState(() => window.location.href);
   // Seeded from the activated catalog so shell state and catalogs can
@@ -80,6 +99,7 @@ export function AppRoutes() {
   }
 
   return (
+    <UnsavedGuardContext.Provider value={unsavedGuard}>
     <main className={isReport ? 'main--report' : undefined}>
       {!isReport && !isSubView && <AppHeader
         language={language}
@@ -111,6 +131,22 @@ export function AppRoutes() {
         <Route path="/emergency" element={<EmergencyPage language={language} />} />
       </Routes>
       {!isReport && !isEmergency && <BottomNav hidden={chromeHidden} />}
+      {pendingNav && (
+        <ConfirmDialog
+          id="navUnsavedConfirmModal"
+          title={t({ id: 'diary.eventLog.unsavedTitle', message: 'Unsaved changes' })}
+          prompt={t({ id: 'diary.eventLog.unsavedPrompt', message: 'Are you sure you want to leave without saving?' })}
+          cancelLabel={t({ id: 'diary.eventLog.stay', message: 'Stay' })}
+          confirmLabel={t({ id: 'diary.eventLog.leave', message: 'Leave' })}
+          onCancel={() => setPendingNav(null)}
+          onConfirm={() => {
+            const proceed = pendingNav;
+            dirtyRef.current = false;
+            setPendingNav(null);
+            proceed();
+          }}
+        />
+      )}
       {isEmergency && emergencyQuitOpen && (
         <ConfirmDialog
           id="emergency-quit-dialog"
@@ -123,6 +159,7 @@ export function AppRoutes() {
         />
       )}
     </main>
+    </UnsavedGuardContext.Provider>
   );
 }
 

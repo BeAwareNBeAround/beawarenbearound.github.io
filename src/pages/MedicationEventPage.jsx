@@ -6,6 +6,7 @@ import ConfirmDialog from '../components/diary/ConfirmDialog';
 import MedicationPhoto from '../components/diary/MedicationPhoto';
 import usePageBodyClass from '../hooks/usePageBodyClass';
 import { useEditingEntry } from '../hooks/useEditingEntry';
+import { useUnsavedChanges } from '../hooks/useUnsavedGuard';
 import { addEntry, updateEntry } from '../services/diaryEntries';
 import { listMedications } from '../services/medications';
 import { defaultSlotForHour, deriveDailySlotsForDate } from '../utils/medicationSchedule';
@@ -50,6 +51,8 @@ export default function MedicationEventPage() {
   const [leaveConfirmOpen, setLeaveConfirmOpen] = useState(false);
   const [saveCount, setSaveCount] = useState(0);
   const [errorCount, setErrorCount] = useState(0);
+
+  const { requestNavigation } = useUnsavedChanges(isDirty);
 
   // Load baseline medications from IndexedDB.
   useEffect(() => {
@@ -239,7 +242,12 @@ export default function MedicationEventPage() {
               <button
                 type="button"
                 className="med-zero-btn"
-                onClick={() => navigateWithViewTransition(navigate, '/diary/profile', 'vt-slide-in-right')}
+                onClick={() => requestNavigation(() => navigateWithViewTransition(
+                  navigate,
+                  '/diary/profile',
+                  'vt-slide-in-right',
+                  { state: { openSection: 'meds', highlightSection: 'meds' } },
+                ))}
               >
                 {t({ id: 'medication.log.setupProfile', message: 'Set up baseline medications ➔' })}
               </button>

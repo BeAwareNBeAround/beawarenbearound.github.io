@@ -69,3 +69,31 @@ body.page-profile :is(button, input, select, textarea, a):focus-visible, body.pa
 body.page-profile .col { min-width: 0; }
 body.page-profile .profile-toast { position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%); background: var(--text-primary); color: #fff; padding: 10px 18px; border-radius: 8px; z-index: 3000; }
 body.page-profile .custom-remove { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: 0; color: var(--record-red); font-weight: 700; cursor: pointer; }
+
+@keyframes profileSectionHighlight {
+  0% {
+    background-color: #ffe0b2;
+    border-color: #f57c00;
+    box-shadow: 0 0 0 3px rgba(245, 124, 0, 0.28);
+  }
+  100% {
+    background-color: #ffffff;
+    border-color: #e5e5ea;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+  }
+}
+
+body.page-profile .accordion-item.is-highlighted {
+  animation: profileSectionHighlight 1.6s ease-out forwards;
+}
+
+body.page-profile .accordion-item.is-highlighted .accordion-header {
+  background-color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.page-profile .accordion-item.is-highlighted {
+    animation: none;
+    border-color: var(--efhk-flame);
+  }
+}
