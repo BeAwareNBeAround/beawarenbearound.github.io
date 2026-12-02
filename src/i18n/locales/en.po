@@ -283,9 +283,39 @@ msgid "whatIs.awareTime"
 msgstr "<0>Why we track the time—and when to call an ambulance:</0> During a seizure, the brain consumes massive amounts of energy and oxygen. Most seizures stop naturally within 1 to 3 minutes. Call an ambulance immediately if it lasts <1>longer than 5 minutes</1>, as the brain may be unable to \"switch off\" the storm on its own and needs emergency medication. You should also call an ambulance right away in these situations, even if the seizure is shorter than 5 minutes:"
 
 #. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:206
+msgid "emergency.timerLabel"
+msgstr "⏱️ Seizure Timer (Call 999 if over 5 mins)"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:94
+msgid "emergency.btnPause"
+msgstr "⏸ Pause Timer"
+
+#. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:166
 msgid "video.label"
 msgstr "▶️ Acute Seizure Management Animation"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:96
+msgid "emergency.btnResume"
+msgstr "▶ Resume Timer"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:97
+msgid "emergency.btnStart"
+msgstr "▶ Start Seizure Timer"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:231
+msgid "emergency.dontsStrip"
+msgstr "⚠️ Nothing in mouth · Do NOT restrain · Gently roll to side"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:86
+msgid "emergency.timerAlert"
+msgstr "⚠️ OVER 5 MINUTES! CALL 999 IMMEDIATELY!"
 
 #. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:43
@@ -418,6 +448,21 @@ msgid "setup.summary"
 msgstr "📲 Setup & Guide"
 
 #. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:239
+msgid "emergency.recordVideoBtn"
+msgstr "📹 Record Seizure Video (For Doctor)"
+
+#. js-lingui-explicit-id
+#: src/components/EmergencyVideoModal.jsx:82
+msgid "emergency.videoModalTitle"
+msgstr "📹 Seizure Video Recorded"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:195
+msgid "emergency.liveBadgeLooping"
+msgstr "🔊 Looping"
+
+#. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:238
 msgid "footer.linkLabel"
 msgstr "🔗 Learn more about Epilepsy Foundation HK"
@@ -431,6 +476,16 @@ msgstr "🔗 More Links"
 #: src/data/mockReportB.js:45
 msgid "report.fixture.b40e4fbf02"
 msgstr "🔬 3. Investigation Findings"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:243
+msgid "emergency.call999Btn"
+msgstr "🚑 CALL 999 AMBULANCE"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:71
+msgid "emergency.alert5MinTitle"
+msgstr "🚨 OVER 5 MINUTES — EMERGENCY"
 
 #. js-lingui-explicit-id
 #: src/data/mockReportA.js:22
@@ -498,6 +553,7 @@ msgid "report.fixture.83daed65be"
 msgstr "87 days"
 
 #. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:47
 #: src/pages/FirstAidPage.jsx:28
 msgid "action.safe"
 msgstr "A"
@@ -566,6 +622,7 @@ msgid "diary.eventLog.unsavedPrompt"
 msgstr "Are you sure you want to leave without saving?"
 
 #. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:48
 #: src/pages/FirstAidPage.jsx:34
 msgid "action.safeShort"
 msgstr "Area"
@@ -611,6 +668,11 @@ msgid "emergency.back"
 msgstr "Back"
 
 #. js-lingui-explicit-id
+#: src/components/EmergencyVideoModal.jsx:89
+msgid "emergency.videoModalClose"
+msgstr "Back"
+
+#. js-lingui-explicit-id
 #: src/pages/profileMessages.js:9
 msgid "profile.basics"
 msgstr "Basic and important information"
@@ -646,6 +708,7 @@ msgid "diary.eventLog.trigger.light"
 msgstr "Bright/flashing lights"
 
 #. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:40
 #: src/pages/FirstAidPage.jsx:27
 msgid "action.stay"
 msgstr "C"
@@ -654,6 +717,11 @@ msgstr "C"
 #: src/pages/FirstAidPage.jsx:21
 msgid "header.slogan"
 msgstr "C A R E"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:150
+msgid "emergency.loopHeaderTitle"
+msgstr "C.A.R.E. Looping Voice Guide"
 
 #. js-lingui-explicit-id
 #: src/pages/DiaryDashboardPage.jsx:44
@@ -666,6 +734,12 @@ msgid "profile.call"
 msgstr "Call"
 
 #. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:64
+msgid "emergency.step4Desc"
+msgstr "Call 999 if over 5 mins, repeated, injured, in water, pregnant, unusual, or whenever in doubt."
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:41
 #: src/pages/FirstAidPage.jsx:33
 msgid "action.stayShort"
 msgstr "Calmly"
@@ -870,6 +944,7 @@ msgid "diary.sideEffects.drowsiness"
 msgstr "Drowsiness/fatigue"
 
 #. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:61
 #: src/pages/FirstAidPage.jsx:30
 msgid "action.help"
 msgstr "E"
@@ -941,11 +1016,17 @@ msgid "report.fixture.342356a388"
 msgstr "EFHK Medical Diary PWA export (Level A)"
 
 #. js-lingui-explicit-id
+#: src/components/EmergencyVideoModal.jsx:66
+msgid "emergency.videoShareTitle"
+msgstr "EFHK Seizure Video Record"
+
+#. js-lingui-explicit-id
 #: src/components/diary/InvestigationCard.jsx:5
 msgid "profile.eeg"
 msgstr "Electroencephalogram (EEG)"
 
 #. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:62
 #: src/pages/FirstAidPage.jsx:36
 msgid "action.helpShort"
 msgstr "Emergency"
@@ -959,6 +1040,11 @@ msgstr "Emergency"
 #: src/components/AppHeader.jsx:106
 msgid "emergency.badge"
 msgstr "EMERGENCY"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:229
+msgid "emergency.actionsAriaLabel"
+msgstr "Emergency Actions"
 
 #. js-lingui-explicit-id
 #: src/data/mockReportB.js:61
@@ -1348,6 +1434,16 @@ msgid "report.fixture.97531e9c67"
 msgstr "Long-term outpatient report (Level A - Quarterly overview)"
 
 #. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:147
+msgid "emergency.loopAriaLabel"
+msgstr "Looping First-Aid Announcement"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:161
+msgid "emergency.loopOnBtn"
+msgstr "Looping Voice"
+
+#. js-lingui-explicit-id
 #: src/data/mockReportA.js:15
 msgid "report.fixture.798c9df83c"
 msgstr "Main medication:"
@@ -1519,6 +1615,11 @@ msgid "diary.sideEffects.mood"
 msgstr "Mood swings/irritability"
 
 #. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:50
+msgid "emergency.step2Desc"
+msgstr "Move sharp or hard objects away and cushion their head with something soft."
+
+#. js-lingui-explicit-id
 #: src/components/diary/InvestigationCard.jsx:6
 msgid "profile.mri"
 msgstr "MRI"
@@ -1567,6 +1668,11 @@ msgstr "Name:"
 #: src/utils/entryPresentation.js:61
 msgid "diary.sideEffects.gi"
 msgstr "Nausea/GI upset"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:57
+msgid "emergency.step3Desc"
+msgstr "Never put anything in their mouth or restrain them. Gently roll onto their side without force as soon as safe."
 
 #. js-lingui-explicit-id
 #: src/pages/EventMenuPage.jsx:54
@@ -1859,6 +1965,7 @@ msgid "emergency.quitTitle"
 msgstr "Quit Emergency Mode?"
 
 #. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:54
 #: src/pages/FirstAidPage.jsx:29
 msgid "action.side"
 msgstr "R"
@@ -1943,6 +2050,11 @@ msgid "report.period"
 msgstr "Report period"
 
 #. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:224
+msgid "emergency.btnReset"
+msgstr "Reset"
+
+#. js-lingui-explicit-id
 #: src/components/BottomNav.jsx:20
 msgid "nav.resource"
 msgstr "Resource"
@@ -1963,6 +2075,7 @@ msgid "report.fixture.092a91096a"
 msgstr "Right temporal sharp waves"
 
 #. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:55
 #: src/pages/FirstAidPage.jsx:35
 msgid "action.sideShort"
 msgstr "Roll"
@@ -1988,6 +2101,16 @@ msgstr "Save"
 #: src/pages/profileMessages.js:7
 msgid "profile.save"
 msgstr "Save"
+
+#. js-lingui-explicit-id
+#: src/components/EmergencyVideoModal.jsx:112
+msgid "emergency.videoDownload"
+msgstr "Save Video"
+
+#. js-lingui-explicit-id
+#: src/components/EmergencyVideoModal.jsx:101
+msgid "emergency.videoPrivacyNote"
+msgstr "Saved privately on your phone only—never uploaded. Save or share this clip to Photos so the doctor can review the seizure."
 
 #. js-lingui-explicit-id
 #: src/components/diary/MiniMonth.jsx:26
@@ -2040,6 +2163,11 @@ msgid "diary.eventLog.time"
 msgstr "Seizure time"
 
 #. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:204
+msgid "emergency.timerAriaLabel"
+msgstr "Seizure Timer"
+
+#. js-lingui-explicit-id
 #: src/data/mockReportA.js:21
 msgid "report.fixture.d0bab8c9d0"
 msgstr "Seizure-free days"
@@ -2086,6 +2214,11 @@ msgstr "Sex / Age:"
 #: src/pages/profileMessages.js:54
 msgid "profile.l6"
 msgstr "Sexual activity"
+
+#. js-lingui-explicit-id
+#: src/components/EmergencyVideoModal.jsx:120
+msgid "emergency.videoShare"
+msgstr "Share / Save to Photos"
 
 #. js-lingui-explicit-id
 #: src/pages/profileMessages.js:51
@@ -2166,6 +2299,16 @@ msgid "report.fixture.7fd7a227e9"
 msgstr "Start date"
 
 #. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:162
+msgid "emergency.loopOffBtn"
+msgstr "Start Voice Loop"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:91
+msgid "emergency.timerReady"
+msgstr "Starting the timer automatically loops calm voice reminders"
+
+#. js-lingui-explicit-id
 #: src/components/diary/InvestigationCard.jsx:39
 msgid "profile.status"
 msgstr "Status"
@@ -2183,6 +2326,36 @@ msgstr "Status:"
 #: src/pages/SideEffectsPage.jsx:217
 msgid "diary.eventLog.stay"
 msgstr "Stay"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:43
+msgid "emergency.step1Desc"
+msgstr "Stay calm, remain close by, and track the seizure until they are fully recovered."
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:83
+msgid "emergency.liveIdleDesc"
+msgstr "Stay calm, stay close, and follow the C.A.R.E. steps below."
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:42
+msgid "emergency.step1Title"
+msgstr "Step 1: C — Calmly Stay"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:49
+msgid "emergency.step2Title"
+msgstr "Step 2: A — Area Clear"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:56
+msgid "emergency.step3Title"
+msgstr "Step 3: R — Roll to Side"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:63
+msgid "emergency.step4Title"
+msgstr "Step 4: E — Emergency Help"
 
 #. js-lingui-explicit-id
 #: src/utils/entryPresentation.js:92
@@ -2241,6 +2414,11 @@ msgid "setup.educationInstructions"
 msgstr "Tap a button to hear the clinical instruction for that step."
 
 #. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:74
+msgid "emergency.liveIdleTitle"
+msgstr "Tap any step or Start Timer to loop voice guidance"
+
+#. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:23
 msgid "header.secondarySubtitle"
 msgstr "Tap the 4 buttons below to learn the steps"
@@ -2266,6 +2444,11 @@ msgid "whatIs.scienceHeading"
 msgstr "The Science Behind the Seizure"
 
 #. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:77
+msgid "emergency.alert5MinDesc"
+msgstr "The seizure has lasted over 5 minutes. Tap the red CALL 999 button immediately and keep protecting their head and airway."
+
+#. js-lingui-explicit-id
 #: src/pages/DiaryDashboardPage.jsx:46
 msgid "diary.thisWeek"
 msgstr "This week"
@@ -2284,6 +2467,16 @@ msgstr "Thu"
 #: src/data/mockReportB.js:166
 msgid "report.fixture.09558b2cc6"
 msgstr "Time"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:90
+msgid "emergency.timerPaused"
+msgstr "Timer paused"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:88
+msgid "emergency.timerRunning"
+msgstr "Timing active... Stay calm and keep them safe"
 
 #. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:98

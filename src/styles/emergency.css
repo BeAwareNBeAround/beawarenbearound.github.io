@@ -1,0 +1,487 @@
+body.page-emergency {
+  --surface-color: #ffffff;
+  --text-primary: #1f2937;
+  --efhk-flame: #e67e22;
+  --border-color: #eadbc8;
+  --record-red: #dc2626;
+  --em-bg: #fffcf5;
+  --em-brand-orange: #e67e22;
+  --em-brand-orange-dark: #c25e00;
+  --em-brand-orange-soft: #fef3e2;
+  --em-peach-bg: #fde6c4;
+  --em-peach-border: #d9822b;
+  --em-tile-red: #d93025;
+  --em-tile-orange: #f97316;
+  --em-tile-yellow: #fbbf24;
+  --em-card-red-header: #e60000;
+  --em-btn-teal: #0f766e;
+  --em-danger: #dc2626;
+  --em-danger-dark: #991b1b;
+  --em-danger-bg: #fef2f2;
+  --em-muted: #6b7280;
+  --em-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+  background-color: var(--em-bg);
+  transition: background-color 0.25s;
+}
+
+body.page-emergency.is-alert-5min {
+  background-color: var(--em-danger-bg);
+}
+
+body.page-emergency .app-header {
+  margin-bottom: 0;
+}
+
+body.page-emergency main {
+  min-height: 100dvh;
+  align-items: stretch;
+}
+
+body.page-emergency .emergency-workspace,
+body.page-emergency .emergency-workspace * {
+  box-sizing: border-box;
+}
+
+body.page-emergency .emergency-workspace {
+  flex: 1;
+  width: 100%;
+  max-width: var(--page-max-width, 540px);
+  margin: 0 auto;
+  padding: 12px var(--page-inline-padding, 14px) calc(14px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+}
+
+/* Zone 1: Looping First-Aid Voice Guide Card */
+body.page-emergency .emergency-loop-card {
+  background: var(--surface-color);
+  border: 1.5px solid var(--border-color);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--em-shadow);
+}
+
+body.page-emergency .emergency-loop-header {
+  background: var(--em-card-red-header);
+  color: #ffffff;
+  padding: 8px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 8px;
+}
+
+body.page-emergency .emergency-loop-title {
+  font-size: 0.9rem;
+  font-weight: 800;
+  line-height: 1.25;
+  min-width: 0;
+}
+
+body.page-emergency .emergency-loop-toggle {
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.15s;
+}
+
+body.page-emergency .emergency-loop-toggle.active {
+  background: #ffffff;
+  color: var(--em-card-red-header);
+}
+
+body.page-emergency .emergency-loop-body {
+  padding: 10px 12px 12px;
+}
+
+body.page-emergency .emergency-keypad-frame {
+  background: #e5e7eb;
+  border-radius: 14px;
+  padding: 7px;
+  margin-bottom: 10px;
+}
+
+body.page-emergency .emergency-care-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+}
+
+body.page-emergency .emergency-care-tile {
+  border: 3px solid transparent;
+  border-radius: 11px;
+  color: #ffffff;
+  padding: 8px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.14);
+  transition: transform 0.12s, border-color 0.15s, opacity 0.2s;
+  min-width: 0;
+}
+
+body.page-emergency .emergency-care-tile.tile-0,
+body.page-emergency .emergency-care-tile.tile-1 { background-color: var(--em-tile-red); }
+body.page-emergency .emergency-care-tile.tile-2 { background-color: var(--em-tile-orange); }
+body.page-emergency .emergency-care-tile.tile-3 { background-color: var(--em-tile-yellow); }
+
+body.page-emergency .emergency-care-tile.dimmed {
+  opacity: 0.52;
+}
+
+body.page-emergency .emergency-care-tile.active {
+  opacity: 1;
+  border-color: #111827;
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.22);
+}
+
+body.page-emergency .emergency-care-char {
+  font-size: clamp(1.35rem, 6vw, 1.85rem);
+  font-weight: 900;
+  line-height: 1;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.16);
+}
+
+body.page-emergency .emergency-care-sub {
+  font-size: clamp(0.62rem, 2.3vw, 0.72rem);
+  font-weight: 700;
+  margin-top: 3px;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body.page-emergency .emergency-live-prompt {
+  background: var(--em-brand-orange-soft);
+  border: 1.5px solid #f7d9b0;
+  border-radius: 12px;
+  padding: 10px 12px;
+  min-height: 76px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+body.page-emergency.is-alert-5min .emergency-live-prompt {
+  background: var(--em-danger-bg);
+  border-color: var(--em-danger);
+}
+
+body.page-emergency .emergency-live-step {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--em-brand-orange-dark);
+  margin-bottom: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+body.page-emergency.is-alert-5min .emergency-live-step {
+  color: var(--em-danger);
+}
+
+body.page-emergency .emergency-live-badge {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+body.page-emergency .emergency-live-desc {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #111827;
+  line-height: 1.42;
+}
+
+/* Zone 2: Hero Seizure Timer Card */
+body.page-emergency .emergency-timer-card {
+  background: var(--surface-color);
+  border: 2px solid var(--em-brand-orange);
+  border-radius: 18px;
+  padding: 14px 14px 12px;
+  text-align: center;
+  box-shadow: var(--em-shadow);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: border-color 0.25s, background-color 0.25s;
+}
+
+body.page-emergency.is-alert-5min .emergency-timer-card {
+  border-color: var(--em-danger);
+  background: #fff5f5;
+}
+
+body.page-emergency .emergency-timer-label {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--em-brand-orange-dark);
+  letter-spacing: 0.04em;
+}
+
+body.page-emergency.is-alert-5min .emergency-timer-label {
+  color: var(--em-danger);
+}
+
+body.page-emergency .emergency-timer-display {
+  font-size: clamp(3.1rem, 15vw, 4.4rem);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.05;
+  color: #111827;
+  margin: 4px 0;
+  letter-spacing: 0.02em;
+}
+
+body.page-emergency.is-alert-5min .emergency-timer-display {
+  color: var(--em-danger);
+  animation: emergencyPulseText 1s infinite;
+}
+
+@keyframes emergencyPulseText {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+body.page-emergency .emergency-timer-substatus {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--em-muted);
+  margin-bottom: 12px;
+  min-height: 1.3em;
+}
+
+body.page-emergency.is-alert-5min .emergency-timer-substatus {
+  color: var(--em-danger);
+}
+
+body.page-emergency .emergency-timer-btn-row {
+  display: flex;
+  gap: 8px;
+}
+
+body.page-emergency .emergency-btn-timer-primary {
+  flex: 1;
+  min-height: 60px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #f97316 0%, #e67e22 100%);
+  color: #ffffff;
+  font-size: clamp(1.05rem, 4.4vw, 1.2rem);
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(230, 126, 34, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+body.page-emergency .emergency-btn-timer-primary.running {
+  background: linear-gradient(135deg, #4b5563 0%, #1f2937 100%);
+  box-shadow: 0 4px 12px rgba(31, 41, 55, 0.25);
+}
+
+body.page-emergency .emergency-btn-timer-reset {
+  width: 74px;
+  min-height: 60px;
+  border: 1.5px solid #d1d5db;
+  border-radius: 14px;
+  background: #f3f4f6;
+  color: #374151;
+  font-size: 0.88rem;
+  font-weight: 800;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* Zone 3: Record Video + Call 999 */
+body.page-emergency .emergency-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  flex-shrink: 0;
+}
+
+body.page-emergency .emergency-donts-strip {
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #991b1b;
+  background: var(--em-peach-bg);
+  border: 1px solid var(--em-peach-border);
+  border-radius: 10px;
+  padding: 6px 10px;
+}
+
+body.page-emergency .emergency-btn-record {
+  width: 100%;
+  min-height: 56px;
+  border: none;
+  border-radius: 14px;
+  background: var(--em-btn-teal);
+  color: #ffffff;
+  font-size: clamp(0.98rem, 4vw, 1.1rem);
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 4px 12px rgba(15, 118, 110, 0.26);
+}
+
+body.page-emergency .emergency-btn-call-999 {
+  width: 100%;
+  min-height: 62px;
+  border: none;
+  border-radius: 14px;
+  background: var(--em-danger);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: clamp(1.1rem, 4.6vw, 1.28rem);
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 5px 14px rgba(220, 38, 38, 0.34);
+}
+
+body.page-emergency.is-alert-5min .emergency-btn-call-999 {
+  background: var(--em-danger-dark);
+  animation: emergencyPulseRing 1.2s infinite;
+}
+
+@keyframes emergencyPulseRing {
+  0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.65); }
+  70% { box-shadow: 0 0 0 12px rgba(220, 38, 38, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+}
+
+body.page-emergency .emergency-btn-timer-primary:active,
+body.page-emergency .emergency-btn-timer-reset:active,
+body.page-emergency .emergency-btn-record:active,
+body.page-emergency .emergency-btn-call-999:active {
+  transform: scale(0.98);
+}
+
+body.page-emergency .emergency-hidden-file-input {
+  display: none;
+}
+
+/* Native <dialog> Video Preview Modal */
+body.page-emergency .emergency-video-dialog {
+  margin: auto;
+  width: min(94vw, 480px);
+  padding: 0;
+  border: none;
+  border-radius: 18px;
+  background: #ffffff;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  text-align: left;
+}
+
+body.page-emergency .emergency-video-dialog::backdrop {
+  background: rgba(17, 24, 39, 0.72);
+}
+
+body.page-emergency .emergency-modal-header {
+  background: var(--em-btn-teal);
+  color: #ffffff;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 0.98rem;
+}
+
+body.page-emergency .emergency-modal-close-btn {
+  border: none;
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+body.page-emergency .emergency-modal-body {
+  padding: 14px 16px 16px;
+}
+
+body.page-emergency .emergency-modal-video {
+  width: 100%;
+  max-height: 280px;
+  border-radius: 10px;
+  background: #000000;
+  margin-bottom: 10px;
+}
+
+body.page-emergency .emergency-modal-note {
+  font-size: 0.82rem;
+  color: var(--em-muted);
+  margin: 0 0 12px;
+  line-height: 1.45;
+}
+
+body.page-emergency .emergency-modal-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+body.page-emergency .emergency-modal-actions.is-single {
+  grid-template-columns: 1fr;
+}
+
+body.page-emergency .emergency-modal-btn {
+  border: none;
+  border-radius: 10px;
+  padding: 11px 10px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  color: #ffffff;
+}
+
+body.page-emergency .emergency-modal-btn--download {
+  background: var(--em-btn-teal);
+}
+
+body.page-emergency .emergency-modal-btn--share {
+  background: var(--em-brand-orange);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.page-emergency.is-alert-5min .emergency-timer-display,
+  body.page-emergency.is-alert-5min .emergency-btn-call-999 {
+    animation: none;
+  }
+}
