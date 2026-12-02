@@ -137,6 +137,7 @@ msgid "report.count"
 msgstr "数"
 
 #. js-lingui-explicit-id
+#: src/components/SubViewLayout.jsx:5
 #: src/pages/DiaryEntriesPage.jsx:75
 #: src/pages/DiaryEntryDetailPage.jsx:94
 #: src/pages/EventLogPage.jsx:127
@@ -760,7 +761,7 @@ msgid "counter.label"
 msgstr "点击次数"
 
 #. js-lingui-explicit-id
-#: src/components/FirstAidPlaylist.jsx:239
+#: src/components/FirstAidPlaylist.jsx:332
 #: src/components/InfoPanel.jsx:38
 msgid "dialog.close"
 msgstr "关闭"
@@ -1230,7 +1231,7 @@ msgid "nav.ariaLabel"
 msgstr "指南及日记"
 
 #. js-lingui-explicit-id
-#: src/components/FirstAidPlaylist.jsx:90
+#: src/components/FirstAidPlaylist.jsx:140
 msgid "playlist.cardLabel"
 msgstr "急救语音指引"
 
@@ -1625,7 +1626,7 @@ msgid "diary.monthMeds"
 msgstr "多频服药(绿/黄)"
 
 #. js-lingui-explicit-id
-#: src/components/FirstAidPlaylist.jsx:151
+#: src/components/FirstAidPlaylist.jsx:225
 msgid "playlist.mute"
 msgstr "静音"
 
@@ -1810,7 +1811,7 @@ msgid "emergency.pause"
 msgstr "暂停"
 
 #. js-lingui-explicit-id
-#: src/components/FirstAidPlaylist.jsx:135
+#: src/components/FirstAidPlaylist.jsx:166
 msgid "playlist.pause"
 msgstr "暂停"
 
@@ -1869,17 +1870,17 @@ msgid "emergency.play"
 msgstr "播放"
 
 #. js-lingui-explicit-id
-#: src/components/FirstAidPlaylist.jsx:135
+#: src/components/FirstAidPlaylist.jsx:166
 msgid "playlist.play"
 msgstr "播放"
 
 #. js-lingui-explicit-id
-#: src/components/FirstAidPlaylist.jsx:210
+#: src/components/FirstAidPlaylist.jsx:298
 msgid "playlist.repeatOnce"
 msgstr "全部播放一次"
 
 #. js-lingui-explicit-id
-#: src/components/FirstAidPlaylist.jsx:64
+#: src/components/FirstAidPlaylist.jsx:91
 #: src/pages/FirstAidPage.jsx:71
 msgid "playlist.error"
 msgstr "播放失败，请按播放重试。"
@@ -1890,7 +1891,7 @@ msgid "emergency.seekLabel"
 msgstr "播放位置"
 
 #. js-lingui-explicit-id
-#: src/components/FirstAidPlaylist.jsx:62
+#: src/components/FirstAidPlaylist.jsx:89
 msgid "playlist.seek"
 msgstr "播放位置"
 
@@ -2024,23 +2025,23 @@ msgid "profile.remove"
 msgstr "删除"
 
 #. js-lingui-explicit-id
-#: src/components/FirstAidPlaylist.jsx:205
-#: src/components/FirstAidPlaylist.jsx:206
+#: src/components/FirstAidPlaylist.jsx:293
+#: src/components/FirstAidPlaylist.jsx:294
 msgid "playlist.repeat"
 msgstr "重复播放"
 
 #. js-lingui-explicit-id
-#: src/components/FirstAidPlaylist.jsx:211
+#: src/components/FirstAidPlaylist.jsx:299
 msgid "playlist.repeatAll"
 msgstr "全部重复"
 
 #. js-lingui-explicit-id
-#: src/components/FirstAidPlaylist.jsx:209
+#: src/components/FirstAidPlaylist.jsx:297
 msgid "playlist.repeatOff"
 msgstr "不重复"
 
 #. js-lingui-explicit-id
-#: src/components/FirstAidPlaylist.jsx:212
+#: src/components/FirstAidPlaylist.jsx:300
 msgid "playlist.repeatOne"
 msgstr "单曲重复"
 
@@ -2190,8 +2191,8 @@ msgid "diary.monthTitle"
 msgstr "2026年 9月 记录"
 
 #. js-lingui-explicit-id
-#: src/components/FirstAidPlaylist.jsx:179
-#: src/components/FirstAidPlaylist.jsx:187
+#: src/components/FirstAidPlaylist.jsx:264
+#: src/components/FirstAidPlaylist.jsx:275
 msgid "playlist.settings"
 msgstr "播放设置"
 
@@ -2283,13 +2284,13 @@ msgid "diary.eventLog.aura.smellTaste"
 msgstr "嗅觉/味觉 (不舒服气味)"
 
 #. js-lingui-explicit-id
-#: src/components/FirstAidPlaylist.jsx:188
-#: src/components/FirstAidPlaylist.jsx:189
+#: src/components/FirstAidPlaylist.jsx:276
+#: src/components/FirstAidPlaylist.jsx:277
 msgid "playlist.speed"
 msgstr "速度"
 
 #. js-lingui-explicit-id
-#: src/components/FirstAidPlaylist.jsx:197
+#: src/components/FirstAidPlaylist.jsx:285
 msgid "playlist.speedOption"
 msgstr "速度 {rate}×"
 
@@ -2529,7 +2530,7 @@ msgid "report.fixture.89df301249"
 msgstr "发作类型 (Type of Seizure)"
 
 #. js-lingui-explicit-id
-#: src/components/FirstAidPlaylist.jsx:150
+#: src/components/FirstAidPlaylist.jsx:224
 msgid "playlist.unmute"
 msgstr "取消静音"
 
@@ -2546,7 +2547,7 @@ msgid "diary.monthIllness"
 msgstr "URTI/手术/压力等"
 
 #. js-lingui-explicit-id
-#: src/components/FirstAidPlaylist.jsx:170
+#: src/components/FirstAidPlaylist.jsx:321
 msgid "playlist.deviceVolume"
 msgstr "请使用设备的音量按键调整音量。"
 
@@ -2561,7 +2562,9 @@ msgid "profile.a2"
 msgstr "视觉 (单调或复杂幻觉)"
 
 #. js-lingui-explicit-id
-#: src/components/FirstAidPlaylist.jsx:164
+#: src/components/FirstAidPlaylist.jsx:204
+#: src/components/FirstAidPlaylist.jsx:216
+#: src/components/FirstAidPlaylist.jsx:237
 msgid "playlist.volume"
 msgstr "音量"
 

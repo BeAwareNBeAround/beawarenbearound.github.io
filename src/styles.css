@@ -35,3 +35,48 @@ body.page-report-a .controls button:focus-visible, body.page-report-b .controls 
   body.page-report-a .a4-landscape { page: report-landscape; }
   body.page-report-b .a4-portrait { page: report-portrait; }
 }
+
+/* Directional View Transitions for sub-view navigation (sliding from/to the right) */
+@keyframes vtSlideFromRight {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes vtSlideToRight {
+  from { transform: translateX(0); }
+  to { transform: translateX(100%); }
+}
+
+@keyframes vtHoldStill {
+  from { opacity: 1; }
+  to { opacity: 1; }
+}
+
+html.vt-slide-in-right::view-transition-old(root) {
+  animation: 260ms cubic-bezier(0.22, 1, 0.36, 1) both vtHoldStill;
+  z-index: 1;
+}
+
+html.vt-slide-in-right::view-transition-new(root) {
+  animation: 260ms cubic-bezier(0.22, 1, 0.36, 1) both vtSlideFromRight;
+  z-index: 2;
+}
+
+html.vt-slide-out-right::view-transition-old(root) {
+  animation: 260ms cubic-bezier(0.22, 1, 0.36, 1) both vtSlideToRight;
+  z-index: 2;
+}
+
+html.vt-slide-out-right::view-transition-new(root) {
+  animation: 260ms cubic-bezier(0.22, 1, 0.36, 1) both vtHoldStill;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.vt-slide-in-right::view-transition-old(root),
+  html.vt-slide-in-right::view-transition-new(root),
+  html.vt-slide-out-right::view-transition-old(root),
+  html.vt-slide-out-right::view-transition-new(root) {
+    animation: none;
+  }
+}
