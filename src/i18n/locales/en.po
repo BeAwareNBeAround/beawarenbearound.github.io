@@ -14,186 +14,6 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:30
-#~ msgid "mode.label"
-#~ msgstr "App Mode:"
-
-#. js-lingui-explicit-id
-#: src/App.jsx:127
-#~ msgid "status.microphoneRequired"
-#~ msgstr "Microphone permission required."
-
-#. js-lingui-explicit-id
-#: src/App.jsx:101
-#~ msgid "status.noRecording"
-#~ msgstr "No audio recorded yet."
-
-#. js-lingui-explicit-id
-#: src/App.jsx:120
-#~ msgid "status.playbackMode"
-#~ msgstr "Playback mode active."
-
-#. js-lingui-explicit-id
-#: src/App.jsx:101
-#~ msgid "status.playingRecording"
-#~ msgstr "Playing button {id}..."
-
-#. js-lingui-explicit-id
-#: src/App.jsx:99
-#~ msgid "status.recordingBusy"
-#~ msgstr "Please stop the current recording first!"
-
-#. js-lingui-explicit-id
-#: src/App.jsx:125
-#~ msgid "status.readyToRecord"
-#~ msgstr "Ready to record."
-
-#. js-lingui-explicit-id
-#: src/App.jsx:33
-#~ msgid "record.off"
-#~ msgstr "Record Mode: OFF"
-
-#. js-lingui-explicit-id
-#: src/App.jsx:34
-#~ msgid "record.on"
-#~ msgstr "Record Mode: ON (Click a button)"
-
-#. js-lingui-explicit-id
-#: src/App.jsx:99
-#~ msgid "status.recording"
-#~ msgstr "Recording on button {id}... (Max 60s)"
-
-#. js-lingui-explicit-id
-#: src/App.jsx:19
-#~ msgid "status.toyDefault"
-#~ msgstr "Toy Mode: Ready."
-
-#. js-lingui-explicit-id
-#: src/App.jsx:185
-#~ msgid "faq.question2"
-#~ msgstr "Q2: What if voice recording fails?"
-
-#. js-lingui-explicit-id
-#: src/App.jsx:186
-#~ msgid "faq.answer2"
-#~ msgstr "Recording needs microphone permission. Allow browser microphone access and ensure the device is not muted."
-
-#. js-lingui-explicit-id
-#: src/App.jsx:26
-#~ msgid "mode.toy"
-#~ msgstr "Toy Mode (Record/Play)"
-
-#. js-lingui-explicit-id
-#: src/App.jsx:168
-#~ msgid "setup.toyInstructions"
-#~ msgstr "Turn Record Mode on, tap a button to record for up to 60 seconds, then turn it off to play recordings."
-
-#. js-lingui-explicit-id
-#: src/App.jsx:82
-#~ msgid "education.step4"
-#~ msgstr "HELP. Seek help. Stay with them until fully conscious, and call an ambulance if it lasts over five minutes."
-
-#. js-lingui-explicit-id
-#: src/App.jsx:80
-#~ msgid "education.step2"
-#~ msgstr "SAFE. Observe and keep the person safe. Clear hard objects and cushion their head."
-
-#. js-lingui-explicit-id
-#: src/App.jsx:81
-#~ msgid "education.step3"
-#~ msgstr "SIDE. Gently roll the person onto their side. Never put anything in their mouth."
-
-#. js-lingui-explicit-id
-#: src/App.jsx:79
-#~ msgid "education.step1"
-#~ msgstr "STAY. Stay calm and time the seizure."
-
-#. js-lingui-explicit-id
-#: src/components/FirstAidPlaylist.jsx:112
-#~ msgid "playlist.next"
-#~ msgstr "Next"
-
-#. js-lingui-explicit-id
-#: src/components/FirstAidPlaylist.jsx:100
-#~ msgid "playlist.previous"
-#~ msgstr "Previous"
-
-#. js-lingui-explicit-id
-#: src/App.jsx:134
-#~ msgid "organization.name"
-#~ msgstr "Epilepsy Foundation of Hong Kong"
-
-#. js-lingui-explicit-id
-#: src/App.jsx:133
-#~ msgid "organization.nameChinese"
-#~ msgstr "香港腦癇基金會"
-
-#. js-lingui-explicit-id
-#: src/pages/DiaryPlaceholderPage.jsx:9
-#~ msgid "diary.title"
-#~ msgstr "Diary coming soon"
-
-#. js-lingui-explicit-id
-#: src/pages/DiaryPlaceholderPage.jsx:11
-#~ msgid "diary.body"
-#~ msgstr "The diary feature is under development. Stay tuned."
-
-#. js-lingui-explicit-id
-#: src/pages/EventLogPage.jsx:71
-#~ msgid "diary.eventLog.cancel"
-#~ msgstr "← Cancel"
-
-#. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:101
-#~ msgid "diary.state.urti"
-#~ msgstr "☐ Cold (URTI)"
-
-#. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:101
-#~ msgid "diary.state.custom"
-#~ msgstr "☐ Custom: ________"
-
-#. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:101
-#~ msgid "diary.state.stress"
-#~ msgstr "☐ Extreme sadness/stress"
-
-#. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:101
-#~ msgid "diary.state.period"
-#~ msgstr "☐ Menstrual period"
-
-#. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:101
-#~ msgid "diary.state.surgery"
-#~ msgstr "☐ Surgery"
-
-#. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:50
-#~ msgid "diary.recent.sideEffectsSummary"
-#~ msgstr "Drowsiness/fatigue · Hand tremor"
-
-#. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:42
-#~ msgid "diary.recent.medsSummary"
-#~ msgstr "Levetiracetam 1000mg · Lamotrigine 50mg"
-
-#. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:46
-#~ msgid "diary.recent.healthSummary"
-#~ msgstr "Menstrual period · Cold (URTI)"
-
-#. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:34
-#~ msgid "diary.recent.seizureSummary"
-#~ msgstr "Minor seizure (cluster ×2) · Right hand numbness"
-
-#. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:38
-#~ msgid "diary.recent.headacheSummary"
-#~ msgstr "Single headache · Stress/tension"
-
-#. js-lingui-explicit-id
 #: src/data/mockReportB.js:292
 msgid "report.fixture.ba92146327"
 msgstr " Doctor instructed a gradual Valproate taper and introduced Levetiracetam."
@@ -242,6 +62,21 @@ msgstr "--- End of system records; all historical data shown in full ---"
 #: src/pages/DiaryEntriesPage.jsx:91
 msgid "diary.entries.end"
 msgstr "— End of list —"
+
+#. js-lingui-explicit-id
+#: src/pages/FirstAidPage.jsx:197
+msgid "whatIs.aroundHeading"
+msgstr "\"Be Around\" – The Power of Presence"
+
+#. js-lingui-explicit-id
+#: src/pages/FirstAidPage.jsx:165
+msgid "whatIs.campaignBody"
+msgstr "\"Be Aware n' Be Around\" is a public education initiative by the Epilepsy Foundation of Hong Kong. Rather than just memorizing first-aid steps, this campaign aims to replace public fear with knowledge and compassionate action by helping the community understand what is actually happening in the body."
+
+#. js-lingui-explicit-id
+#: src/pages/FirstAidPage.jsx:168
+msgid "whatIs.awareHeading"
+msgstr "\"Be Aware\" – The Power of Knowledge"
 
 #. js-lingui-explicit-id
 #: src/pages/DiaryDashboardPage.jsx:77
@@ -368,6 +203,11 @@ msgid "guide.step2"
 msgstr "<0>Area Clear</0>: Move away dangerous objects and put something soft under their head."
 
 #. js-lingui-explicit-id
+#: src/pages/FirstAidPage.jsx:192
+msgid "whatIs.ambulanceBreathing"
+msgstr "<0>Breathing trouble or slow recovery:</0> The person struggles to breathe, turns bluish, or fails to wake up normally after the jerking stops."
+
+#. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:46
 msgid "guide.step1"
 msgstr "<0>Calmly Stay</0>: Keep calm, stay close by, and time the seizure."
@@ -378,9 +218,69 @@ msgid "guide.step4"
 msgstr "<0>Emergency Help</0>: Seek help and call 999 if it lasts over 5 minutes or if they are injured."
 
 #. js-lingui-explicit-id
+#: src/pages/FirstAidPage.jsx:187
+msgid "whatIs.ambulanceFirst"
+msgstr "<0>First-time seizure (or unknown medical history):</0> Without a known history of epilepsy, a seizure can be a warning sign of another urgent medical emergency, such as a stroke, head trauma, or severe infection."
+
+#. js-lingui-explicit-id
+#: src/pages/FirstAidPage.jsx:189
+msgid "whatIs.ambulanceInjury"
+msgstr "<0>Physical injury:</0> The person falls hard, hits their head, or suffers cuts or suspected fractures."
+
+#. js-lingui-explicit-id
+#: src/pages/FirstAidPage.jsx:191
+msgid "whatIs.ambulancePregnancy"
+msgstr "<0>Pregnancy or other serious medical conditions:</0> During pregnancy, a seizure can reduce oxygen supply to the baby or signal a life-threatening complication like eclampsia. People with conditions like diabetes or heart disease also need prompt medical evaluation."
+
+#. js-lingui-explicit-id
+#: src/pages/FirstAidPage.jsx:186
+msgid "whatIs.ambulanceRepeated"
+msgstr "<0>Repeated seizures:</0> A second seizure starts before the person fully regains consciousness, leaving the brain no time to recover."
+
+#. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:48
 msgid "guide.step3"
 msgstr "<0>Roll to Side</0>: Gently roll them onto their side. Never put anything in their mouth."
+
+#. js-lingui-explicit-id
+#: src/pages/FirstAidPage.jsx:190
+msgid "whatIs.ambulanceWater"
+msgstr "<0>Seizure in water:</0> Even if the person appears fine afterward, inhaling water during a seizure carries a serious risk of delayed lung complications or drowning."
+
+#. js-lingui-explicit-id
+#: src/pages/FirstAidPage.jsx:188
+msgid "whatIs.ambulancePattern"
+msgstr "<0>Unusual seizure pattern (for family/caregivers):</0> If the seizure behavior, pattern, or semiology is clearly different from the person's usual seizures."
+
+#. js-lingui-explicit-id
+#: src/pages/FirstAidPage.jsx:193
+msgid "whatIs.ambulanceDoubt"
+msgstr "<0>When in doubt:</0> If you are unsure about the situation, feel uncomfortable, or suspect something is wrong, trust your instincts and call for help."
+
+#. js-lingui-explicit-id
+#: src/pages/FirstAidPage.jsx:172
+msgid "whatIs.awareMouth"
+msgstr "<0>Why we never put anything in the mouth (The Tongue-Biting Myth):</0> Many people try to shove a spoon, cloth, or fingers into the person's mouth to stop them from biting or \"swallowing\" their tongue. In reality, it is physically impossible to swallow your own tongue because it is anchored to the base of the mouth. As for tongue biting, if it happens at all, it occurs in the <1>very first second</1> when the electrical surge makes the jaw snap shut—long before anyone can react. Once clenched, the jaw locks with immense involuntary force. Trying to pry it open or wedge an object inside will not prevent a bite; instead, it breaks teeth, injures the jaw, or blocks the airway and causes choking. A minor tongue bite heals quickly on its own—a blocked airway is life-threatening."
+
+#. js-lingui-explicit-id
+#: src/pages/FirstAidPage.jsx:177
+msgid "whatIs.awareRestrain"
+msgstr "<0>Why we never restrain the limbs:</0> Holding a person down fights directly against their locked nervous system. It cannot stop the electrical storm in the brain, and the opposing force can cause dislocated joints or torn muscles."
+
+#. js-lingui-explicit-id
+#: src/pages/FirstAidPage.jsx:201
+msgid "whatIs.aroundSide"
+msgstr "<0>Why we roll them onto their side:</0> During a seizure, the brain temporarily loses control of automatic reflexes like swallowing, allowing saliva or fluids to pool in the mouth. Gently rolling the person onto their side (the recovery position) <1>as soon as it is safe to do so—without forcing their body during heavy jerking, or as soon as the convulsion eases—</1> uses gravity to let fluids drain out and keeps their airway clear so they can breathe safely."
+
+#. js-lingui-explicit-id
+#: src/pages/FirstAidPage.jsx:206
+msgid "whatIs.aroundStay"
+msgstr "<0>Why we stay by their side:</0> When the electrical storm passes, the brain is exhausted and acts like a computer rebooting after a system crash. During this \"post-ictal\" phase, the person may feel confused, drowsy, or disoriented. Staying calmly by their side protects their dignity and gives them a reassuring anchor until their brain is fully back online."
+
+#. js-lingui-explicit-id
+#: src/pages/FirstAidPage.jsx:182
+msgid "whatIs.awareTime"
+msgstr "<0>Why we track the time—and when to call an ambulance:</0> During a seizure, the brain consumes massive amounts of energy and oxygen. Most seizures stop naturally within 1 to 3 minutes. Call an ambulance immediately if it lasts <1>longer than 5 minutes</1>, as the brain may be unable to \"switch off\" the storm on its own and needs emergency medication. You should also call an ambulance right away in these situations, even if the seizure is shorter than 5 minutes:"
 
 #. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:149
@@ -518,7 +418,7 @@ msgid "setup.summary"
 msgstr "📲 Setup & Guide"
 
 #. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:181
+#: src/pages/FirstAidPage.jsx:221
 msgid "footer.linkLabel"
 msgstr "🔗 Learn more about Epilepsy Foundation HK"
 
@@ -613,7 +513,7 @@ msgid "profile.a7"
 msgstr "Abdominal (rising discomfort)"
 
 #. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:174
+#: src/pages/FirstAidPage.jsx:214
 msgid "faq.answer1"
 msgstr "Action buttons play recorded audio. Check the media volume, disable silent mode, and refresh the page if the audio fails to load."
 
@@ -644,6 +544,11 @@ msgid "diary.entries.title"
 msgstr "All entries"
 
 #. js-lingui-explicit-id
+#: src/pages/FirstAidPage.jsx:167
+msgid "whatIs.scienceBody"
+msgstr "An acute seizure is a temporary, intense \"electrical storm\" in the brain. This sudden surge of electrical activity briefly overrides the nervous system, causing the person to lose consciousness and their muscles to contract involuntarily. Understanding this makes every first-aid rule completely logical:"
+
+#. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:156
 msgid "setup.androidLabel"
 msgstr "Android:"
@@ -659,11 +564,6 @@ msgstr "Are you sure you want to delete this entry? It will be permanently remov
 #: src/pages/SideEffectsPage.jsx:216
 msgid "diary.eventLog.unsavedPrompt"
 msgstr "Are you sure you want to leave without saving?"
-
-#. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:168
-msgid "whatIs.environmentLabel"
-msgstr "Assess Environment:"
 
 #. js-lingui-explicit-id
 #: src/utils/entryPresentation.js:80
@@ -701,39 +601,14 @@ msgid "profile.available"
 msgstr "Available"
 
 #. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:166
-msgid "whatIs.tagline3"
-msgstr "Aware of what to do, Around when it matters most."
-
-#. js-lingui-explicit-id
 #: src/pages/profileMessages.js:9
 msgid "profile.basics"
 msgstr "Basic and important information"
 
 #. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:169
-msgid "whatIs.aroundHeading"
-msgstr "Be Around (Physical Protection & Care)"
-
-#. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:167
-msgid "whatIs.awareHeading"
-msgstr "Be Aware (Mental Vigilance & Safety Knowledge)"
-
-#. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:105
 msgid "app.title"
 msgstr "Be Aware n' Be Around"
-
-#. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:164
-msgid "whatIs.tagline1"
-msgstr "Be Aware of the time. Be Around for the safe recovery."
-
-#. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:165
-msgid "whatIs.tagline2"
-msgstr "Be Aware: Don't restrain. Be Around: Protect and remain."
 
 #. js-lingui-explicit-id
 #: src/components/diary/InvestigationCard.jsx:8
@@ -789,11 +664,6 @@ msgstr "Cancel"
 #: src/pages/profileMessages.js:53
 msgid "profile.l5"
 msgstr "Childcare"
-
-#. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:170
-msgid "whatIs.secureText"
-msgstr "Clear hard objects and cushion their head."
 
 #. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:66
@@ -1354,6 +1224,11 @@ msgid "diary.entry.healthTitle"
 msgstr "Health conditions recorded"
 
 #. js-lingui-explicit-id
+#: src/pages/FirstAidPage.jsx:169
+msgid "whatIs.awareIntro"
+msgstr "Historically, seizures have been surrounded by fear and dangerous myths. \"Be Aware\" empowers bystanders to stay calm and act on medical facts:"
+
+#. js-lingui-explicit-id
 #: src/pages/profileMessages.js:17
 msgid "profile.hospital"
 msgstr "Hospital/clinic"
@@ -1390,7 +1265,7 @@ msgid "report.fixture.79616fe840"
 msgstr "Initial medication after diagnosis."
 
 #. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:176
+#: src/pages/FirstAidPage.jsx:216
 msgid "faq.answer3"
 msgstr "Install this PWA or add it to your home screen after a successful first load."
 
@@ -1408,11 +1283,6 @@ msgstr "iPhone (iOS):"
 #: src/data/mockReportA.js:55
 msgid "report.fixture.1c8ebe35b5"
 msgstr "Key: [T1]=FAS | [T2]=FIAS | [T3]=Absence | [T4]=Myoclonic | [T5]=GTCS"
-
-#. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:168
-msgid "whatIs.dontsLabel"
-msgstr "Know the Don'ts:"
 
 #. js-lingui-explicit-id
 #: src/components/AppHeader.jsx:75
@@ -1659,11 +1529,6 @@ msgid "diary.sideEffects.gi"
 msgstr "Nausea/GI upset"
 
 #. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:168
-msgid "whatIs.dontsText"
-msgstr "Never restrain movement or place anything in the person's mouth."
-
-#. js-lingui-explicit-id
 #: src/pages/EventMenuPage.jsx:54
 msgid "diary.eventLog.title"
 msgstr "New Entry"
@@ -1747,11 +1612,6 @@ msgstr "Not performed"
 #: src/components/diary/calendarLabel.js:11
 msgid "diary.calendar.unrecorded"
 msgstr "Not recorded: {unrecorded}"
-
-#. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:168
-msgid "whatIs.recognizeText"
-msgstr "Note when the seizure starts; call emergency services if it exceeds 5 minutes."
 
 #. js-lingui-explicit-id
 #: src/data/mockReportA.js:43
@@ -1894,11 +1754,6 @@ msgid "status.playingEducation"
 msgstr "Playing education step {id}..."
 
 #. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:170
-msgid "whatIs.positionLabel"
-msgstr "Position safely:"
-
-#. js-lingui-explicit-id
 #: src/pages/profileMessages.js:33
 msgid "profile.triggerLabel"
 msgstr "Possible seizure triggers:"
@@ -1929,11 +1784,6 @@ msgid "profile.saved"
 msgstr "Profile saved"
 
 #. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:170
-msgid "whatIs.supportLabel"
-msgstr "Provide Support:"
-
-#. js-lingui-explicit-id
 #: src/pages/profileMessages.js:40
 msgid "profile.a6"
 msgstr "Psychological (déjà vu/fear/illusion)"
@@ -1944,17 +1794,17 @@ msgid "diary.eventLog.aura.psychic"
 msgstr "Psychological (e.g. fear/déjà vu)"
 
 #. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:173
+#: src/pages/FirstAidPage.jsx:213
 msgid "faq.question1"
 msgstr "Q1: Why is there no sound in Education Mode?"
 
 #. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:175
+#: src/pages/FirstAidPage.jsx:215
 msgid "faq.question3"
 msgstr "Q2: Can I use the app offline?"
 
 #. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:177
+#: src/pages/FirstAidPage.jsx:217
 msgid "faq.question4"
 msgstr "Q3: How does the counter work?"
 
@@ -1972,11 +1822,6 @@ msgstr "Reason for change"
 #: src/pages/DiaryDashboardPage.jsx:62
 msgid "diary.recentEntries"
 msgstr "Recent entries"
-
-#. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:168
-msgid "whatIs.recognizeLabel"
-msgstr "Recognize & Time:"
 
 #. js-lingui-explicit-id
 #: src/pages/DiaryEntryDetailPage.jsx:104
@@ -2088,11 +1933,6 @@ msgstr "Save"
 #: src/pages/profileMessages.js:7
 msgid "profile.save"
 msgstr "Save"
-
-#. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:170
-msgid "whatIs.secureLabel"
-msgstr "Secure the Surroundings:"
 
 #. js-lingui-explicit-id
 #: src/components/diary/MiniMonth.jsx:26
@@ -2266,11 +2106,6 @@ msgid "playlist.speedOption"
 msgstr "Speed {rate}×"
 
 #. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:168
-msgid "whatIs.environmentText"
-msgstr "Spot physical hazards such as sharp corners, water, or stairs."
-
-#. js-lingui-explicit-id
 #: src/data/mockReportB.js:90
 msgid "report.fixture.7fd7a227e9"
 msgstr "Start date"
@@ -2293,11 +2128,6 @@ msgstr "Status:"
 #: src/pages/SideEffectsPage.jsx:217
 msgid "diary.eventLog.stay"
 msgstr "Stay"
-
-#. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:170
-msgid "whatIs.supportText"
-msgstr "Stay until the person is fully alert and offer calm reassurance."
 
 #. js-lingui-explicit-id
 #: src/utils/entryPresentation.js:92
@@ -2371,9 +2201,14 @@ msgid "report.fixture.24026fa896"
 msgstr "TDM showed low blood levels; dose increased for high-stress activity."
 
 #. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:178
+#: src/pages/FirstAidPage.jsx:218
 msgid "faq.answer4"
 msgstr "The counter shows the total number of times the app's action buttons have been clicked, across all users."
+
+#. js-lingui-explicit-id
+#: src/pages/FirstAidPage.jsx:166
+msgid "whatIs.scienceHeading"
+msgstr "The Science Behind the Seizure"
 
 #. js-lingui-explicit-id
 #: src/pages/DiaryDashboardPage.jsx:46
@@ -2434,11 +2269,6 @@ msgstr "Tue"
 #: src/components/diary/MiniMonth.jsx:8
 msgid "report.tue"
 msgstr "Tue"
-
-#. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:170
-msgid "whatIs.positionText"
-msgstr "Turn the person gently onto their side to keep their airway clear."
 
 #. js-lingui-explicit-id
 #: src/components/diary/InvestigationCard.jsx:23
@@ -2516,6 +2346,16 @@ msgstr "Weight change"
 #: src/data/mockReportB.js:142
 msgid "report.fixture.c6ec68da40"
 msgstr "Well tolerated; no GTCS for over a year."
+
+#. js-lingui-explicit-id
+#: src/pages/FirstAidPage.jsx:164
+msgid "whatIs.campaignHeading"
+msgstr "What is the \"Be Aware n' Be Around\" Campaign?"
+
+#. js-lingui-explicit-id
+#: src/pages/FirstAidPage.jsx:198
+msgid "whatIs.aroundIntro"
+msgstr "When a seizure happens in public, bystanders often panic or walk away. \"Be Around\" is a call for human connection and physical protection during the body's vulnerable recovery phase:"
 
 #. js-lingui-explicit-id
 #: src/pages/profileMessages.js:49
