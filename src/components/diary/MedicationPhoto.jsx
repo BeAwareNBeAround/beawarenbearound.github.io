@@ -1,12 +1,20 @@
 import { useEffect, useRef, useState } from 'react';
 import { t } from '@lingui/core/macro';
 import { getMedicationPhoto } from '../../services/medicationPhotos';
+import { DEFAULT_MEDICATION_ICON, DEFAULT_MEDICATION_ICON_COLOR } from '../../utils/medicationDisplay';
+import MedicationIcon from './MedicationIcon';
 import './MedicationPhoto.css';
 
 // Displays a medication's optional visual ID thumbnail (loaded from
-// IndexedDB medicationPhotos) with tap-to-zoom lightbox, or a clean 💊
-// fallback when no photo is attached.
-export default function MedicationPhoto({ photoId, alt = '', size = 'md' }) {
+// IndexedDB medicationPhotos) with tap-to-zoom lightbox, or falls back to
+// the selected colored SVG icon when no photo is attached.
+export default function MedicationPhoto({
+  photoId,
+  icon = DEFAULT_MEDICATION_ICON,
+  iconColor = DEFAULT_MEDICATION_ICON_COLOR,
+  alt = '',
+  size = 'md',
+}) {
   const [loaded, setLoaded] = useState({ id: null, url: null });
   const [zoomOpen, setZoomOpen] = useState(false);
   const dialogRef = useRef(null);
@@ -44,9 +52,10 @@ export default function MedicationPhoto({ photoId, alt = '', size = 'md' }) {
   }, [zoomOpen]);
 
   if (!url) {
+    const iconSize = size === 'sm' ? 24 : 28;
     return (
       <span className={`med-photo-fallback med-photo-${size}`} aria-hidden="true">
-        💊
+        <MedicationIcon icon={icon} color={iconColor} size={iconSize} />
       </span>
     );
   }

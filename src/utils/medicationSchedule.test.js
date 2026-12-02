@@ -173,4 +173,64 @@ describe('computeDayMedicationDots (gap-aware + orange late dot)', () => {
     ];
     expect(computeDayMedicationDots(meds, entries, '2026-06-15', { nowDate: '2026-06-15', nowTime: '10:00' })).toEqual(['taken', '']);
   });
+
+  it('shows taken/late dots for ad-hoc or PRN entries when no baseline medications exist', () => {
+    const entries = [
+      {
+        id: 'adhoc-1',
+        type: 'medication',
+        time: '2026-06-15T09:00',
+        updatedAt: '2026-06-15T09:00:00.000Z',
+        data: {
+          mode: 'adhoc',
+          date: '2026-06-15',
+          slot: null,
+          status: 'taken',
+          items: [{ medicationId: null, name: 'Keppra', dose: '500', unit: 'mg', status: 'taken' }],
+        },
+      },
+      {
+        id: 'prn-1',
+        type: 'medication',
+        time: '2026-06-15T15:00',
+        updatedAt: '2026-06-15T15:00:00.000Z',
+        data: {
+          mode: 'prn',
+          date: '2026-06-15',
+          slot: null,
+          status: 'late',
+          items: [{ medicationId: null, name: 'Clobazam', dose: '1', unit: 'tablet', status: 'late' }],
+        },
+      },
+    ];
+    expect(computeDayMedicationDots([], entries, '2026-06-15', { nowDate: '2026-06-15' })).toEqual(['taken', 'late']);
+  });
+
+  it('preserves dots for past scheduled entries after Profile medications are deleted', () => {
+    const entries = [
+      medLog({
+        date: '2026-06-14',
+        slot: 'morning',
+        status: 'taken',
+        items: [{ medicationId: 'deleted-med', name: 'Keppra', dose: '500', unit: 'mg', status: 'taken' }],
+        updatedAt: '2026-06-14T08:05:00.000Z',
+      }),
+      medLog({
+        date: '2026-06-14',
+        slot: 'morning',
+        status: 'late',
+        items: [{ medicationId: 'deleted-med', name: 'Keppra', dose: '500', unit: 'mg', status: 'late' }],
+        updatedAt: '2026-06-14T09:05:00.000Z',
+      }),
+      medLog({
+        date: '2026-06-14',
+        slot: 'evening',
+        status: 'taken',
+        items: [{ medicationId: 'deleted-med', name: 'Keppra', dose: '500', unit: 'mg', status: 'taken' }],
+        updatedAt: '2026-06-14T20:00:00.000Z',
+      }),
+    ];
+    // Profile medications list is now empty, yet morning (deduped to latest = late) + evening (taken) stay visible.
+    expect(computeDayMedicationDots([], entries, '2026-06-14', { nowDate: '2026-06-15' })).toEqual(['late', 'taken']);
+  });
 });

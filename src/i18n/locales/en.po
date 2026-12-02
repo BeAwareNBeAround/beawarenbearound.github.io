@@ -773,6 +773,11 @@ msgid "report.fixture.41277ad2e9"
 msgstr "Blood Test"
 
 #. js-lingui-explicit-id
+#: src/utils/medicationDisplay.js:51
+msgid "medication.color.blue"
+msgstr "Blue"
+
+#. js-lingui-explicit-id
 #: src/data/mockReportB.js:132
 msgid "report.fixture.2548a68c6b"
 msgstr "Bridge medication while discontinuing the previous drug."
@@ -836,6 +841,16 @@ msgid "medication.dialog.cancel"
 msgstr "Cancel"
 
 #. js-lingui-explicit-id
+#: src/utils/medicationDisplay.js:66
+msgid "medication.unit.capsule"
+msgstr "capsule"
+
+#. js-lingui-explicit-id
+#: src/utils/medicationDisplay.js:28
+msgid "medication.icon.capsule"
+msgstr "Capsule"
+
+#. js-lingui-explicit-id
 #: src/pages/profileMessages.js:53
 msgid "profile.l5"
 msgstr "Childcare"
@@ -867,7 +882,7 @@ msgid "medication.dialog.close"
 msgstr "Close"
 
 #. js-lingui-explicit-id
-#: src/components/diary/MedicationPhoto.jsx:83
+#: src/components/diary/MedicationPhoto.jsx:92
 msgid "medication.photo.close"
 msgstr "Close"
 
@@ -1066,6 +1081,11 @@ msgstr "Dose and frequency"
 #: src/components/diary/MedicationFormDialog.jsx:310
 msgid "medication.field.slots"
 msgstr "Dose per time slot"
+
+#. js-lingui-explicit-id
+#: src/utils/medicationDisplay.js:68
+msgid "medication.unit.drop"
+msgstr "drop"
 
 #. js-lingui-explicit-id
 #: src/utils/entryPresentation.js:78
@@ -1474,6 +1494,11 @@ msgid "profile.l8"
 msgstr "Going out with friends"
 
 #. js-lingui-explicit-id
+#: src/utils/medicationDisplay.js:53
+msgid "medication.color.green"
+msgstr "Green"
+
+#. js-lingui-explicit-id
 #: src/utils/entryPresentation.js:80
 msgid "diary.sideEffects.tremor"
 msgstr "Hand tremor"
@@ -1625,6 +1650,11 @@ msgid "emergency.quitPrompt"
 msgstr "Leaving Emergency Mode will stop the seizure timer and voice guide."
 
 #. js-lingui-explicit-id
+#: src/utils/medicationDisplay.js:34
+msgid "medication.icon.liquidBottle"
+msgstr "Liquid medicine"
+
+#. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:39
 msgid "playlist.loading"
 msgstr "Loading…"
@@ -1724,7 +1754,7 @@ msgid "medication.field.name"
 msgstr "Medication name"
 
 #. js-lingui-explicit-id
-#: src/components/diary/MedicationPhoto.jsx:72
+#: src/components/diary/MedicationPhoto.jsx:81
 msgid "medication.photo.preview"
 msgstr "Medication photo"
 
@@ -2080,6 +2110,11 @@ msgid "profile.medsHint"
 msgstr "Open the medication library to set baseline medications and frequency."
 
 #. js-lingui-explicit-id
+#: src/utils/medicationDisplay.js:47
+msgid "medication.color.orange"
+msgstr "Orange"
+
+#. js-lingui-explicit-id
 #: src/components/diary/InvestigationCard.jsx:10
 msgid "profile.other"
 msgstr "Other"
@@ -2093,6 +2128,16 @@ msgstr "Other conditions"
 #: src/data/mockReportB.js:82
 msgid "report.fixture.1483158f58"
 msgstr "Others"
+
+#. js-lingui-explicit-id
+#: src/utils/medicationDisplay.js:32
+msgid "medication.icon.ovalPill"
+msgstr "Oval pill"
+
+#. js-lingui-explicit-id
+#: src/utils/medicationDisplay.js:70
+msgid "medication.unit.packet"
+msgstr "packet"
 
 #. js-lingui-explicit-id
 #: src/components/diary/MedicationSection.jsx:177
@@ -2168,6 +2213,11 @@ msgstr "Physiological and health conditions"
 #: src/utils/entryPresentation.js:43
 msgid "diary.health"
 msgstr "Physiology and health"
+
+#. js-lingui-explicit-id
+#: src/utils/medicationDisplay.js:49
+msgid "medication.color.pink"
+msgstr "Pink"
 
 #. js-lingui-explicit-id
 #: src/pages/EmergencyPage.jsx:186
@@ -2254,6 +2304,11 @@ msgstr "Psychological (déjà vu/fear/illusion)"
 #: src/utils/entryPresentation.js:104
 msgid "diary.eventLog.aura.psychic"
 msgstr "Psychological (e.g. fear/déjà vu)"
+
+#. js-lingui-explicit-id
+#: src/utils/medicationDisplay.js:55
+msgid "medication.color.purple"
+msgstr "Purple"
 
 #. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:230
@@ -2439,6 +2494,11 @@ msgstr "Right temporal sharp waves"
 #: src/pages/FirstAidPage.jsx:35
 msgid "action.sideShort"
 msgstr "Roll"
+
+#. js-lingui-explicit-id
+#: src/utils/medicationDisplay.js:30
+msgid "medication.icon.roundPill"
+msgstr "Round pill"
 
 #. js-lingui-explicit-id
 #: src/pages/DiaryDashboardPage.jsx:80
@@ -2807,6 +2867,7 @@ msgstr "System note:"
 #: src/components/diary/MedicationFormDialog.jsx:304
 #: src/components/diary/MedicationFormDialog.jsx:358
 #: src/pages/MedicationEventPage.jsx:464
+#: src/utils/medicationDisplay.js:64
 msgid "medication.unit.tablet"
 msgstr "tablet"
 
@@ -3016,7 +3077,7 @@ msgid "playlist.deviceVolume"
 msgstr "Use your device's volume buttons to adjust the volume."
 
 #. js-lingui-explicit-id
-#: src/components/diary/MedicationPhoto.jsx:59
+#: src/components/diary/MedicationPhoto.jsx:68
 msgid "medication.photo.zoom"
 msgstr "View photo of {alt}"
 
@@ -3078,9 +3139,19 @@ msgid "whatIs.aroundIntro"
 msgstr "When a seizure happens in public, bystanders often panic or walk away. \"Be Around\" is a call for human connection and physical protection during the body's vulnerable recovery phase:"
 
 #. js-lingui-explicit-id
+#: src/utils/medicationDisplay.js:43
+msgid "medication.color.white"
+msgstr "White"
+
+#. js-lingui-explicit-id
 #: src/pages/profileMessages.js:49
 msgid "profile.l1"
 msgstr "Work"
+
+#. js-lingui-explicit-id
+#: src/utils/medicationDisplay.js:45
+msgid "medication.color.yellow"
+msgstr "Yellow"
 
 #. js-lingui-explicit-id
 #: src/pages/MedicationEventPage.jsx:241

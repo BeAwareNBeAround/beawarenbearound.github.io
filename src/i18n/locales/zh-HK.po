@@ -773,6 +773,11 @@ msgid "report.fixture.41277ad2e9"
 msgstr "血液檢查"
 
 #. js-lingui-explicit-id
+#: src/utils/medicationDisplay.js:51
+msgid "medication.color.blue"
+msgstr "藍色"
+
+#. js-lingui-explicit-id
 #: src/data/mockReportB.js:132
 msgid "report.fixture.2548a68c6b"
 msgstr "作為停用舊藥期間的橋接用藥。"
@@ -836,6 +841,16 @@ msgid "medication.dialog.cancel"
 msgstr "取消"
 
 #. js-lingui-explicit-id
+#: src/utils/medicationDisplay.js:66
+msgid "medication.unit.capsule"
+msgstr "膠囊"
+
+#. js-lingui-explicit-id
+#: src/utils/medicationDisplay.js:28
+msgid "medication.icon.capsule"
+msgstr "膠囊"
+
+#. js-lingui-explicit-id
 #: src/pages/profileMessages.js:53
 msgid "profile.l5"
 msgstr "照顧兒童"
@@ -867,7 +882,7 @@ msgid "medication.dialog.close"
 msgstr "關閉"
 
 #. js-lingui-explicit-id
-#: src/components/diary/MedicationPhoto.jsx:83
+#: src/components/diary/MedicationPhoto.jsx:92
 msgid "medication.photo.close"
 msgstr "關閉"
 
@@ -1066,6 +1081,11 @@ msgstr "劑量與頻率"
 #: src/components/diary/MedicationFormDialog.jsx:310
 msgid "medication.field.slots"
 msgstr "各時段劑量與預定時間"
+
+#. js-lingui-explicit-id
+#: src/utils/medicationDisplay.js:68
+msgid "medication.unit.drop"
+msgstr "滴"
 
 #. js-lingui-explicit-id
 #: src/utils/entryPresentation.js:78
@@ -1474,6 +1494,11 @@ msgid "profile.l8"
 msgstr "與朋友外出"
 
 #. js-lingui-explicit-id
+#: src/utils/medicationDisplay.js:53
+msgid "medication.color.green"
+msgstr "綠色"
+
+#. js-lingui-explicit-id
 #: src/utils/entryPresentation.js:80
 msgid "diary.sideEffects.tremor"
 msgstr "手部震顫"
@@ -1625,6 +1650,11 @@ msgid "emergency.quitPrompt"
 msgstr "離開緊急模式會停止發作計時器同語音指引。"
 
 #. js-lingui-explicit-id
+#: src/utils/medicationDisplay.js:34
+msgid "medication.icon.liquidBottle"
+msgstr "藥水瓶"
+
+#. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:39
 msgid "playlist.loading"
 msgstr "載入中…"
@@ -1724,7 +1754,7 @@ msgid "medication.field.name"
 msgstr "藥物名稱"
 
 #. js-lingui-explicit-id
-#: src/components/diary/MedicationPhoto.jsx:72
+#: src/components/diary/MedicationPhoto.jsx:81
 msgid "medication.photo.preview"
 msgstr "藥物外觀相片"
 
@@ -2080,6 +2110,11 @@ msgid "profile.medsHint"
 msgstr "點擊下方按鈕開啟完整藥物庫，設定您的基線藥物與服用頻率。"
 
 #. js-lingui-explicit-id
+#: src/utils/medicationDisplay.js:47
+msgid "medication.color.orange"
+msgstr "橙色"
+
+#. js-lingui-explicit-id
 #: src/components/diary/InvestigationCard.jsx:10
 msgid "profile.other"
 msgstr "其他 (Other)"
@@ -2093,6 +2128,16 @@ msgstr "其他疾病"
 #: src/data/mockReportB.js:82
 msgid "report.fixture.1483158f58"
 msgstr "其他 (Others)"
+
+#. js-lingui-explicit-id
+#: src/utils/medicationDisplay.js:32
+msgid "medication.icon.ovalPill"
+msgstr "橢圓形藥丸"
+
+#. js-lingui-explicit-id
+#: src/utils/medicationDisplay.js:70
+msgid "medication.unit.packet"
+msgstr "包"
 
 #. js-lingui-explicit-id
 #: src/components/diary/MedicationSection.jsx:177
@@ -2168,6 +2213,11 @@ msgstr "生理及健康狀況"
 #: src/utils/entryPresentation.js:43
 msgid "diary.health"
 msgstr "生理及健康"
+
+#. js-lingui-explicit-id
+#: src/utils/medicationDisplay.js:49
+msgid "medication.color.pink"
+msgstr "粉紅色"
 
 #. js-lingui-explicit-id
 #: src/pages/EmergencyPage.jsx:186
@@ -2254,6 +2304,11 @@ msgstr "心理 (似曾相識/恐懼/錯覺)"
 #: src/utils/entryPresentation.js:104
 msgid "diary.eventLog.aura.psychic"
 msgstr "心理 (如恐懼/似曾相識)"
+
+#. js-lingui-explicit-id
+#: src/utils/medicationDisplay.js:55
+msgid "medication.color.purple"
+msgstr "紫色"
 
 #. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:230
@@ -2439,6 +2494,11 @@ msgstr "右側顳葉尖波"
 #: src/pages/FirstAidPage.jsx:35
 msgid "action.sideShort"
 msgstr "相助側臥"
+
+#. js-lingui-explicit-id
+#: src/utils/medicationDisplay.js:30
+msgid "medication.icon.roundPill"
+msgstr "圓形藥丸"
 
 #. js-lingui-explicit-id
 #: src/pages/DiaryDashboardPage.jsx:80
@@ -2807,6 +2867,7 @@ msgstr "系統備註："
 #: src/components/diary/MedicationFormDialog.jsx:304
 #: src/components/diary/MedicationFormDialog.jsx:358
 #: src/pages/MedicationEventPage.jsx:464
+#: src/utils/medicationDisplay.js:64
 msgid "medication.unit.tablet"
 msgstr "粒"
 
@@ -3016,7 +3077,7 @@ msgid "playlist.deviceVolume"
 msgstr "請使用裝置的音量按鍵調整音量。"
 
 #. js-lingui-explicit-id
-#: src/components/diary/MedicationPhoto.jsx:59
+#: src/components/diary/MedicationPhoto.jsx:68
 msgid "medication.photo.zoom"
 msgstr "查看 {alt} 的相片"
 
@@ -3078,9 +3139,19 @@ msgid "whatIs.aroundIntro"
 msgstr "當有人在公眾場所發作時，旁人往往因驚慌而走開。「Be Around」呼籲人與人之間的守望與關懷，在患者最脆弱的恢復期提供實質保護："
 
 #. js-lingui-explicit-id
+#: src/utils/medicationDisplay.js:43
+msgid "medication.color.white"
+msgstr "白色"
+
+#. js-lingui-explicit-id
 #: src/pages/profileMessages.js:49
 msgid "profile.l1"
 msgstr "工作"
+
+#. js-lingui-explicit-id
+#: src/utils/medicationDisplay.js:45
+msgid "medication.color.yellow"
+msgstr "黃色"
 
 #. js-lingui-explicit-id
 #: src/pages/MedicationEventPage.jsx:241

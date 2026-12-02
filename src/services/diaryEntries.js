@@ -142,3 +142,28 @@ export async function listEntriesByDateRange(startDate, endDate, factory) {
 export function listRecent(limit, factory) {
   return listEntries({ limit }, factory);
 }
+
+// Returns true if any stored medication diary entry references `medicationId`.
+// Scoped to type === 'medication' via the by_type_time compound index.
+export async function hasMedicationEntries(medicationId, factory) {
+  if (!medicationId) return false;
+  const db = await openDiaryDb(factory);
+  return new Promise((resolve, reject) => {
+    const transaction = db.transaction(ENTRIES_STORE, 'readonly');
+    transaction.onerror = () => reject(transaction.error);
+    transaction.onabort = () => reject(transaction.error);
+    const index = transaction.objectStore(ENTRIES_STORE).index(ENTRIES_BY_TYPE_TIME_INDEX);
+    const range = IDBKeyRange.bound(['medication', '', ''], ['medication', '\uffff', '\uffff']);
+    const cursor = index.openCursor(range, 'prev');
+    cursor.onsuccess = () => {
+      const found = cursor.result;
+      if (!found) return resolve(false);
+      const items = found.value?.data?.items;
+      if (Array.isArray(items) && items.some((item) => item.medicationId === medicationId)) {
+        return resolve(true);
+      }
+      found.continue();
+    };
+    cursor.onerror = () => reject(cursor.error);
+  });
+}

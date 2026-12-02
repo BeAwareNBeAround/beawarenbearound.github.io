@@ -49,12 +49,26 @@ describe('medications service', () => {
     expect(created.status).toBe('active');
     expect(created.endDate).toBeNull();
     expect(created.previousId).toBeNull();
+    expect(created.icon).toBe('capsule');
+    expect(created.iconColor).toBe('blue');
+    expect(created.defaultDose).toBe('');
 
     const fetched = await getMedication(created.id, factory);
     expect(fetched).toEqual(created);
 
     const all = await listMedications(factory);
     expect(all).toEqual([created]);
+  });
+
+  it('persists custom icon, iconColor, and defaultDose', async () => {
+    const created = await addMedication(
+      sampleMed({ icon: 'oval-pill', iconColor: 'yellow', defaultDose: '1', unit: 'tablet' }),
+      factory,
+    );
+    expect(created.icon).toBe('oval-pill');
+    expect(created.iconColor).toBe('yellow');
+    expect(created.defaultDose).toBe('1');
+    expect(created.unit).toBe('tablet');
   });
 
   it('updates details in place while preserving id and createdAt', async () => {

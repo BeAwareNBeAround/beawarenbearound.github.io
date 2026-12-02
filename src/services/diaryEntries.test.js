@@ -247,6 +247,32 @@ describe('diaryEntries', () => {
     });
   });
 
+  describe('hasMedicationEntries', () => {
+    it('returns true only when at least one medication entry references the medicationId', async () => {
+      const { hasMedicationEntries } = await import('./diaryEntries');
+      await addEntry(entry({ type: 'seizure', time: '2026-09-10T10:00', data: { items: [{ medicationId: 'med-1' }] } }), factory);
+      await addEntry(
+        entry({
+          type: 'medication',
+          time: '2026-09-11T08:00',
+          data: {
+            mode: 'scheduled',
+            date: '2026-09-11',
+            slot: 'morning',
+            status: 'taken',
+            items: [{ medicationId: 'med-2', name: 'Keppra', dose: '500', unit: 'mg', status: 'taken' }],
+          },
+        }),
+        factory,
+      );
+
+      expect(await hasMedicationEntries('med-1', factory)).toBe(false);
+      expect(await hasMedicationEntries('med-2', factory)).toBe(true);
+      expect(await hasMedicationEntries('med-missing', factory)).toBe(false);
+      expect(await hasMedicationEntries(null, factory)).toBe(false);
+    });
+  });
+
   describe('failed open', () => {
     it('rejects every operation when the database cannot be opened', async () => {
       const failingFactory = {

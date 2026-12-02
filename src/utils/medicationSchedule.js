@@ -36,6 +36,8 @@ export function deriveDailySlotsForDate(medications, dateStr) {
         medicationId: med.id,
         name: med.name,
         photoId: med.photoId ?? null,
+        icon: med.icon ?? null,
+        iconColor: med.iconColor ?? null,
         dose: s.dose ?? '',
         unit: med.unit ?? 'mg',
         time: s.time || SLOT_DEFAULT_TIMES[s.slot],
@@ -51,60 +53,96 @@ export function deriveDailySlotsForDate(medications, dateStr) {
     }));
 }
 
+function entryDotState(entry) {
+  const items = entry?.data?.items ?? [];
+  const anyLate = entry?.data?.status === 'late' || items.some((item) => item.status === 'late');
+  return anyLate ? 'late' : 'taken';
+}
+
 // Gap-aware 4-state dot derivation for a calendar date:
-// - 'taken'  (green):  all scheduled meds in the slot logged on time
-// - 'late'   (orange): all scheduled meds in the slot logged, >=1 logged as late
+// - 'taken'  (green):  all scheduled meds in the slot logged on time (or standalone entry taken)
+// - 'late'   (orange): all scheduled meds in the slot logged with >=1 late (or standalone entry late)
 // - 'missed' (yellow): partial slot OR unlogged past-due slot on an active day
 // - ''       (grey):   upcoming/pending slot today, or inactive day (zero logs)
-// Future dates or dates with no scheduled medications return [].
+// Future dates return []. Standalone (ad-hoc/PRN) entries and orphaned scheduled
+// entries (whose Profile medication was later deleted) still emit 'taken'/'late'
+// dots so past calendar history is never lost.
 export function computeDayMedicationDots(medications, medEntriesForDate, dateStr, { nowDate } = {}) {
   const today = nowDate || new Date().toISOString().slice(0, 10);
   if (dateStr > today) return [];
 
   const derivedSlots = deriveDailySlotsForDate(medications, dateStr);
-  if (derivedSlots.length === 0) return [];
+  const derivedSlotSet = new Set(derivedSlots.map((s) => s.slot));
 
-  // Index scheduled medication entries for this date by slot; latest updatedAt wins.
+  // Partition medication entries for this date into:
+  // 1) matched scheduled slots (latest updatedAt wins per slot)
+  // 2) orphaned scheduled slots whose Profile med was deleted (deduped per slot)
+  // 3) standalone ad-hoc / PRN entries
   const latestBySlot = new Map();
+  const orphanedBySlot = new Map();
+  const standalone = [];
+
   for (const entry of medEntriesForDate ?? []) {
     if (entry.type !== 'medication') continue;
     const d = entry.data;
-    if (!d || d.mode !== 'scheduled' || d.date !== dateStr || !d.slot) continue;
-    const prev = latestBySlot.get(d.slot);
-    if (!prev || (entry.updatedAt || '') >= (prev.updatedAt || '')) {
-      latestBySlot.set(d.slot, entry);
+    if (!d) continue;
+    const entryDate = d.date || (typeof entry.time === 'string' ? entry.time.slice(0, 10) : '');
+    if (entryDate !== dateStr) continue;
+
+    if (d.mode === 'scheduled' && d.slot) {
+      const targetMap = derivedSlotSet.has(d.slot) ? latestBySlot : orphanedBySlot;
+      const prev = targetMap.get(d.slot);
+      if (!prev || (entry.updatedAt || '') >= (prev.updatedAt || '')) {
+        targetMap.set(d.slot, entry);
+      }
+    } else {
+      standalone.push(entry);
     }
   }
 
-  // Gap-aware: if the user logged nothing at all on this day, leave all slots
-  // as unrecorded ('') instead of falsely painting a wall of yellow.
-  if (latestBySlot.size === 0) {
-    return derivedSlots.map(() => '');
+  let scheduledDots = [];
+  if (derivedSlots.length > 0) {
+    if (latestBySlot.size === 0) {
+      // Gap-aware: if no scheduled slot was logged on this day, leave all
+      // scheduled slots as unrecorded ('') instead of painting a wall of yellow.
+      scheduledDots = derivedSlots.map(() => '');
+    } else {
+      const slotIndex = (slot) => derivedSlots.findIndex((s) => s.slot === slot);
+      const highestLoggedIdx = Math.max(...Array.from(latestBySlot.keys()).map(slotIndex));
+      const isPastDay = dateStr < today;
+
+      scheduledDots = derivedSlots.map((slotDesc, idx) => {
+        const entry = latestBySlot.get(slotDesc.slot);
+        if (!entry) {
+          // Unlogged slot on an active day: missed if the day has passed OR a later
+          // slot on the same day was already logged; otherwise still pending today.
+          return isPastDay || idx < highestLoggedIdx ? 'missed' : '';
+        }
+
+        const loggedItems = entry.data.items ?? [];
+        const loggedById = new Map(loggedItems.map((item) => [item.medicationId, item]));
+        const allPresent = slotDesc.meds.every((m) => {
+          const found = loggedById.get(m.medicationId);
+          return found && (found.status === 'taken' || found.status === 'late');
+        });
+
+        if (!allPresent) return 'missed';
+
+        const anyLate = entry.data.status === 'late'
+          || slotDesc.meds.some((m) => loggedById.get(m.medicationId)?.status === 'late');
+        return anyLate ? 'late' : 'taken';
+      });
+    }
   }
 
-  const slotIndex = (slot) => derivedSlots.findIndex((s) => s.slot === slot);
-  const highestLoggedIdx = Math.max(...Array.from(latestBySlot.keys()).map(slotIndex));
-  const isPastDay = dateStr < today;
+  const orphanedDots = SLOT_ORDER
+    .filter((slot) => orphanedBySlot.has(slot))
+    .map((slot) => entryDotState(orphanedBySlot.get(slot)));
 
-  return derivedSlots.map((slotDesc, idx) => {
-    const entry = latestBySlot.get(slotDesc.slot);
-    if (!entry) {
-      // Unlogged slot on an active day: missed if the day has passed OR a later
-      // slot on the same day was already logged; otherwise still pending today.
-      return isPastDay || idx < highestLoggedIdx ? 'missed' : '';
-    }
+  const standaloneDots = standalone
+    .slice()
+    .sort((a, b) => (a.time || '').localeCompare(b.time || '') || (a.createdAt || '').localeCompare(b.createdAt || ''))
+    .map((entry) => entryDotState(entry));
 
-    const loggedItems = entry.data.items ?? [];
-    const loggedById = new Map(loggedItems.map((item) => [item.medicationId, item]));
-    const allPresent = slotDesc.meds.every((m) => {
-      const found = loggedById.get(m.medicationId);
-      return found && (found.status === 'taken' || found.status === 'late');
-    });
-
-    if (!allPresent) return 'missed';
-
-    const anyLate = entry.data.status === 'late'
-      || slotDesc.meds.some((m) => loggedById.get(m.medicationId)?.status === 'late');
-    return anyLate ? 'late' : 'taken';
-  });
+  return [...scheduledDots, ...orphanedDots, ...standaloneDots];
 }

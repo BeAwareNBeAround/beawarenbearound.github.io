@@ -2,6 +2,7 @@
 // Supports active regimens and linked dose-adjustment / discontinuation history
 // so historical calendar slots and future Level B reports stay accurate.
 import { MEDICATIONS_STORE, openDiaryDb } from './diaryDb';
+import { DEFAULT_MEDICATION_ICON, DEFAULT_MEDICATION_ICON_COLOR } from '../utils/medicationDisplay';
 
 function previousDayIso(dateStr) {
   const [y, m, d] = dateStr.split('-').map(Number);
@@ -17,6 +18,9 @@ export async function addMedication(input, factory) {
     drugId: input.drugId ?? null,
     name: input.name ?? '',
     photoId: input.photoId ?? null,
+    icon: input.icon ?? DEFAULT_MEDICATION_ICON,
+    iconColor: input.iconColor ?? DEFAULT_MEDICATION_ICON_COLOR,
+    defaultDose: input.defaultDose ?? '',
     unit: input.unit ?? 'mg',
     scheduleType: input.scheduleType ?? 'scheduled',
     frequency: input.frequency ?? (input.scheduleType === 'prn' ? 'PRN' : 'BID'),
