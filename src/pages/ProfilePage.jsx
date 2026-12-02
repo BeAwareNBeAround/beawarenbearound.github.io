@@ -4,6 +4,7 @@ import SubViewLayout from '../components/SubViewLayout';
 import ContactCard from '../components/diary/ContactCard';
 import CustomItemList from '../components/diary/CustomItemList';
 import InvestigationCard from '../components/diary/InvestigationCard';
+import MedicationSection from '../components/diary/MedicationSection';
 import TagGroup from '../components/diary/TagGroup';
 import usePageBodyClass from '../hooks/usePageBodyClass';
 import { navigateWithViewTransition } from '../utils/viewTransition';
@@ -83,8 +84,7 @@ export default function ProfilePage() {
         <div className="input-group"><Field label={m.allergies} placeholder={m.allergiesPlaceholder} /></div>
       </Accordion>
       <Accordion id="meds" icon="💊" title={m.meds}>
-        <p>{m.medsHint}</p>
-        <button type="button" className="add-btn">{m.addMed}</button>
+        <MedicationSection hint={m.medsHint} addLabel={m.addMed} />
       </Accordion>
       <Accordion id="contacts" icon="🆘" title={m.contacts}>
         <div id="contact-list">

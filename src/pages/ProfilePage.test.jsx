@@ -1,10 +1,20 @@
-import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { IDBFactory, IDBKeyRange } from 'fake-indexeddb';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { I18nProvider } from '@lingui/react';
 import { MemoryRouter, useLocation } from 'react-router-dom';
-import { expect, test, vi } from 'vitest';
+import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { AppRoutes } from '../App';
 import { activateLocale, i18n } from '../i18n/setup';
 import { contactHrefs } from '../utils/contactLinks';
+
+beforeEach(() => {
+  vi.stubGlobal('indexedDB', new IDBFactory());
+  vi.stubGlobal('IDBKeyRange', IDBKeyRange);
+});
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
 
 function Location() { return <div data-testid="location">{useLocation().pathname}</div>; }
 function renderApp(locale = 'zh-HK') {
@@ -155,4 +165,55 @@ test.each([['zh-HK', '儲存', '檔案已儲存'], ['zh-CN', '保存', '档案�
   act(() => vi.advanceTimersByTime(2000));
   expect(screen.queryByRole('status')).not.toBeInTheDocument();
   vi.useRealTimers();
+});
+
+test('medications accordion persists added, adjusted, stopped, and deleted medications in IndexedDB', async () => {
+  const { container, unmount } = renderApp('en');
+  const medsSection = open(container, 'meds');
+
+  // Add a medication via the dialog
+  fireEvent.click(within(medsSection).getByRole('button', { name: '+ Add medication' }));
+  const dialog = screen.getByRole('dialog');
+  fireEvent.change(within(dialog).getByLabelText(/Medication name/i), { target: { value: 'Keppra' } });
+  fireEvent.click(within(dialog).getByRole('button', { name: /Levetiracetam \(Keppra\)/i }));
+
+  // Set asymmetric doses (500 morning, 1000 evening)
+  const doseInputs = within(dialog).getAllByLabelText(/Dose/i);
+  fireEvent.change(doseInputs[0], { target: { value: '500' } });
+  fireEvent.change(doseInputs[1], { target: { value: '1000' } });
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Save medication' }));
+
+  await waitFor(() => {
+    expect(within(medsSection).getByText(/Levetiracetam \(Keppra\)/i)).toBeVisible();
+  });
+  expect(within(medsSection).getByText(/Morning 500mg/i)).toBeVisible();
+  expect(within(medsSection).getByText(/Evening 1000mg/i)).toBeVisible();
+
+  // Re-mount ProfilePage and verify persistence from IndexedDB
+  unmount();
+  const second = renderApp('en');
+  const medsSection2 = open(second.container, 'meds');
+  await waitFor(() => {
+    expect(within(medsSection2).getByText(/Levetiracetam \(Keppra\)/i)).toBeVisible();
+  });
+
+  // Adjust dose -> old record moves to Past/Discontinued
+  fireEvent.click(within(medsSection2).getByRole('button', { name: 'Adjust dose' }));
+  const adjustDialog = screen.getByRole('dialog');
+  const adjustDoses = within(adjustDialog).getAllByLabelText(/Dose/i);
+  fireEvent.change(adjustDoses[0], { target: { value: '750' } });
+  fireEvent.click(within(adjustDialog).getByRole('button', { name: 'Save medication' }));
+
+  await waitFor(() => {
+    expect(within(medsSection2).getByText(/Morning 750mg/i)).toBeVisible();
+  });
+  expect(within(medsSection2).getByRole('button', { name: /Past \/ Discontinued \(1\)/i })).toBeVisible();
+
+  // Delete active medication via ConfirmDialog
+  fireEvent.click(within(medsSection2).getByRole('button', { name: 'Delete' }));
+  const confirmDialog = screen.getByRole('dialog');
+  fireEvent.click(within(confirmDialog).getByRole('button', { name: 'Delete' }));
+  await waitFor(() => {
+    expect(within(medsSection2).queryByText(/Morning 750mg/i)).not.toBeInTheDocument();
+  });
 });

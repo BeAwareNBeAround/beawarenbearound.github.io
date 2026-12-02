@@ -9,6 +9,7 @@
    centres a modal dialog; the box carries the drop shadow. */
 body.page-diary-entry-detail .confirm-dialog,
 body.page-event-log .confirm-dialog,
+body.page-profile .confirm-dialog,
 body.page-emergency .confirm-dialog {
     margin: auto;
     width: 92%;
@@ -24,6 +25,7 @@ body.page-emergency .confirm-dialog {
 
 body.page-diary-entry-detail .confirm-dialog::backdrop,
 body.page-event-log .confirm-dialog::backdrop,
+body.page-profile .confirm-dialog::backdrop,
 body.page-emergency .confirm-dialog::backdrop {
     background: rgba(0, 0, 0, 0.45);
     backdrop-filter: blur(2px);
@@ -31,20 +33,25 @@ body.page-emergency .confirm-dialog::backdrop {
 
 body.page-diary-entry-detail .confirm-dialog-title,
 body.page-event-log .confirm-dialog-title,
+body.page-profile .confirm-dialog-title,
 body.page-emergency .confirm-dialog-title { font-size: 18px; font-weight: 700; color: var(--efhk-flame); margin: 0 0 12px; }
 
 body.page-diary-entry-detail .confirm-dialog-prompt,
 body.page-event-log .confirm-dialog-prompt,
+body.page-profile .confirm-dialog-prompt,
 body.page-emergency .confirm-dialog-prompt { font-size: 14px; line-height: 1.5; color: var(--text-primary); margin: 0; }
 
 body.page-diary-entry-detail .confirm-dialog-actions,
 body.page-event-log .confirm-dialog-actions,
+body.page-profile .confirm-dialog-actions,
 body.page-emergency .confirm-dialog-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
 
 body.page-diary-entry-detail .confirm-cancel-btn,
 body.page-event-log .confirm-cancel-btn,
+body.page-profile .confirm-cancel-btn,
 body.page-emergency .confirm-cancel-btn { padding: 8px 16px; border: 1px solid var(--border-color); border-radius: 8px; background: var(--surface-color); color: var(--text-primary); font-size: 14px; font-weight: 700; cursor: pointer; }
 
 body.page-diary-entry-detail .confirm-destructive-btn,
 body.page-event-log .confirm-destructive-btn,
+body.page-profile .confirm-destructive-btn,
 body.page-emergency .confirm-destructive-btn { padding: 8px 16px; border: none; border-radius: 8px; background: var(--record-red); color: #ffffff; font-size: 14px; font-weight: 700; cursor: pointer; }
