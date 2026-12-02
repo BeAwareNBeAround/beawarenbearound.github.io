@@ -1,8 +1,9 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { I18nProvider } from '@lingui/react';
 import { MemoryRouter } from 'react-router-dom';
 import { expect, test, vi } from 'vitest';
 import { AppRoutes } from '../App';
+import { getResourceLinks } from '../data/resourceLinks';
 import { activateLocale, i18n } from '../i18n/setup';
 
 function renderResource(locale = 'zh-HK') {
@@ -17,29 +18,87 @@ function renderResource(locale = 'zh-HK') {
   );
 }
 
-test('renders the Resource view with official website, 6 single-column resource items, and More Links linktree', () => {
+test('renders the Resource view with EFHK links, Social media button, untargeted Online courses button, and More Links', () => {
   const { container } = renderResource('zh-HK');
+  const expected = getResourceLinks('zh-HK');
+
   expect(screen.getByRole('link', { name: '資源' })).toHaveAttribute('aria-current', 'page');
   expect(screen.getByRole('heading', { name: '香港腦癇基金會 資源中心' })).toBeVisible();
 
-  const websiteLink = screen.getByRole('link', { name: /香港腦癎基金會/ });
-  expect(websiteLink).toHaveAttribute('href', 'https://epilepsy.org.hk/');
+  const linkExpectations = [
+    [/香港腦癎基金會/, expected.website],
+    [/📅 最新活動/, expected.events],
+    [/ℹ️ 關於我們/, expected.about],
+    [/💖 捐款支持/, expected.donate],
+    [/📞 聯絡我們/, expected.contact],
+    [/更多連結/, expected.moreLinks],
+  ];
 
-  const linktreeLink = screen.getByRole('link', { name: /更多連結/ });
-  expect(linktreeLink).toHaveAttribute('href', 'https://linktr.ee/EpilepsyFoundationOfHongKong');
-
-  for (const label of ['🌐 社交媒體', '📅 最新活動', 'ℹ️ 關於我們', '📚 網上課程', '💖 捐款支持', '📞 聯絡我們']) {
-    expect(screen.getByRole('button', { name: new RegExp(label) })).toBeVisible();
+  for (const [name, href] of linkExpectations) {
+    const link = screen.getByRole('link', { name });
+    expect(link).toHaveAttribute('href', href);
+    expect(link).toHaveAttribute('target', '_blank');
+    expect(link).toHaveAttribute('rel', 'noopener noreferrer');
   }
+
+  expect(screen.getByRole('button', { name: /🌐 社交媒體/ })).toBeVisible();
+  expect(screen.getByRole('button', { name: /📚 網上課程/ })).toBeVisible();
   expect(container.querySelectorAll('.resource-list .resource-item')).toHaveLength(8);
 });
 
 test.each([
-  ['zh-CN', '资源', '香港脑痫基金会 (官方网站)', '更多链接'],
-  ['en', 'Resource', 'Epilepsy Foundation of Hong Kong (Official Website)', 'More Links'],
-])('localizes the Resource view in %s', (locale, tabName, websiteLabel, moreLinksLabel) => {
+  [
+    'zh-CN',
+    '资源',
+    {
+      website: /香港脑痫基金会 \(官方网站\)/,
+      events: /📅 最新活动/,
+      about: /ℹ️ 关于我们/,
+      donate: /💖 捐款支持/,
+      contact: /📞 联系我们/,
+      moreLinks: /更多链接/,
+      social: /🌐 社交媒体/,
+      courses: /📚 网上课程/,
+    },
+  ],
+  [
+    'en',
+    'Resource',
+    {
+      website: /Epilepsy Foundation of Hong Kong \(Official Website\)/,
+      events: /📅 Latest events/,
+      about: /ℹ️ About us/,
+      donate: /💖 Donate/,
+      contact: /📞 Contact us/,
+      moreLinks: /More Links/,
+      social: /🌐 Social media/,
+      courses: /📚 Online courses/,
+    },
+  ],
+])('localizes Resource view labels and EFHK URLs in %s', (locale, tabName, labels) => {
   renderResource(locale);
+  const expected = getResourceLinks(locale);
+
   expect(screen.getByRole('link', { name: tabName })).toHaveAttribute('aria-current', 'page');
-  expect(screen.getByRole('link', { name: new RegExp(websiteLabel.replace(/[()]/g, '\\$&')) })).toHaveAttribute('href', 'https://epilepsy.org.hk/');
-  expect(screen.getByRole('link', { name: new RegExp(moreLinksLabel) })).toHaveAttribute('href', 'https://linktr.ee/EpilepsyFoundationOfHongKong');
+  expect(screen.getByRole('link', { name: labels.website })).toHaveAttribute('href', expected.website);
+  expect(screen.getByRole('link', { name: labels.events })).toHaveAttribute('href', expected.events);
+  expect(screen.getByRole('link', { name: labels.about })).toHaveAttribute('href', expected.about);
+  expect(screen.getByRole('link', { name: labels.donate })).toHaveAttribute('href', expected.donate);
+  expect(screen.getByRole('link', { name: labels.contact })).toHaveAttribute('href', expected.contact);
+  expect(screen.getByRole('link', { name: labels.moreLinks })).toHaveAttribute('href', expected.moreLinks);
+  expect(screen.getByRole('button', { name: labels.social })).toBeVisible();
+  expect(screen.getByRole('button', { name: labels.courses })).toBeVisible();
+});
+
+test('updates EFHK link hrefs immediately when switching locale in AppHeader', () => {
+  renderResource('zh-HK');
+  expect(screen.getByRole('link', { name: /ℹ️ 關於我們/ })).toHaveAttribute('href', getResourceLinks('zh-HK').about);
+
+  fireEvent.click(screen.getByRole('button', { name: '語言' }));
+  fireEvent.click(screen.getByRole('menuitem', { name: 'EN' }));
+  expect(screen.getByRole('link', { name: /ℹ️ About us/ })).toHaveAttribute('href', getResourceLinks('en').about);
+  expect(screen.getByRole('link', { name: /Epilepsy Foundation of Hong Kong \(Official Website\)/ })).toHaveAttribute(
+    'href',
+    getResourceLinks('en').website,
+  );
 });
