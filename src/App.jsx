@@ -22,6 +22,7 @@ import ProfilePage from './pages/ProfilePage';
 import ReportLevelAPage from './pages/ReportLevelAPage';
 import ReportLevelBPage from './pages/ReportLevelBPage';
 import ResourcePage from './pages/ResourcePage';
+import ResourceSocialPage from './pages/ResourceSocialPage';
 import EmergencyPage from './pages/EmergencyPage';
 import { resolveRouterBasename } from './utils/routerBase';
 
@@ -38,9 +39,11 @@ export function AppRoutes() {
   const normalizedPath = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
   const isReport = normalizedPath.startsWith('/diary/report/');
   const isEmergency = normalizedPath === '/emergency';
-  // All Diary sub-views (/diary/* except reports) render their own standardized
-  // SubViewLayout top bar instead of the shared AppHeader (BottomNav stays visible).
-  const isDiarySubView = normalizedPath.startsWith('/diary/') && !isReport;
+  // All Diary sub-views (/diary/* except reports) and Resource sub-views (/resource/*)
+  // render their own standardized SubViewLayout top bar instead of the shared AppHeader
+  // (BottomNav stays visible).
+  const isSubView = (normalizedPath.startsWith('/diary/') && !isReport)
+    || normalizedPath.startsWith('/resource/');
   const chromeHidden = useAutoHideChrome();
   const [emergencyQuitOpen, setEmergencyQuitOpen] = useState(false);
   // Captured once at app load so tab switches never change the tracked URL.
@@ -77,7 +80,7 @@ export function AppRoutes() {
 
   return (
     <main className={isReport ? 'main--report' : undefined}>
-      {!isReport && !isDiarySubView && <AppHeader
+      {!isReport && !isSubView && <AppHeader
         language={language}
         onLanguageChange={changeLanguage}
         onNavigateHome={navigateHome}
@@ -102,6 +105,7 @@ export function AppRoutes() {
         <Route path="/diary/report/level-a" element={<ReportLevelAPage />} />
         <Route path="/diary/report/level-b" element={<ReportLevelBPage />} />
         <Route path="/resource" element={<ResourcePage />} />
+        <Route path="/resource/social" element={<ResourceSocialPage />} />
         <Route path="/emergency" element={<EmergencyPage language={language} />} />
       </Routes>
       {!isReport && !isEmergency && <BottomNav hidden={chromeHidden} />}

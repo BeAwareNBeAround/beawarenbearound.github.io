@@ -102,3 +102,12 @@ test('updates EFHK link hrefs immediately when switching locale in AppHeader', (
     getResourceLinks('en').website,
   );
 });
+
+test('navigates to the Social media sub-view when clicking Social media', () => {
+  renderResource('zh-HK');
+
+  fireEvent.click(screen.getByRole('button', { name: /🌐 社交媒體/ }));
+  expect(screen.getByRole('heading', { level: 1, name: '社交媒體' })).toBeVisible();
+  expect(screen.getByRole('link', { name: /Facebook/ })).toHaveAttribute('href', 'https://www.facebook.com/EFHK.org');
+  expect(screen.getByRole('link', { name: /Instagram/ })).toHaveAttribute('href', 'https://instagram.com/efhkorg');
+});

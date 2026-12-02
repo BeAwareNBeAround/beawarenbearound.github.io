@@ -317,12 +317,12 @@ msgid "faq.summary"
 msgstr "❓ 常见问题 (FAQ)"
 
 #. js-lingui-explicit-id
-#: src/pages/ResourcePage.jsx:14
+#: src/pages/ResourcePage.jsx:17
 msgid "diary.hub.social"
 msgstr "🌐 社交媒体"
 
 #. js-lingui-explicit-id
-#: src/pages/ResourcePage.jsx:34
+#: src/pages/ResourcePage.jsx:37
 msgid "resource.website"
 msgstr "🏠 香港脑痫基金会 (官方网站)"
 
@@ -342,7 +342,7 @@ msgid "report.fixture.50000f6273"
 msgstr "💊 4. 历年抗脑痫药物资料 (Medication History)"
 
 #. js-lingui-explicit-id
-#: src/pages/ResourcePage.jsx:18
+#: src/pages/ResourcePage.jsx:21
 msgid "diary.hub.donate"
 msgstr "💖 捐款支持"
 
@@ -402,7 +402,7 @@ msgid "diary.fullCalendar"
 msgstr "📅 完整月历 ➔"
 
 #. js-lingui-explicit-id
-#: src/pages/ResourcePage.jsx:15
+#: src/pages/ResourcePage.jsx:18
 msgid "diary.hub.events"
 msgstr "📅 最新活动"
 
@@ -422,12 +422,12 @@ msgid "diary.recent.viewAll"
 msgstr "📋 查看完整记录 ➔"
 
 #. js-lingui-explicit-id
-#: src/pages/ResourcePage.jsx:17
+#: src/pages/ResourcePage.jsx:20
 msgid "diary.hub.courses"
 msgstr "📚 网上课程"
 
 #. js-lingui-explicit-id
-#: src/pages/ResourcePage.jsx:19
+#: src/pages/ResourcePage.jsx:22
 msgid "diary.hub.contact"
 msgstr "📞 联系我们"
 
@@ -457,7 +457,7 @@ msgid "footer.linkLabel"
 msgstr "🔗 了解更多 Epilepsy Foundation HK"
 
 #. js-lingui-explicit-id
-#: src/pages/ResourcePage.jsx:66
+#: src/pages/ResourcePage.jsx:82
 msgid "resource.moreLinks"
 msgstr "🔗 更多链接 (More Links)"
 
@@ -729,7 +729,7 @@ msgid "action.stayShort"
 msgstr "守候计时"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:113
+#: src/App.jsx:117
 msgid "emergency.quitCancel"
 msgstr "取消"
 
@@ -1143,7 +1143,7 @@ msgid "report.fixture.519df040d6"
 msgstr "香港脑痫基金会 PWA 汇出 (Page 3)"
 
 #. js-lingui-explicit-id
-#: src/pages/ResourcePage.jsx:25
+#: src/pages/ResourcePage.jsx:28
 msgid "diary.hub"
 msgstr "香港癫痫基金会 资源中心"
 
@@ -1349,7 +1349,7 @@ msgid "setup.operateHeading"
 msgstr "如何操作"
 
 #. js-lingui-explicit-id
-#: src/pages/ResourcePage.jsx:16
+#: src/pages/ResourcePage.jsx:19
 msgid "diary.hub.about"
 msgstr "ℹ️ 关于我们"
 
@@ -1403,7 +1403,7 @@ msgid "diary.eventLog.leave"
 msgstr "确定离开"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:112
+#: src/App.jsx:116
 msgid "emergency.quitPrompt"
 msgstr "离开紧急模式将停止发作计时器和语音指引。"
 
@@ -1949,12 +1949,12 @@ msgid "faq.question4"
 msgstr "Q3: 为什么点击次数没有立即更新？"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:114
+#: src/App.jsx:118
 msgid "emergency.quitConfirm"
 msgstr "退出"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:111
+#: src/App.jsx:115
 msgid "emergency.quitTitle"
 msgstr "退出紧急模式？"
 
@@ -2275,6 +2275,11 @@ msgstr "嗅觉 (不舒服气味)"
 #: src/utils/entryPresentation.js:82
 msgid "diary.eventLog.aura.smellTaste"
 msgstr "嗅觉/味觉 (不舒服气味)"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceSocialPage.jsx:15
+msgid "resource.social.title"
+msgstr "社交媒体"
 
 #. js-lingui-explicit-id
 #: src/components/FirstAidPlaylist.jsx:276

@@ -317,12 +317,12 @@ msgid "faq.summary"
 msgstr "❓ Frequently Asked Questions (FAQ)"
 
 #. js-lingui-explicit-id
-#: src/pages/ResourcePage.jsx:14
+#: src/pages/ResourcePage.jsx:17
 msgid "diary.hub.social"
 msgstr "🌐 Social media"
 
 #. js-lingui-explicit-id
-#: src/pages/ResourcePage.jsx:34
+#: src/pages/ResourcePage.jsx:37
 msgid "resource.website"
 msgstr "🏠 Epilepsy Foundation of Hong Kong (Official Website)"
 
@@ -342,7 +342,7 @@ msgid "report.fixture.50000f6273"
 msgstr "💊 4. Medication History"
 
 #. js-lingui-explicit-id
-#: src/pages/ResourcePage.jsx:18
+#: src/pages/ResourcePage.jsx:21
 msgid "diary.hub.donate"
 msgstr "💖 Donate"
 
@@ -402,7 +402,7 @@ msgid "diary.fullCalendar"
 msgstr "📅 Full calendar ➔"
 
 #. js-lingui-explicit-id
-#: src/pages/ResourcePage.jsx:15
+#: src/pages/ResourcePage.jsx:18
 msgid "diary.hub.events"
 msgstr "📅 Latest events"
 
@@ -422,12 +422,12 @@ msgid "diary.recent.viewAll"
 msgstr "📋 View all entries ➔"
 
 #. js-lingui-explicit-id
-#: src/pages/ResourcePage.jsx:17
+#: src/pages/ResourcePage.jsx:20
 msgid "diary.hub.courses"
 msgstr "📚 Online courses"
 
 #. js-lingui-explicit-id
-#: src/pages/ResourcePage.jsx:19
+#: src/pages/ResourcePage.jsx:22
 msgid "diary.hub.contact"
 msgstr "📞 Contact us"
 
@@ -457,7 +457,7 @@ msgid "footer.linkLabel"
 msgstr "🔗 Learn more about Epilepsy Foundation HK"
 
 #. js-lingui-explicit-id
-#: src/pages/ResourcePage.jsx:66
+#: src/pages/ResourcePage.jsx:82
 msgid "resource.moreLinks"
 msgstr "🔗 More Links"
 
@@ -729,7 +729,7 @@ msgid "action.stayShort"
 msgstr "Calmly"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:113
+#: src/App.jsx:117
 msgid "emergency.quitCancel"
 msgstr "Cancel"
 
@@ -1143,7 +1143,7 @@ msgid "report.fixture.519df040d6"
 msgstr "Epilepsy Foundation of Hong Kong PWA export (Page 3)"
 
 #. js-lingui-explicit-id
-#: src/pages/ResourcePage.jsx:25
+#: src/pages/ResourcePage.jsx:28
 msgid "diary.hub"
 msgstr "Epilepsy Foundation of Hong Kong Resource Centre"
 
@@ -1349,7 +1349,7 @@ msgid "setup.operateHeading"
 msgstr "How to Operate"
 
 #. js-lingui-explicit-id
-#: src/pages/ResourcePage.jsx:16
+#: src/pages/ResourcePage.jsx:19
 msgid "diary.hub.about"
 msgstr "ℹ️ About us"
 
@@ -1403,7 +1403,7 @@ msgid "diary.eventLog.leave"
 msgstr "Leave"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:112
+#: src/App.jsx:116
 msgid "emergency.quitPrompt"
 msgstr "Leaving Emergency Mode will stop the seizure timer and voice guide."
 
@@ -1949,12 +1949,12 @@ msgid "faq.question4"
 msgstr "Q3: How does the counter work?"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:114
+#: src/App.jsx:118
 msgid "emergency.quitConfirm"
 msgstr "Quit"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:111
+#: src/App.jsx:115
 msgid "emergency.quitTitle"
 msgstr "Quit Emergency Mode?"
 
@@ -2275,6 +2275,11 @@ msgstr "Smell (unpleasant smells)"
 #: src/utils/entryPresentation.js:82
 msgid "diary.eventLog.aura.smellTaste"
 msgstr "Smell/taste (unpleasant smells)"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceSocialPage.jsx:15
+msgid "resource.social.title"
+msgstr "Social media"
 
 #. js-lingui-explicit-id
 #: src/components/FirstAidPlaylist.jsx:276

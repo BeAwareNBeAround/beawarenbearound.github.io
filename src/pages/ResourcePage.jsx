@@ -1,11 +1,14 @@
 import { t } from '@lingui/core/macro';
 import { useLingui } from '@lingui/react';
+import { useNavigate } from 'react-router-dom';
 import usePageBodyClass from '../hooks/usePageBodyClass';
 import { hubKeys } from '../data/mockDashboard';
 import { getResourceLinks } from '../data/resourceLinks';
+import { navigateWithViewTransition } from '../utils/viewTransition';
 import '../styles/resource.css';
 
 export default function ResourcePage() {
+  const navigate = useNavigate();
   usePageBodyClass('page-resource');
   const { i18n } = useLingui();
   const links = getResourceLinks(i18n.locale);
@@ -48,6 +51,19 @@ export default function ResourcePage() {
                 <span>{hubButtons[key]}</span>
                 <span aria-hidden="true">➔</span>
               </a>
+            );
+          }
+          if (key === 'social') {
+            return (
+              <button
+                key={key}
+                type="button"
+                className="resource-item"
+                onClick={() => navigateWithViewTransition(navigate, '/resource/social', 'vt-slide-in-right')}
+              >
+                <span>{hubButtons[key]}</span>
+                <span aria-hidden="true">➔</span>
+              </button>
             );
           }
           return (
