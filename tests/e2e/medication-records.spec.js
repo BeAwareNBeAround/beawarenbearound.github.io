@@ -138,4 +138,88 @@ test.describe('Medication records journey (PLAN18 / M25)', () => {
     await navDialog.locator('.confirm-destructive-btn').click();
     await expect(page).toHaveURL(/\/resource$/);
   });
+
+  test('multi-medicine ad-hoc logging without Profile meds shows calendar dot and edits cleanly (PLAN21 / M28)', async ({ page }) => {
+    await page.goto('/diary/event/medication');
+    await expect(page.locator('.med-zero-banner')).toBeVisible();
+
+    // First medicine: Keppra 500 mg
+    await page.locator('#med-custom-name').fill('Keppra');
+    await page.locator('#med-custom-dose').fill('500');
+
+    // Add second medicine: Clobazam 半 粒
+    await page.locator('.med-add-item-btn').click();
+    await page.locator('#med-custom-name-1').fill('Clobazam');
+    await page.locator('#med-custom-unit-1').selectOption('tablet');
+    await page.locator('.med-custom-card').nth(1).locator('.med-custom-chip').first().click();
+
+    await page.locator('.subview-action-btn').click();
+    await expect(page.getByRole('status')).toBeVisible();
+
+    // Verify green dot appears on today's calendar tile & Recent 5 displays both medicines
+    await page.goto('/diary');
+    await expect(page.locator('.weekly-calendar:not(.hidden) .calendar-day.today .m-dot.taken')).toHaveCount(1);
+    const firstCard = page.locator('.recent-entry-card').first();
+    await expect(firstCard).toContainText('Keppra 500 mg');
+    await expect(firstCard).toContainText('Clobazam');
+
+    // Open Detail -> Edit -> verify both medicines hydrate cleanly
+    await firstCard.click();
+    await expect(page.locator('.med-detail-row')).toHaveCount(2);
+    await page.locator('.edit-btn').click();
+    await expect(page.locator('#med-custom-name')).toHaveValue('Keppra');
+    await expect(page.locator('#med-custom-name-1')).toHaveValue('Clobazam');
+  });
+
+  test('Profile icon+color, default dose autofill, used-med Delete warning, and past record fallback after deletion (PLAN21 / M28)', async ({ page }) => {
+    // 1. Add Profile medication with oval-pill + yellow color + tablet + default dose autofill
+    await page.goto('/diary/profile');
+    const medsAccordion = page.getByTestId('accordion-meds');
+    await medsAccordion.locator('.accordion-header').click();
+    await medsAccordion.locator('.add-btn').click();
+
+    const dialog = page.locator('dialog.med-form-dialog');
+    await dialog.locator('.med-icon-choice').nth(2).click(); // oval-pill
+    await dialog.locator('.med-color-swatch').nth(1).click(); // yellow
+    await dialog.locator('#med-name-input').fill('Lamictal');
+    await dialog.locator('#med-unit-select').selectOption('tablet');
+    await dialog.locator('.med-dose-chip').first().click(); // half / 半
+
+    const slotDoses = dialog.locator('.med-slot-edit-row input[type="text"]');
+    const firstVal = await slotDoses.nth(0).inputValue();
+    expect(firstVal).toBeTruthy();
+    await expect(slotDoses.nth(1)).toHaveValue(firstVal);
+
+    await dialog.locator('.med-form-submit').click();
+    await expect(medsAccordion.locator('.med-regimen-card svg[data-med-icon="oval-pill"][data-med-color="yellow"]')).toBeVisible();
+
+    // 2. Log Morning dose via scheduled slot
+    await page.goto('/diary/event/medication');
+    await page.locator('.med-slot-card').first().click();
+    await page.locator('.subview-action-btn').click();
+    await expect(page.getByRole('status')).toBeVisible();
+
+    // 3. Return to Profile -> click Delete -> verify usage warning -> confirm Delete
+    await page.goto('/diary/profile');
+    await medsAccordion.locator('.accordion-header').click();
+    await medsAccordion.locator('.med-mini-btn.danger').click();
+    const confirmDialog = page.locator('dialog.confirm-dialog');
+    await expect(confirmDialog).toBeVisible();
+    await expect(confirmDialog.locator('.confirm-dialog-prompt')).toContainText(/調整劑量|调整剂量|Adjust dose/);
+    await confirmDialog.locator('.confirm-destructive-btn').click();
+    await expect(medsAccordion.locator('.med-regimen-card')).toHaveCount(0);
+
+    // 4. Verify Diary calendar dot is STILL preserved and past record edits cleanly as name+dose+unit
+    await page.goto('/diary');
+    await expect(page.locator('.weekly-calendar:not(.hidden) .calendar-day.today .m-dot.taken')).toHaveCount(1);
+
+    await page.locator('.recent-entry-card').first().click();
+    await expect(page.locator('svg[data-med-icon="oval-pill"][data-med-color="yellow"]')).toBeVisible();
+    await page.locator('.edit-btn').click();
+    await expect(page.locator('#med-custom-name')).toHaveValue('Lamictal');
+    await expect(page.locator('#med-custom-dose')).toHaveValue(firstVal);
+    await page.locator('#med-notes').fill('Still editable after deletion');
+    await page.locator('.subview-action-btn').click();
+    await expect(page.locator('.entry-detail-notes')).toHaveText('Still editable after deletion');
+  });
 });

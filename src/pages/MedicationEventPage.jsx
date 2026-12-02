@@ -509,9 +509,9 @@ export default function MedicationEventPage() {
               <div className="med-custom-list">
                 {customItems.map((item, idx) => {
                   const suggestions = doseSuggestionsForUnit(item.unit, i18n.locale);
-                  const nameId = `med-custom-name-${idx}`;
-                  const doseId = `med-custom-dose-${idx}`;
-                  const unitId = `med-custom-unit-${idx}`;
+                  const nameId = idx === 0 ? 'med-custom-name' : `med-custom-name-${idx}`;
+                  const doseId = idx === 0 ? 'med-custom-dose' : `med-custom-dose-${idx}`;
+                  const unitId = idx === 0 ? 'med-custom-unit' : `med-custom-unit-${idx}`;
                   return (
                     <div key={item.key} className="med-custom-card">
                       {customItems.length > 1 && (
