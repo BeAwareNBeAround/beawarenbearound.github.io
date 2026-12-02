@@ -1,0 +1,38 @@
+body.page-guide-subview .app-container {
+  padding-top: 14px;
+  text-align: left;
+}
+
+body.page-guide-subview .guide-subview-card {
+  background: #ffffff;
+  border: 1px solid #ece3da;
+  border-radius: 14px;
+  padding: 18px 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  font-size: 14px;
+  line-height: 1.65;
+  color: #333;
+}
+
+body.page-guide-subview .guide-subview-card h2 {
+  margin: 18px 0 8px;
+  font-size: 16px;
+  color: var(--dark-orange, #e65100);
+}
+
+body.page-guide-subview .guide-subview-card h2:first-child {
+  margin-top: 0;
+}
+
+body.page-guide-subview .guide-subview-card p {
+  margin: 0 0 12px;
+}
+
+body.page-guide-subview .guide-subview-card ul {
+  margin: 0 0 12px;
+  padding-left: 20px;
+}
+
+body.page-guide-subview .guide-subview-card li {
+  margin-bottom: 8px;
+}

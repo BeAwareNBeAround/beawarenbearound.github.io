@@ -26,6 +26,26 @@ msgstr ""
 #~ msgstr "需要时 {0}{1}"
 
 #. js-lingui-explicit-id
+#: src/pages/FirstAidPage.jsx:72
+#~ msgid "status.educationDefault"
+#~ msgstr "请点击按键聆听指示。"
+
+#. js-lingui-explicit-id
+#: src/pages/FirstAidPage.jsx:67
+#~ msgid "status.paused"
+#~ msgstr "教育播放已暂停。"
+
+#. js-lingui-explicit-id
+#: src/pages/FirstAidPage.jsx:69
+#~ msgid "status.ended"
+#~ msgstr "教育步骤已完成。"
+
+#. js-lingui-explicit-id
+#: src/pages/FirstAidPage.jsx:65
+#~ msgid "status.playingEducation"
+#~ msgstr "播放教育步骤 {id}..."
+
+#. js-lingui-explicit-id
 #: src/data/mockReportB.js:292
 msgid "report.fixture.ba92146327"
 msgstr " 医师指示开始逐步减量 Valproate，并引入 Levetiracetam。"
@@ -76,17 +96,17 @@ msgid "diary.entries.end"
 msgstr "— 已显示全部记录 —"
 
 #. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:214
+#: src/pages/GuideSubViewPage.jsx:82
 msgid "whatIs.aroundHeading"
 msgstr "“Be Around”—— 陪伴的力量（保护与守候）"
 
 #. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:182
+#: src/pages/GuideSubViewPage.jsx:50
 msgid "whatIs.campaignBody"
 msgstr "“Be Aware n' Be Around”（守望相助）是由香港脑痫基金会发起的公众教育计划。我们不仅希望大众牢记急救步骤，更希望通过科普癫痫发作时的真实生理过程，以科学知识和同理心化解公众的恐惧与误解，转化为安全、有效的实际帮助。"
 
 #. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:185
+#: src/pages/GuideSubViewPage.jsx:53
 msgid "whatIs.awareHeading"
 msgstr "“Be Aware”—— 知识的力量（保持警觉与科学认知）"
 
@@ -163,7 +183,7 @@ msgid "medication.field.slotTime"
 msgstr "{0} 时间"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:169
+#: src/App.jsx:174
 msgid "diary.flash.saved"
 msgstr "{savedFlashType}已保存"
 
@@ -238,7 +258,7 @@ msgid "guide.step2"
 msgstr "观察并保护患者。移开附近危险物品，用软物垫着患者头部。"
 
 #. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:209
+#: src/pages/GuideSubViewPage.jsx:77
 msgid "whatIs.ambulanceBreathing"
 msgstr "<0>呼吸困难或苏醒缓慢：</0>抽搐停止后，患者呼吸费力、口唇或面色发紫（发绀），或迟迟无法正常恢复意识。"
 
@@ -253,22 +273,22 @@ msgid "guide.step4"
 msgstr "寻求协助。陪伴患者直至清醒，若超过五分钟请召唤救护车。"
 
 #. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:204
+#: src/pages/GuideSubViewPage.jsx:72
 msgid "whatIs.ambulanceFirst"
 msgstr "<0>首次发作（或病史不明）：</0>若患者此前没有癫痫病史，突发抽搐可能是脑卒中（中风）、颅脑外伤或严重感染等其他急危重症的预警信号。"
 
 #. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:206
+#: src/pages/GuideSubViewPage.jsx:74
 msgid "whatIs.ambulanceInjury"
 msgstr "<0>发生外伤：</0>患者跌倒撞击头部，或出现割伤流血及疑似骨折。"
 
 #. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:208
+#: src/pages/GuideSubViewPage.jsx:76
 msgid "whatIs.ambulancePregnancy"
 msgstr "<0>孕妇或患有其他严重基础疾病：</0>孕期发作可能影响胎儿供氧，或是子痫等危及生命的并发症表现；糖尿病或心脏病患者发作后同样需要及时接受医疗检查。"
 
 #. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:203
+#: src/pages/GuideSubViewPage.jsx:71
 msgid "whatIs.ambulanceRepeated"
 msgstr "<0>连续发作：</0>患者尚未完全恢复意识便再次发作，大脑得不到任何恢复时间。"
 
@@ -278,42 +298,42 @@ msgid "guide.step3"
 msgstr "将患者轻轻翻侧，保持呼吸道畅通。切勿强行将任何物品塞入患者口中。"
 
 #. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:207
+#: src/pages/GuideSubViewPage.jsx:75
 msgid "whatIs.ambulanceWater"
 msgstr "<0>在水中发作：</0>即使患者事后看似状态良好，发作时呛水仍可能引发迟发性肺部并发症或溺水风险，必须及时就医评估。"
 
 #. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:205
+#: src/pages/GuideSubViewPage.jsx:73
 msgid "whatIs.ambulancePattern"
 msgstr "<0>发作模式改变（致家属／照顾者）：</0>若患者此次的发作模式或症状，与其平常的癫痫发作情况明显不同。"
 
 #. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:210
+#: src/pages/GuideSubViewPage.jsx:78
 msgid "whatIs.ambulanceDoubt"
 msgstr "<0>如有任何疑虑：</0>如果您对情况感到怀疑、不安，或不确定患者是否安全，请相信您的直觉，立即呼叫救护车寻求帮助。"
 
 #. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:189
+#: src/pages/GuideSubViewPage.jsx:57
 msgid "whatIs.awareMouth"
 msgstr "<0>为什么绝不能往患者嘴里塞任何东西（破除“咬舌”误区）：</0>许多人会试图把勺子、毛巾甚至手指塞进患者嘴里，以为这样能防止他们咬伤或“吞下”舌头。事实上，舌头底部与口腔紧密相连，从解剖结构上来说根本<0>不可能</0>被吞下去。至于咬伤舌头，如果真的发生，通常在异常电流袭来、上下颌猛然闭合的<0>第一秒</0>就已经发生了，远远快于旁人的反应速度。一旦牙关紧闭，其不自主的咬合力极大；强行撬开嘴巴或塞入异物根本无法防止咬舌，反而会硌断牙齿、造成下颌损伤，甚至堵塞气道引发窒息。轻微的舌头咬伤很快就能自行愈合，但气道受阻却会危及生命。"
 
 #. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:194
+#: src/pages/GuideSubViewPage.jsx:62
 msgid "whatIs.awareRestrain"
 msgstr "<0>为什么绝不能强行按压或束缚肢体：</0>按住患者等同于直接对抗其高度紧张锁死的神经系统。这样做无法终止大脑中的电流风暴，强大的对抗外力反而容易导致患者关节脱位或肌肉撕裂。"
 
 #. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:218
+#: src/pages/GuideSubViewPage.jsx:86
 msgid "whatIs.aroundSide"
 msgstr "<0>为什么要将患者翻身侧卧（复原体位）：</0>发作期间，大脑会暂时失去对吞咽等自主反射的控制，导致唾液或分泌物积聚在口腔中。在安全且<1>不强行用力</1>的前提下（切勿在剧烈抽搐时硬扳身体，应待抽搐缓和或能轻柔引导时），轻轻将患者翻转为侧卧姿势（复原体位／稳定侧卧位），利用重力让口腔内的分泌物自然流出，从而保持气道通畅，确保呼吸安全。"
 
 #. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:223
+#: src/pages/GuideSubViewPage.jsx:91
 msgid "whatIs.aroundStay"
 msgstr "<0>为什么要留在患者身边陪伴：</0>电流风暴平息后，大脑处于极度疲惫的状态，就像电脑死机后正在重新启动一样。在这段“发作后期”，患者可能会感到困惑、嗜睡或定向障碍。平静地陪伴在侧，既能守护患者的尊严，也能为他们提供安心的支持，直到他们的大脑完全恢复清晰。"
 
 #. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:199
+#: src/pages/GuideSubViewPage.jsx:67
 msgid "whatIs.awareTime"
 msgstr "<0>为什么要记录时间——以及何时必须呼叫救护车：</0>发作期间，大脑会消耗大量能量和氧气。绝大多数发作会在 1 到 3 分钟内自行停止。但如果抽搐持续<1>超过 5 分钟</1>，说明大脑可能无法自行“关闭”这场电流风暴，必须立即拨打急救电话呼叫救护车，由专业医护人员给予紧急药物干预。此外，即便发作时间短于 5 分钟，遇到以下情况也应立即呼叫救护车："
 
@@ -328,7 +348,7 @@ msgid "emergency.btnPause"
 msgstr "⏸ 暂停计时"
 
 #. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:166
+#: src/pages/FirstAidPage.jsx:158
 msgid "video.label"
 msgstr "▶️ 急性癫痫发作处理动画"
 
@@ -354,6 +374,7 @@ msgstr "⚠️ 发作已超过 5 分钟！请立即呼叫救护车！"
 
 #. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:43
+#: src/pages/GuideSubViewPage.jsx:20
 msgid "faq.summary"
 msgstr "❓ 常见问题 (FAQ)"
 
@@ -394,6 +415,7 @@ msgstr "💡 刚才如果有进行「紧急录像」，视频将会自动附在�
 
 #. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:42
+#: src/pages/GuideSubViewPage.jsx:19
 msgid "whatIs.summary"
 msgstr "💡 什么是「守、望、相、助」"
 
@@ -479,6 +501,7 @@ msgstr "📥 安装 App"
 
 #. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:40
+#: src/pages/GuideSubViewPage.jsx:17
 msgid "setup.summary"
 msgstr "📲 安装及使用指南"
 
@@ -498,7 +521,7 @@ msgid "emergency.videoModalTitle"
 msgstr "📹 已录制发作视频"
 
 #. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:238
+#: src/pages/FirstAidPage.jsx:188
 msgid "footer.linkLabel"
 msgstr "🔗 了解更多 Epilepsy Foundation HK"
 
@@ -619,12 +642,12 @@ msgid "profile.a7"
 msgstr "腹部 (胃部不适向上移)"
 
 #. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:231
+#: src/pages/GuideSubViewPage.jsx:102
 msgid "faq.answer1"
 msgstr "点击按键会播放预录的语音。请检查媒体音量、关闭静音模式；若音频未能加载，请刷新页面。"
 
 #. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:167
+#: src/pages/FirstAidPage.jsx:159
 msgid "video.title"
 msgstr "急性癫痫发作处理动画"
 
@@ -675,12 +698,12 @@ msgid "diary.entries.title"
 msgstr "全部记录"
 
 #. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:184
+#: src/pages/GuideSubViewPage.jsx:52
 msgid "whatIs.scienceBody"
 msgstr "急性癫痫发作，本质上是大脑内部一场短暂而剧烈的“异常电流风暴”。这股突如其来的电信号激增会暂时接管神经系统，导致患者意识丧失、肌肉不受控制地抽搐。理解了这一原理，每一项急救原则都显得合情合理："
 
 #. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:173
+#: src/pages/GuideSubViewPage.jsx:38
 msgid "setup.androidLabel"
 msgstr "Android："
 
@@ -690,7 +713,7 @@ msgid "diary.entry.deletePrompt"
 msgstr "确定要删除这条记录吗？它将从此设备永久移除，无法恢复。"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:190
+#: src/App.jsx:195
 #: src/pages/EventLogPage.jsx:204
 #: src/pages/HealthStatePage.jsx:157
 #: src/pages/MedicationEventPage.jsx:661
@@ -765,7 +788,7 @@ msgid "profile.basics"
 msgstr "基本与重要资料"
 
 #. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:111
+#: src/pages/FirstAidPage.jsx:105
 msgid "app.title"
 msgstr "Be Aware n' Be Around"
 
@@ -814,7 +837,7 @@ msgid "action.stay"
 msgstr "守"
 
 #. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:21
+#: src/pages/FirstAidPage.jsx:22
 msgid "header.slogan"
 msgstr "守、望、相、助"
 
@@ -840,7 +863,7 @@ msgid "action.stayShort"
 msgstr "守候计时"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:207
+#: src/App.jsx:212
 msgid "emergency.quitCancel"
 msgstr "取消"
 
@@ -881,12 +904,7 @@ msgid "diary.entries.clearDate"
 msgstr "清除日期筛选"
 
 #. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:72
-msgid "status.educationDefault"
-msgstr "请点击按键聆听指示。"
-
-#. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:24
+#: src/pages/FirstAidPage.jsx:25
 msgid "counter.label"
 msgstr "点击次数"
 
@@ -1078,7 +1096,7 @@ msgid "report.fixture.495c15a267"
 msgstr "诊断："
 
 #. js-lingui-explicit-id
-#: src/components/BottomNav.jsx:28
+#: src/components/BottomNav.jsx:36
 msgid "nav.diary"
 msgstr "日记"
 
@@ -1175,7 +1193,7 @@ msgid "report.fixture.3d4c6cd105"
 msgstr "心脏超声波"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:181
+#: src/App.jsx:186
 #: src/pages/DiaryEntryDetailPage.jsx:111
 msgid "diary.entry.edit"
 msgstr "编辑"
@@ -1191,19 +1209,9 @@ msgid "medication.dialog.editTitle"
 msgstr "编辑药物资料"
 
 #. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:25
+#: src/pages/GuideSubViewPage.jsx:14
 msgid "mode.education"
 msgstr "教育模式"
-
-#. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:67
-msgid "status.paused"
-msgstr "教育播放已暂停。"
-
-#. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:69
-msgid "status.ended"
-msgstr "教育步骤已完成。"
 
 #. js-lingui-explicit-id
 #: src/data/mockReportB.js:76
@@ -1243,7 +1251,7 @@ msgid "action.helpShort"
 msgstr "及时求助"
 
 #. js-lingui-explicit-id
-#: src/components/BottomNav.jsx:36
+#: src/components/BottomNav.jsx:44
 msgid "nav.emergency"
 msgstr "紧急"
 
@@ -1271,12 +1279,6 @@ msgstr "紧急联系人"
 #: src/components/diary/ContactCard.jsx:5
 msgid "diary.profile.contactEmergencyMsg"
 msgstr "紧急通知：我目前可能正在经历脑痫发作，请协助我。"
-
-#. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:139
-#: src/pages/DiaryDashboardPage.jsx:139
-msgid "diary.emergencyVideo"
-msgstr "紧急录像"
 
 #. js-lingui-explicit-id
 #: src/data/mockReportB.js:91
@@ -1446,17 +1448,17 @@ msgid "diary.entries.filterLabel"
 msgstr "按记录类型筛选"
 
 #. js-lingui-explicit-id
-#: src/components/BottomNav.jsx:24
+#: src/components/BottomNav.jsx:32
 msgid "nav.firstAid"
 msgstr "指南"
 
 #. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:125
+#: src/pages/FirstAidPage.jsx:119
 msgid "actions.ariaLabel"
 msgstr "急救行动"
 
 #. js-lingui-explicit-id
-#: src/components/BottomNav.jsx:21
+#: src/components/BottomNav.jsx:23
 msgid "nav.ariaLabel"
 msgstr "指南及日记"
 
@@ -1581,7 +1583,7 @@ msgid "diary.entry.healthTitle"
 msgstr "已记录的健康状况"
 
 #. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:186
+#: src/pages/GuideSubViewPage.jsx:54
 msgid "whatIs.awareIntro"
 msgstr "长期以来，癫痫伴随着许多恐惧和危险的误区。“Be Aware”倡导旁观者保持冷静，依据医学事实采取行动："
 
@@ -1591,12 +1593,12 @@ msgid "profile.hospital"
 msgstr "医院/诊所"
 
 #. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:172
+#: src/pages/GuideSubViewPage.jsx:35
 msgid "setup.installHeading"
 msgstr "如何安装至手机"
 
 #. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:174
+#: src/pages/GuideSubViewPage.jsx:40
 msgid "setup.operateHeading"
 msgstr "如何操作"
 
@@ -1637,7 +1639,7 @@ msgid "report.fixture.79616fe840"
 msgstr "确诊初始用药。"
 
 #. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:233
+#: src/pages/GuideSubViewPage.jsx:104
 msgid "faq.answer3"
 msgstr "首次成功加载后，安装此 PWA 或加入主屏幕即可离线使用。"
 
@@ -1652,7 +1654,7 @@ msgid "profile.investigations"
 msgstr "检查报告 (Investigations)"
 
 #. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:173
+#: src/pages/GuideSubViewPage.jsx:37
 msgid "setup.iosLabel"
 msgstr "iPhone (iOS)："
 
@@ -1673,7 +1675,7 @@ msgid "diary.calendar.late"
 msgstr "迟服: {late}"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:192
+#: src/App.jsx:197
 #: src/pages/EventLogPage.jsx:206
 #: src/pages/HealthStatePage.jsx:159
 #: src/pages/MedicationEventPage.jsx:663
@@ -1682,7 +1684,7 @@ msgid "diary.eventLog.leave"
 msgstr "确定离开"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:206
+#: src/App.jsx:211
 msgid "emergency.quitPrompt"
 msgstr "离开紧急模式将停止发作计时器和语音指引。"
 
@@ -2148,12 +2150,12 @@ msgid "resource.courses.title"
 msgstr "网上课程"
 
 #. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:173
+#: src/pages/GuideSubViewPage.jsx:38
 msgid "setup.androidInstructions"
 msgstr "使用 Chrome 浏览器打开，点击右上角菜单，然后选择「添加到主屏幕」。"
 
 #. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:173
+#: src/pages/GuideSubViewPage.jsx:37
 msgid "setup.iosInstructions"
 msgstr "使用 Safari 浏览器打开此网页，点击「分享」图标，然后选择「添加到主屏幕」。"
 
@@ -2294,7 +2296,6 @@ msgstr "全部播放一次"
 
 #. js-lingui-explicit-id
 #: src/components/FirstAidPlaylist.jsx:91
-#: src/pages/FirstAidPage.jsx:71
 msgid "playlist.error"
 msgstr "播放失败，请按播放重试。"
 
@@ -2307,11 +2308,6 @@ msgstr "播放位置"
 #: src/components/FirstAidPlaylist.jsx:89
 msgid "playlist.seek"
 msgstr "播放位置"
-
-#. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:65
-msgid "status.playingEducation"
-msgstr "播放教育步骤 {id}..."
 
 #. js-lingui-explicit-id
 #: src/pages/profileMessages.js:33
@@ -2369,17 +2365,17 @@ msgid "medication.color.purple"
 msgstr "紫色"
 
 #. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:230
+#: src/pages/GuideSubViewPage.jsx:101
 msgid "faq.question1"
 msgstr "Q1: 为什么教育模式没有声音？"
 
 #. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:232
+#: src/pages/GuideSubViewPage.jsx:103
 msgid "faq.question3"
 msgstr "Q2: 如何确保离线时也能使用？"
 
 #. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:234
+#: src/pages/GuideSubViewPage.jsx:105
 msgid "faq.question4"
 msgstr "Q3: 为什么点击次数没有立即更新？"
 
@@ -2389,12 +2385,12 @@ msgid "medication.log.quickTitle"
 msgstr "快速记录用药"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:208
+#: src/App.jsx:213
 msgid "emergency.quitConfirm"
 msgstr "退出"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:205
+#: src/App.jsx:210
 msgid "emergency.quitTitle"
 msgstr "退出紧急模式？"
 
@@ -2418,6 +2414,12 @@ msgstr "更改原因 (Why)"
 #: src/pages/DiaryDashboardPage.jsx:117
 msgid "diary.recentEntries"
 msgstr "近期记录"
+
+#. js-lingui-explicit-id
+#: src/pages/DiaryDashboardPage.jsx:139
+#: src/pages/DiaryDashboardPage.jsx:139
+msgid "diary.emergencyVideo"
+msgstr "记录"
 
 #. js-lingui-explicit-id
 #: src/pages/DiaryEntryDetailPage.jsx:119
@@ -2539,7 +2541,7 @@ msgid "emergency.btnReset"
 msgstr "重置"
 
 #. js-lingui-explicit-id
-#: src/components/BottomNav.jsx:32
+#: src/components/BottomNav.jsx:40
 msgid "nav.resource"
 msgstr "资源"
 
@@ -2646,7 +2648,7 @@ msgid "guide.title"
 msgstr "守望相助 急救指南"
 
 #. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:22
+#: src/pages/FirstAidPage.jsx:23
 msgid "header.subtitle"
 msgstr "处理急性癫痫发作的口诀"
 
@@ -2858,7 +2860,7 @@ msgid "report.fixture.252475c9cb"
 msgstr "状态："
 
 #. js-lingui-explicit-id
-#: src/App.jsx:191
+#: src/App.jsx:196
 #: src/pages/EventLogPage.jsx:205
 #: src/pages/HealthStatePage.jsx:158
 #: src/pages/MedicationEventPage.jsx:662
@@ -2983,7 +2985,7 @@ msgid "diary.calendar.taken"
 msgstr "已服: {taken}"
 
 #. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:175
+#: src/pages/GuideSubViewPage.jsx:42
 msgid "setup.educationInstructions"
 msgstr "点击彩色按键，手机会播放该步骤的急救指示。"
 
@@ -2993,7 +2995,7 @@ msgid "emergency.liveIdleTitle"
 msgstr "点击上方按键或“开始计时”开启循环播报"
 
 #. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:23
+#: src/pages/FirstAidPage.jsx:24
 msgid "header.secondarySubtitle"
 msgstr "点按下面 4 个按键了解口诀"
 
@@ -3008,12 +3010,12 @@ msgid "report.fixture.24026fa896"
 msgstr "TDM 显示血中浓度偏低，为应付高压活动加量。"
 
 #. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:235
+#: src/pages/GuideSubViewPage.jsx:106
 msgid "faq.answer4"
 msgstr "计数器显示所有用户点击过应用动作按钮的总次数。"
 
 #. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:183
+#: src/pages/GuideSubViewPage.jsx:51
 msgid "whatIs.scienceHeading"
 msgstr "癫痫发作背后的科学原理"
 
@@ -3063,7 +3065,7 @@ msgid "emergency.timerRunning"
 msgstr "正在计时……请保持冷静，陪伴患者"
 
 #. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:98
+#: src/pages/FirstAidPage.jsx:92
 msgid "install.fallbackAlert"
 msgstr "请使用浏览器的「加入主屏幕」选项安装。"
 
@@ -3145,7 +3147,7 @@ msgid "playlist.unmute"
 msgstr "取消静音"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:189
+#: src/App.jsx:194
 #: src/pages/EventLogPage.jsx:203
 #: src/pages/HealthStatePage.jsx:156
 #: src/pages/MedicationEventPage.jsx:660
@@ -3216,12 +3218,12 @@ msgid "report.fixture.c6ec68da40"
 msgstr "耐受性佳，超过一年无 GTCS。"
 
 #. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:181
+#: src/pages/GuideSubViewPage.jsx:49
 msgid "whatIs.campaignHeading"
 msgstr "什么是“Be Aware n' Be Around”公众教育活动？"
 
 #. js-lingui-explicit-id
-#: src/pages/FirstAidPage.jsx:215
+#: src/pages/GuideSubViewPage.jsx:83
 msgid "whatIs.aroundIntro"
 msgstr "当有人在公共场所突然发作时，路人常常因惊慌而躲避。“Be Around”呼吁人与人之间的温暖连接，在患者最脆弱的恢复阶段给予切实的保护："
 

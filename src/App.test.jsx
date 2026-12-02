@@ -1,5 +1,5 @@
 import { StrictMode } from 'react';
-import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { expect, test, vi } from 'vitest';
 import { I18nProvider } from '@lingui/react';
 import App from './App';
@@ -37,6 +37,7 @@ function stubCounter(initialTotal = 12544) {
 }
 
 function renderApp(locale = 'zh-HK', Wrapper) {
+  window.history.replaceState(null, '', '/');
   const counter = stubCounter();
   activateLocale(locale);
   const app = <I18nProvider i18n={i18n}><App /></I18nProvider>;
@@ -60,8 +61,6 @@ const UPPER_BUTTON_NAMES = {
   E: 'E Emergency',
 };
 const upperButton = (key) => screen.getByRole('button', { name: UPPER_BUTTON_NAMES[key] ?? key, exact: true });
-// The page-level status line is the only live announcement path.
-const statusLine = () => document.querySelector('.status');
 const playlistRow = (index) => screen.getByRole('button', { name: `${['守', '望', '相', '助'][index]} ${INSTRUCTIONS_ZH_HK[index]}` });
 // Locale-independent row access for after-locale-switch checks.
 const playlistRowEl = (index) => document.querySelector(`.playlist-row-${index + 1}`);
@@ -263,45 +262,45 @@ test('switches the visible action labels to English', async () => {
   expect(screen.getByRole('link', { name: '🔗 Learn more about Epilepsy Foundation HK' })).toBeInTheDocument();
 });
 
-test('switches the setup, guidance, FAQ, and footer content between languages', () => {
+test('switches the setup, guidance, FAQ, and footer content between languages across sub-views', async () => {
   renderApp();
 
-  function openInfoPanel(summary) {
+  function openGuideSubView(summary, expectedPath) {
     fireEvent.click(screen.getByRole('button', { name: summary }));
-    const dialog = screen.getByRole('dialog', { name: summary });
-    expect(dialog).toHaveAttribute('open');
-    return dialog;
+    expect(window.location.pathname).toBe(expectedPath);
+    expect(screen.getByRole('heading', { level: 1, name: summary })).toBeInTheDocument();
+    return document.querySelector('.guide-subview-card');
   }
 
-  function closeInfoPanel(dialog, closeLabel) {
-    fireEvent.click(within(dialog).getByRole('button', { name: closeLabel }));
-    expect(dialog).not.toHaveAttribute('open');
+  async function closeGuideSubView(backLabel) {
+    fireEvent.click(screen.getByRole('button', { name: backLabel }));
+    await waitFor(() => expect(window.location.pathname).toBe('/'));
   }
 
-  const setupPanel = openInfoPanel('📲 安裝及使用指南');
-  expect(screen.getByRole('heading', { name: '如何安裝至手機' })).toBeInTheDocument();
   expect(screen.getByText('保持鎮定，記錄抽搐開始及持續的時間。')).toBeInTheDocument();
-  closeInfoPanel(setupPanel, '關閉');
-  const whatIsPanel = openInfoPanel('💡 什麼是「守、望、相、助」');
-  expect(within(whatIsPanel).getByRole('heading', { name: "什麼是「Be Aware n' Be Around」推廣活動？" })).toBeInTheDocument();
-  expect(within(whatIsPanel).getByText(/由香港腦癇基金會推動的公眾教育計劃/)).toBeInTheDocument();
-  expect(within(whatIsPanel).getByRole('heading', { name: '發作背後的科學原理' })).toBeInTheDocument();
-  expect(within(whatIsPanel).getByText(/連續發作：/)).toBeInTheDocument();
-  expect(within(whatIsPanel).getByText(/為何要將患者翻側（復原臥式）：/)).toBeInTheDocument();
-  closeInfoPanel(whatIsPanel, '關閉');
-  const faqPanel = openInfoPanel('❓ 常見問題 (FAQ)');
-  expect(screen.getByRole('heading', { name: 'Q1: 為什麼教育模式沒有聲音？' })).toBeInTheDocument();
-  expect(screen.getByRole('heading', { name: 'Q2: 如何確保離線時也能使用？' })).toBeInTheDocument();
-  expect(screen.getByRole('heading', { name: 'Q3: 為什麼點擊次數沒有立即更新？' })).toBeInTheDocument();
-  expect(screen.getByText('計數器顯示所有用戶按過應用程式動作按鍵的總次數。')).toBeInTheDocument();
-  closeInfoPanel(faqPanel, '關閉');
+  const setupCard = openGuideSubView('📲 安裝及使用指南', '/guide/setup');
+  expect(within(setupCard).getByRole('heading', { name: '如何安裝至手機' })).toBeInTheDocument();
+  await closeGuideSubView('← 返回');
+
+  const whatIsCard = openGuideSubView('💡 什麼是「守、望、相、助」', '/guide/what-is');
+  expect(within(whatIsCard).getByRole('heading', { name: "什麼是「Be Aware n' Be Around」推廣活動？" })).toBeInTheDocument();
+  expect(within(whatIsCard).getByText(/由香港腦癇基金會推動的公眾教育計劃/)).toBeInTheDocument();
+  expect(within(whatIsCard).getByRole('heading', { name: '發作背後的科學原理' })).toBeInTheDocument();
+  expect(within(whatIsCard).getByText(/連續發作：/)).toBeInTheDocument();
+  expect(within(whatIsCard).getByText(/為何要將患者翻側（復原臥式）：/)).toBeInTheDocument();
+  await closeGuideSubView('← 返回');
+
+  const faqCard = openGuideSubView('❓ 常見問題 (FAQ)', '/guide/faq');
+  expect(within(faqCard).getByRole('heading', { name: 'Q1: 為什麼教育模式沒有聲音？' })).toBeInTheDocument();
+  expect(within(faqCard).getByRole('heading', { name: 'Q2: 如何確保離線時也能使用？' })).toBeInTheDocument();
+  expect(within(faqCard).getByRole('heading', { name: 'Q3: 為什麼點擊次數沒有立即更新？' })).toBeInTheDocument();
+  expect(within(faqCard).getByText('計數器顯示所有用戶按過應用程式動作按鍵的總次數。')).toBeInTheDocument();
+  await closeGuideSubView('← 返回');
   expect(screen.getByRole('link', { name: '🔗 了解更多 Epilepsy Foundation HK' })).toBeInTheDocument();
 
   fireEvent.click(screen.getByRole('button', { name: '語言' }));
   fireEvent.click(screen.getByRole('menuitem', { name: 'EN' }));
 
-  const englishSetupPanel = openInfoPanel('📲 Setup & Guide');
-  expect(screen.getByRole('heading', { name: 'How to Install' })).toBeInTheDocument();
   // The EN row instruction is now rich text (<strong> + text), so assert the
   // row subtree text instead of a single getByText text node.
   expect(document.querySelector('.playlist-row-1')).toHaveTextContent('Calmly Stay: Keep calm, stay close by, and time the seizure.');
@@ -311,59 +310,56 @@ test('switches the setup, guidance, FAQ, and footer content between languages', 
   // order; the br check pins that the line break actually renders.
   expect(subtitleEl.textContent).toBe('Seizure First Aid GuideHow to C. A. R. E. during a seizure');
   expect(subtitleEl.querySelector('br')).not.toBeNull();
-  closeInfoPanel(englishSetupPanel, 'Close');
-  const englishWhatIsPanel = openInfoPanel("💡 What is Be Aware n' Be Around?");
-  expect(within(englishWhatIsPanel).getByRole('heading', { name: 'What is the "Be Aware n\' Be Around" Campaign?' })).toBeInTheDocument();
-  expect(within(englishWhatIsPanel).getByText(/public education initiative by the Epilepsy Foundation of Hong Kong/)).toBeInTheDocument();
-  expect(within(englishWhatIsPanel).getByRole('heading', { name: 'The Science Behind the Seizure' })).toBeInTheDocument();
-  expect(within(englishWhatIsPanel).getByText(/Repeated seizures:/)).toBeInTheDocument();
-  expect(within(englishWhatIsPanel).getByText(/Why we roll them onto their side:/)).toBeInTheDocument();
-  closeInfoPanel(englishWhatIsPanel, 'Close');
-  const englishFaqPanel = openInfoPanel('❓ Frequently Asked Questions (FAQ)');
-  expect(screen.getByRole('heading', { name: 'Q1: Why is there no sound in Education Mode?' })).toBeInTheDocument();
-  expect(screen.getByRole('heading', { name: 'Q2: Can I use the app offline?' })).toBeInTheDocument();
-  expect(screen.getByRole('heading', { name: 'Q3: How does the counter work?' })).toBeInTheDocument();
-  expect(screen.getByText("The counter shows the total number of times the app's action buttons have been clicked, across all users.")).toBeInTheDocument();
-  closeInfoPanel(englishFaqPanel, 'Close');
+
+  const englishSetupCard = openGuideSubView('📲 Setup & Guide', '/guide/setup');
+  expect(within(englishSetupCard).getByRole('heading', { name: 'How to Install' })).toBeInTheDocument();
+  await closeGuideSubView('← Back');
+
+  const englishWhatIsCard = openGuideSubView("💡 What is Be Aware n' Be Around?", '/guide/what-is');
+  expect(within(englishWhatIsCard).getByRole('heading', { name: 'What is the "Be Aware n\' Be Around" Campaign?' })).toBeInTheDocument();
+  expect(within(englishWhatIsCard).getByText(/public education initiative by the Epilepsy Foundation of Hong Kong/)).toBeInTheDocument();
+  expect(within(englishWhatIsCard).getByRole('heading', { name: 'The Science Behind the Seizure' })).toBeInTheDocument();
+  expect(within(englishWhatIsCard).getByText(/Repeated seizures:/)).toBeInTheDocument();
+  expect(within(englishWhatIsCard).getByText(/Why we roll them onto their side:/)).toBeInTheDocument();
+  await closeGuideSubView('← Back');
+
+  const englishFaqCard = openGuideSubView('❓ Frequently Asked Questions (FAQ)', '/guide/faq');
+  expect(within(englishFaqCard).getByRole('heading', { name: 'Q1: Why is there no sound in Education Mode?' })).toBeInTheDocument();
+  expect(within(englishFaqCard).getByRole('heading', { name: 'Q2: Can I use the app offline?' })).toBeInTheDocument();
+  expect(within(englishFaqCard).getByRole('heading', { name: 'Q3: How does the counter work?' })).toBeInTheDocument();
+  expect(within(englishFaqCard).getByText("The counter shows the total number of times the app's action buttons have been clicked, across all users.")).toBeInTheDocument();
+  await closeGuideSubView('← Back');
   expect(screen.getByRole('link', { name: '🔗 Learn more about Epilepsy Foundation HK' })).toBeInTheDocument();
 
   fireEvent.click(screen.getByRole('button', { name: 'Language' }));
   fireEvent.click(screen.getByRole('menuitem', { name: '简体' }));
 
-  const zhCnWhatIsPanel = openInfoPanel('💡 什么是「守、望、相、助」');
-  expect(within(zhCnWhatIsPanel).getByRole('heading', { name: "什么是“Be Aware n' Be Around”公众教育活动？" })).toBeInTheDocument();
-  expect(within(zhCnWhatIsPanel).getByText(/由香港脑痫基金会发起的公众教育计划/)).toBeInTheDocument();
-  expect(within(zhCnWhatIsPanel).getByRole('heading', { name: '癫痫发作背后的科学原理' })).toBeInTheDocument();
-  expect(within(zhCnWhatIsPanel).getByText(/连续发作：/)).toBeInTheDocument();
-  closeInfoPanel(zhCnWhatIsPanel, '关闭');
+  const zhCnWhatIsCard = openGuideSubView('💡 什么是「守、望、相、助」', '/guide/what-is');
+  expect(within(zhCnWhatIsCard).getByRole('heading', { name: "什么是“Be Aware n' Be Around”公众教育活动？" })).toBeInTheDocument();
+  expect(within(zhCnWhatIsCard).getByText(/由香港脑痫基金会发起的公众教育计划/)).toBeInTheDocument();
+  expect(within(zhCnWhatIsCard).getByRole('heading', { name: '癫痫发作背后的科学原理' })).toBeInTheDocument();
+  expect(within(zhCnWhatIsCard).getByText(/连续发作：/)).toBeInTheDocument();
+  await closeGuideSubView('← 返回');
 });
 
-test('does not describe the unreachable toy mode in the setup or FAQ panels', () => {
+test('does not describe the unreachable toy mode in the setup or FAQ sub-views', async () => {
   renderApp();
 
-  function openInfoPanel(summary) {
-    fireEvent.click(screen.getByRole('button', { name: summary }));
-    const dialog = screen.getByRole('dialog', { name: summary });
-    expect(dialog).toHaveAttribute('open');
-    return dialog;
-  }
+  fireEvent.click(screen.getByRole('button', { name: '📲 安裝及使用指南' }));
+  const setupCard = document.querySelector('.guide-subview-card');
+  expect(within(setupCard).queryByText('玩具模式 (錄音/播放):')).not.toBeInTheDocument();
+  expect(within(setupCard).queryByText('開啟錄音模式後，點擊任何顏色按鍵錄製聲音（最長60秒），關閉後點擊按鍵即可播放。')).not.toBeInTheDocument();
+  expect(within(setupCard).getByText('點擊顏色按鍵，手機會播放該步驟的急救指示。')).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: '← 返回' }));
+  await waitFor(() => expect(window.location.pathname).toBe('/'));
 
-  function closeInfoPanel(dialog) {
-    fireEvent.click(within(dialog).getByRole('button', { name: '關閉' }));
-    expect(dialog).not.toHaveAttribute('open');
-  }
-
-  const setupPanel = openInfoPanel('📲 安裝及使用指南');
-  expect(within(setupPanel).queryByText('玩具模式 (錄音/播放):')).not.toBeInTheDocument();
-  expect(within(setupPanel).queryByText('開啟錄音模式後，點擊任何顏色按鍵錄製聲音（最長60秒），關閉後點擊按鍵即可播放。')).not.toBeInTheDocument();
-  expect(within(setupPanel).getByText('點擊顏色按鍵，手機會播放該步驟的急救指示。')).toBeInTheDocument();
-  closeInfoPanel(setupPanel);
-
-  const faqPanel = openInfoPanel('❓ 常見問題 (FAQ)');
-  expect(within(faqPanel).queryByRole('heading', { name: 'Q2: 玩具模式錄音失敗怎麼辦？' })).not.toBeInTheDocument();
-  expect(within(faqPanel).queryByText('錄音功能需要麥克風權限。請允許瀏覽器存取麥克風，並確保裝置未處於靜音模式。')).not.toBeInTheDocument();
-  expect(within(faqPanel).getByRole('heading', { name: 'Q1: 為什麼教育模式沒有聲音？' })).toBeInTheDocument();
-  closeInfoPanel(faqPanel);
+  fireEvent.click(screen.getByRole('button', { name: '❓ 常見問題 (FAQ)' }));
+  const faqCard = document.querySelector('.guide-subview-card');
+  expect(within(faqCard).queryByRole('heading', { name: 'Q2: 玩具模式錄音失敗怎麼辦？' })).not.toBeInTheDocument();
+  expect(within(faqCard).queryByText('錄音功能需要麥克風權限。請允許瀏覽器存取麥克風，並確保裝置未處於靜音模式。')).not.toBeInTheDocument();
+  expect(within(faqCard).getByRole('heading', { name: 'Q1: 為什麼教育模式沒有聲音？' })).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: '← 返回' }));
+  await waitFor(() => expect(window.location.pathname).toBe('/'));
 });
 
 test('replaces the static guide paragraphs with the four-row playlist under the retained heading', () => {
@@ -436,21 +432,38 @@ test('an upper button click selects its recording, sends exactly one counter eve
 
   fireEvent.click(upperButton('守'));
 
-  // The request is loading: no playing highlight or success announcement yet.
+  // The request is loading: no playing highlight or redundant .status element.
+  expect(document.querySelector('.status')).toBeNull();
   expect(audio().src).toBe('/resources/track1-zh-HK.mp3');
   expect(upperButton('守')).not.toHaveClass('playing');
   expect(rowBadge(0)).toBeNull();
-  expect(screen.queryByText('播放教育步驟 1...')).not.toBeInTheDocument();
 
   emit(audio(), 'playing');
 
   expect(upperButton('守')).toHaveClass('playing');
   expect(rowBadge(0)).toBeNull();
   expect(playlistRow(0)).toHaveAttribute('aria-pressed', 'true');
-  expect(screen.getByText('播放教育步驟 1...')).toBeInTheDocument();
   expect(await screen.findByText('12,545')).toBeInTheDocument();
   expect(clickPosts(counter)).toHaveLength(1);
   expect(clickPosts(counter)[0].body.action_target).toBe('1');
+});
+
+test('clicking a currently playing upper button toggles pause instead of restarting and sends no extra counter click', () => {
+  const { counter } = renderApp();
+
+  fireEvent.click(upperButton('守'));
+  emit(audio(), 'playing');
+  expect(upperButton('守')).toHaveClass('playing');
+  expect(clickPosts(counter)).toHaveLength(1);
+
+  const pauseCallsBefore = audio().pause.mock.calls.length;
+  fireEvent.click(upperButton('守'));
+
+  expect(audio().pause).toHaveBeenCalledTimes(pauseCallsBefore + 1);
+  expect(upperButton('守')).not.toHaveClass('playing');
+  expect(upperButton('守')).toHaveAttribute('aria-pressed', 'false');
+  expect(playlistRow(0)).toHaveAttribute('aria-pressed', 'true');
+  expect(clickPosts(counter)).toHaveLength(1);
 });
 
 test('a playlist row click selects its recording, sends exactly one counter event, and highlights the matching upper button while playing', async () => {
@@ -465,7 +478,6 @@ test('a playlist row click selects its recording, sends exactly one counter even
 
   expect(upperButton('相')).toHaveClass('playing');
   expect(rowBadge(2)).toBeNull();
-  expect(screen.getByText('播放教育步驟 3...')).toBeInTheDocument();
   expect(await screen.findByText('12,545')).toBeInTheDocument();
   expect(clickPosts(counter)).toHaveLength(1);
   expect(clickPosts(counter)[0].body.action_target).toBe('3');
@@ -519,7 +531,6 @@ test('pause and end clear both playing highlights while the playlist selection r
   expect(upperButton('守')).not.toHaveClass('playing');
   expect(rowBadge(0)).toBeNull();
   expect(playlistRow(0)).toHaveAttribute('aria-pressed', 'true');
-  expect(screen.getByText('教育步驟已完成。')).toBeInTheDocument();
 });
 
 test('an upper action button reports pressed only while its own recording is playing', () => {
@@ -543,25 +554,24 @@ test('an upper action button reports pressed only while its own recording is pla
   expect(playlistRow(0)).toHaveAttribute('aria-pressed', 'true');
 });
 
-test('loading and failed playback show localized status without announcing playback success', async () => {
+test('loading and failed playback show localized title spinner and playlist error overlay', async () => {
   const { counter } = renderApp();
 
   fireEvent.click(playlistRow(0));
 
-  expect(statusLine()).toHaveTextContent('載入中…');
-  expect(screen.queryByText('播放教育步驟 1...')).not.toBeInTheDocument();
+  expect(document.querySelector('.status')).toBeNull();
+  expect(document.querySelector('.guide-title-loading')).toHaveClass('is-loading');
 
   await settle(() => audio().rejectPlay(new Error('blocked')));
 
-  expect(statusLine()).toHaveTextContent('播放失敗，請按播放重試。');
-  expect(screen.queryByText('播放教育步驟 1...')).not.toBeInTheDocument();
+  expect(screen.getByText('播放失敗，請按播放重試。')).toBeInTheDocument();
   expect(upperButton('守')).not.toHaveClass('playing');
   expect(rowBadge(0)).toBeNull();
   // A failed play still counts its initiating click exactly once.
   expect(clickPosts(counter)).toHaveLength(1);
 });
 
-test('loading and error statuses are localized in English', async () => {
+test('loading and error indicators are localized in English', async () => {
   renderApp();
 
   fireEvent.click(screen.getByRole('button', { name: '語言' }));
@@ -569,11 +579,11 @@ test('loading and error statuses are localized in English', async () => {
 
   fireEvent.click(upperButton('R'));
 
-  expect(statusLine()).toHaveTextContent('Loading…');
+  expect(document.querySelector('.guide-title-loading')).toHaveAttribute('aria-label', 'Loading…');
 
   await settle(() => audio().rejectPlay(new Error('blocked')));
 
-  expect(statusLine()).toHaveTextContent('Playback failed. Press play to try again.');
+  expect(screen.getByText('Playback failed. Press play to try again.')).toBeInTheDocument();
 });
 
 test('repeat all advances from an upper-button selection and repeat one restarts a row selection, without extra counter events', async () => {
@@ -627,7 +637,6 @@ test('switching language stops playback, keeps the selection, and the next play 
   expect(upperButton('A')).not.toHaveClass('playing');
   expect(rowBadge(1)).toBeNull();
   expect(playlistRowEl(1)).toHaveAttribute('aria-pressed', 'true');
-  expect(screen.getByText('Click buttons for instructions.')).toBeInTheDocument();
 
   fireEvent.click(screen.getByRole('button', { name: 'Play' }));
 
@@ -670,7 +679,7 @@ test('transport controls, settings, seeking, and Play from initial idle send no 
   expect(clickPosts(counter)).toHaveLength(0);
 });
 
-test('renders the English education status with its action identifier', () => {
+test('renders the English audio source and playing highlight on upper button click', () => {
   renderApp();
 
   fireEvent.click(screen.getByRole('button', { name: '語言' }));
@@ -681,6 +690,6 @@ test('renders the English education status with its action identifier', () => {
   emit(audio(), 'playing');
 
   expect(audio().src).toBe('/resources/track1-en.mp3');
-  expect(screen.getByText('Playing education step 1...')).toBeInTheDocument();
+  expect(document.querySelector('.status')).toBeNull();
   expect(upperButton('C')).toHaveClass('playing');
 });

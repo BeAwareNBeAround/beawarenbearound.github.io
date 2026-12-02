@@ -63,24 +63,32 @@ for (const language of languageStates) {
     });
     expect(headerFitsSingleRow).toBe(true);
     await page.locator('.setup-guide').click();
-    await expect(page.locator('dialog[open]')).toHaveCount(1);
+    await expect(page).toHaveURL(/\/guide\/setup$/);
     await expect(page.getByRole('heading', { name: language.panelHeading })).toBeVisible();
-    await page.getByRole('button', { name: language.closeButtonName, exact: true }).click();
-    await expect(page.locator('dialog[open]')).toHaveCount(0);
+    await page.locator('.subview-back-btn').click();
+    await expect(page).toHaveURL(/\/$/);
+    await expect(page.locator('.status')).toHaveCount(0);
     await page.getByRole('button', { name: language.action, exact: true }).click();
-    await expect(page.locator('.status')).toHaveText(language.loadingStatus);
+    await expect(page.locator('.guide-title-loading')).toHaveClass(/is-loading/);
     await media.fire('playing');
-    await expect(page.locator('.status')).toHaveText(language.educationStatus);
+    await expect(page.getByRole('button', { name: language.action, exact: true })).toHaveClass(/playing/);
   });
 }
 
-test('closes the setup dialog on Escape', async ({ page }) => {
+test('opens the setup, what-is, and FAQ sub-views and returns to landing via Back', async ({ page }) => {
   await page.goto('/');
 
-  await page.locator('.setup-guide').click();
-  await expect(page.locator('dialog[open]')).toHaveCount(1);
-  await page.keyboard.press('Escape');
-  await expect(page.locator('dialog[open]')).toHaveCount(0);
+  for (const [selector, urlPattern] of [
+    ['.setup-guide', /\/guide\/setup$/],
+    ['.what-is-guide', /\/guide\/what-is$/],
+    ['.faq-guide', /\/guide\/faq$/],
+  ]) {
+    await page.locator(selector).click();
+    await expect(page).toHaveURL(urlPattern);
+    await expect(page.locator('.guide-subview-card')).toBeVisible();
+    await page.locator('.subview-back-btn').click();
+    await expect(page).toHaveURL(/\/$/);
+  }
 });
 
 test('includes generated PWA assets', async ({ page }) => {

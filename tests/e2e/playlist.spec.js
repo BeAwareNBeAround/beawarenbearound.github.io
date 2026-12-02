@@ -118,7 +118,7 @@ async function setRepeat(page, locale, mode) {
   await expect(page.getByRole('button', { name: labels[mode], exact: true })).toHaveAttribute('aria-pressed', 'true');
 }
 
-const status = (page) => page.locator('.status');
+const loadingSpinner = (page) => page.locator('.guide-title-loading');
 const playButton = (page, locale) => page.getByRole('button', { name: locale.play, exact: true });
 const pauseButton = (page, locale) => page.getByRole('button', { name: locale.pause, exact: true });
 const row = (page, id) => page.locator(`.playlist-row-${id}`);
@@ -137,10 +137,10 @@ test.describe('compact play-all-once contract', () => {
         await media.fire('ended');
         await expect(row(page, id)).toHaveAttribute('aria-pressed', 'true');
         await media.fire('playing');
-        await expect(status(page)).toHaveText(locale.playing(id));
+        await expect(upperButton(page, id)).toHaveClass(/playing/);
       }
       await media.fire('ended');
-      await expect(status(page)).toHaveText(locale.ended);
+      await expect(upperButton(page, 4)).not.toHaveClass(/playing/);
       await expect(row(page, 4)).toHaveAttribute('aria-pressed', 'true');
       expect((await media.state()).playCount).toBe(3);
       expect((await media.state()).src).toMatch(new RegExp(`/track4-${locale.code}\\.mp3$`));
@@ -149,7 +149,7 @@ test.describe('compact play-all-once contract', () => {
       await row(page, 4).click();
       await media.fire('playing');
       await media.fire('ended');
-      await expect(status(page)).toHaveText(locale.ended);
+      await expect(upperButton(page, 4)).not.toHaveClass(/playing/);
       expect((await media.state()).playCount).toBe(4);
     });
 
@@ -199,7 +199,7 @@ test.describe('compact play-all-once contract', () => {
       await page.keyboard.press('Escape');
       await expect(page.getByRole('button', { name: locale.settings, exact: true })).toBeFocused();
       await pauseButton(page, locale).click();
-      await expect(status(page)).toHaveText(locale.paused);
+      await expect(upperButton(page, 1)).not.toHaveClass(/playing/);
     });
 
     test(`moves loading feedback to the localized title spinner and keeps rows and controls inset-aligned in ${locale.code}`, async ({ page }) => {
@@ -324,7 +324,7 @@ test.describe('deterministic playback', () => {
   test('fresh load shows the idle defaults and creates no audio element', async ({ page }) => {
     const { media } = await openApp(page);
 
-    await expect(status(page)).toHaveText(HK.default);
+    await expect(page.locator('.status')).toHaveCount(0);
     await expect(row(page, 1)).toHaveAttribute('aria-pressed', 'false');
     await expect(row(page, 4)).toHaveAttribute('aria-pressed', 'false');
     await expect(playButton(page, HK)).toBeVisible();
@@ -351,7 +351,7 @@ test.describe('deterministic playback', () => {
 
     // Loading phase: the counted request is on the wire, but nothing is
     // highlighted as playing until the browser reports it.
-    await expect(status(page)).toHaveText(HK.loading);
+    await expect(loadingSpinner(page)).toHaveClass(/is-loading/);
     await expect(upperButton(page, 2)).not.toHaveClass(/playing/);
     await expect(row(page, 2).locator('.playlist-playing-badge')).toHaveCount(0);
     await expect(row(page, 2)).toHaveAttribute('aria-pressed', 'true');
@@ -363,7 +363,7 @@ test.describe('deterministic playback', () => {
 
     await media.fire('playing');
 
-    await expect(status(page)).toHaveText(HK.playing(2));
+    await expect(upperButton(page, 2)).toHaveClass(/playing/);
     await expect(upperButton(page, 2)).toHaveClass(/playing/);
     await expect(row(page, 2).locator('.playlist-playing-badge')).toHaveCount(0);
     await expect(row(page, 1)).toHaveAttribute('aria-pressed', 'false');
@@ -374,11 +374,11 @@ test.describe('deterministic playback', () => {
     const { media, clickPosts } = await openApp(page);
 
     await upperButton(page, 4).click();
-    await expect(status(page)).toHaveText(HK.loading);
+    await expect(loadingSpinner(page)).toHaveClass(/is-loading/);
     expect((await media.state()).src).toBe(new URL('/resources/track4-zh-HK.mp3', page.url()).href);
 
     await media.fire('playing');
-    await expect(status(page)).toHaveText(HK.playing(4));
+    await expect(upperButton(page, 4)).toHaveClass(/playing/);
     await expect(row(page, 4)).toHaveAttribute('aria-pressed', 'true');
     expect(clickPosts().map((request) => request.body.action_target)).toEqual(['4']);
   });
@@ -387,14 +387,14 @@ test.describe('deterministic playback', () => {
     const { media, clickPosts } = await openApp(page);
 
     await playButton(page, HK).click();
-    await expect(status(page)).toHaveText(HK.loading);
+    await expect(loadingSpinner(page)).toHaveClass(/is-loading/);
     const state = await media.state();
     expect(state.src).toBe(new URL('/resources/track1-zh-HK.mp3', page.url()).href);
     expect(state.playCount).toBe(1);
     expect(clickPosts()).toHaveLength(0);
 
     await media.fire('playing');
-    await expect(status(page)).toHaveText(HK.playing(1));
+    await expect(upperButton(page, 1)).toHaveClass(/playing/);
     expect(clickPosts()).toHaveLength(0);
   });
 
@@ -403,18 +403,18 @@ test.describe('deterministic playback', () => {
 
     await row(page, 1).click();
     await media.fire('playing');
-    await expect(status(page)).toHaveText(HK.playing(1));
+    await expect(upperButton(page, 1)).toHaveClass(/playing/);
 
     await pauseButton(page, HK).click();
-    await expect(status(page)).toHaveText(HK.paused);
+    await expect(upperButton(page, 1)).not.toHaveClass(/playing/);
     await expect(playButton(page, HK)).toBeVisible();
     await expect(upperButton(page, 1)).not.toHaveClass(/playing/);
     expect((await media.state()).paused).toBe(true);
 
     await playButton(page, HK).click();
-    await expect(status(page)).toHaveText(HK.loading);
+    await expect(loadingSpinner(page)).toHaveClass(/is-loading/);
     await media.fire('playing');
-    await expect(status(page)).toHaveText(HK.playing(1));
+    await expect(upperButton(page, 1)).toHaveClass(/playing/);
     expect((await media.state()).playCount).toBe(2);
   });
 
@@ -428,7 +428,7 @@ test.describe('deterministic playback', () => {
     await expect(page.locator('.playlist-seek-range')).toHaveValue('25');
 
     await row(page, 3).click();
-    await expect(status(page)).toHaveText(HK.loading);
+    await expect(loadingSpinner(page)).toHaveClass(/is-loading/);
     const state = await media.state();
     expect(state.currentTime).toBe(0);
     expect(state.playCount).toBe(2);
@@ -443,13 +443,13 @@ test.describe('deterministic playback', () => {
     await setRepeat(page, HK, 'all');
 
     await media.fire('ended');
-    await expect(status(page)).toHaveText(HK.loading);
+    await expect(loadingSpinner(page)).toHaveClass(/is-loading/);
     const advanced = await media.state();
     expect(advanced.src).toBe(new URL('/resources/track1-zh-HK.mp3', page.url()).href);
     expect(advanced.playCount).toBe(2);
 
     await media.fire('playing');
-    await expect(status(page)).toHaveText(HK.playing(1));
+    await expect(upperButton(page, 1)).toHaveClass(/playing/);
     await expect(row(page, 1)).toHaveAttribute('aria-pressed', 'true');
     await expect(row(page, 4)).toHaveAttribute('aria-pressed', 'false');
     expect(clickPosts().map((request) => request.body.action_target)).toEqual(['4']);
@@ -465,14 +465,14 @@ test.describe('deterministic playback', () => {
     await setRepeat(page, HK, 'one');
 
     await media.fire('ended');
-    await expect(status(page)).toHaveText(HK.loading);
+    await expect(loadingSpinner(page)).toHaveClass(/is-loading/);
     const replayed = await media.state();
     expect(replayed.src).toBe(new URL('/resources/track2-zh-HK.mp3', page.url()).href);
     expect(replayed.currentTime).toBe(0);
     expect(replayed.playCount).toBe(2);
 
     await media.fire('playing');
-    await expect(status(page)).toHaveText(HK.playing(2));
+    await expect(upperButton(page, 2)).toHaveClass(/playing/);
     expect(clickPosts()).toHaveLength(1);
   });
 
@@ -485,7 +485,7 @@ test.describe('deterministic playback', () => {
     await media.setTime(20);
 
     await media.fire('ended');
-    await expect(status(page)).toHaveText(HK.ended);
+    await expect(upperButton(page, 1)).not.toHaveClass(/playing/);
     await expect(playButton(page, HK)).toBeVisible();
     const ended = await media.state();
     expect(ended.src).toBe(new URL('/resources/track3-zh-HK.mp3', page.url()).href);
@@ -495,7 +495,7 @@ test.describe('deterministic playback', () => {
 
     // The finished track can be started again from zero.
     await playButton(page, HK).click();
-    await expect(status(page)).toHaveText(HK.loading);
+    await expect(loadingSpinner(page)).toHaveClass(/is-loading/);
     expect((await media.state()).playCount).toBe(2);
   });
 
@@ -559,7 +559,7 @@ test.describe('deterministic playback', () => {
     const zhCN = LOCALES[1];
     await selectLocale(page, zhCN);
 
-    await expect(status(page)).toHaveText(zhCN.default);
+    await expect(upperButton(page, 2)).not.toHaveClass(/playing/);
     await expect(row(page, 2)).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('.playlist-seek-range')).toBeDisabled();
 
@@ -572,13 +572,13 @@ test.describe('deterministic playback', () => {
     await expect(page.locator('#playlist-settings-panel')).toHaveCount(0);
 
     await playButton(page, zhCN).click();
-    await expect(status(page)).toHaveText(zhCN.loading);
+    await expect(loadingSpinner(page)).toHaveClass(/is-loading/);
     expect((await media.state()).src).toBe(new URL('/resources/track2-zh-CN.mp3', page.url()).href);
 
     // The retained mode also still behaves: the end of the track advances.
     await media.fire('playing');
     await media.fire('ended');
-    await expect(status(page)).toHaveText(zhCN.loading);
+    await expect(loadingSpinner(page)).toHaveClass(/is-loading/);
     expect((await media.state()).src).toBe(new URL('/resources/track3-zh-CN.mp3', page.url()).href);
   });
 
@@ -589,7 +589,7 @@ test.describe('deterministic playback', () => {
     await media.fire('playing');
     await media.fire('error');
 
-    await expect(status(page)).toHaveText(HK.error);
+    await expect(page.locator('.playlist-error-message')).toHaveText(HK.error);
     await expect(page.locator('.playlist-error-message')).toHaveText(HK.error);
     await expect(upperButton(page, 1)).not.toHaveClass(/playing/);
     await expect(row(page, 1).locator('.playlist-playing-badge')).toHaveCount(0);
@@ -598,25 +598,25 @@ test.describe('deterministic playback', () => {
     await page.locator('.playlist-error-close').click();
     await expect(page.locator('.playlist-error-overlay')).toHaveCount(0);
     await playButton(page, HK).click();
-    await expect(status(page)).toHaveText(HK.loading);
+    await expect(loadingSpinner(page)).toHaveClass(/is-loading/);
     await media.fire('playing');
-    await expect(status(page)).toHaveText(HK.playing(1));
+    await expect(upperButton(page, 1)).toHaveClass(/playing/);
   });
 
   test('a rejected play request also surfaces the retryable error state', async ({ page }) => {
     const { media } = await openApp(page);
 
     await row(page, 1).click();
-    await expect(status(page)).toHaveText(HK.loading);
+    await expect(loadingSpinner(page)).toHaveClass(/is-loading/);
     await media.rejectPlay();
-    await expect(status(page)).toHaveText(HK.error);
+    await expect(page.locator('.playlist-error-message')).toHaveText(HK.error);
 
     await page.locator('.playlist-error-close').click();
     await expect(page.locator('.playlist-error-overlay')).toHaveCount(0);
     await playButton(page, HK).click();
-    await expect(status(page)).toHaveText(HK.loading);
+    await expect(loadingSpinner(page)).toHaveClass(/is-loading/);
     await media.fire('playing');
-    await expect(status(page)).toHaveText(HK.playing(1));
+    await expect(upperButton(page, 1)).toHaveClass(/playing/);
   });
 
   test('seeking stays disabled until a finite duration exists and clamps to the track', async ({ page }) => {
@@ -656,7 +656,7 @@ test.describe('deterministic playback', () => {
     await row(page, 1).click();
     await expect(page.getByRole('img', { name: HK.loading, exact: true })).toBeVisible();
     await expect(page.locator('.playlist-status')).toHaveCount(0);
-    await expect(status(page)).toHaveAttribute('aria-live', 'polite');
+    await expect(page.locator('.status')).toHaveCount(0);
     await media.fire('error');
     await expect(page.locator('.playlist-error-message')).toHaveText(HK.error);
     await expect(page.locator('.playlist-error-overlay')).not.toHaveAttribute('role');
@@ -711,7 +711,7 @@ test.describe('deterministic playback', () => {
     expect((await media.state()).playCount).toBe(1);
 
     await playButton(page, HK).click();
-    await expect(status(page)).toHaveText(HK.loading);
+    await expect(loadingSpinner(page)).toHaveClass(/is-loading/);
     await media.fire('error');
     await expect(overlay).toBeVisible();
   });
@@ -806,16 +806,16 @@ test.describe('responsive and keyboard access', () => {
           }
           expect(reachedRow).toBe(true);
           await page.keyboard.press('Enter');
-          await expect(status(page)).toHaveText(locale.loading);
+          await expect(loadingSpinner(page)).toHaveClass(/is-loading/);
           expect(clickPosts().map((request) => request.body.action_target)).toEqual(['1']);
 
           await media.fire('playing');
-          await expect(status(page)).toHaveText(locale.playing(1));
+          await expect(upperButton(page, 1)).toHaveClass(/playing/);
 
           // Keyboard: Space on the transport toggles playback without counting.
           await page.locator('.playlist-btn-play').focus();
           await page.keyboard.press('Space');
-          await expect(status(page)).toHaveText(locale.paused);
+          await expect(upperButton(page, 1)).not.toHaveClass(/playing/);
           expect(clickPosts()).toHaveLength(1);
 
           // Tab order follows the single-row playback bar: Play -> Volume -> Settings (seek is disabled until duration loads).
@@ -865,7 +865,7 @@ test.describe('real recordings in the browser', () => {
 
   test('a real recording reports a finite duration, seeks, and ends on its own', async ({ page }) => {
     await row(page, 1).click();
-    await expect(status(page)).toHaveText(HK.playing(1));
+    await expect(upperButton(page, 1)).toHaveClass(/playing/);
 
     const max = Number(await page.locator('.playlist-seek-range').getAttribute('max'));
     expect(Number.isFinite(max)).toBe(true);
@@ -879,17 +879,17 @@ test.describe('real recordings in the browser', () => {
     // at run time and must not be measured several actions earlier.
     const liveMax = Number(await page.locator('.playlist-seek-range').getAttribute('max'));
     await page.locator('.playlist-seek-range').fill(seekValue(liveMax - 0.2));
-    await expect(status(page)).toHaveText(HK.ended, { timeout: 15000 });
+    await expect(upperButton(page, 1)).not.toHaveClass(/playing/, { timeout: 15000 });
     await expect(page.locator('.playlist-playing-badge')).toHaveCount(0);
   });
 
   test('switching tracks mid-playback restarts the single shared element', async ({ page }) => {
     await row(page, 1).click();
-    await expect(status(page)).toHaveText(HK.playing(1));
+    await expect(upperButton(page, 1)).toHaveClass(/playing/);
     await expect(row(page, 1)).toHaveAttribute('aria-pressed', 'true');
 
     await row(page, 3).click();
-    await expect(status(page)).toHaveText(HK.playing(3));
+    await expect(upperButton(page, 3)).toHaveClass(/playing/);
 
     const elements = await page.evaluate(() => window.__createdAudio.map((element) => ({
       currentSrc: element.currentSrc,
@@ -907,7 +907,7 @@ test.describe('real recordings in the browser', () => {
 
   test('keeps the selected 2x rate when repeat-all advances to the next real recording', async ({ page }) => {
     await row(page, 1).click();
-    await expect(status(page)).toHaveText(HK.playing(1));
+    await expect(upperButton(page, 1)).toHaveClass(/playing/);
     await openSettings(page, HK);
     await page.getByRole('button', { name: '速度 2×', exact: true }).click();
     await page.getByRole('button', { name: HK.repeatAll, exact: true }).click();
@@ -916,7 +916,7 @@ test.describe('real recordings in the browser', () => {
     const duration = Number(await page.locator('.playlist-seek-range').getAttribute('max'));
     await page.locator('.playlist-seek-range').fill((duration - 0.1).toFixed(3));
 
-    await expect(status(page)).toHaveText(HK.playing(2), { timeout: 15000 });
+    await expect(upperButton(page, 2)).toHaveClass(/playing/, { timeout: 15000 });
     expect(await page.evaluate(() => window.__createdAudio[0].playbackRate)).toBe(2);
   });
 });

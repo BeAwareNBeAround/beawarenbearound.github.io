@@ -61,7 +61,8 @@ test.describe('localized mobile layouts', () => {
       });
 
       await page.locator('.faq-guide').click();
-      await expect(page.locator('dialog[open]')).toHaveCount(1);
+      await expect(page).toHaveURL(/\/guide\/faq$/);
+      await expect(page.locator('.guide-subview-card')).toBeVisible();
       await expect(page).toHaveScreenshot(language.dialogSnapshot, {
         fullPage: false,
         animations: 'disabled',

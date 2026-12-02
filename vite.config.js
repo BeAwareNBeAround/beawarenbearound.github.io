@@ -25,6 +25,9 @@ const STATIC_ROUTES = [
   'resource',
   'resource/social',
   'resource/courses',
+  'guide/setup',
+  'guide/what-is',
+  'guide/faq',
   'emergency',
 ];
 

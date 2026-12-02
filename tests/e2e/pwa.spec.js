@@ -72,7 +72,7 @@ test('plays a cached recording after the service worker activates offline', asyn
   // Playback runs entirely from the precached recording: the browser reports a
   // real playing event and a finite duration with the network switched off.
   await page.locator('.playlist-row-1').click();
-  await expect(page.locator('.status')).toHaveText('播放教育步驟 1...', { timeout: 20000 });
+  await expect(page.locator('.button-1')).toHaveClass(/playing/, { timeout: 20000 });
   const max = Number(await page.getAttribute('.playlist-seek-range', 'max'));
   expect(Number.isFinite(max)).toBe(true);
   expect(max).toBeGreaterThan(0);

@@ -15,6 +15,7 @@ import { AppHeader } from './components/AppHeader';
 import { BottomNav } from './components/BottomNav';
 import ConfirmDialog from './components/diary/ConfirmDialog';
 import FirstAidPage from './pages/FirstAidPage';
+import GuideSubViewPage from './pages/GuideSubViewPage';
 import DiaryDashboardPage from './pages/DiaryDashboardPage';
 import DiaryEntriesPage from './pages/DiaryEntriesPage';
 import DiaryEntryDetailPage from './pages/DiaryEntryDetailPage';
@@ -49,7 +50,8 @@ export function AppRoutes() {
   // render their own standardized SubViewLayout top bar instead of the shared AppHeader
   // (BottomNav stays visible).
   const isSubView = (normalizedPath.startsWith('/diary/') && !isReport)
-    || normalizedPath.startsWith('/resource/');
+    || normalizedPath.startsWith('/resource/')
+    || normalizedPath.startsWith('/guide/');
   const chromeHidden = useAutoHideChrome();
   const [emergencyQuitOpen, setEmergencyQuitOpen] = useState(false);
   const dirtyRef = useRef(false);
@@ -143,6 +145,9 @@ export function AppRoutes() {
       />}
       <Routes>
         <Route path="/" element={<FirstAidPage counter={counter} language={language} />} />
+        <Route path="/guide/setup" element={<GuideSubViewPage variant="setup" />} />
+        <Route path="/guide/what-is" element={<GuideSubViewPage variant="what-is" />} />
+        <Route path="/guide/faq" element={<GuideSubViewPage variant="faq" />} />
         <Route path="/diary" element={<DiaryDashboardPage />} />
         <Route path="/diary/entries" element={<DiaryEntriesPage />} />
         <Route path="/diary/entry/:id" element={<DiaryEntryDetailPage />} />

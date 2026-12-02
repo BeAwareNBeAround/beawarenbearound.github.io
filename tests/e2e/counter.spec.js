@@ -34,7 +34,12 @@ test('reads the initial count and increments it on each action click', async ({ 
   await page.getByRole('button', { name: 'C Calmly', exact: true }).click();
   await expect(counter.locator('.counter-value')).toHaveText(FORMATTED_TOTALS[1]);
 
+  // Clicking the currently playing/loading button again toggles pause without counting a click.
   await page.getByRole('button', { name: 'C Calmly', exact: true }).click();
+  await expect(counter.locator('.counter-value')).toHaveText(FORMATTED_TOTALS[1]);
+
+  // Clicking another action button starts that track and increments the counter.
+  await page.getByRole('button', { name: 'A Area', exact: true }).click();
   await expect(counter).toContainText(FORMATTED_TOTALS[2]);
 
   // Wire contract, mirroring the unit stub semantics.
@@ -44,7 +49,7 @@ test('reads the initial count and increments it on each action click', async ({ 
   expect(visitPost.body.log).toBe(true);
   const clickPosts = mock.requests.filter((request) => request.method === 'POST' && request.body && request.body.action === 'click');
   expect(clickPosts.length).toBe(2);
-  expect(clickPosts.map((request) => request.body.action_target)).toEqual(['1', '1']);
+  expect(clickPosts.map((request) => request.body.action_target)).toEqual(['1', '2']);
   expect(mock.state().total).toBe(INITIAL_TOTAL + 2);
 });
 
@@ -80,11 +85,11 @@ test('playlist rows count once while transport, settings, and automatic advancem
   // Report the resumed playback before ending the track.
   await media.fire('playing');
   await media.fire('ended');
-  await expect(page.locator('.status')).toHaveText('Loading…');
+  await expect(page.locator('.guide-title-loading')).toHaveClass(/is-loading/);
   await media.fire('playing');
-  await expect(page.locator('.status')).toHaveText('Playing education step 4...');
+  await expect(page.locator('.button-4')).toHaveClass(/playing/);
   await media.fire('ended');
-  await expect(page.locator('.status')).toHaveText('Education step finished.');
+  await expect(page.locator('.button-4')).not.toHaveClass(/playing/);
   expect((await media.state()).playCount).toBe(3);
   await expect(counter).toContainText(FORMATTED_TOTALS[1]);
 

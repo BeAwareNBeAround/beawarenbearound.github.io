@@ -17,9 +17,17 @@ export function BottomNav({ hidden = false }) {
     guard.requestNavigation(() => navigate(to));
   }
 
+  const isFirstAidSection = pathname === '/' || pathname.startsWith('/guide/');
+
   return (
     <nav className={`bottom-nav${hidden ? ' is-hidden' : ''}`} aria-label={t({ id: 'nav.ariaLabel', message: 'First Aid and Diary' })}>
-      <NavLink to="/" end className="bottom-nav-tab" onClick={(e) => handleTabClick(e, '/')}>
+      <NavLink
+        to="/"
+        end
+        className={({ isActive }) => `bottom-nav-tab${isActive || isFirstAidSection ? ' active' : ''}`}
+        aria-current={isFirstAidSection ? 'page' : undefined}
+        onClick={(e) => handleTabClick(e, '/')}
+      >
         <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M12 4v16" /><path d="M4 12h16" /></svg>
         <span>{t({ id: 'nav.firstAid', message: 'First Aid' })}</span>
       </NavLink>
