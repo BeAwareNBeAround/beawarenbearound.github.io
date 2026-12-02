@@ -234,8 +234,12 @@ test('switches the setup, guidance, FAQ, and footer content between languages', 
   expect(screen.getByRole('heading', { name: '如何安裝至手機' })).toBeInTheDocument();
   expect(screen.getByText('保持鎮定，記錄抽搐開始及持續的時間。')).toBeInTheDocument();
   closeInfoPanel(setupPanel, '關閉');
-  const whatIsPanel = openInfoPanel("💡 什麼是 Be Aware n' Be Around?");
-  expect(screen.getByText('留意發作時間，陪伴患者安全復原。')).toBeInTheDocument();
+  const whatIsPanel = openInfoPanel('💡 什麼是「守、望、相、助」');
+  expect(within(whatIsPanel).getByRole('heading', { name: "什麼是「Be Aware n' Be Around」推廣活動？" })).toBeInTheDocument();
+  expect(within(whatIsPanel).getByText(/由香港腦癇基金會推動的公眾教育計劃/)).toBeInTheDocument();
+  expect(within(whatIsPanel).getByRole('heading', { name: '發作背後的科學原理' })).toBeInTheDocument();
+  expect(within(whatIsPanel).getByText(/連續發作：/)).toBeInTheDocument();
+  expect(within(whatIsPanel).getByText(/為何要將患者翻側（復原臥式）：/)).toBeInTheDocument();
   closeInfoPanel(whatIsPanel, '關閉');
   const faqPanel = openInfoPanel('❓ 常見問題 (FAQ)');
   expect(screen.getByRole('heading', { name: 'Q1: 為什麼教育模式沒有聲音？' })).toBeInTheDocument();
@@ -262,7 +266,11 @@ test('switches the setup, guidance, FAQ, and footer content between languages', 
   expect(document.querySelector('.playlist-row-1')).toHaveTextContent('Calmly Stay: Keep calm, stay close by, and time the seizure.');
   closeInfoPanel(englishSetupPanel, 'Close');
   const englishWhatIsPanel = openInfoPanel("💡 What is Be Aware n' Be Around?");
-  expect(screen.getByText('Be Aware of the time. Be Around for the safe recovery.')).toBeInTheDocument();
+  expect(within(englishWhatIsPanel).getByRole('heading', { name: 'What is the "Be Aware n\' Be Around" Campaign?' })).toBeInTheDocument();
+  expect(within(englishWhatIsPanel).getByText(/public education initiative by the Epilepsy Foundation of Hong Kong/)).toBeInTheDocument();
+  expect(within(englishWhatIsPanel).getByRole('heading', { name: 'The Science Behind the Seizure' })).toBeInTheDocument();
+  expect(within(englishWhatIsPanel).getByText(/Repeated seizures:/)).toBeInTheDocument();
+  expect(within(englishWhatIsPanel).getByText(/Why we roll them onto their side:/)).toBeInTheDocument();
   closeInfoPanel(englishWhatIsPanel, 'Close');
   const englishFaqPanel = openInfoPanel('❓ Frequently Asked Questions (FAQ)');
   expect(screen.getByRole('heading', { name: 'Q1: Why is there no sound in Education Mode?' })).toBeInTheDocument();
@@ -271,6 +279,16 @@ test('switches the setup, guidance, FAQ, and footer content between languages', 
   expect(screen.getByText("The counter shows the total number of times the app's action buttons have been clicked, across all users.")).toBeInTheDocument();
   closeInfoPanel(englishFaqPanel, 'Close');
   expect(screen.getByRole('link', { name: '🔗 Learn more about Epilepsy Foundation HK' })).toBeInTheDocument();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Language' }));
+  fireEvent.click(screen.getByRole('menuitem', { name: '简体' }));
+
+  const zhCnWhatIsPanel = openInfoPanel('💡 什么是「守、望、相、助」');
+  expect(within(zhCnWhatIsPanel).getByRole('heading', { name: "什么是“Be Aware n' Be Around”公众教育活动？" })).toBeInTheDocument();
+  expect(within(zhCnWhatIsPanel).getByText(/由香港脑痫基金会发起的公众教育计划/)).toBeInTheDocument();
+  expect(within(zhCnWhatIsPanel).getByRole('heading', { name: '癫痫发作背后的科学原理' })).toBeInTheDocument();
+  expect(within(zhCnWhatIsPanel).getByText(/连续发作：/)).toBeInTheDocument();
+  closeInfoPanel(zhCnWhatIsPanel, '关闭');
 });
 
 test('does not describe the unreachable toy mode in the setup or FAQ panels', () => {
