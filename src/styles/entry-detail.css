@@ -18,7 +18,7 @@ body.page-diary-entry-detail {
    (377px) overflow a 375px phone viewport. */
 body.page-diary-entry-detail .app-container,
 body.page-diary-entry-detail .app-container * { box-sizing: border-box; }
-body.page-diary-entry-detail .app-container { width: 100%; max-width: 450px; display: flex; flex-direction: column; align-items: stretch; margin: 0 auto; padding: 0 0 calc(84px + env(safe-area-inset-bottom)); }
+body.page-diary-entry-detail .app-container { width: 100%; max-width: var(--page-max-width, 540px); display: flex; flex-direction: column; align-items: stretch; margin: 0 auto; padding: 0 0 calc(84px + env(safe-area-inset-bottom)); }
 body.page-diary-entry-detail .form-section { background-color: var(--surface-color); margin-top: 12px; padding: 16px; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); }
 body.page-diary-entry-detail .section-header { font-size: 14px; font-weight: 700; color: var(--text-secondary); margin-bottom: 12px; }
 body.page-diary-entry-detail .entry-detail-value { font-size: 15px; font-weight: 700; color: var(--text-primary); }

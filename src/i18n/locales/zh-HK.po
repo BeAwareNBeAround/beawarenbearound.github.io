@@ -485,7 +485,7 @@ msgstr "📷 拍攝相片"
 #. js-lingui-explicit-id
 #: src/pages/EmergencyPage.jsx:269
 msgid "emergency.recordVideoBtn"
-msgstr "📹 錄影發作過程（供醫生診斷）"
+msgstr "📹 錄影發作過程（可供醫生參考）"
 
 #. js-lingui-explicit-id
 #: src/components/EmergencyVideoModal.jsx:82

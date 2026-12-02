@@ -265,3 +265,27 @@ test('back navigation after opening or saving record editor returns to Diary wit
   await page.goBack();
   await expect(page).toHaveURL(/\/diary$/);
 });
+
+test('all main views and diary/resource sub-views share the same 540px max-width on wide viewports', async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 800 });
+  await page.goto('/');
+  await seedDiaryEntries(page, journeySeedEntries);
+
+  const firstAidWidth = (await page.locator('.app-container').boundingBox()).width;
+  expect(firstAidWidth).toBe(540);
+
+  for (const [route, selector] of [
+    ['/diary', '.app-container'],
+    ['/diary/entries', '.app-container'],
+    ['/diary/profile', '.app-container'],
+    ['/diary/event', '.app-container'],
+    ['/diary/event/medication', '.app-container'],
+    ['/resource', '.app-container'],
+    ['/resource/social', '.app-container'],
+    ['/emergency', '.emergency-workspace'],
+  ]) {
+    await page.goto(route);
+    const box = await page.locator(selector).boundingBox();
+    expect(box.width, `Expected ${route} (${selector}) to match 540px`).toBe(firstAidWidth);
+  }
+});

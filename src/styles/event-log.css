@@ -15,7 +15,7 @@ body.page-event-log {
     --tag-bg: #F2F2F7;
 }
 
-body.page-event-log .app-container { width: 100%; max-width: 450px; text-align: left; display: flex; flex-direction: column; align-items: stretch; margin: 0 auto; padding: 0 0 calc(84px + env(safe-area-inset-bottom)); }
+body.page-event-log .app-container { width: 100%; max-width: var(--page-max-width, 540px); text-align: left; display: flex; flex-direction: column; align-items: stretch; margin: 0 auto; padding: 0 0 calc(84px + env(safe-area-inset-bottom)); }
 
 body.page-event-log .form-section { background-color: var(--surface-color); margin-top: 12px; padding: 16px; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); }
 body.page-event-log .section-header { font-size: 14px; font-weight: 700; color: var(--text-secondary); margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }

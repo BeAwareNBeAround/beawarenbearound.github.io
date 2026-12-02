@@ -40,7 +40,7 @@ test('renders all three emergency zones with bottom playback bar, 1x4 tiles, tim
   expect(screen.getByRole('button', { name: /助 適時求助/ })).toBeInTheDocument();
   expect(screen.getByText('00:00')).toBeInTheDocument();
   expect(screen.getByRole('button', { name: /開始發作計時/ })).toBeInTheDocument();
-  expect(screen.getByRole('button', { name: /錄影發作過程/ })).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: /錄影發作過程（可供醫生參考）/ })).toBeInTheDocument();
 
   const callLink = screen.getByRole('link', { name: /立即致電 999/ });
   expect(callLink).toHaveAttribute('href', 'tel:999');
