@@ -11,7 +11,9 @@ import {
   stopMedication,
   updateMedication,
 } from '../../services/medications';
+import { hasMedicationEntries } from '../../services/diaryEntries';
 import { deletePhotoIfUnused } from '../../services/medicationPhotos';
+import { formatMedicationDose, medicationUnitLabel } from '../../utils/medicationDisplay';
 import './MedicationSection.css';
 
 function slotLabel(slot) {
@@ -28,7 +30,7 @@ export default function MedicationSection({ hint, addLabel }) {
   const [meds, setMeds] = useState([]);
   const [status, setStatus] = useState('loading'); // loading | ready | error
   const [dialogState, setDialogState] = useState(null); // { mode: 'add'|'edit'|'adjust', med? }
-  const [deleteTarget, setDeleteTarget] = useState(null);
+  const [deleteTarget, setDeleteTarget] = useState(null); // { med, hasRecords }
   const [showPast, setShowPast] = useState(false);
 
   const reload = useCallback(() => {
@@ -69,9 +71,19 @@ export default function MedicationSection({ hint, addLabel }) {
     reload();
   }
 
+  async function handleRequestDelete(med) {
+    let hasRecords = false;
+    try {
+      hasRecords = await hasMedicationEntries(med.id);
+    } catch {
+      // Fall back to standard prompt if storage read fails.
+    }
+    setDeleteTarget({ med, hasRecords });
+  }
+
   async function handleConfirmDelete() {
     if (!deleteTarget) return;
-    const { id, photoId } = deleteTarget;
+    const { id, photoId } = deleteTarget.med;
     setDeleteTarget(null);
     await deleteMedication(id);
     if (photoId) {
@@ -82,19 +94,23 @@ export default function MedicationSection({ hint, addLabel }) {
 
   function renderScheduleChips(med) {
     if (med.scheduleType === 'prn') {
+      const formatted = formatMedicationDose(med.prnDose, med.unit);
       return (
         <span className="med-slot-chip">
-          {med.prnDose
-            ? t({ id: 'medication.card.prnDose', message: `As needed ${med.prnDose}${med.unit}` })
+          {formatted
+            ? t({ id: 'medication.card.prnDoseFormatted', message: `As needed ${formatted}` })
             : t({ id: 'medication.card.prn', message: 'As needed (PRN)' })}
         </span>
       );
     }
-    return (med.slots ?? []).map((s) => (
-      <span key={s.slot} className="med-slot-chip">
-        {`${slotLabel(s.slot)} ${s.dose || ''}${med.unit}`}
-      </span>
-    ));
+    return (med.slots ?? []).map((s) => {
+      const doseText = formatMedicationDose(s.dose, med.unit) || medicationUnitLabel(med.unit);
+      return (
+        <span key={s.slot} className="med-slot-chip">
+          {`${slotLabel(s.slot)} ${doseText}`.trim()}
+        </span>
+      );
+    });
   }
 
   return (
@@ -112,7 +128,7 @@ export default function MedicationSection({ hint, addLabel }) {
               {activeMeds.map((med) => (
                 <div key={med.id} className={`med-regimen-card${med.scheduleType === 'prn' ? ' is-prn' : ''}`}>
                   <div className="med-regimen-top">
-                    <MedicationPhoto photoId={med.photoId} alt={med.name} size="md" />
+                    <MedicationPhoto photoId={med.photoId} icon={med.icon} iconColor={med.iconColor} alt={med.name} size="md" />
                     <div className="med-regimen-main">
                       <div className="med-regimen-head">
                         <strong className="med-regimen-name">{med.name}</strong>
@@ -140,7 +156,7 @@ export default function MedicationSection({ hint, addLabel }) {
                     <button type="button" className="med-mini-btn" onClick={() => handleStop(med)}>
                       {t({ id: 'medication.action.stop', message: 'Stop' })}
                     </button>
-                    <button type="button" className="med-mini-btn danger" onClick={() => setDeleteTarget(med)}>
+                    <button type="button" className="med-mini-btn danger" onClick={() => handleRequestDelete(med)}>
                       {t({ id: 'medication.action.delete', message: 'Delete' })}
                     </button>
                   </div>
@@ -169,7 +185,7 @@ export default function MedicationSection({ hint, addLabel }) {
                   {pastMeds.map((med) => (
                     <div key={med.id} className="med-regimen-card is-past">
                       <div className="med-regimen-top">
-                        <MedicationPhoto photoId={med.photoId} alt={med.name} size="sm" />
+                        <MedicationPhoto photoId={med.photoId} icon={med.icon} iconColor={med.iconColor} alt={med.name} size="sm" />
                         <div className="med-regimen-main">
                           <div className="med-regimen-head">
                             <strong className="med-regimen-name">{med.name}</strong>
@@ -185,7 +201,7 @@ export default function MedicationSection({ hint, addLabel }) {
                         </div>
                       </div>
                       <div className="med-regimen-actions">
-                        <button type="button" className="med-mini-btn danger" onClick={() => setDeleteTarget(med)}>
+                        <button type="button" className="med-mini-btn danger" onClick={() => handleRequestDelete(med)}>
                           {t({ id: 'medication.action.delete', message: 'Delete' })}
                         </button>
                       </div>
@@ -211,7 +227,17 @@ export default function MedicationSection({ hint, addLabel }) {
         <ConfirmDialog
           id="deleteMedicationConfirm"
           title={t({ id: 'medication.delete.title', message: 'Delete medication?' })}
-          prompt={t({ id: 'medication.delete.prompt', message: 'Remove this medication from your profile? Existing diary entries will still keep their recorded history.' })}
+          prompt={
+            deleteTarget.hasRecords
+              ? t({
+                id: 'medication.delete.usedWarning',
+                message: 'This medication has already been used in past medication records. Deleting it may affect past missed-dose tracking on your calendar. We recommend using "Adjust dose" or "Stop" instead. Existing diary entries will still keep their recorded medicine details.',
+              })
+              : t({
+                id: 'medication.delete.prompt',
+                message: 'Remove this medication from your profile? Existing diary entries will still keep their recorded history.',
+              })
+          }
           cancelLabel={t({ id: 'diary.entry.deleteCancel', message: 'Cancel' })}
           confirmLabel={t({ id: 'diary.entry.deleteConfirm', message: 'Delete' })}
           onCancel={() => setDeleteTarget(null)}

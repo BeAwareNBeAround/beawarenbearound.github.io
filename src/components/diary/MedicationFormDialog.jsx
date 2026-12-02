@@ -3,7 +3,19 @@ import { t } from '@lingui/core/macro';
 import { useLingui } from '@lingui/react';
 import { formatLibraryDisplayName, searchMedicationLibrary } from '../../data/medicationLibrary';
 import { compressImageFile, getMedicationPhoto, saveMedicationPhoto } from '../../services/medicationPhotos';
+import {
+  DEFAULT_MEDICATION_ICON,
+  DEFAULT_MEDICATION_ICON_COLOR,
+  MEDICATION_ICON_COLORS,
+  MEDICATION_ICON_TYPES,
+  MEDICATION_UNITS,
+  doseSuggestionsForUnit,
+  medicationColorLabel,
+  medicationIconLabel,
+  medicationUnitLabel,
+} from '../../utils/medicationDisplay';
 import { FREQUENCY_DEFAULT_SLOTS, SLOT_DEFAULT_TIMES } from '../../utils/medicationSchedule';
+import MedicationIcon from './MedicationIcon';
 import './MedicationFormDialog.css';
 
 function slotLabel(slot) {
@@ -16,10 +28,10 @@ function slotLabel(slot) {
   }
 }
 
-function buildSlotsForFrequency(frequency, existingSlots = []) {
+function buildSlotsForFrequency(frequency, existingSlots = [], defaultDose = '') {
   const keys = FREQUENCY_DEFAULT_SLOTS[frequency] ?? ['morning'];
   const bySlot = new Map(existingSlots.map((s) => [s.slot, s]));
-  const fallbackDose = existingSlots[0]?.dose ?? '';
+  const fallbackDose = defaultDose || existingSlots[0]?.dose || '';
   return keys.map((slot) => ({
     slot,
     dose: bySlot.get(slot)?.dose ?? fallbackDose,
@@ -34,8 +46,11 @@ export default function MedicationFormDialog({ mode = 'add', initial = null, onC
 
   const [name, setName] = useState(initial?.name ?? '');
   const [drugId, setDrugId] = useState(initial?.drugId ?? null);
+  const [icon, setIcon] = useState(initial?.icon ?? DEFAULT_MEDICATION_ICON);
+  const [iconColor, setIconColor] = useState(initial?.iconColor ?? DEFAULT_MEDICATION_ICON_COLOR);
   const [scheduleType, setScheduleType] = useState(initial?.scheduleType ?? 'scheduled');
   const [frequency, setFrequency] = useState(initial?.frequency && initial.frequency !== 'PRN' ? initial.frequency : 'BID');
+  const [defaultDose, setDefaultDose] = useState(initial?.defaultDose ?? initial?.slots?.[0]?.dose ?? '');
   const [unit, setUnit] = useState(initial?.unit ?? 'mg');
   const [slots, setSlots] = useState(() =>
     initial?.slots?.length
@@ -104,7 +119,15 @@ export default function MedicationFormDialog({ mode = 'add', initial = null, onC
 
   function handleFrequencyChange(nextFreq) {
     setFrequency(nextFreq);
-    setSlots((prev) => buildSlotsForFrequency(nextFreq, prev));
+    setSlots((prev) => buildSlotsForFrequency(nextFreq, prev, defaultDose));
+  }
+
+  function handleDefaultDoseChange(nextValue) {
+    const prevDefault = defaultDose;
+    setDefaultDose(nextValue);
+    setSlots((prev) =>
+      prev.map((s) => (!s.dose || s.dose === prevDefault ? { ...s, dose: nextValue } : s)),
+    );
   }
 
   function updateSlotField(slotKey, field, value) {
@@ -123,6 +146,8 @@ export default function MedicationFormDialog({ mode = 'add', initial = null, onC
     setPhotoId(null);
   }
 
+  const doseSuggestions = doseSuggestionsForUnit(unit, i18n.locale);
+
   async function handleSubmit(event) {
     event.preventDefault();
     const trimmedName = name.trim();
@@ -131,13 +156,16 @@ export default function MedicationFormDialog({ mode = 'add', initial = null, onC
     try {
       let finalPhotoId = photoId;
       if (pendingBlob) {
-        const savedPhoto = await saveMedicationPhoto(pendingBlob);
-        finalPhotoId = savedPhoto.id;
+        const saved = await saveMedicationPhoto(pendingBlob);
+        finalPhotoId = saved.id;
       }
       await onSubmit({
         drugId,
         name: trimmedName,
         photoId: finalPhotoId,
+        icon,
+        iconColor,
+        defaultDose: defaultDose.trim(),
         unit,
         scheduleType,
         frequency: scheduleType === 'prn' ? 'PRN' : frequency,
@@ -183,7 +211,11 @@ export default function MedicationFormDialog({ mode = 'add', initial = null, onC
           <span className="med-form-label">{t({ id: 'medication.photo.label', message: 'Medication photo (optional)' })}</span>
           <div className="med-photo-picker">
             <div className="med-photo-picker-preview">
-              {previewUrl ? <img src={previewUrl} alt={name || 'Medication'} /> : <span aria-hidden="true">💊</span>}
+              {previewUrl ? (
+                <img src={previewUrl} alt={name || 'Medication'} />
+              ) : (
+                <MedicationIcon icon={icon} color={iconColor} size={36} />
+              )}
             </div>
             <div className="med-photo-picker-controls">
               <div className="med-photo-picker-btns">
@@ -206,6 +238,45 @@ export default function MedicationFormDialog({ mode = 'add', initial = null, onC
                   ? t({ id: 'medication.photo.adjustHint', message: 'If the new dose looks different, update the photo. Stored on this device only.' })
                   : t({ id: 'medication.photo.hint', message: 'Take a photo of the pill or box for easy visual matching. Stored on this device only.' })}
               </span>
+            </div>
+          </div>
+
+          <div className="med-icon-picker-block">
+            <span className="med-icon-sublabel">{t({ id: 'medication.icon.label', message: 'Or choose an icon & color' })}</span>
+            <div className="med-icon-grid" role="group" aria-label={t({ id: 'medication.icon.groupLabel', message: 'Medication icon' })}>
+              {MEDICATION_ICON_TYPES.map((type) => {
+                const label = medicationIconLabel(type);
+                const selected = icon === type;
+                return (
+                  <button
+                    key={type}
+                    type="button"
+                    className={`med-icon-choice${selected ? ' active' : ''}`}
+                    aria-label={label}
+                    aria-pressed={selected}
+                    onClick={() => setIcon(type)}
+                  >
+                    <MedicationIcon icon={type} color={iconColor} size={24} />
+                    <span>{label}</span>
+                  </button>
+                );
+              })}
+            </div>
+            <div className="med-color-row" role="group" aria-label={t({ id: 'medication.color.groupLabel', message: 'Icon color' })}>
+              {MEDICATION_ICON_COLORS.map((c) => {
+                const selected = iconColor === c.id;
+                return (
+                  <button
+                    key={c.id}
+                    type="button"
+                    className={`med-color-swatch${selected ? ' active' : ''}`}
+                    aria-label={medicationColorLabel(c.id)}
+                    aria-pressed={selected}
+                    style={{ backgroundColor: c.fill, borderColor: c.stroke }}
+                    onClick={() => setIconColor(c.id)}
+                  />
+                );
+              })}
             </div>
           </div>
         </div>
@@ -271,22 +342,36 @@ export default function MedicationFormDialog({ mode = 'add', initial = null, onC
 
         {scheduleType === 'scheduled' ? (
           <>
+            <div className="med-form-group">
+              <label className="med-form-label" htmlFor="med-freq-select">
+                {t({ id: 'medication.field.frequency', message: 'Frequency' })}
+              </label>
+              <select
+                id="med-freq-select"
+                className="med-form-input"
+                value={frequency}
+                onChange={(e) => handleFrequencyChange(e.target.value)}
+              >
+                <option value="QD">{t({ id: 'medication.freq.qd', message: 'Once daily (QD)' })}</option>
+                <option value="BID">{t({ id: 'medication.freq.bid', message: 'Twice daily (BID)' })}</option>
+                <option value="TID">{t({ id: 'medication.freq.tid', message: '3 times daily (TID)' })}</option>
+                <option value="QID">{t({ id: 'medication.freq.qid', message: '4 times daily (QID)' })}</option>
+              </select>
+            </div>
+
             <div className="med-form-row">
               <div className="med-form-col">
-                <label className="med-form-label" htmlFor="med-freq-select">
-                  {t({ id: 'medication.field.frequency', message: 'Frequency' })}
+                <label className="med-form-label" htmlFor="med-default-amount">
+                  {t({ id: 'medication.field.defaultAmount', message: 'Default amount' })}
                 </label>
-                <select
-                  id="med-freq-select"
+                <input
+                  id="med-default-amount"
+                  type="text"
                   className="med-form-input"
-                  value={frequency}
-                  onChange={(e) => handleFrequencyChange(e.target.value)}
-                >
-                  <option value="QD">{t({ id: 'medication.freq.qd', message: 'Once daily (QD)' })}</option>
-                  <option value="BID">{t({ id: 'medication.freq.bid', message: 'Twice daily (BID)' })}</option>
-                  <option value="TID">{t({ id: 'medication.freq.tid', message: '3 times daily (TID)' })}</option>
-                  <option value="QID">{t({ id: 'medication.freq.qid', message: '4 times daily (QID)' })}</option>
-                </select>
+                  placeholder={t({ id: 'medication.field.amountPlaceholder', message: 'e.g. 1, 500' })}
+                  value={defaultDose}
+                  onChange={(e) => handleDefaultDoseChange(e.target.value)}
+                />
               </div>
               <div className="med-form-col-unit">
                 <label className="med-form-label" htmlFor="med-unit-select">
@@ -298,12 +383,24 @@ export default function MedicationFormDialog({ mode = 'add', initial = null, onC
                   value={unit}
                   onChange={(e) => setUnit(e.target.value)}
                 >
-                  <option value="mg">mg</option>
-                  <option value="ml">ml</option>
-                  <option value="mcg">mcg</option>
-                  <option value="tablet">{t({ id: 'medication.unit.tablet', message: 'tablet' })}</option>
+                  {MEDICATION_UNITS.map((u) => (
+                    <option key={u} value={u}>{medicationUnitLabel(u)}</option>
+                  ))}
                 </select>
               </div>
+            </div>
+
+            <div className="med-dose-suggestions" role="group" aria-label={t({ id: 'medication.field.amountSuggestions', message: 'Suggested amounts' })}>
+              {doseSuggestions.map((val) => (
+                <button
+                  key={val}
+                  type="button"
+                  className={`med-dose-chip${defaultDose === val ? ' active' : ''}`}
+                  onClick={() => handleDefaultDoseChange(val)}
+                >
+                  {val}
+                </button>
+              ))}
             </div>
 
             <div className="med-form-group">
@@ -333,32 +430,45 @@ export default function MedicationFormDialog({ mode = 'add', initial = null, onC
             </div>
           </>
         ) : (
-          <div className="med-form-row">
-            <div className="med-form-col">
-              <label className="med-form-label" htmlFor="med-prn-dose">
-                {t({ id: 'medication.field.prnDose', message: 'Typical rescue dose' })}
-              </label>
-              <input
-                id="med-prn-dose"
-                type="text"
-                className="med-form-input"
-                placeholder={t({ id: 'medication.field.prnDosePlaceholder', message: 'e.g. 10' })}
-                value={prnDose}
-                onChange={(e) => setPrnDose(e.target.value)}
-              />
+          <>
+            <div className="med-form-row">
+              <div className="med-form-col">
+                <label className="med-form-label" htmlFor="med-prn-dose">
+                  {t({ id: 'medication.field.prnDose', message: 'Typical rescue dose' })}
+                </label>
+                <input
+                  id="med-prn-dose"
+                  type="text"
+                  className="med-form-input"
+                  placeholder={t({ id: 'medication.field.prnDosePlaceholder', message: 'e.g. 10' })}
+                  value={prnDose}
+                  onChange={(e) => setPrnDose(e.target.value)}
+                />
+              </div>
+              <div className="med-form-col-unit">
+                <label className="med-form-label" htmlFor="med-prn-unit">
+                  {t({ id: 'medication.field.unit', message: 'Unit' })}
+                </label>
+                <select id="med-prn-unit" className="med-form-input" value={unit} onChange={(e) => setUnit(e.target.value)}>
+                  {MEDICATION_UNITS.map((u) => (
+                    <option key={u} value={u}>{medicationUnitLabel(u)}</option>
+                  ))}
+                </select>
+              </div>
             </div>
-            <div className="med-form-col-unit">
-              <label className="med-form-label" htmlFor="med-prn-unit">
-                {t({ id: 'medication.field.unit', message: 'Unit' })}
-              </label>
-              <select id="med-prn-unit" className="med-form-input" value={unit} onChange={(e) => setUnit(e.target.value)}>
-                <option value="mg">mg</option>
-                <option value="ml">ml</option>
-                <option value="mcg">mcg</option>
-                <option value="tablet">{t({ id: 'medication.unit.tablet', message: 'tablet' })}</option>
-              </select>
+            <div className="med-dose-suggestions" role="group" aria-label={t({ id: 'medication.field.amountSuggestions', message: 'Suggested amounts' })}>
+              {doseSuggestions.map((val) => (
+                <button
+                  key={val}
+                  type="button"
+                  className={`med-dose-chip${prnDose === val ? ' active' : ''}`}
+                  onClick={() => setPrnDose(val)}
+                >
+                  {val}
+                </button>
+              ))}
             </div>
-          </div>
+          </>
         )}
 
         {mode === 'adjust' && (

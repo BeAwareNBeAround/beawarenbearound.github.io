@@ -5,6 +5,8 @@ import { MemoryRouter, useLocation } from 'react-router-dom';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { AppRoutes } from '../App';
 import { activateLocale, i18n } from '../i18n/setup';
+import { addEntry } from '../services/diaryEntries';
+import { addMedication } from '../services/medications';
 import { contactHrefs } from '../utils/contactLinks';
 
 beforeEach(() => {
@@ -186,8 +188,8 @@ test('medications accordion persists added, adjusted, stopped, and deleted medic
   await waitFor(() => {
     expect(within(medsSection).getByText(/Levetiracetam \(Keppra\)/i)).toBeVisible();
   });
-  expect(within(medsSection).getByText(/Morning 500mg/i)).toBeVisible();
-  expect(within(medsSection).getByText(/Evening 1000mg/i)).toBeVisible();
+  expect(within(medsSection).getByText(/Morning 500 mg/i)).toBeVisible();
+  expect(within(medsSection).getByText(/Evening 1000 mg/i)).toBeVisible();
 
   // Re-mount ProfilePage and verify persistence from IndexedDB
   unmount();
@@ -205,17 +207,92 @@ test('medications accordion persists added, adjusted, stopped, and deleted medic
   fireEvent.click(within(adjustDialog).getByRole('button', { name: 'Save medication' }));
 
   await waitFor(() => {
-    expect(within(medsSection2).getByText(/Morning 750mg/i)).toBeVisible();
+    expect(within(medsSection2).getByText(/Morning 750 mg/i)).toBeVisible();
   });
   expect(within(medsSection2).getByRole('button', { name: /Past \/ Discontinued \(1\)/i })).toBeVisible();
 
   // Delete active medication via ConfirmDialog
   fireEvent.click(within(medsSection2).getByRole('button', { name: 'Delete' }));
-  const confirmDialog = screen.getByRole('dialog');
+  const confirmDialog = await screen.findByRole('dialog');
   fireEvent.click(within(confirmDialog).getByRole('button', { name: 'Delete' }));
   await waitFor(() => {
-    expect(within(medsSection2).queryByText(/Morning 750mg/i)).not.toBeInTheDocument();
+    expect(within(medsSection2).queryByText(/Morning 750 mg/i)).not.toBeInTheDocument();
   });
+});
+
+test('medication dialog supports icon + color picker, default dosage autofill, and localized units', async () => {
+  const { container } = renderApp('zh-HK');
+  const medsSection = open(container, 'meds');
+
+  fireEvent.click(within(medsSection).getByRole('button', { name: /\+ 新增藥物/ }));
+  const dialog = screen.getByRole('dialog');
+
+  // Select oval pill icon and yellow color
+  fireEvent.click(within(dialog).getByRole('button', { name: '橢圓形藥丸' }));
+  fireEvent.click(within(dialog).getByRole('button', { name: '黃色' }));
+  expect(dialog.querySelector('svg[data-med-icon="oval-pill"]')).toHaveAttribute('data-med-color', 'yellow');
+
+  // Enter medication name and switch unit to tablet (粒)
+  fireEvent.change(within(dialog).getByLabelText(/藥物名稱/), { target: { value: 'Lamictal' } });
+  fireEvent.change(within(dialog).getByLabelText(/單位/), { target: { value: 'tablet' } });
+
+  // Tap unit-aware suggestion "半" for default dosage amount -> autofills both morning & evening slots
+  fireEvent.click(within(dialog).getByRole('button', { name: '半' }));
+  const amountInput = within(dialog).getByLabelText('預設份量');
+  expect(amountInput).toHaveValue('半');
+  const slotDoses = within(dialog).getAllByLabelText(/劑量/);
+  expect(slotDoses[0]).toHaveValue('半');
+  expect(slotDoses[1]).toHaveValue('半');
+
+  // Override evening slot manually, then change default amount -> only uncustomized morning slot updates
+  fireEvent.change(slotDoses[1], { target: { value: '1' } });
+  fireEvent.click(within(dialog).getByRole('button', { name: '2' }));
+  expect(slotDoses[0]).toHaveValue('2');
+  expect(slotDoses[1]).toHaveValue('1');
+
+  fireEvent.click(within(dialog).getByRole('button', { name: '儲存藥物' }));
+
+  await waitFor(() => {
+    expect(within(medsSection).getByText('Lamictal')).toBeVisible();
+  });
+  expect(medsSection.querySelector('svg[data-med-icon="oval-pill"]')).toHaveAttribute('data-med-color', 'yellow');
+  expect(within(medsSection).getByText('早上 2 粒')).toBeVisible();
+  expect(within(medsSection).getByText('晚上 1 粒')).toBeVisible();
+});
+
+test('deleting a medication already used in diary entries shows a warning recommending Adjust dose or Stop', async () => {
+  const med = await addMedication({
+    name: 'Keppra',
+    unit: 'mg',
+    scheduleType: 'scheduled',
+    frequency: 'QD',
+    slots: [{ slot: 'morning', dose: '500', time: '08:00' }],
+    startDate: '2026-06-01',
+  });
+  await addEntry({
+    type: 'medication',
+    time: '2026-06-15T08:00',
+    data: {
+      mode: 'scheduled',
+      date: '2026-06-15',
+      slot: 'morning',
+      status: 'taken',
+      items: [{ medicationId: med.id, name: 'Keppra', dose: '500', unit: 'mg', status: 'taken' }],
+      notes: '',
+    },
+  });
+
+  const { container } = renderApp('en');
+  const medsSection = open(container, 'meds');
+  await waitFor(() => {
+    expect(within(medsSection).getByText('Keppra')).toBeVisible();
+  });
+
+  fireEvent.click(within(medsSection).getByRole('button', { name: 'Delete' }));
+  const confirmDialog = await screen.findByRole('dialog');
+  expect(within(confirmDialog).getByText(/missed-dose/i)).toBeVisible();
+  expect(within(confirmDialog).getByText(/Adjust dose/i)).toBeVisible();
+  expect(within(confirmDialog).getByText(/Stop/i)).toBeVisible();
 });
 
 test('opening /diary/profile with openSection & highlightSection state auto-expands meds and fades highlight', () => {
