@@ -8,6 +8,7 @@ import {
   ENTRIES_STORE,
   openDiaryDb,
 } from './diaryDb';
+import { addDays, effectiveEntryDate } from '../utils/diaryCalendar';
 
 export async function addEntry({ type, time, data }, factory) {
   const now = new Date().toISOString();
@@ -68,7 +69,7 @@ export async function deleteEntry(id, factory) {
   });
 }
 
-export async function listEntries({ limit = 25, before, type } = {}, factory) {
+export async function listEntries({ limit = 25, before, type, date } = {}, factory) {
   const db = await openDiaryDb(factory);
   return new Promise((resolve, reject) => {
     const transaction = db.transaction(ENTRIES_STORE, 'readonly');
@@ -78,10 +79,19 @@ export async function listEntries({ limit = 25, before, type } = {}, factory) {
     const filtered = Boolean(type && type !== 'all');
     const index = store.index(filtered ? ENTRIES_BY_TYPE_TIME_INDEX : ENTRIES_BY_TIME_INDEX);
 
+    // When filtering by calendar date, pad the upper bound by +1 day so
+    // after-midnight medication logs (time on next day, data.date on `date`)
+    // are still visited by the cursor and matched via effectiveEntryDate.
+    const lowerTime = date ? `${date}T00:00` : '';
+    const maxTime = date ? `${addDays(date, 1)}T23:59` : '\uffff';
+
     let range;
     if (filtered) {
-      const upper = before ? [type, before[0], before[1]] : [type, '\uffff', '\uffff'];
-      range = IDBKeyRange.bound([type, '', ''], upper, false, Boolean(before));
+      const upper = before ? [type, before[0], before[1]] : [type, maxTime, '\uffff'];
+      range = IDBKeyRange.bound([type, lowerTime, ''], upper, false, Boolean(before));
+    } else if (date) {
+      const upper = before ? [before[0], before[1]] : [maxTime, '\uffff'];
+      range = IDBKeyRange.bound([lowerTime, ''], upper, false, Boolean(before));
     } else if (before) {
       range = IDBKeyRange.upperBound(before, true);
     }
@@ -91,7 +101,38 @@ export async function listEntries({ limit = 25, before, type } = {}, factory) {
     cursor.onsuccess = () => {
       const found = cursor.result;
       if (!found || entries.length >= limit) return resolve(entries);
-      entries.push(found.value);
+      const value = found.value;
+      if (!date || effectiveEntryDate(value) === date) {
+        entries.push(value);
+      }
+      found.continue();
+    };
+    cursor.onerror = () => reject(cursor.error);
+  });
+}
+
+export async function listEntriesByDateRange(startDate, endDate, factory) {
+  const db = await openDiaryDb(factory);
+  return new Promise((resolve, reject) => {
+    const transaction = db.transaction(ENTRIES_STORE, 'readonly');
+    transaction.onerror = () => reject(transaction.error);
+    transaction.onabort = () => reject(transaction.error);
+    const index = transaction.objectStore(ENTRIES_STORE).index(ENTRIES_BY_TIME_INDEX);
+    // Pad upper bound by +1 day for after-midnight medication logs.
+    const range = IDBKeyRange.bound(
+      [`${startDate}T00:00`, ''],
+      [`${addDays(endDate, 1)}T23:59`, '\uffff'],
+    );
+    const entries = [];
+    const cursor = index.openCursor(range, 'prev');
+    cursor.onsuccess = () => {
+      const found = cursor.result;
+      if (!found) return resolve(entries);
+      const value = found.value;
+      const day = effectiveEntryDate(value);
+      if (day >= startDate && day <= endDate) {
+        entries.push(value);
+      }
       found.continue();
     };
     cursor.onerror = () => reject(cursor.error);

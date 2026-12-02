@@ -1544,7 +1544,7 @@ msgid "medication.photo.adjustHint"
 msgstr "如新剂量的药丸外观不同，请更换照片（仅存储于本机）。"
 
 #. js-lingui-explicit-id
-#: src/components/diary/calendarLabel.js:14
+#: src/components/diary/calendarLabel.js:16
 #: src/pages/DiaryDashboardPage.jsx:64
 msgid "diary.legend.illness"
 msgstr "疾病/压力"
@@ -1594,6 +1594,11 @@ msgstr "标签对照：[T1]=FAS | [T2]=FIAS | [T3]=Absence | [T4]=Myoclonic | [T
 #: src/components/AppHeader.jsx:140
 msgid "language.selectorLabel"
 msgstr "语言"
+
+#. js-lingui-explicit-id
+#: src/components/diary/calendarLabel.js:11
+msgid "diary.calendar.late"
+msgstr "迟服: {late}"
 
 #. js-lingui-explicit-id
 #: src/App.jsx:140
@@ -1803,7 +1808,7 @@ msgid "diary.eventLog.trigger.medication"
 msgstr "忘记按时服药"
 
 #. js-lingui-explicit-id
-#: src/components/diary/calendarLabel.js:10
+#: src/components/diary/calendarLabel.js:12
 msgid "diary.calendar.missed"
 msgstr "漏服: {missed}"
 
@@ -1994,7 +1999,7 @@ msgid "report.fixture.0c6a8939af"
 msgstr "未进行"
 
 #. js-lingui-explicit-id
-#: src/components/diary/calendarLabel.js:11
+#: src/components/diary/calendarLabel.js:13
 msgid "diary.calendar.unrecorded"
 msgstr "未记录: {unrecorded}"
 
@@ -2096,7 +2101,7 @@ msgid "playlist.pause"
 msgstr "暂停"
 
 #. js-lingui-explicit-id
-#: src/components/diary/calendarLabel.js:13
+#: src/components/diary/calendarLabel.js:15
 #: src/pages/DiaryDashboardPage.jsx:63
 #: src/pages/DiaryDashboardPage.jsx:112
 msgid "diary.legend.period"
@@ -2525,7 +2530,7 @@ msgid "report.fixture.d0bab8c9d0"
 msgstr "无发作天数"
 
 #. js-lingui-explicit-id
-#: src/components/diary/calendarLabel.js:12
+#: src/components/diary/calendarLabel.js:14
 #: src/pages/DiaryDashboardPage.jsx:62
 #: src/pages/DiaryDashboardPage.jsx:112
 msgid "diary.legend.event"
@@ -2810,7 +2815,7 @@ msgid "medication.status.taken"
 msgstr "准时已服"
 
 #. js-lingui-explicit-id
-#: src/components/diary/calendarLabel.js:9
+#: src/components/diary/calendarLabel.js:10
 msgid "diary.calendar.taken"
 msgstr "已服: {taken}"
 

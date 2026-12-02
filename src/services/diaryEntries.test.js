@@ -5,6 +5,7 @@ import {
   deleteEntry,
   getEntry,
   listEntries,
+  listEntriesByDateRange,
   listRecent,
   updateEntry,
 } from './diaryEntries';
@@ -184,6 +185,54 @@ describe('diaryEntries', () => {
       const found = await listEntries({ limit: 10, type: 'seizure' }, factory);
       expect(found).toHaveLength(1);
       expect(found[0].id).toBe('legacy-1');
+    });
+
+    it('filters by date and combines date with type, including after-midnight medication logs', async () => {
+      await addEntry(entry({ type: 'seizure', time: '2026-09-13T23:00', data: { tag: 'prev-day' } }), factory);
+      await addEntry(entry({ type: 'seizure', time: '2026-09-14T10:00', data: { tag: 's-day' } }), factory);
+      await addEntry(entry({ type: 'headache', time: '2026-09-14T15:00', data: { tag: 'h-day' } }), factory);
+      await addEntry(entry({ type: 'medication', time: '2026-09-15T00:15', data: { tag: 'med-midnight', mode: 'scheduled', date: '2026-09-14', slot: 'bedtime', status: 'late', items: [] } }), factory);
+      await addEntry(entry({ type: 'medication', time: '2026-09-15T08:00', data: { tag: 'med-next', mode: 'scheduled', date: '2026-09-15', slot: 'morning', status: 'taken', items: [] } }), factory);
+
+      const allOnDay = await listEntries({ limit: 10, date: '2026-09-14' }, factory);
+      expect(allOnDay.map((e) => e.data.tag)).toEqual(['med-midnight', 'h-day', 's-day']);
+
+      const onlySeizuresOnDay = await listEntries({ limit: 10, date: '2026-09-14', type: 'seizure' }, factory);
+      expect(onlySeizuresOnDay.map((e) => e.data.tag)).toEqual(['s-day']);
+
+      const onlyMedsOnDay = await listEntries({ limit: 10, date: '2026-09-14', type: 'medication' }, factory);
+      expect(onlyMedsOnDay.map((e) => e.data.tag)).toEqual(['med-midnight']);
+
+      // Pagination within a single day still works cleanly.
+      const page1 = await listEntries({ limit: 2, date: '2026-09-14' }, factory);
+      expect(page1.map((e) => e.data.tag)).toEqual(['med-midnight', 'h-day']);
+      const last = page1.at(-1);
+      const page2 = await listEntries({ limit: 2, before: [last.time, last.id], date: '2026-09-14' }, factory);
+      expect(page2.map((e) => e.data.tag)).toEqual(['s-day']);
+    });
+  });
+
+  describe('listEntriesByDateRange', () => {
+    it('returns entries whose effective calendar date falls within [startDate, endDate]', async () => {
+      await addEntry(entry({ type: 'seizure', time: '2026-09-07T23:59', data: { tag: 'before' } }), factory);
+      await addEntry(entry({ type: 'seizure', time: '2026-09-08T00:00', data: { tag: 'start' } }), factory);
+      await addEntry(entry({ type: 'health', time: '2026-09-12T12:00', data: { tag: 'mid' } }), factory);
+      await addEntry(entry({ type: 'medication', time: '2026-09-15T00:20', data: { tag: 'after-midnight-for-14', mode: 'scheduled', date: '2026-09-14', slot: 'bedtime', status: 'late', items: [] } }), factory);
+      await addEntry(entry({ type: 'seizure', time: '2026-09-15T08:00', data: { tag: 'after' } }), factory);
+
+      const range = await listEntriesByDateRange('2026-09-08', '2026-09-14', factory);
+      expect(range.map((e) => e.data.tag)).toEqual(['after-midnight-for-14', 'mid', 'start']);
+    });
+
+    it('rejects when storage is unavailable', async () => {
+      const failingFactory = {
+        open() {
+          const request = { onerror: null };
+          setTimeout(() => request.onerror?.({ target: { error: new Error('blocked') } }), 0);
+          return request;
+        },
+      };
+      await expect(listEntriesByDateRange('2026-09-08', '2026-09-14', failingFactory)).rejects.toThrow();
     });
   });
 
