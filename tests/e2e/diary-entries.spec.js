@@ -108,3 +108,104 @@ test('diary entries journey creates, reviews, edits, and deletes a stored entry'
   await expect(page.locator('.recent-entry-card')).toHaveCount(5);
   await expect(page.getByText(editedMarker)).toHaveCount(0);
 });
+
+test('all diary sub-views align full-width top bar with centered inner container at top-most position', async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 800 });
+  await page.goto('/');
+  await seedDiaryEntries(page, journeySeedEntries);
+
+  await page.getByRole('link', { name: '日記', exact: true }).click();
+  const appHeaderBox = await page.locator('.app-header').boundingBox();
+  const appHeaderInnerBox = await page.locator('.app-header-inner').boundingBox();
+  expect(appHeaderBox.x).toBe(0);
+  expect(appHeaderBox.y).toBe(0);
+  expect(appHeaderBox.width).toBe(1024);
+  expect(appHeaderInnerBox.width).toBeLessThanOrEqual(540);
+
+  async function expectStandardSubViewHeader() {
+    await expect(page.locator('.app-header')).toHaveCount(0);
+    const header = page.locator('.subview-header');
+    const inner = page.locator('.subview-header-inner');
+    await expect(header).toBeVisible();
+    const headerBox = await header.boundingBox();
+    const innerBox = await inner.boundingBox();
+    expect(headerBox.x).toBe(0);
+    expect(headerBox.y).toBe(0);
+    expect(headerBox.width).toBe(appHeaderBox.width);
+    expect(innerBox.width).toBe(appHeaderInnerBox.width);
+    expect(Math.abs(innerBox.x - appHeaderInnerBox.x)).toBeLessThanOrEqual(1);
+  }
+
+  // 1. Entry detail sub-view (from Recent Entries)
+  await page.locator('.recent-entries-list .recent-entry-card').first().click();
+  await expect(page).toHaveURL(/\/diary\/entry\//);
+  await expectStandardSubViewHeader();
+  await page.getByRole('button', { name: '← 返回' }).click();
+  await expect(page).toHaveURL(/\/diary$/);
+
+  // 2. Personal Medical Profile sub-view (sticky after scroll)
+  await page.locator('.profile-card').click();
+  await expect(page).toHaveURL(/\/diary\/profile$/);
+  await expectStandardSubViewHeader();
+  // Expand sections so the page scrolls and verify top bar remains sticky at y=0.
+  await page.locator('[data-testid="accordion-basics"] .accordion-header').click();
+  await page.locator('[data-testid="accordion-triggers"] .accordion-header').click();
+  await page.evaluate(() => window.scrollTo(0, 250));
+  const stickyBox = await page.locator('.subview-header').boundingBox();
+  expect(stickyBox.y).toBe(0);
+  await page.getByRole('button', { name: '← 返回' }).click();
+  await expect(page).toHaveURL(/\/diary$/);
+
+  // 3. All Entries sub-view
+  await page.locator('.see-all-btn').click();
+  await expect(page).toHaveURL(/\/diary\/entries$/);
+  await expectStandardSubViewHeader();
+  await page.getByRole('button', { name: '← 返回' }).click();
+  await expect(page).toHaveURL(/\/diary$/);
+
+  // 4. Event Menu & Event Form sub-views
+  await page.locator('#fabRecord').click();
+  await expect(page).toHaveURL(/\/diary\/event$/);
+  await expectStandardSubViewHeader();
+  await page.locator('#btn-health').click();
+  await expect(page).toHaveURL(/\/diary\/event\/health$/);
+  await expectStandardSubViewHeader();
+});
+
+test('diary sub-views apply directional view transitions and fit 320px viewports', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 600 });
+  await page.addInitScript(() => {
+    window.__vtDirections = [];
+    document.startViewTransition = (cb) => {
+      const cls = [...document.documentElement.classList].find((c) => c.startsWith('vt-'));
+      window.__vtDirections.push(cls || null);
+      cb();
+      return { finished: Promise.resolve() };
+    };
+  });
+
+  await page.goto('/');
+  await seedDiaryEntries(page, journeySeedEntries);
+  await page.getByRole('link', { name: '日記', exact: true }).click();
+
+  // Navigate to and from Personal Medical Profile
+  await page.locator('.profile-card').click();
+  await expect(page).toHaveURL(/\/diary\/profile$/);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await page.getByRole('button', { name: '← 返回' }).click();
+  await expect(page).toHaveURL(/\/diary$/);
+
+  // Navigate to and from Entry Detail
+  await page.locator('.recent-entries-list .recent-entry-card').first().click();
+  await expect(page).toHaveURL(/\/diary\/entry\//);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await page.getByRole('button', { name: '← 返回' }).click();
+  await expect(page).toHaveURL(/\/diary$/);
+
+  expect(await page.evaluate(() => window.__vtDirections)).toEqual([
+    'vt-slide-in-right',
+    'vt-slide-out-right',
+    'vt-slide-in-right',
+    'vt-slide-out-right',
+  ]);
+});
