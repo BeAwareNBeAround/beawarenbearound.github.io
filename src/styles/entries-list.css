@@ -18,6 +18,30 @@ body.page-diary-entries .app-container,
 body.page-diary-entries .app-container * { box-sizing: border-box; }
 body.page-diary-entries .app-container { width: 100%; max-width: 450px; display: flex; flex-direction: column; align-items: stretch; margin: 0 auto; padding: 0 0 calc(84px + env(safe-area-inset-bottom)); }
 body.page-diary-entries .recent-entries-list { padding-bottom: 8px; }
+body.page-diary-entries .entries-filter-bar {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 10px 16px 8px;
+  scrollbar-width: none;
+}
+body.page-diary-entries .entries-filter-bar::-webkit-scrollbar { display: none; }
+body.page-diary-entries .entries-filter-chip {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background: var(--surface-color);
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+body.page-diary-entries .entries-filter-chip.active {
+  background: var(--efhk-flame);
+  border-color: var(--efhk-flame);
+  color: #ffffff;
+}
 body.page-diary-entries .entries-sentinel { height: 1px; }
 body.page-diary-entries .entries-end { margin: 4px 0 0; padding: 12px 16px; text-align: center; font-size: 12px; color: var(--text-secondary); }
 body.page-diary-entries .entries-toast { position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%); background: var(--text-primary); color: #fff; padding: 10px 18px; border-radius: 8px; font-size: 13px; z-index: 3000; }

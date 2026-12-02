@@ -59,7 +59,7 @@ msgid "report.fixture.7c32d40e5e"
 msgstr "--- 系统纪录至此，以上为历年全部无删减资料 ---"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryEntriesPage.jsx:93
+#: src/pages/DiaryEntriesPage.jsx:124
 msgid "diary.entries.end"
 msgstr "— 已显示全部记录 —"
 
@@ -642,7 +642,12 @@ msgid "profile.t2"
 msgstr "饮酒"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryEntriesPage.jsx:76
+#: src/pages/DiaryEntriesPage.jsx:91
+msgid "diary.entries.filterAll"
+msgstr "全部"
+
+#. js-lingui-explicit-id
+#: src/pages/DiaryEntriesPage.jsx:84
 #: src/pages/DiaryEntryDetailPage.jsx:98
 msgid "diary.entries.title"
 msgstr "全部记录"
@@ -1252,7 +1257,7 @@ msgid "profile.surgeriesPlaceholder"
 msgstr "输入手术记录..."
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryEntriesPage.jsx:96
+#: src/pages/DiaryEntriesPage.jsx:127
 msgid "diary.entry.deleted"
 msgstr "记录已删除"
 
@@ -1371,6 +1376,11 @@ msgstr "发烧/感冒"
 #: src/data/mockReportB.js:115
 msgid "report.fixture.71527482ed"
 msgstr "发作减少，但出现严重手部震颤副作用。"
+
+#. js-lingui-explicit-id
+#: src/pages/DiaryEntriesPage.jsx:88
+msgid "diary.entries.filterLabel"
+msgstr "按记录类型筛选"
 
 #. js-lingui-explicit-id
 #: src/components/BottomNav.jsx:12
@@ -1914,7 +1924,7 @@ msgid "diary.recent.empty"
 msgstr "尚无记录 — 点击右下角 ✏️ 按钮开始记录。"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryEntriesPage.jsx:85
+#: src/pages/DiaryEntriesPage.jsx:114
 msgid "diary.entries.empty"
 msgstr "尚无记录。已保存的记录会显示在这里。"
 
@@ -1927,6 +1937,11 @@ msgstr "无重大慢性病，体能良好。"
 #: src/data/mockReportB.js:133
 msgid "report.fixture.a299824c2d"
 msgstr "过渡期内无大发作。"
+
+#. js-lingui-explicit-id
+#: src/pages/DiaryEntriesPage.jsx:115
+msgid "diary.entries.emptyFiltered"
+msgstr "此类型尚无符合的记录。"
 
 #. js-lingui-explicit-id
 #: src/data/mockReportB.js:80
@@ -2275,7 +2290,7 @@ msgstr "记录时间"
 #. js-lingui-explicit-id
 #: src/components/diary/MedicationSection.jsx:104
 #: src/pages/DiaryDashboardPage.jsx:68
-#: src/pages/DiaryEntriesPage.jsx:81
+#: src/pages/DiaryEntriesPage.jsx:108
 #: src/pages/DiaryEntryDetailPage.jsx:107
 #: src/pages/DiaryEntryDetailPage.jsx:234
 msgid "diary.recordsUnavailable"

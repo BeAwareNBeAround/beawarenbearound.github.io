@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { I18nProvider } from '@lingui/react';
 import { MemoryRouter, useLocation } from 'react-router-dom';
 import { beforeEach, expect, test, vi } from 'vitest';
@@ -39,9 +39,10 @@ function storedEntry(i) {
 const allEntries = (count) => Array.from({ length: count }, (_, i) => storedEntry(i));
 
 function mockStoredRows(rows) {
-  listEntries.mockImplementation(({ before }) => {
-    const start = before ? rows.findIndex((row) => row.id === before[1]) + 1 : 0;
-    return Promise.resolve(rows.slice(start, start + 25));
+  listEntries.mockImplementation(({ before, type }) => {
+    const matching = type && type !== 'all' ? rows.filter((row) => row.type === type) : rows;
+    const start = before ? matching.findIndex((row) => row.id === before[1]) + 1 : 0;
+    return Promise.resolve(matching.slice(start, start + 25));
   });
 }
 
@@ -174,4 +175,34 @@ test('shows a delete toast for 2 s only when mounted with { deleted: true } navi
   // A normal open has no toast.
   renderApp('/diary/entries', 'en');
   expect(screen.queryByRole('status')).not.toBeInTheDocument();
+});
+
+test('filters entries by type via the filter bar and shows filtered empty state when none match', async () => {
+  const mixed = [
+    { ...storedEntry(0), type: 'seizure' },
+    {
+      id: 'm1',
+      type: 'medication',
+      time: '2026-10-01T20:00',
+      createdAt: '',
+      updatedAt: '',
+      data: { mode: 'scheduled', date: '2026-10-01', slot: 'evening', status: 'taken', items: [{ name: 'Keppra', dose: '500', unit: 'mg', status: 'taken' }], notes: '' },
+    },
+  ];
+  mockStoredRows(mixed);
+  const { container } = renderApp('/diary/entries', 'en');
+
+  await screen.findByText('2026-10-01 23:59');
+  expect(container.querySelectorAll('.recent-entry-card')).toHaveLength(2);
+  const filterBar = screen.getByRole('group', { name: 'Filter entries by type' });
+  expect(within(filterBar).getByRole('button', { name: 'All' })).toHaveAttribute('aria-pressed', 'true');
+
+  fireEvent.click(within(filterBar).getByRole('button', { name: /Medication record/i }));
+  await screen.findByText('2026-10-01 20:00');
+  expect(container.querySelectorAll('.recent-entry-card')).toHaveLength(1);
+  expect(listEntries).toHaveBeenLastCalledWith({ limit: 25, before: undefined, type: 'medication' });
+
+  fireEvent.click(within(filterBar).getByRole('button', { name: /Headache record/i }));
+  expect(await screen.findByText('No matching entries for this filter.')).toBeInTheDocument();
+  expect(within(filterBar).getByRole('button', { name: 'All' })).toBeVisible();
 });

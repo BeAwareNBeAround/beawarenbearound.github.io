@@ -59,7 +59,7 @@ msgid "report.fixture.7c32d40e5e"
 msgstr "--- End of system records; all historical data shown in full ---"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryEntriesPage.jsx:93
+#: src/pages/DiaryEntriesPage.jsx:124
 msgid "diary.entries.end"
 msgstr "— End of list —"
 
@@ -642,7 +642,12 @@ msgid "profile.t2"
 msgstr "Alcohol"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryEntriesPage.jsx:76
+#: src/pages/DiaryEntriesPage.jsx:91
+msgid "diary.entries.filterAll"
+msgstr "All"
+
+#. js-lingui-explicit-id
+#: src/pages/DiaryEntriesPage.jsx:84
 #: src/pages/DiaryEntryDetailPage.jsx:98
 msgid "diary.entries.title"
 msgstr "All entries"
@@ -1252,7 +1257,7 @@ msgid "profile.surgeriesPlaceholder"
 msgstr "Enter surgical history..."
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryEntriesPage.jsx:96
+#: src/pages/DiaryEntriesPage.jsx:127
 msgid "diary.entry.deleted"
 msgstr "Entry deleted"
 
@@ -1371,6 +1376,11 @@ msgstr "Fever/cold"
 #: src/data/mockReportB.js:115
 msgid "report.fixture.71527482ed"
 msgstr "Fewer seizures, but severe hand tremor developed."
+
+#. js-lingui-explicit-id
+#: src/pages/DiaryEntriesPage.jsx:88
+msgid "diary.entries.filterLabel"
+msgstr "Filter entries by type"
 
 #. js-lingui-explicit-id
 #: src/components/BottomNav.jsx:12
@@ -1914,7 +1924,7 @@ msgid "diary.recent.empty"
 msgstr "No entries yet — tap the ✏️ button below to record your first one."
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryEntriesPage.jsx:85
+#: src/pages/DiaryEntriesPage.jsx:114
 msgid "diary.entries.empty"
 msgstr "No entries yet. Saved records will appear here."
 
@@ -1927,6 +1937,11 @@ msgstr "No major chronic conditions; physically well."
 #: src/data/mockReportB.js:133
 msgid "report.fixture.a299824c2d"
 msgstr "No major seizures during transition."
+
+#. js-lingui-explicit-id
+#: src/pages/DiaryEntriesPage.jsx:115
+msgid "diary.entries.emptyFiltered"
+msgstr "No matching entries for this filter."
 
 #. js-lingui-explicit-id
 #: src/data/mockReportB.js:80
@@ -2275,7 +2290,7 @@ msgstr "Record time"
 #. js-lingui-explicit-id
 #: src/components/diary/MedicationSection.jsx:104
 #: src/pages/DiaryDashboardPage.jsx:68
-#: src/pages/DiaryEntriesPage.jsx:81
+#: src/pages/DiaryEntriesPage.jsx:108
 #: src/pages/DiaryEntryDetailPage.jsx:107
 #: src/pages/DiaryEntryDetailPage.jsx:234
 msgid "diary.recordsUnavailable"
