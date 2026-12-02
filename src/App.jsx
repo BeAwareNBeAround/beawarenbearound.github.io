@@ -35,12 +35,12 @@ export function AppRoutes() {
   useLingui();
   const navigate = useNavigate();
   const { pathname, key: locationKey } = useLocation();
-  const isReport = pathname.startsWith('/diary/report/');
-  const isEventRoute = pathname.startsWith('/diary/event');
-  const isEmergency = pathname === '/emergency';
-  // Diary list/detail sub-views use their own .diary-subheader instead of
-  // the shared AppHeader (BottomNav stays visible).
-  const isEntriesRoute = pathname === '/diary/entries' || pathname.startsWith('/diary/entry/');
+  const normalizedPath = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
+  const isReport = normalizedPath.startsWith('/diary/report/');
+  const isEmergency = normalizedPath === '/emergency';
+  // All Diary sub-views (/diary/* except reports) render their own standardized
+  // SubViewLayout top bar instead of the shared AppHeader (BottomNav stays visible).
+  const isDiarySubView = normalizedPath.startsWith('/diary/') && !isReport;
   const chromeHidden = useAutoHideChrome();
   const [emergencyQuitOpen, setEmergencyQuitOpen] = useState(false);
   // Captured once at app load so tab switches never change the tracked URL.
@@ -77,7 +77,7 @@ export function AppRoutes() {
 
   return (
     <main className={isReport ? 'main--report' : undefined}>
-      {!isReport && !isEventRoute && !isEntriesRoute && <AppHeader
+      {!isReport && !isDiarySubView && <AppHeader
         language={language}
         onLanguageChange={changeLanguage}
         onNavigateHome={navigateHome}

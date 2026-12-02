@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { t } from '@lingui/core/macro';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
+import SubViewLayout from '../components/SubViewLayout';
 import ConfirmDialog from '../components/diary/ConfirmDialog';
 import usePageBodyClass from '../hooks/usePageBodyClass';
 import { navigateWithViewTransition } from '../utils/viewTransition';
@@ -89,14 +90,14 @@ export default function DiaryEntryDetailPage() {
   }
 
   return (
-    <div className="app-container" id="appContainer">
-      <div className="diary-subheader">
-        <button type="button" className="back-btn" onClick={goBack}>{t({ id: 'diary.eventLog.back', message: '← Back' })}</button>
-        <div className="header-title">{entry ? entryTypeTitle(entry.type) : t({ id: 'diary.entries.title', message: 'All entries' })}</div>
-        {entry ? (
-          <button type="button" className="edit-btn" onClick={openEdit}>{t({ id: 'diary.entry.edit', message: 'Edit' })}</button>
-        ) : <span className="edit-btn-spacer" />}
-      </div>
+    <SubViewLayout
+      title={entry ? entryTypeTitle(entry.type) : t({ id: 'diary.entries.title', message: 'All entries' })}
+      onBack={goBack}
+      action={entry ? (
+        <button type="button" className="subview-action-btn edit-btn" onClick={openEdit}>{t({ id: 'diary.entry.edit', message: 'Edit' })}</button>
+      ) : null}
+      containerId="appContainer"
+    >
 
       {status === 'loading' ? null : status === 'error' ? (
         <p className="recent-records-unavailable">{t({ id: 'diary.recordsUnavailable', message: 'Records unavailable — this device could not open its diary storage.' })}</p>
@@ -190,6 +191,6 @@ export default function DiaryEntryDetailPage() {
 
       {savedToast && <div role="status" className="entry-toast">{t({ id: 'diary.eventLog.saved', message: 'Entry saved!' })}</div>}
       {deleteFailed && <div role="status" className="entry-toast">{t({ id: 'diary.recordsUnavailable', message: 'Records unavailable — this device could not open its diary storage.' })}</div>}
-    </div>
+    </SubViewLayout>
   );
 }

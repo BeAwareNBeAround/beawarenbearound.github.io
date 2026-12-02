@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { t } from '@lingui/core/macro';
 import { useLocation, useNavigate } from 'react-router-dom';
+import SubViewLayout from '../components/SubViewLayout';
 import EntryCard from '../components/diary/EntryCard';
 import usePageBodyClass from '../hooks/usePageBodyClass';
 import { navigateWithViewTransition } from '../utils/viewTransition';
@@ -70,11 +71,11 @@ export default function DiaryEntriesPage() {
   }
 
   return (
-    <div className="app-container" id="appContainer">
-      <div className="diary-subheader">
-        <button type="button" className="back-btn" onClick={goBack}>{t({ id: 'diary.eventLog.back', message: '← Back' })}</button>
-        <div className="header-title">{t({ id: 'diary.entries.title', message: 'All entries' })}</div>
-      </div>
+    <SubViewLayout
+      title={t({ id: 'diary.entries.title', message: 'All entries' })}
+      onBack={goBack}
+      containerId="appContainer"
+    >
       {status === 'loading' ? null : status === 'error' ? (
         <p className="recent-records-unavailable">{t({ id: 'diary.recordsUnavailable', message: 'Records unavailable — this device could not open its diary storage.' })}</p>
       ) : (
@@ -92,6 +93,6 @@ export default function DiaryEntriesPage() {
         </>
       )}
       {deletedToast && <div role="status" className="entries-toast">{t({ id: 'diary.entry.deleted', message: 'Entry deleted' })}</div>}
-    </div>
+    </SubViewLayout>
   );
 }

@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import SubViewLayout from '../components/SubViewLayout';
 import ContactCard from '../components/diary/ContactCard';
 import CustomItemList from '../components/diary/CustomItemList';
 import InvestigationCard from '../components/diary/InvestigationCard';
 import TagGroup from '../components/diary/TagGroup';
 import usePageBodyClass from '../hooks/usePageBodyClass';
+import { navigateWithViewTransition } from '../utils/viewTransition';
 import { profileMessages } from './profileMessages';
 import '../styles/profile.css';
 
@@ -60,13 +62,17 @@ export default function ProfilePage() {
   function toggle(id) { setSelected((prev) => prev.includes(id) ? prev.filter((tag) => tag !== id) : [...prev, id]); }
   const tags = (prefix, count) => Array.from({ length: count }, (_, i) => m[`${prefix}${i + 1}`]);
 
+  function goBack() {
+    navigateWithViewTransition(navigate, '/diary', 'vt-slide-out-right');
+  }
+
   return (
-    <div className="app-container">
-      <div className="diary-subheader">
-        <button type="button" className="back-btn" onClick={() => navigate('/diary')}>{m.back}</button>
-        <h1 className="page-title">{m.title}</h1>
-        <button type="button" className="save-btn" onClick={save}>{m.save}</button>
-      </div>
+    <SubViewLayout
+      title={m.title}
+      onBack={goBack}
+      backLabel={m.back}
+      action={<button type="button" className="subview-action-btn save-btn" onClick={save}>{m.save}</button>}
+    >
       <Accordion id="basics" icon="🏥" title={m.basics}>
         <div className="row">
           <div className="col"><Field label={m.doctor} placeholder={m.doctorExample} /></div>
@@ -131,6 +137,6 @@ export default function ProfilePage() {
         <button type="button" className="add-btn" onClick={() => add(setInvestigations)}>{m.addInvestigation}</button>
       </Accordion>
       {saved && <div role="status" className="profile-toast">{m.saved}</div>}
-    </div>
+    </SubViewLayout>
   );
 }

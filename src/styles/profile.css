@@ -24,12 +24,6 @@ body.page-profile {
 /* 確保主容器可以無限向下滑動 */
 body.page-profile .app-container { width: 100%; max-width: 450px; position: relative; display: flex; flex-direction: column; align-items: stretch; text-align: left; margin: 0 auto; padding: 0 0 calc(84px + env(safe-area-inset-bottom)); }
 
-/* Header */
-body.page-profile .diary-subheader {  background-color: var(--surface-color); padding: 16px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.05); border-bottom: 2px solid var(--efhk-flame); }
-body.page-profile .back-btn { color: var(--text-secondary); font-size: 16px; font-weight: 500; text-decoration: none; cursor: pointer; background: none; border: none; }
-body.page-profile .page-title { font-size: 16px; font-weight: 700; color: var(--text-primary); }
-body.page-profile .save-btn { color: var(--efhk-flame); font-size: 16px; font-weight: 700; background: none; border: none; cursor: pointer; }
-
 /* Accordion (修復高度限制問題) */
 body.page-profile .accordion-item { background-color: var(--surface-color); margin: 12px 16px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.03); border: 1px solid var(--border-color); }
 body.page-profile .accordion-header { padding: 16px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; background-color: var(--surface-color); border-radius: 12px; width: 100%; border: 0; text-align: left; }

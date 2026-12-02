@@ -175,6 +175,31 @@ test('opening event menu via FAB uses document.startViewTransition with vt-slide
   }
 });
 
+test('opening personal medical profile uses document.startViewTransition with vt-slide-in-right', async () => {
+  let finishTransition;
+  document.startViewTransition = vi.fn((callback) => {
+    callback();
+    return {
+      finished: new Promise((resolve) => {
+        finishTransition = resolve;
+      }),
+    };
+  });
+  try {
+    const { container } = renderApp();
+    fireEvent.click(container.querySelector('.profile-card'));
+    expect(document.startViewTransition).toHaveBeenCalledTimes(1);
+    expect(document.documentElement).toHaveClass('vt-slide-in-right');
+    expect(screen.getByTestId('location')).toHaveTextContent('/diary/profile');
+    await act(async () => {
+      finishTransition();
+    });
+    expect(document.documentElement).not.toHaveClass('vt-slide-in-right');
+  } finally {
+    delete document.startViewTransition;
+  }
+});
+
 test('FAB exists only on the diary dashboard and uses a pen icon', () => {
   const { container: diaryContainer } = renderApp('/diary');
   expect(diaryContainer.querySelector('#fabRecord svg')).not.toBeNull();

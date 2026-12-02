@@ -19,11 +19,6 @@ body.page-diary-entry-detail {
 body.page-diary-entry-detail .app-container,
 body.page-diary-entry-detail .app-container * { box-sizing: border-box; }
 body.page-diary-entry-detail .app-container { width: 100%; max-width: 450px; display: flex; flex-direction: column; align-items: stretch; margin: 0 auto; padding: 0 0 calc(84px + env(safe-area-inset-bottom)); }
-body.page-diary-entry-detail .diary-subheader { position: sticky; top: 0; z-index: 1000; width: 100%; background-color: var(--surface-color); padding: 16px; display: flex; justify-content: space-between; align-items: center; gap: 8px; border-bottom: 1px solid var(--border-color); box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
-body.page-diary-entry-detail .back-btn { font-size: 16px; color: var(--efhk-flame); background: none; border: none; font-weight: 500; cursor: pointer; }
-body.page-diary-entry-detail .header-title { font-size: 17px; font-weight: 700; flex: 1; }
-body.page-diary-entry-detail .edit-btn { font-size: 16px; color: #FFFFFF; background-color: var(--efhk-flame); border: none; font-weight: 700; padding: 6px 16px; border-radius: 16px; cursor: pointer; }
-body.page-diary-entry-detail .edit-btn-spacer { width: 62px; }
 body.page-diary-entry-detail .form-section { background-color: var(--surface-color); margin-top: 12px; padding: 16px; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); }
 body.page-diary-entry-detail .section-header { font-size: 14px; font-weight: 700; color: var(--text-secondary); margin-bottom: 12px; }
 body.page-diary-entry-detail .entry-detail-value { font-size: 15px; font-weight: 700; color: var(--text-primary); }

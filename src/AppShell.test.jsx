@@ -88,7 +88,24 @@ test('the entry detail view hides the app header and reports the missing record'
   // that was never stored lands on the localized not-found line.
   expect(await screen.findByText('找不到此記錄。')).toBeInTheDocument();
   expect(container.querySelector('.app-header')).toBeNull();
+  expect(container.querySelector('.subview-header')).not.toBeNull();
   expect(container.querySelector('.bottom-nav a[href="/diary"]')).toHaveAttribute('aria-current', 'page');
+});
+
+test('the personal medical profile sub-view hides the app header and keeps the Diary tab active', async () => {
+  const { container } = renderShell(['/diary/profile']);
+
+  expect(await screen.findByRole('heading', { name: '個人醫療檔案' })).toBeInTheDocument();
+  expect(container.querySelector('.app-header')).toBeNull();
+  expect(container.querySelector('.subview-header')).not.toBeNull();
+  expect(container.querySelector('.bottom-nav a[href="/diary"]')).toHaveAttribute('aria-current', 'page');
+});
+
+test('a trailing slash on /diary/ still shows the shared app header', async () => {
+  const { container } = renderShell(['/diary/']);
+
+  expect(await screen.findByRole('heading', { name: '腦癇及頭痛追蹤' })).toBeInTheDocument();
+  expect(container.querySelector('.app-header')).not.toBeNull();
 });
 
 test('logs exactly one visit POST per app load across route changes', async () => {

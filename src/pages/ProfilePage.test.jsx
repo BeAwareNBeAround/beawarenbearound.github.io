@@ -20,7 +20,9 @@ test.each([
   ['en', '← Back', 'Medical Profile', 'Save'],
 ])('localized profile and shared shell in %s', (locale, back, title, save) => {
   const { container } = renderApp(locale);
-  const header = container.querySelector('.diary-subheader');
+  const header = container.querySelector('.subview-header.diary-subheader');
+  expect(container.querySelector('.app-header')).toBeNull();
+  expect(container.querySelector('.app-container')).not.toContainElement(header);
   expect(within(header).getByRole('button', { name: back })).toHaveAttribute('type', 'button');
   expect(within(header).getByText(title)).toBeVisible();
   expect(within(header).getByRole('button', { name: save })).toBeVisible();
@@ -29,6 +31,31 @@ test.each([
   fireEvent.click(within(header).getByRole('button', { name: back }));
   expect(screen.getByTestId('location')).toHaveTextContent('/diary');
   expect(document.body).not.toHaveClass('page-profile');
+});
+
+test('back button returns to /diary with vt-slide-out-right', async () => {
+  let finishTransition;
+  document.startViewTransition = vi.fn((callback) => {
+    callback();
+    return {
+      finished: new Promise((resolve) => {
+        finishTransition = resolve;
+      }),
+    };
+  });
+  try {
+    renderApp('zh-HK');
+    fireEvent.click(screen.getByRole('button', { name: '← 返回' }));
+    expect(document.startViewTransition).toHaveBeenCalledTimes(1);
+    expect(document.documentElement).toHaveClass('vt-slide-out-right');
+    expect(screen.getByTestId('location')).toHaveTextContent('/diary');
+    await act(async () => {
+      finishTransition();
+    });
+    expect(document.documentElement).not.toHaveClass('vt-slide-out-right');
+  } finally {
+    delete document.startViewTransition;
+  }
 });
 
 test('accordion buttons operate independently and content clicks do not close them', () => {
@@ -92,8 +119,9 @@ test('tag selections survive locale change and custom items can be added and rem
   fireEvent.click(within(investigations).getByRole('button', { name: '+ 新增檢查紀錄' }));
   const type = investigations.querySelectorAll('.investigation-card')[1].querySelector('select');
   fireEvent.change(type, { target: { value: 'MRI' } });
-  fireEvent.click(screen.getByRole('button', { name: '語言' }));
-  fireEvent.click(screen.getByRole('menuitem', { name: 'EN' }));
+  act(() => {
+    activateLocale('en');
+  });
   for (const id of ['a1', 'a8', 't1', 't7', 'l1', 'l8']) expect(container.querySelector(`#${id}`)).toBeChecked();
   expect(contacts.querySelector('.phone-input')).toHaveValue('+852 9876-5432');
   expect(auraList.querySelector('input')).toHaveValue('Rising sensation');

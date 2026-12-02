@@ -27,6 +27,10 @@ export default function DiaryDashboardPage() {
     () => navigateWithViewTransition(navigate, '/diary/entries', 'vt-slide-in-right'),
     [navigate],
   );
+  const openProfile = useCallback(
+    () => navigateWithViewTransition(navigate, '/diary/profile', 'vt-slide-in-right'),
+    [navigate],
+  );
   const weekdays = {
     '日': t({ id: 'diary.weekday.sun', message: 'Sun' }),
     '一': t({ id: 'diary.weekday.mon', message: 'Mon' }),
@@ -73,7 +77,7 @@ export default function DiaryDashboardPage() {
         <button type="button" className="see-all-btn" onClick={openEntriesList}>{t({ id: 'diary.recent.viewAll', message: '📋 View all entries ➔' })}</button>
       )}
       <div className="section-title">{t({ id: 'diary.medicalData', message: 'My medical information' })}</div>
-      <button className="profile-card" onClick={() => navigate('/diary/profile')}>
+      <button className="profile-card" onClick={openProfile}>
         <span className="profile-icon" aria-hidden="true">👤</span><div className="profile-text"><strong>{t({ id: 'diary.profile', message: 'Personal medical profile' })}</strong><p id="profileDesc">{t({ id: 'diary.profileDesc', message: '(Optional) Add comprehensive diagnostic information, seizure types, EEG and other data to help generate a more accurate and complete PDF report for your doctor.' })}</p></div>
       </button>
       <div className="report-card">
