@@ -18,7 +18,7 @@ const clusterSeizure = { severity: 'minor', pattern: 'cluster', clusterCount: 3,
 
 describe('entryPresentation', () => {
   it('maps an icon per record type', () => {
-    expect(ENTRY_ICONS).toMatchObject({ seizure: '⚡', headache: '🤕', health: '⏳', sideEffects: '😵‍💫' });
+    expect(ENTRY_ICONS).toMatchObject({ seizure: '⚡', headache: '🤕', medication: '💊', health: '⏳', sideEffects: '😵‍💫' });
   });
 
   it('formats the stored wall-clock time for display', () => {
@@ -136,6 +136,37 @@ describe('entryPresentation', () => {
         .toBe('Only remarks');
       expect(entrySummary({ type: 'health', data: { selectedTags: [], customItems: [], notes: '' } }))
         .toBe('');
+    });
+
+    it('summarizes medication entries for scheduled, PRN, and ad-hoc modes', () => {
+      activateLocale('en');
+      expect(entryTypeTitle('medication')).toBe('Medication record');
+      expect(entrySummary({
+        type: 'medication',
+        data: {
+          mode: 'scheduled',
+          date: '2026-09-14',
+          slot: 'morning',
+          status: 'taken',
+          items: [
+            { name: 'Levetiracetam', dose: '500', unit: 'mg', status: 'taken' },
+            { name: 'Lamotrigine', dose: '50', unit: 'mg', status: 'taken' },
+          ],
+          notes: '',
+        },
+      })).toBe('Morning · Taken on time (Levetiracetam 500mg, Lamotrigine 50mg)');
+
+      expect(entrySummary({
+        type: 'medication',
+        data: {
+          mode: 'prn',
+          date: '2026-09-14',
+          slot: null,
+          status: 'late',
+          items: [{ name: 'Clobazam', dose: '10', unit: 'mg', status: 'late' }],
+          notes: '',
+        },
+      })).toBe('Rescue / PRN · Taken late (Clobazam 10mg)');
     });
   });
 });

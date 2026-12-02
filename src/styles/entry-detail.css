@@ -32,3 +32,41 @@ body.page-diary-entry-detail .entry-not-found,
 body.page-diary-entry-detail .recent-records-unavailable { margin: 12px 16px 0; padding: 4px 16px 8px; font-size: 13px; color: var(--text-secondary); }
 body.page-diary-entry-detail .recent-records-unavailable { color: var(--efhk-flame); font-weight: 700; }
 body.page-diary-entry-detail .entry-toast { position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%); background: var(--text-primary); color: #fff; padding: 10px 18px; border-radius: 8px; font-size: 13px; z-index: 3000; }
+
+body.page-diary-entry-detail .med-detail-status {
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 700;
+}
+body.page-diary-entry-detail .med-detail-status.is-taken {
+  background: #eaf9ee;
+  color: #16652a;
+}
+body.page-diary-entry-detail .med-detail-status.is-late {
+  background: var(--efhk-flame-light);
+  color: #b85b00;
+}
+body.page-diary-entry-detail .med-detail-items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+body.page-diary-entry-detail .med-detail-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  background: #f9f9fb;
+}
+body.page-diary-entry-detail .med-detail-info strong {
+  display: block;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+body.page-diary-entry-detail .med-detail-info span {
+  font-size: 12px;
+  color: var(--text-secondary);
+}

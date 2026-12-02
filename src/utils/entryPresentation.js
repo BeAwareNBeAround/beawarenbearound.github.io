@@ -8,14 +8,37 @@ import { i18n } from '../i18n/setup';
 export const ENTRY_ICONS = {
   seizure: '⚡',
   headache: '🤕',
+  medication: '💊',
   health: '⏳',
   sideEffects: '😵‍💫',
 };
+
+export function medicationSlotLabel(slot) {
+  switch (slot) {
+    case 'morning':
+      return t({ id: 'medication.slot.morning', message: 'Morning' });
+    case 'noon':
+      return t({ id: 'medication.slot.noon', message: 'Noon' });
+    case 'evening':
+      return t({ id: 'medication.slot.evening', message: 'Evening' });
+    case 'bedtime':
+      return t({ id: 'medication.slot.bedtime', message: 'Bedtime' });
+    default:
+      return slot ?? '';
+  }
+}
+
+export function medicationStatusLabel(status) {
+  if (status === 'late') return t({ id: 'medication.status.late', message: 'Taken late' });
+  return t({ id: 'medication.status.taken', message: 'Taken on time' });
+}
 
 export function entryTypeTitle(type) {
   switch (type) {
     case 'headache':
       return t({ id: 'diary.headache', message: 'Headache record' });
+    case 'medication':
+      return t({ id: 'diary.meds', message: 'Medication record' });
     case 'health':
       return t({ id: 'diary.health', message: 'Physiology and health' });
     case 'sideEffects':
@@ -137,6 +160,21 @@ export function entrySummary(entry) {
     const pattern = optionLabel(patternOptions(isHeadache), data.pattern);
     const cluster = data.pattern === 'cluster' ? ` ×${data.clusterCount}` : '';
     return `${optionLabel(severityOptions(isHeadache), data.severity)} · ${pattern}${cluster}`;
+  }
+
+  if (type === 'medication') {
+    const context = data.mode === 'scheduled' && data.slot
+      ? medicationSlotLabel(data.slot)
+      : data.mode === 'prn'
+        ? t({ id: 'medication.schedule.prn', message: 'Rescue / PRN' })
+        : '';
+    const statusText = medicationStatusLabel(data.status);
+    const itemsText = (data.items ?? [])
+      .map((item) => (item.dose ? `${item.name} ${item.dose}${item.unit || ''}` : item.name))
+      .filter(Boolean)
+      .join(', ');
+    const prefix = context ? `${context} · ${statusText}` : statusText;
+    return itemsText ? `${prefix} (${itemsText})` : prefix;
   }
 
   const labels = entryTags(entry);

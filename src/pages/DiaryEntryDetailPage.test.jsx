@@ -73,6 +73,21 @@ const entries = {
     updatedAt: '',
     data: { selectedTags: ['period', 'urti'], customItems: ['Intense training'], notes: 'day 1 of cycle' },
   },
+  medication: {
+    id: 'm1',
+    type: 'medication',
+    time: '2026-09-14T22:10',
+    createdAt: '',
+    updatedAt: '',
+    data: {
+      mode: 'scheduled',
+      date: '2026-09-14',
+      slot: 'evening',
+      status: 'late',
+      items: [{ medicationId: 'med-1', photoId: null, name: 'Levetiracetam', dose: '1000', unit: 'mg', status: 'late' }],
+      notes: 'delayed after work',
+    },
+  },
 };
 
 beforeEach(() => {
@@ -152,6 +167,18 @@ test('renders health chips from tag ids and custom item texts', async () => {
   expect(screen.getByText('day 1 of cycle')).toBeInTheDocument();
 });
 
+test('renders a medication entry read-only with slot, status, items, and notes', async () => {
+  getEntry.mockResolvedValueOnce(entries.medication);
+  renderDetail({ path: '/diary/entry/m1' });
+
+  expect(await screen.findByText('Medication record')).toBeInTheDocument();
+  expect(screen.getByText('2026-09-14 · Evening')).toBeInTheDocument();
+  expect(screen.getByText('Taken late')).toBeInTheDocument();
+  expect(screen.getByText('Levetiracetam')).toBeInTheDocument();
+  expect(screen.getByText('1000 mg')).toBeInTheDocument();
+  expect(screen.getByText('delayed after work')).toBeInTheDocument();
+});
+
 test('an unknown id shows the not-found line with only a back control', async () => {
   const { container } = renderDetail();
 
@@ -173,6 +200,7 @@ test('a storage failure shows the records-unavailable line, not not-found', asyn
 test.each([
   ['seizure', '/diary/event/seizure'],
   ['headache', '/diary/event/headache'],
+  ['medication', '/diary/event/medication'],
   ['sideEffects', '/diary/event/side-effects'],
   ['health', '/diary/event/health'],
 ])('Edit opens the %s form with edit=<id> via a slide-in transition', async (type, route) => {

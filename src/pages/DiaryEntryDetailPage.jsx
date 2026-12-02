@@ -3,6 +3,7 @@ import { t } from '@lingui/core/macro';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import SubViewLayout from '../components/SubViewLayout';
 import ConfirmDialog from '../components/diary/ConfirmDialog';
+import MedicationPhoto from '../components/diary/MedicationPhoto';
 import usePageBodyClass from '../hooks/usePageBodyClass';
 import { navigateWithViewTransition } from '../utils/viewTransition';
 import {
@@ -10,6 +11,8 @@ import {
   entryTags,
   entryTypeTitle,
   formatEntryTime,
+  medicationSlotLabel,
+  medicationStatusLabel,
   patternOptions,
   severityOptions,
   triggerTagOptions,
@@ -22,6 +25,7 @@ import '../styles/entry-detail.css';
 const EDIT_ROUTES = {
   seizure: '/diary/event/seizure',
   headache: '/diary/event/headache',
+  medication: '/diary/event/medication',
   sideEffects: '/diary/event/side-effects',
   health: '/diary/event/health',
 };
@@ -156,6 +160,41 @@ export default function DiaryEntryDetailPage() {
             </div>
           )}
 
+          {entry.type === 'medication' && (
+            <>
+              <div className="form-section">
+                <div className="section-header">{t({ id: 'medication.detail.slotStatus', message: 'Time slot and status' })}</div>
+                <div className="tag-cloud">
+                  {entry.data.mode === 'scheduled' && entry.data.slot ? (
+                    <span className="tag selected">{`${entry.data.date || ''} · ${medicationSlotLabel(entry.data.slot)}`}</span>
+                  ) : entry.data.mode === 'prn' ? (
+                    <span className="tag selected">{t({ id: 'medication.schedule.prn', message: 'Rescue / PRN' })}</span>
+                  ) : null}
+                  <span className={`med-detail-status ${entry.data.status === 'late' ? 'is-late' : 'is-taken'}`}>
+                    {medicationStatusLabel(entry.data.status)}
+                  </span>
+                </div>
+              </div>
+
+              {(entry.data.items ?? []).length > 0 && (
+                <div className="form-section">
+                  <div className="section-header">{t({ id: 'medication.detail.items', message: 'Medications taken' })}</div>
+                  <div className="med-detail-items">
+                    {entry.data.items.map((item, index) => (
+                      <div key={`${item.medicationId ?? item.name}-${index}`} className="med-detail-row">
+                        <MedicationPhoto photoId={item.photoId} alt={item.name} size="sm" />
+                        <div className="med-detail-info">
+                          <strong>{item.name}</strong>
+                          {item.dose && <span>{`${item.dose} ${item.unit || ''}`.trim()}</span>}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </>
+          )}
+
           {entry.data.notes && (
             <div className="form-section">
               <div className="section-header">
@@ -163,9 +202,11 @@ export default function DiaryEntryDetailPage() {
                   ? t({ id: 'diary.headacheLog.notes', message: 'Headache description / notes' })
                   : entry.type === 'seizure'
                     ? t({ id: 'diary.eventLog.notes', message: 'Seizure description / notes' })
-                    : entry.type === 'sideEffects'
-                      ? t({ id: 'diary.sideEffects.notes', message: 'Extra observations / notes' })
-                      : t({ id: 'diary.healthState.notes', message: 'Health condition notes' })}
+                    : entry.type === 'medication'
+                      ? t({ id: 'medication.log.notes', message: 'Notes (optional)' })
+                      : entry.type === 'sideEffects'
+                        ? t({ id: 'diary.sideEffects.notes', message: 'Extra observations / notes' })
+                        : t({ id: 'diary.healthState.notes', message: 'Health condition notes' })}
               </div>
               <div className="entry-detail-notes">{entry.data.notes}</div>
             </div>
