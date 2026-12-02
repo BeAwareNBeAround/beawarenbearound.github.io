@@ -12,6 +12,7 @@ vi.mock('../services/diaryEntries', () => ({
   updateEntry: vi.fn(async () => undefined),
   deleteEntry: vi.fn(async () => undefined),
   listEntries: vi.fn(async () => []),
+  listEntriesByDateRange: vi.fn(async () => []),
   listRecent: vi.fn(async () => []),
 }));
 

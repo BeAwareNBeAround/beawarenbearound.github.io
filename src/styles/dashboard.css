@@ -16,6 +16,7 @@ body.page-dashboard {
     --record-red: #FF3B30;
     --border-color: #E5E5EA;
     --med-taken: #34C759;
+    --med-late: #FF9500;
     --med-missed: #FFCC00;
     --med-empty: #E5E5EA;
     --line-period: #FF69B4;
@@ -31,8 +32,10 @@ body.page-dashboard .section-title { padding: 12px 16px 8px 16px; font-size: 14p
 
 /* 一週日曆 (壓縮高度) */
 body.page-dashboard .weekly-calendar { display: flex; justify-content: space-between; padding: 0 16px; }
-body.page-dashboard .calendar-day { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 4px 0; width: 44px; height: 68px; border-radius: 10px; background-color: var(--surface-color); border: 1px solid var(--border-color); position: relative; overflow: hidden; }
+body.page-dashboard .calendar-day { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 4px 0; width: 44px; height: 68px; border-radius: 10px; background-color: var(--surface-color); border: 1px solid var(--border-color); color: var(--text-primary); font-family: inherit; position: relative; overflow: hidden; cursor: pointer; }
 body.page-dashboard .calendar-day.today { border: 2px solid var(--efhk-flame); background-color: var(--efhk-flame-light); }
+body.page-dashboard .calendar-day.future { background-color: #F2F2F7; border-color: var(--border-color); color: #AEAEB2; opacity: 0.6; cursor: default; }
+body.page-dashboard .calendar-day.future .day-name { color: #AEAEB2; }
 body.page-dashboard .day-name { font-size: 10px; color: var(--text-secondary); font-weight: 500; }
 body.page-dashboard .day-num { font-size: 15px; font-weight: 700; margin-bottom: 2px; z-index: 2; }
 
@@ -40,6 +43,7 @@ body.page-dashboard .day-indicators { display: flex; flex-direction: column; ali
 body.page-dashboard .med-dots { display: flex; gap: 2px; margin-bottom: 2px; }
 body.page-dashboard .m-dot { width: 4px; height: 4px; border-radius: 50%; background-color: var(--med-empty); }
 body.page-dashboard .m-dot.taken { background-color: var(--med-taken); }
+body.page-dashboard .m-dot.late { background-color: var(--med-late); }
 body.page-dashboard .m-dot.missed { background-color: var(--med-missed); }
 body.page-dashboard .event-dot { width: 5px; height: 5px; border-radius: 50%; background-color: transparent; }
 body.page-dashboard .event-dot.has-record { background-color: var(--record-red); }

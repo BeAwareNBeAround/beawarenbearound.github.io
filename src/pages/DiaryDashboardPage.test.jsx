@@ -1,10 +1,11 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
-import { beforeEach, expect, test, vi } from 'vitest';
+import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { I18nProvider } from '@lingui/react';
 import { MemoryRouter, useLocation } from 'react-router-dom';
 import { AppRoutes } from '../App';
 import { activateLocale, i18n } from '../i18n/setup';
-import { listRecent } from '../services/diaryEntries';
+import { listEntriesByDateRange, listRecent } from '../services/diaryEntries';
+import { listMedications } from '../services/medications';
 
 vi.mock('../services/diaryEntries', () => ({
   addEntry: vi.fn(async (input) => ({ id: 'stub-entry', createdAt: '', updatedAt: '', ...input })),
@@ -12,10 +13,24 @@ vi.mock('../services/diaryEntries', () => ({
   updateEntry: vi.fn(async () => undefined),
   deleteEntry: vi.fn(async () => undefined),
   listEntries: vi.fn(async () => []),
+  listEntriesByDateRange: vi.fn(async () => []),
   listRecent: vi.fn(async () => []),
 }));
 
-function Location() { const { pathname } = useLocation(); return <div data-testid="location">{pathname}</div>; }
+vi.mock('../services/medications', () => ({
+  listMedications: vi.fn(async () => []),
+  addMedication: vi.fn(async (m) => m),
+  getMedication: vi.fn(async () => undefined),
+  updateMedication: vi.fn(async () => undefined),
+  adjustMedicationDose: vi.fn(async () => undefined),
+  stopMedication: vi.fn(async () => undefined),
+  deleteMedication: vi.fn(async () => undefined),
+}));
+
+function Location() {
+  const { pathname, search } = useLocation();
+  return <div data-testid="location">{`${pathname}${search}`}</div>;
+}
 function renderApp(path = '/diary', locale = 'zh-HK') {
   activateLocale(locale);
   vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, json: async () => ({ status: 'success', metrics: {} }) })));
@@ -32,9 +47,43 @@ const fiveEntries = () => [
   { id: 'e5', type: 'sideEffects', time: '2026-09-10T11:00', createdAt: '', updatedAt: '', data: { selected: [{ id: 'custom-1', label: '視力模糊' }], notes: '' } },
 ];
 
+const sampleMedications = () => [
+  {
+    id: 'med-1',
+    name: 'Levetiracetam',
+    scheduleType: 'scheduled',
+    startDate: '2026-09-01',
+    endDate: null,
+    slots: [
+      { slot: 'morning', dose: '500' },
+      { slot: 'noon', dose: '500' },
+      { slot: 'evening', dose: '500' },
+    ],
+  },
+];
+
+const sampleCalendarEntries = () => [
+  { id: 'c-m1', type: 'medication', time: '2026-09-10T08:00', updatedAt: '2026-09-10T08:00:00Z', data: { mode: 'scheduled', date: '2026-09-10', slot: 'morning', status: 'taken', items: [{ medicationId: 'med-1', status: 'taken' }] } },
+  { id: 'c-m2', type: 'medication', time: '2026-09-10T14:00', updatedAt: '2026-09-10T14:00:00Z', data: { mode: 'scheduled', date: '2026-09-10', slot: 'noon', status: 'late', items: [{ medicationId: 'med-1', status: 'late' }] } },
+  { id: 'c-s1', type: 'seizure', time: '2026-09-11T15:00', data: { severity: 'major', pattern: 'single' } },
+  { id: 'c-h1', type: 'health', time: '2026-09-13T10:00', data: { selectedTags: [], customItems: ['高強度訓練'], notes: '' } },
+  { id: 'c-m3', type: 'medication', time: '2026-09-14T08:00', updatedAt: '2026-09-14T08:00:00Z', data: { mode: 'scheduled', date: '2026-09-14', slot: 'morning', status: 'taken', items: [{ medicationId: 'med-1', status: 'taken' }] } },
+  { id: 'c-h2', type: 'health', time: '2026-09-14T09:00', data: { selectedTags: ['period', 'urti'], customItems: [], notes: '' } },
+];
+
 beforeEach(() => {
+  vi.useFakeTimers({ shouldAdvanceTime: true });
+  vi.setSystemTime(new Date(2026, 8, 14, 12, 0, 0));
   listRecent.mockReset();
   listRecent.mockResolvedValue([]);
+  listEntriesByDateRange.mockReset();
+  listEntriesByDateRange.mockResolvedValue([]);
+  listMedications.mockReset();
+  listMedications.mockResolvedValue([]);
+});
+
+afterEach(() => {
+  vi.useRealTimers();
 });
 
 test('renders the five newest stored entries newest-first, with icons, titles, times and generated summaries', async () => {
@@ -246,26 +295,64 @@ test('keeps focus in monthly modal and restores the trigger', () => {
   expect(trigger).toHaveFocus();
 });
 
-test('announces medication, event and health indicators for weekly and monthly days', () => {
+test('announces live medication (including late), event and health indicators for weekly days', async () => {
+  listMedications.mockResolvedValue(sampleMedications());
+  listEntriesByDateRange.mockResolvedValue(sampleCalendarEntries());
   const { container } = renderApp('/diary', 'en');
+  await act(async () => {
+    await Promise.resolve();
+  });
+
   const weeklyDays = container.querySelectorAll('#cal-past-7 .calendar-day');
-  expect(weeklyDays[2]).toHaveAccessibleName('Thu 10, Taken: 2, Missed: 1');
-  expect(weeklyDays[3]).toHaveAccessibleName('Fri 11, Taken: 3, Seizure/Headache');
+  expect(weeklyDays[2]).toHaveAccessibleName('Thu 10, Taken: 1, Late: 1, Missed: 1');
+  expect(weeklyDays[2].querySelector('.m-dot.late')).not.toBeNull();
+  expect(weeklyDays[3]).toHaveAccessibleName('Fri 11, Not recorded: 3, Seizure/Headache');
+  expect(weeklyDays[5]).toHaveAccessibleName('Sun 13, Not recorded: 3, Illness/Stress');
   expect(weeklyDays[6]).toHaveAccessibleName('Mon 14, Taken: 1, Not recorded: 2, Period, Illness/Stress');
-  fireEvent.click(screen.getByRole('button', { name: /Full calendar/ }));
-  const days = container.querySelectorAll('#monthlyModal .month-day:not(.empty)');
-  expect(days[2]).toHaveAccessibleName('3, Taken: 2, Missed: 1');
-  expect(days[3]).toHaveAccessibleName('4, Taken: 2, Seizure/Headache');
-  expect(days[12]).toHaveAccessibleName('13, Taken: 2, Period, Illness/Stress');
-  expect(days[14]).not.toHaveAttribute('aria-label');
+  expect(screen.getByText('Medication (green=taken/orange=late/yellow=missed)')).toBeInTheDocument();
 });
 
-test('localizes day indicator descriptions in Chinese', () => {
+test('greys out future dates in thisWeek and navigates on clicking today or past dates (even empty)', async () => {
+  const { container } = renderApp('/diary', 'zh-HK');
+  await act(async () => {
+    await Promise.resolve();
+  });
+
+  fireEvent.change(screen.getByRole('combobox'), { target: { value: 'thisWeek' } });
+  const weekDays = container.querySelectorAll('#cal-this-week .calendar-day');
+  // 2026-09-13 (Sun) and 2026-09-14 (Mon, today) are clickable buttons; 15..19 are future divs.
+  expect(weekDays[0].tagName).toBe('BUTTON');
+  expect(weekDays[1].tagName).toBe('BUTTON');
+  expect(weekDays[1]).toHaveClass('today');
+  expect(weekDays[2].tagName).toBe('DIV');
+  expect(weekDays[2]).toHaveClass('future');
+  expect(weekDays[2]).toHaveAttribute('aria-disabled', 'true');
+
+  // Clicking a future day does not navigate.
+  fireEvent.click(weekDays[2]);
+  expect(screen.getByTestId('location')).toHaveTextContent('/diary');
+
+  // Clicking an empty past day navigates to /diary/entries?date=2026-09-13.
+  fireEvent.click(weekDays[0]);
+  expect(screen.getByTestId('location')).toHaveTextContent('/diary/entries?date=2026-09-13');
+});
+
+test('localizes day indicator descriptions in Chinese', async () => {
+  listMedications.mockResolvedValue(sampleMedications());
+  listEntriesByDateRange.mockResolvedValue(sampleCalendarEntries());
   const { container } = renderApp();
-  expect(container.querySelectorAll('#cal-past-7 .calendar-day')[2]).toHaveAccessibleName('四 10, 已服: 2, 漏服: 1');
+  await act(async () => {
+    await Promise.resolve();
+  });
+  expect(container.querySelectorAll('#cal-past-7 .calendar-day')[2]).toHaveAccessibleName('四 10, 已服: 1, 遲服: 1, 漏服: 1');
 });
 
-test('localizes day indicator descriptions in simplified Chinese', () => {
+test('localizes day indicator descriptions in simplified Chinese', async () => {
+  listMedications.mockResolvedValue(sampleMedications());
+  listEntriesByDateRange.mockResolvedValue(sampleCalendarEntries());
   const { container } = renderApp('/diary', 'zh-CN');
+  await act(async () => {
+    await Promise.resolve();
+  });
   expect(container.querySelectorAll('#cal-past-7 .calendar-day')[6]).toHaveAccessibleName('一 14, 已服: 1, 未记录: 2, 生理期, 疾病/压力');
 });

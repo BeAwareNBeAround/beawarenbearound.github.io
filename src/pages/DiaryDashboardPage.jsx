@@ -6,9 +6,10 @@ import { calendarLabel } from '../components/diary/calendarLabel';
 import EntryCard from '../components/diary/EntryCard';
 import Modal from '../components/diary/Modal';
 import usePageBodyClass from '../hooks/usePageBodyClass';
+import { useDiaryCalendar } from '../hooks/useDiaryCalendar';
 import { useRecentEntries } from '../hooks/useRecentEntries';
 import { navigateWithViewTransition } from '../utils/viewTransition';
-import { past7Days, thisWeekDays, monthDays, monthEmptyCells, monthHeaderDays } from '../data/mockDashboard';
+import { monthDays, monthEmptyCells, monthHeaderDays } from '../data/mockDashboard';
 import '../styles/dashboard.css';
 import '../styles/entry-cards.css';
 
@@ -16,6 +17,7 @@ export default function DiaryDashboardPage() {
   const navigate = useNavigate();
   usePageBodyClass('page-dashboard');
   const { entries, loading, error } = useRecentEntries(5);
+  const { past7Days, thisWeekDays } = useDiaryCalendar(null);
   const [calendarView, setCalendarView] = useState('past7');
   const [modal, setModal] = useState(null);
   const closeModal = useCallback(() => setModal(null), []);
@@ -25,6 +27,10 @@ export default function DiaryDashboardPage() {
   );
   const openEntriesList = useCallback(
     () => navigateWithViewTransition(navigate, '/diary/entries', 'vt-slide-in-right'),
+    [navigate],
+  );
+  const openEntriesForDate = useCallback(
+    (dateStr) => navigateWithViewTransition(navigate, `/diary/entries?date=${dateStr}`, 'vt-slide-in-right'),
     [navigate],
   );
   const openProfile = useCallback(
@@ -54,11 +60,17 @@ export default function DiaryDashboardPage() {
       </div>
       {[['past7', past7Days, 'cal-past-7'], ['thisWeek', thisWeekDays, 'cal-this-week']].map(([view, days, id]) => (
         <div key={view} id={id} hidden={calendarView !== view} className={calendarView === view ? 'weekly-calendar' : 'weekly-calendar hidden'}>
-          {days.map((day) => <CalendarDay key={day.num} day={{ ...day, name: weekdays[day.name] }} />)}
+          {days.map((day) => (
+            <CalendarDay
+              key={day.date}
+              day={{ ...day, name: weekdays[day.weekdayKey] }}
+              onSelect={openEntriesForDate}
+            />
+          ))}
         </div>
       ))}
       <div className="calendar-legend">
-        <div className="legend-item"><div className="med-dots"><span className="m-dot taken" /><span className="m-dot taken" /><span className="m-dot missed" /></div>{t({ id: 'diary.legend.meds', message: 'Medication (green=taken/yellow=missed)' })}</div>
+        <div className="legend-item"><div className="med-dots"><span className="m-dot taken" /><span className="m-dot late" /><span className="m-dot missed" /></div>{t({ id: 'diary.legend.meds', message: 'Medication (green=taken/orange=late/yellow=missed)' })}</div>
         <div className="legend-item"><div className="event-dot has-record" /><span id="legend-event-text">{t({ id: 'diary.legend.event', message: 'Seizure/Headache' })}</span></div>
         <div className="legend-item"><div className="legend-line period" />{t({ id: 'diary.legend.period', message: 'Period' })}</div>
         <div className="legend-item"><div className="legend-line illness" />{t({ id: 'diary.legend.illness', message: 'Illness/Stress' })}</div>
