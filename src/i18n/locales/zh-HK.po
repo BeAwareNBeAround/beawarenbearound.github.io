@@ -64,7 +64,7 @@ msgid "report.fixture.7c32d40e5e"
 msgstr "--- 系統紀錄至此，以上為歷年全部無刪減資料 ---"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryEntriesPage.jsx:124
+#: src/pages/DiaryEntriesPage.jsx:158
 msgid "diary.entries.end"
 msgstr "— 已顯示全部記錄 —"
 
@@ -647,12 +647,12 @@ msgid "profile.t2"
 msgstr "飲酒"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryEntriesPage.jsx:91
+#: src/pages/DiaryEntriesPage.jsx:123
 msgid "diary.entries.filterAll"
 msgstr "全部"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryEntriesPage.jsx:84
+#: src/pages/DiaryEntriesPage.jsx:100
 #: src/pages/DiaryEntryDetailPage.jsx:98
 msgid "diary.entries.title"
 msgstr "全部記錄"
@@ -839,6 +839,11 @@ msgstr "取消"
 #: src/pages/profileMessages.js:53
 msgid "profile.l5"
 msgstr "照顧兒童"
+
+#. js-lingui-explicit-id
+#: src/pages/DiaryEntriesPage.jsx:112
+msgid "diary.entries.clearDate"
+msgstr "清除日期篩選"
 
 #. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:72
@@ -1263,7 +1268,7 @@ msgid "profile.surgeriesPlaceholder"
 msgstr "輸入手術紀錄..."
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryEntriesPage.jsx:127
+#: src/pages/DiaryEntriesPage.jsx:161
 msgid "diary.entry.deleted"
 msgstr "記錄已刪除"
 
@@ -1384,7 +1389,7 @@ msgid "report.fixture.71527482ed"
 msgstr "發作減少，但出現嚴重手部震顫副作用。"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryEntriesPage.jsx:88
+#: src/pages/DiaryEntriesPage.jsx:120
 msgid "diary.entries.filterLabel"
 msgstr "按記錄類型篩選"
 
@@ -1936,12 +1941,17 @@ msgid "medication.log.noBaselineTitle"
 msgstr "尚未設定常用抗腦癇藥物"
 
 #. js-lingui-explicit-id
+#: src/pages/DiaryEntriesPage.jsx:146
+msgid "diary.entries.emptyDate"
+msgstr "此日期尚無記錄。"
+
+#. js-lingui-explicit-id
 #: src/pages/DiaryDashboardPage.jsx:115
 msgid "diary.recent.empty"
 msgstr "尚無記錄 — 點擊右下角 ✏️ 按鈕開始記錄。"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryEntriesPage.jsx:114
+#: src/pages/DiaryEntriesPage.jsx:148
 msgid "diary.entries.empty"
 msgstr "尚無記錄。已儲存的記錄會顯示在這裡。"
 
@@ -1956,7 +1966,7 @@ msgid "report.fixture.a299824c2d"
 msgstr "過渡期內無大發作。"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryEntriesPage.jsx:115
+#: src/pages/DiaryEntriesPage.jsx:149
 msgid "diary.entries.emptyFiltered"
 msgstr "此類型尚無符合的記錄。"
 
@@ -2312,7 +2322,7 @@ msgstr "記錄時間"
 #. js-lingui-explicit-id
 #: src/components/diary/MedicationSection.jsx:104
 #: src/pages/DiaryDashboardPage.jsx:113
-#: src/pages/DiaryEntriesPage.jsx:108
+#: src/pages/DiaryEntriesPage.jsx:140
 #: src/pages/DiaryEntryDetailPage.jsx:107
 #: src/pages/DiaryEntryDetailPage.jsx:234
 msgid "diary.recordsUnavailable"

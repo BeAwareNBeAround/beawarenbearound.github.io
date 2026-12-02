@@ -40,8 +40,11 @@ function storedEntry(i) {
 const allEntries = (count) => Array.from({ length: count }, (_, i) => storedEntry(i));
 
 function mockStoredRows(rows) {
-  listEntries.mockImplementation(({ before, type }) => {
-    const matching = type && type !== 'all' ? rows.filter((row) => row.type === type) : rows;
+  listEntries.mockImplementation(({ before, type, date }) => {
+    let matching = type && type !== 'all' ? rows.filter((row) => row.type === type) : rows;
+    if (date) {
+      matching = matching.filter((row) => (row.type === 'medication' && row.data?.date ? row.data.date : row.time.slice(0, 10)) === date);
+    }
     const start = before ? matching.findIndex((row) => row.id === before[1]) + 1 : 0;
     return Promise.resolve(matching.slice(start, start + 25));
   });
@@ -206,4 +209,48 @@ test('filters entries by type via the filter bar and shows filtered empty state 
   fireEvent.click(within(filterBar).getByRole('button', { name: /Headache record/i }));
   expect(await screen.findByText('No matching entries for this filter.')).toBeInTheDocument();
   expect(within(filterBar).getByRole('button', { name: 'All' })).toBeVisible();
+});
+
+test('filters entries by ?date=YYYY-MM-DD, combines with type filter, and clears date filter', async () => {
+  const rows = [
+    { ...storedEntry(0), id: 'd14-s', type: 'seizure', time: '2026-09-14T16:00' },
+    { ...storedEntry(1), id: 'd14-h', type: 'headache', time: '2026-09-14T10:00' },
+    { ...storedEntry(2), id: 'd13-s', type: 'seizure', time: '2026-09-13T09:00' },
+  ];
+  mockStoredRows(rows);
+  const { container } = renderApp('/diary/entries?date=2026-09-14', 'en');
+
+  await screen.findByText('2026-09-14 16:00');
+  expect(container.querySelectorAll('.recent-entry-card')).toHaveLength(2);
+  expect(listEntries).toHaveBeenCalledWith({ limit: 25, before: undefined, type: undefined, date: '2026-09-14' });
+  expect(screen.getByText('2026-09-14')).toBeInTheDocument();
+
+  // Combine with type filter
+  const filterBar = screen.getByRole('group', { name: 'Filter entries by type' });
+  fireEvent.click(within(filterBar).getByRole('button', { name: /Seizure record/i }));
+  await act(async () => {
+    await Promise.resolve();
+  });
+  expect(container.querySelectorAll('.recent-entry-card')).toHaveLength(1);
+  expect(listEntries).toHaveBeenLastCalledWith({ limit: 25, before: undefined, type: 'seizure', date: '2026-09-14' });
+
+  // Clear date filter -> reloads all seizures across dates
+  fireEvent.click(screen.getByRole('button', { name: 'Clear date filter' }));
+  await screen.findByText('2026-09-13 09:00');
+  expect(container.querySelectorAll('.recent-entry-card')).toHaveLength(2);
+  expect(screen.queryByRole('button', { name: 'Clear date filter' })).not.toBeInTheDocument();
+});
+
+test('shows date-scoped empty state when no entries exist on the requested date', async () => {
+  mockStoredRows([]);
+  renderApp('/diary/entries?date=2026-09-10', 'en');
+  expect(await screen.findByText('No entries on this date.')).toBeInTheDocument();
+});
+
+test('ignores malformed ?date= query params safely', async () => {
+  mockStoredRows(allEntries(2));
+  renderApp('/diary/entries?date=not-a-date', 'en');
+  await screen.findByText('2026-10-01 23:59');
+  expect(listEntries).toHaveBeenCalledWith({ limit: 25, before: undefined, type: undefined });
+  expect(screen.queryByRole('button', { name: 'Clear date filter' })).not.toBeInTheDocument();
 });
