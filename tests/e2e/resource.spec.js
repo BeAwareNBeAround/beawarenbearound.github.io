@@ -1,0 +1,67 @@
+import { expect, test } from '@playwright/test';
+import { mockCounterRoute } from './mock-counter.js';
+
+test('Resource view renders locale-specific EFHK links, untargeted Online courses, and Social media sub-view navigation', async ({ page }) => {
+  mockCounterRoute(page, { initialTotal: 12544 });
+  await page.goto('/resource');
+
+  // zh-HK default links
+  await expect(page.getByRole('link', { name: /香港腦癎基金會/ })).toHaveAttribute('href', 'https://epilepsy.org.hk/');
+  await expect(page.getByRole('link', { name: /📅 最新活動/ })).toHaveAttribute(
+    'href',
+    'https://epilepsy.org.hk/category/%e6%9c%80%e6%96%b0%e6%b6%88%e6%81%af%e5%8f%8a%e6%b4%bb%e5%8b%95/',
+  );
+  await expect(page.getByRole('link', { name: /ℹ️ 關於我們/ })).toHaveAttribute(
+    'href',
+    'https://epilepsy.org.hk/%e4%bd%bf%e5%91%bd%e8%88%87%e9%a1%98%e6%99%af/',
+  );
+  await expect(page.getByRole('link', { name: /💖 捐款支持/ })).toHaveAttribute('href', 'https://epilepsy.org.hk/donation/');
+  await expect(page.getByRole('link', { name: /📞 聯絡我們/ })).toHaveAttribute(
+    'href',
+    'https://epilepsy.org.hk/%e8%81%af%e7%b5%a1%e6%88%91%e5%80%91/',
+  );
+  await expect(page.getByRole('button', { name: /📚 網上課程/ })).toBeVisible();
+
+  // Switch to EN and confirm locale-specific URLs update
+  await page.getByRole('button', { name: '語言' }).click();
+  await page.getByRole('menuitem', { name: 'EN' }).click();
+  await expect(page.getByRole('link', { name: /Official Website/ })).toHaveAttribute('href', 'https://epilepsy.org.hk/en/home-2/');
+  await expect(page.getByRole('link', { name: /📅 Latest events/ })).toHaveAttribute('href', 'https://epilepsy.org.hk/en/category/whats-new/');
+  await expect(page.getByRole('link', { name: /ℹ️ About us/ })).toHaveAttribute('href', 'https://epilepsy.org.hk/en/about-efhk/');
+  await expect(page.getByRole('link', { name: /💖 Donate/ })).toHaveAttribute('href', 'https://epilepsy.org.hk/en/donate/');
+  await expect(page.getByRole('link', { name: /📞 Contact us/ })).toHaveAttribute('href', 'https://epilepsy.org.hk/en/contact-us/');
+
+  // Navigate to Social media sub-view
+  await page.getByRole('button', { name: /🌐 Social media/ }).click();
+  await expect(page).toHaveURL(/\/resource\/social$/);
+  await expect(page.locator('.app-header')).toHaveCount(0);
+  await expect(page.locator('.subview-header')).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Social media' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Resource' })).toHaveAttribute('aria-current', 'page');
+
+  const fbLink = page.getByRole('link', { name: /Facebook/ });
+  const igLink = page.getByRole('link', { name: /Instagram/ });
+  await expect(fbLink).toHaveAttribute('href', 'https://www.facebook.com/EFHK.org');
+  await expect(fbLink).toHaveAttribute('target', '_blank');
+  await expect(igLink).toHaveAttribute('href', 'https://instagram.com/efhkorg');
+  await expect(igLink).toHaveAttribute('target', '_blank');
+
+  // Back button returns to /resource
+  await page.getByRole('button', { name: '← Back' }).click();
+  await expect(page).toHaveURL(/\/resource$/);
+  await expect(page.locator('.app-header')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Epilepsy Foundation of Hong Kong Resource Centre' })).toBeVisible();
+});
+
+test('Social media sub-view header spans full width on wide viewports with centered 540px inner controls', async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 768 });
+  mockCounterRoute(page, { initialTotal: 12544 });
+  await page.goto('/resource/social');
+
+  const headerBox = await page.locator('.subview-header').boundingBox();
+  const innerBox = await page.locator('.subview-header-inner').boundingBox();
+  expect(headerBox.y).toBe(0);
+  expect(headerBox.width).toBe(1024);
+  expect(innerBox.width).toBeLessThanOrEqual(540.5);
+  expect(Math.abs((innerBox.x + innerBox.width / 2) - 512)).toBeLessThanOrEqual(1);
+});

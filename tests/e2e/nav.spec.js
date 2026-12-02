@@ -39,6 +39,7 @@ test('loads the diary route directly with the shared shell', async ({ page }) =>
     ['/diary/event/health', '生理及健康狀況'],
     ['/diary/profile', '個人醫療檔案'],
     ['/resource', '香港腦癇基金會 資源中心'],
+    ['/resource/social', '社交媒體'],
   ]) {
     const response = await page.goto(route);
     expect(response.status()).toBe(200);
