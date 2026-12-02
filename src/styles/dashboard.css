@@ -89,11 +89,17 @@ body.page-dashboard .modal-content { max-height: 90vh; overflow-y: auto; box-siz
 body.page-dashboard .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding: 0 4px;}
 body.page-dashboard .modal-header h2 { font-size: 18px; color: var(--efhk-flame); }
 body.page-dashboard .close-btn { background: none; border: none; font-size: 24px; color: var(--text-secondary); cursor: pointer; }
+body.page-dashboard .month-nav { display: flex; align-items: center; justify-content: space-between; margin: 0 4px 10px; }
+body.page-dashboard .month-nav-btn { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--surface-color); color: var(--efhk-flame); font-size: 18px; font-weight: 700; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+body.page-dashboard .month-nav-btn:disabled { color: #C7C7CC; background: #F2F2F7; cursor: default; opacity: 0.6; }
+body.page-dashboard .month-nav-spacer { flex: 1; display: flex; justify-content: center; }
+body.page-dashboard .month-today-btn { border: 1px solid var(--efhk-flame); background: var(--efhk-flame-light); color: var(--efhk-flame); border-radius: 999px; padding: 3px 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
 body.page-dashboard .month-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; margin-bottom: 16px;}
 body.page-dashboard .month-header-day { font-size: 11px; color: var(--text-secondary); font-weight: 700; padding-bottom: 8px; }
-body.page-dashboard .month-day { aspect-ratio: 1; border: 1px solid var(--border-color); border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 4px 0 0 0; font-size: 14px; font-weight: 500; position: relative; overflow: hidden; }
-body.page-dashboard .month-day.empty { border: none; background: transparent; }
+body.page-dashboard .month-day { aspect-ratio: 1; border: 1px solid var(--border-color); border-radius: 6px; background: var(--surface-color); color: var(--text-primary); font-family: inherit; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 4px 0 0 0; font-size: 14px; font-weight: 500; position: relative; overflow: hidden; cursor: pointer; }
+body.page-dashboard .month-day.empty { border: none; background: transparent; cursor: default; }
 body.page-dashboard .month-day.today { border: 2px solid var(--efhk-flame); background-color: var(--efhk-flame-light); font-weight: 700; }
+body.page-dashboard .month-day.future { background-color: #F2F2F7; color: #AEAEB2; opacity: 0.6; cursor: default; }
 body.page-dashboard .modal-legend { border-top: 1px solid var(--border-color); padding-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 11px; color: var(--text-secondary); margin: 0 4px; }
 
 body.page-dashboard .dashboard-title { margin: 0; padding: 18px 16px 0; font-size: 18px; color: var(--efhk-flame); }

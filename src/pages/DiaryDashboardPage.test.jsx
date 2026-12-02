@@ -283,16 +283,74 @@ test('keeps focus in monthly modal and restores the trigger', () => {
   const dialog = screen.getByRole('dialog', { name: '2026年 9月 記錄' });
   const close = screen.getByRole('button', { name: '關閉' });
   expect(close).toHaveFocus();
-  const tab = new KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true });
-  close.dispatchEvent(tab);
-  expect(tab.defaultPrevented).toBe(true);
-  expect(dialog).toContainElement(document.activeElement);
+  // Shift+Tab from the first focusable control wraps to the last focusable control inside dialog.
   const reverseTab = new KeyboardEvent('keydown', { key: 'Tab', shiftKey: true, bubbles: true, cancelable: true });
   close.dispatchEvent(reverseTab);
   expect(reverseTab.defaultPrevented).toBe(true);
   expect(dialog).toContainElement(document.activeElement);
+  // Tab from the last focusable control wraps back to close.
+  const tab = new KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true });
+  document.activeElement.dispatchEvent(tab);
+  expect(tab.defaultPrevented).toBe(true);
+  expect(close).toHaveFocus();
   fireEvent.keyDown(window, { key: 'Escape' });
   expect(trigger).toHaveFocus();
+});
+
+test('monthly modal shows live indicators, supports prev/next/today navigation, greys out future days, and navigates on day click', async () => {
+  listMedications.mockResolvedValue(sampleMedications());
+  listEntriesByDateRange.mockResolvedValue(sampleCalendarEntries());
+  const { container } = renderApp('/diary', 'en');
+  await act(async () => {
+    await Promise.resolve();
+  });
+
+  fireEvent.click(screen.getByRole('button', { name: /Full calendar/ }));
+  await act(async () => {
+    await Promise.resolve();
+  });
+
+  expect(screen.getByRole('heading', { name: 'September 2026 records' })).toBeVisible();
+  expect(screen.getByText('Multiple medications (green/orange/yellow)')).toBeInTheDocument();
+
+  const nextBtn = screen.getByRole('button', { name: 'Next month' });
+  const prevBtn = screen.getByRole('button', { name: 'Previous month' });
+  expect(nextBtn).toBeDisabled();
+  expect(screen.queryByRole('button', { name: 'Today' })).not.toBeInTheDocument();
+
+  const days = container.querySelectorAll('#monthlyModal .month-day:not(.empty)');
+  expect(days).toHaveLength(30);
+  // Day 10 has taken/late/missed dots; Day 14 is today; Day 15 is future & disabled.
+  expect(days[9]).toHaveAccessibleName('10, Taken: 1, Late: 1, Missed: 1');
+  expect(days[9].tagName).toBe('BUTTON');
+  expect(days[13]).toHaveClass('today');
+  expect(days[14].tagName).toBe('DIV');
+  expect(days[14]).toHaveClass('future');
+  expect(days[14]).toHaveAttribute('aria-disabled', 'true');
+
+  // Navigate to previous month (August 2026)
+  fireEvent.click(prevBtn);
+  await act(async () => {
+    await Promise.resolve();
+  });
+  expect(screen.getByRole('heading', { name: 'August 2026 records' })).toBeVisible();
+  expect(nextBtn).not.toBeDisabled();
+  expect(screen.getByRole('button', { name: 'Today' })).toBeVisible();
+
+  // Jump back to current month with Today
+  fireEvent.click(screen.getByRole('button', { name: 'Today' }));
+  await act(async () => {
+    await Promise.resolve();
+  });
+  expect(screen.getByRole('heading', { name: 'September 2026 records' })).toBeVisible();
+  expect(nextBtn).toBeDisabled();
+
+  // Clicking a future day does nothing; clicking a past day jumps to /diary/entries?date=2026-09-10
+  fireEvent.click(container.querySelectorAll('#monthlyModal .month-day:not(.empty)')[14]);
+  expect(screen.getByTestId('location')).toHaveTextContent('/diary');
+
+  fireEvent.click(container.querySelectorAll('#monthlyModal .month-day:not(.empty)')[9]);
+  expect(screen.getByTestId('location')).toHaveTextContent('/diary/entries?date=2026-09-10');
 });
 
 test('announces live medication (including late), event and health indicators for weekly days', async () => {

@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { t } from '@lingui/core/macro';
+import { i18n } from '../i18n/setup';
 import CalendarDay from '../components/diary/CalendarDay';
 import { calendarLabel } from '../components/diary/calendarLabel';
 import EntryCard from '../components/diary/EntryCard';
@@ -8,19 +9,51 @@ import Modal from '../components/diary/Modal';
 import usePageBodyClass from '../hooks/usePageBodyClass';
 import { useDiaryCalendar } from '../hooks/useDiaryCalendar';
 import { useRecentEntries } from '../hooks/useRecentEntries';
+import { parseDateParts, WEEKDAY_KEYS } from '../utils/diaryCalendar';
 import { navigateWithViewTransition } from '../utils/viewTransition';
-import { monthDays, monthEmptyCells, monthHeaderDays } from '../data/mockDashboard';
 import '../styles/dashboard.css';
 import '../styles/entry-cards.css';
+
+function formatMonthTitle(year, monthIndex, locale) {
+  if (locale === 'zh-HK') return `${year}年 ${monthIndex + 1}月 記錄`;
+  if (locale === 'zh-CN') return `${year}年 ${monthIndex + 1}月 记录`;
+  const monthName = new Intl.DateTimeFormat('en-US', { month: 'long', timeZone: 'UTC' })
+    .format(new Date(Date.UTC(year, monthIndex, 1)));
+  return `${monthName} ${year} records`;
+}
 
 export default function DiaryDashboardPage() {
   const navigate = useNavigate();
   usePageBodyClass('page-dashboard');
   const { entries, loading, error } = useRecentEntries(5);
-  const { past7Days, thisWeekDays } = useDiaryCalendar(null);
   const [calendarView, setCalendarView] = useState('past7');
-  const [modal, setModal] = useState(null);
-  const closeModal = useCallback(() => setModal(null), []);
+  const [monthModalYear, setMonthModalYear] = useState(null);
+  const { todayStr, past7Days, thisWeekDays, monthGrid } = useDiaryCalendar(monthModalYear);
+  const todayParts = parseDateParts(todayStr);
+
+  const openMonthlyModal = useCallback(() => {
+    setMonthModalYear({ year: todayParts.year, month: todayParts.monthIndex });
+  }, [todayParts.year, todayParts.monthIndex]);
+  const closeModal = useCallback(() => setMonthModalYear(null), []);
+
+  const shiftMonth = useCallback((delta) => {
+    setMonthModalYear((prev) => {
+      if (!prev) return prev;
+      const dt = new Date(Date.UTC(prev.year, prev.month + delta, 1));
+      const nextYear = dt.getUTCFullYear();
+      const nextMonth = dt.getUTCMonth();
+      if (nextYear > todayParts.year || (nextYear === todayParts.year && nextMonth > todayParts.monthIndex)) {
+        return prev;
+      }
+      return { year: nextYear, month: nextMonth };
+    });
+  }, [todayParts.year, todayParts.monthIndex]);
+
+  const isCurrentMonth = Boolean(
+    monthModalYear
+    && monthModalYear.year === todayParts.year
+    && monthModalYear.month === todayParts.monthIndex,
+  );
   const openEventMenu = useCallback(
     () => navigateWithViewTransition(navigate, '/diary/event', 'vt-slide-in-right'),
     [navigate],
@@ -56,7 +89,7 @@ export default function DiaryDashboardPage() {
             <option value="thisWeek">{t({ id: 'diary.thisWeek', message: 'This week' })}</option>
           </select>
         </div>
-        <button className="month-button" onClick={() => setModal('monthly')}>{t({ id: 'diary.fullCalendar', message: '📅 Full calendar ➔' })}</button>
+        <button className="month-button" onClick={openMonthlyModal}>{t({ id: 'diary.fullCalendar', message: '📅 Full calendar ➔' })}</button>
       </div>
       {[['past7', past7Days, 'cal-past-7'], ['thisWeek', thisWeekDays, 'cal-this-week']].map(([view, days, id]) => (
         <div key={view} id={id} hidden={calendarView !== view} className={calendarView === view ? 'weekly-calendar' : 'weekly-calendar hidden'}>
@@ -103,26 +136,89 @@ export default function DiaryDashboardPage() {
           <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
         </svg>
       </button>
-      {modal === 'monthly' && <Modal id="monthlyModal" title={t({ id: 'diary.monthTitle', message: 'September 2026 records' })} onClose={closeModal}>
-        <div className="month-grid">
-          {monthHeaderDays.map((day) => <div key={day} className="month-header-day">{weekdays[day]}</div>)}
-          {Array.from({ length: monthEmptyCells }, (_, i) => <div key={`empty-${i}`} className="month-day empty" />)}
-          {monthDays.map((day) => {
-            const label = calendarLabel(day, String(day.num));
-            return (
-              <div key={day.num} className={day.today ? 'month-day today' : 'month-day'} role={label ? 'img' : undefined} aria-label={label}>
-                {day.num}
-                <div className="day-indicators">
-                  {day.meds.length > 0 && <div className="med-dots">{day.meds.map((state, i) => <span key={i} className={state ? `m-dot ${state}` : 'm-dot'} />)}</div>}
-                  {day.eventDot && <div className="event-dot has-record" />}
-                </div>
-                {day.lines?.length > 0 && <div className="event-line-container">{day.lines.map((line) => <div key={line} className={`event-line ${line}`} />)}</div>}
-              </div>
-            );
-          })}
-        </div>
-        <div className="modal-legend"><div className="legend-item"><div className="med-dots"><span className="m-dot taken" /><span className="m-dot missed" /></div>{t({ id: 'diary.monthMeds', message: 'Multiple medications (green/yellow)' })}</div><div className="legend-item"><div className="event-dot has-record" />{t({ id: 'diary.legend.event', message: 'Seizure/Headache' })}</div><div className="legend-item"><div className="legend-line period" />{t({ id: 'diary.legend.period', message: 'Period' })}</div><div className="legend-item"><div className="legend-line illness" />{t({ id: 'diary.monthIllness', message: 'URTI/surgery/stress etc.' })}</div></div>
-      </Modal>}
+      {monthGrid && (
+        <Modal
+          id="monthlyModal"
+          title={formatMonthTitle(monthGrid.year, monthGrid.month, i18n.locale)}
+          onClose={closeModal}
+        >
+          <div className="month-nav">
+            <button
+              type="button"
+              className="month-nav-btn"
+              aria-label={t({ id: 'diary.calendar.prevMonth', message: 'Previous month' })}
+              onClick={() => shiftMonth(-1)}
+            >
+              ‹
+            </button>
+            <div className="month-nav-spacer">
+              {!isCurrentMonth && (
+                <button
+                  type="button"
+                  className="month-today-btn"
+                  onClick={openMonthlyModal}
+                >
+                  {t({ id: 'diary.calendar.today', message: 'Today' })}
+                </button>
+              )}
+            </div>
+            <button
+              type="button"
+              className="month-nav-btn"
+              aria-label={t({ id: 'diary.calendar.nextMonth', message: 'Next month' })}
+              disabled={isCurrentMonth}
+              onClick={() => shiftMonth(1)}
+            >
+              ›
+            </button>
+          </div>
+          <div className="month-grid">
+            {WEEKDAY_KEYS.map((day) => <div key={day} className="month-header-day">{weekdays[day]}</div>)}
+            {Array.from({ length: monthGrid.leadingEmptyCells }, (_, i) => <div key={`empty-${i}`} className="month-day empty" />)}
+            {monthGrid.days.map((day) => {
+              const label = calendarLabel(day, String(day.num));
+              const inner = (
+                <>
+                  {day.num}
+                  <div className="day-indicators">
+                    {day.meds.length > 0 && <div className="med-dots">{day.meds.map((state, i) => <span key={i} className={state ? `m-dot ${state}` : 'm-dot'} />)}</div>}
+                    {day.eventDot && <div className="event-dot has-record" />}
+                  </div>
+                  {day.lines?.length > 0 && <div className="event-line-container">{day.lines.map((line) => <div key={line} className={`event-line ${line}`} />)}</div>}
+                </>
+              );
+              if (day.isFuture) {
+                return (
+                  <div key={day.date} className="month-day future" aria-disabled="true" data-date={day.date}>
+                    {inner}
+                  </div>
+                );
+              }
+              return (
+                <button
+                  key={day.date}
+                  type="button"
+                  className={day.today ? 'month-day today' : 'month-day'}
+                  aria-label={label || String(day.num)}
+                  data-date={day.date}
+                  onClick={() => {
+                    closeModal();
+                    openEntriesForDate(day.date);
+                  }}
+                >
+                  {inner}
+                </button>
+              );
+            })}
+          </div>
+          <div className="modal-legend">
+            <div className="legend-item"><div className="med-dots"><span className="m-dot taken" /><span className="m-dot late" /><span className="m-dot missed" /></div>{t({ id: 'diary.monthMeds', message: 'Multiple medications (green/orange/yellow)' })}</div>
+            <div className="legend-item"><div className="event-dot has-record" />{t({ id: 'diary.legend.event', message: 'Seizure/Headache' })}</div>
+            <div className="legend-item"><div className="legend-line period" />{t({ id: 'diary.legend.period', message: 'Period' })}</div>
+            <div className="legend-item"><div className="legend-line illness" />{t({ id: 'diary.monthIllness', message: 'URTI/surgery/stress etc.' })}</div>
+          </div>
+        </Modal>
+      )}
     </div>
   );
 }

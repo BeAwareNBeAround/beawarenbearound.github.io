@@ -14,6 +14,11 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. js-lingui-explicit-id
+#: src/pages/DiaryDashboardPage.jsx:106
+#~ msgid "diary.monthTitle"
+#~ msgstr "September 2026 records"
+
+#. js-lingui-explicit-id
 #: src/data/mockReportB.js:292
 msgid "report.fixture.ba92146327"
 msgstr " Doctor instructed a gradual Valproate taper and introduced Levetiracetam."
@@ -79,7 +84,7 @@ msgid "whatIs.awareHeading"
 msgstr "\"Be Aware\" – The Power of Knowledge"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:93
+#: src/pages/DiaryDashboardPage.jsx:126
 msgid "diary.profileDesc"
 msgstr "(Optional) Add comprehensive diagnostic information, seizure types, EEG and other data to help generate a more accurate and complete PDF report for your doctor."
 
@@ -416,7 +421,7 @@ msgid "report.fixture.0344073394"
 msgstr "📅 5. Comprehensive Daily Ledger - Recent records"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:59
+#: src/pages/DiaryDashboardPage.jsx:92
 msgid "diary.fullCalendar"
 msgstr "📅 Full calendar ➔"
 
@@ -426,17 +431,17 @@ msgid "diary.hub.events"
 msgstr "📅 Latest events"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:96
+#: src/pages/DiaryDashboardPage.jsx:129
 msgid "diary.reportA"
 msgstr "📊 Clinic report (Level A)"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:97
+#: src/pages/DiaryDashboardPage.jsx:130
 msgid "diary.reportB"
 msgstr "📋 Historical summary (Level B)"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:89
+#: src/pages/DiaryDashboardPage.jsx:122
 msgid "diary.recent.viewAll"
 msgstr "📋 View all entries ➔"
 
@@ -794,7 +799,7 @@ msgid "header.slogan"
 msgstr "C A R E"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:54
+#: src/pages/DiaryDashboardPage.jsx:87
 msgid "diary.calendarView"
 msgstr "Calendar view"
 
@@ -951,7 +956,7 @@ msgid "profile.lifeLabel"
 msgstr "Daily activities that are difficult or impossible:"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:53
+#: src/pages/DiaryDashboardPage.jsx:86
 msgid "diary.daily"
 msgstr "Daily records"
 
@@ -1207,8 +1212,8 @@ msgid "diary.profile.contactEmergencyMsg"
 msgstr "Emergency notice: I may currently be experiencing a seizure, please assist me."
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:100
-#: src/pages/DiaryDashboardPage.jsx:100
+#: src/pages/DiaryDashboardPage.jsx:133
+#: src/pages/DiaryDashboardPage.jsx:133
 msgid "diary.emergencyVideo"
 msgstr "Emergency video"
 
@@ -1272,7 +1277,7 @@ msgid "diary.eventLog.saved"
 msgstr "Entry saved!"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:51
+#: src/pages/DiaryDashboardPage.jsx:84
 msgid "diary.dashboard.title"
 msgstr "Epilepsy and Headache Tracking"
 
@@ -1434,7 +1439,7 @@ msgid "medication.field.frequency"
 msgstr "Frequency"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:46
+#: src/pages/DiaryDashboardPage.jsx:79
 msgid "diary.weekday.fri"
 msgstr "Fri"
 
@@ -1545,7 +1550,7 @@ msgstr "If the new dose looks different, update the photo. Stored on this device
 
 #. js-lingui-explicit-id
 #: src/components/diary/calendarLabel.js:16
-#: src/pages/DiaryDashboardPage.jsx:76
+#: src/pages/DiaryDashboardPage.jsx:109
 msgid "diary.legend.illness"
 msgstr "Illness/Stress"
 
@@ -1686,7 +1691,7 @@ msgid "report.fixture.62f790cc83"
 msgstr "Medication"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:73
+#: src/pages/DiaryDashboardPage.jsx:106
 msgid "diary.legend.meds"
 msgstr "Medication (green=taken/orange=late/yellow=missed)"
 
@@ -1818,7 +1823,7 @@ msgid "profile.t5"
 msgstr "Missing medication"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:42
+#: src/pages/DiaryDashboardPage.jsx:75
 msgid "diary.weekday.mon"
 msgstr "Mon"
 
@@ -1861,9 +1866,9 @@ msgid "report.fixture.fd5436428e"
 msgstr "Mrs. Chan (Wife)"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:124
+#: src/pages/DiaryDashboardPage.jsx:215
 msgid "diary.monthMeds"
-msgstr "Multiple medications (green/yellow)"
+msgstr "Multiple medications (green/orange/yellow)"
 
 #. js-lingui-explicit-id
 #: src/components/FirstAidPlaylist.jsx:225
@@ -1871,7 +1876,7 @@ msgid "playlist.mute"
 msgstr "Mute"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:91
+#: src/pages/DiaryDashboardPage.jsx:124
 msgid "diary.medicalData"
 msgstr "My medical information"
 
@@ -1906,6 +1911,11 @@ msgid "diary.eventLog.title"
 msgstr "New Entry"
 
 #. js-lingui-explicit-id
+#: src/pages/DiaryDashboardPage.jsx:168
+msgid "diary.calendar.nextMonth"
+msgstr "Next month"
+
+#. js-lingui-explicit-id
 #: src/data/mockReportB.js:60
 msgid "report.fixture.658aba3a92"
 msgstr "Next of Kin"
@@ -1926,7 +1936,7 @@ msgid "medication.log.noBaselineTitle"
 msgstr "No baseline medications set up yet"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:82
+#: src/pages/DiaryDashboardPage.jsx:115
 msgid "diary.recent.empty"
 msgstr "No entries yet — tap the ✏️ button below to record your first one."
 
@@ -2086,7 +2096,7 @@ msgid "medication.pastToggle"
 msgstr "Past / Discontinued ({0})"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:55
+#: src/pages/DiaryDashboardPage.jsx:88
 msgid "diary.past7"
 msgstr "Past 7 days"
 
@@ -2102,8 +2112,8 @@ msgstr "Pause"
 
 #. js-lingui-explicit-id
 #: src/components/diary/calendarLabel.js:15
-#: src/pages/DiaryDashboardPage.jsx:75
-#: src/pages/DiaryDashboardPage.jsx:124
+#: src/pages/DiaryDashboardPage.jsx:108
+#: src/pages/DiaryDashboardPage.jsx:217
 msgid "diary.legend.period"
 msgstr "Period"
 
@@ -2114,7 +2124,7 @@ msgid "report.periodIllness"
 msgstr "Period/illness"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:93
+#: src/pages/DiaryDashboardPage.jsx:126
 msgid "diary.profile"
 msgstr "Personal medical profile"
 
@@ -2201,12 +2211,17 @@ msgid "report.fixture.12e71de040"
 msgstr "Previous drug discontinued; increased to target monotherapy dose."
 
 #. js-lingui-explicit-id
+#: src/pages/DiaryDashboardPage.jsx:149
+msgid "diary.calendar.prevMonth"
+msgstr "Previous month"
+
+#. js-lingui-explicit-id
 #: src/pages/profileMessages.js:21
 msgid "profile.surgeries"
 msgstr "Previous surgeries"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:99
+#: src/pages/DiaryDashboardPage.jsx:132
 msgid "diary.privacy"
 msgstr "Privacy: data is stored only on your device or in your cloud, never uploaded to the Foundation."
 
@@ -2277,7 +2292,7 @@ msgid "report.fixture.ee9f9e7a1b"
 msgstr "Reason for change"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:78
+#: src/pages/DiaryDashboardPage.jsx:111
 msgid "diary.recentEntries"
 msgstr "Recent entries"
 
@@ -2296,7 +2311,7 @@ msgstr "Record time"
 
 #. js-lingui-explicit-id
 #: src/components/diary/MedicationSection.jsx:104
-#: src/pages/DiaryDashboardPage.jsx:80
+#: src/pages/DiaryDashboardPage.jsx:113
 #: src/pages/DiaryEntriesPage.jsx:108
 #: src/pages/DiaryEntryDetailPage.jsx:107
 #: src/pages/DiaryEntryDetailPage.jsx:234
@@ -2416,7 +2431,7 @@ msgid "action.sideShort"
 msgstr "Roll"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:47
+#: src/pages/DiaryDashboardPage.jsx:80
 msgid "diary.weekday.sat"
 msgstr "Sat"
 
@@ -2531,8 +2546,8 @@ msgstr "Seizure-free days"
 
 #. js-lingui-explicit-id
 #: src/components/diary/calendarLabel.js:14
-#: src/pages/DiaryDashboardPage.jsx:74
-#: src/pages/DiaryDashboardPage.jsx:124
+#: src/pages/DiaryDashboardPage.jsx:107
+#: src/pages/DiaryDashboardPage.jsx:216
 msgid "diary.legend.event"
 msgstr "Seizure/Headache"
 
@@ -2540,11 +2555,6 @@ msgstr "Seizure/Headache"
 #: src/data/mockReportB.js:151
 msgid "report.fixture.f525bfca0b"
 msgstr "Seizures decreased; no allergic rash."
-
-#. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:106
-msgid "diary.monthTitle"
-msgstr "September 2026 records"
 
 #. js-lingui-explicit-id
 #: src/pages/MedicationEventPage.jsx:252
@@ -2763,7 +2773,7 @@ msgid "report.fixture.e92943ac50"
 msgstr "Suboptimal control: stress triggered frequent FIAS; added second-line medication."
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:41
+#: src/pages/DiaryDashboardPage.jsx:74
 msgid "diary.weekday.sun"
 msgstr "Sun"
 
@@ -2860,12 +2870,12 @@ msgid "emergency.alert5MinDesc"
 msgstr "The seizure has lasted over 5 minutes. Tap the red CALL 999 button immediately and keep protecting their head and airway."
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:56
+#: src/pages/DiaryDashboardPage.jsx:89
 msgid "diary.thisWeek"
 msgstr "This week"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:45
+#: src/pages/DiaryDashboardPage.jsx:78
 msgid "diary.weekday.thu"
 msgstr "Thu"
 
@@ -2900,6 +2910,11 @@ msgid "install.fallbackAlert"
 msgstr "To install, use your browser's Add to Home Screen option."
 
 #. js-lingui-explicit-id
+#: src/pages/DiaryDashboardPage.jsx:161
+msgid "diary.calendar.today"
+msgstr "Today"
+
+#. js-lingui-explicit-id
 #: src/components/diary/ReportControls.jsx:10
 msgid "report.toggle"
 msgstr "Toggle B&W / Color Mode"
@@ -2930,7 +2945,7 @@ msgid "profile.triggers"
 msgstr "Triggers and impact on daily life"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:43
+#: src/pages/DiaryDashboardPage.jsx:76
 msgid "diary.weekday.tue"
 msgstr "Tue"
 
@@ -2981,7 +2996,7 @@ msgid "diary.eventLog.unsavedTitle"
 msgstr "Unsaved changes"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:124
+#: src/pages/DiaryDashboardPage.jsx:218
 msgid "diary.monthIllness"
 msgstr "URTI/surgery/stress etc."
 
@@ -3023,7 +3038,7 @@ msgid "profile.t7"
 msgstr "Weather changes"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:44
+#: src/pages/DiaryDashboardPage.jsx:77
 msgid "diary.weekday.wed"
 msgstr "Wed"
 
