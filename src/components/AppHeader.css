@@ -2,15 +2,20 @@
   position: sticky;
   top: 0;
   z-index: 1000;
-  width: calc(100% + 30px);
-  max-width: 450px;
-  margin: 0 -15px 18px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
   background-color: #ffffff;
-  padding: 10px 16px;
-  border-bottom-left-radius: 12px;
-  border-bottom-right-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
   border-bottom: 3px solid var(--primary-brand);
+  box-sizing: border-box;
+}
+
+.app-header-inner {
+  width: 100%;
+  max-width: var(--page-max-width, 540px);
+  margin: 0 auto;
+  padding: 10px var(--page-inline-padding, 14px);
   display: flex;
   align-items: center;
   justify-content: space-between;

@@ -27,6 +27,12 @@ export default function App() {
       t({ id: 'action.side', message: 'R' }),
       t({ id: 'action.help', message: 'E' }),
     ],
+    buttonSubtitles: [
+      t({ id: 'action.stayShort', message: 'Calmly' }),
+      t({ id: 'action.safeShort', message: 'Area' }),
+      t({ id: 'action.sideShort', message: 'Roll' }),
+      t({ id: 'action.helpShort', message: 'Emergency' }),
+    ],
     guideTitle: t({ id: 'guide.title', message: 'Seizure First Aid Guide' }),
     loading: t({ id: 'playlist.loading', message: 'Loading…' }),
     setup: t({ id: 'setup.summary', message: '📲 Setup & Guide' }),
@@ -101,28 +107,40 @@ export default function App() {
   const isPlayingButton = (id) => player.phase === 'playing' && player.selectedId === id;
 
   return (
-    <main>
+    <>
       <AppHeader language={language} onLanguageChange={changeLanguage} />
 
-      <section className="header">
-        <div className="slogan-chars">{labels.slogan}</div>
-        <h1 className="theme-title">{t({ id: 'app.title', message: "Be Aware n' Be Around" })}</h1>
-        <div className="subtitle-box">
-          <div className="subtitle-primary">{labels.subtitle}</div>
-          <div className="subtitle-secondary">{labels.secondarySubtitle}</div>
-        </div>
-        <ClickCounter
-          count={count}
-          loading={loading}
-          error={error}
-          label={labels.clicks}
-          className="counter-box"
-        />
-      </section>
+      <main>
+        <section className="header">
+          <div className="slogan-chars">{labels.slogan}</div>
+          <h1 className="theme-title">{t({ id: 'app.title', message: "Be Aware n' Be Around" })}</h1>
+          <div className="subtitle-box">
+            <div className="subtitle-primary">{labels.subtitle}</div>
+            <div className="subtitle-secondary">{labels.secondarySubtitle}</div>
+          </div>
+          <ClickCounter
+            count={count}
+            loading={loading}
+            error={error}
+            label={labels.clicks}
+            className="counter-box"
+          />
+        </section>
 
-      <section className="grid" aria-label={t({ id: 'actions.ariaLabel', message: 'First aid actions' })}>
-        {labels.buttons.map((label, index) => <button key={label} className={`btn-toy button-${index + 1}${isPlayingButton(index + 1) ? ' playing' : ''}`} aria-pressed={isPlayingButton(index + 1)} onClick={() => selectInstruction(index + 1)}>{label}</button>)}
-      </section>
+        <section className="grid" aria-label={t({ id: 'actions.ariaLabel', message: 'First aid actions' })}>
+          {labels.buttons.map((label, index) => (
+            <button
+              key={label}
+              className={`btn-toy button-${index + 1}${isPlayingButton(index + 1) ? ' playing' : ''}`}
+              aria-pressed={isPlayingButton(index + 1)}
+              onClick={() => selectInstruction(index + 1)}
+            >
+              <span className="btn-toy-char">{label}</span>
+              {' '}
+              <span className="btn-toy-sub">{labels.buttonSubtitles[index]}</span>
+            </button>
+          ))}
+        </section>
 
       <p className="status" aria-live="polite">{statusText}</p>
 
@@ -222,7 +240,8 @@ export default function App() {
         <p>{t({ id: 'faq.answer4', message: "The counter shows the total number of times the app's action buttons have been clicked, across all users." })}</p>
       </InfoPanel>
 
-      <footer className="footer-linktree"><a href="https://linktr.ee/EpilepsyFoundationOfHongKong" target="_blank" rel="noopener noreferrer" className="linktree-btn">{t({ id: 'footer.linkLabel', message: '🔗 Learn more about Epilepsy Foundation HK' })}</a></footer>
-    </main>
+        <footer className="footer-linktree"><a href="https://linktr.ee/EpilepsyFoundationOfHongKong" target="_blank" rel="noopener noreferrer" className="linktree-btn">{t({ id: 'footer.linkLabel', message: '🔗 Learn more about Epilepsy Foundation HK' })}</a></footer>
+      </main>
+    </>
   );
 }
