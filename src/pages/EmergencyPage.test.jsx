@@ -22,11 +22,18 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-test('renders all three emergency zones with 1x4 tiles, timer, record button, and tel:999 CTA', () => {
-  renderEmergency('zh-HK');
+test('renders all three emergency zones with bottom playback bar, 1x4 tiles, timer, record button, and tel:999 CTA', () => {
+  const { container } = renderEmergency('zh-HK');
 
   expect(document.body).toHaveClass('page-emergency');
-  expect(screen.getByText('守望相助 循環語音指示')).toBeInTheDocument();
+  expect(container.querySelector('.emergency-loop-header')).toBeNull();
+  expect(container.querySelector('.emergency-playback-bar')).not.toBeNull();
+  expect(screen.getByRole('button', { name: '播放' })).toBeInTheDocument();
+  expect(screen.getByRole('slider', { name: '播放位置' })).toBeDisabled();
+  const loopBtn = screen.getByRole('button', { name: '循環播放' });
+  expect(loopBtn).toHaveAttribute('aria-pressed', 'false');
+  expect(loopBtn.querySelector('.emergency-pb-loop-dot')).toBeNull();
+
   expect(screen.getByRole('button', { name: /守 守候計時/ })).toBeInTheDocument();
   expect(screen.getByRole('button', { name: /望 望清環境/ })).toBeInTheDocument();
   expect(screen.getByRole('button', { name: /相 相助側臥/ })).toBeInTheDocument();
@@ -39,13 +46,19 @@ test('renders all three emergency zones with 1x4 tiles, timer, record button, an
   expect(callLink).toHaveAttribute('href', 'tel:999');
 });
 
-test('starting the timer auto-starts the recorded voice loop, pausing stops both, and reset clears state', () => {
+test('starting the timer always enables loop and starts playing from Track 1; pausing stops both and reset clears state', () => {
   renderEmergency('zh-HK');
+
+  // Even if user tapped step 3 first, starting timer turns loop ON and starts from Track 1.
+  fireEvent.click(screen.getByRole('button', { name: /相 相助側臥/ }));
+  expect(window.MockAudioInstances[0].src).toContain('resources/track3-zh-HK.mp3');
 
   fireEvent.click(screen.getByRole('button', { name: /開始發作計時/ }));
   expect(screen.getByRole('button', { name: /暫停計時/ })).toBeInTheDocument();
-  expect(screen.getByText('循環播報中')).toBeInTheDocument();
-  expect(window.MockAudioInstances).toHaveLength(1);
+  expect(screen.getByRole('button', { name: '暫停' })).toBeInTheDocument();
+  const loopBtn = screen.getByRole('button', { name: '循環播放' });
+  expect(loopBtn).toHaveAttribute('aria-pressed', 'true');
+  expect(loopBtn.querySelector('.emergency-pb-loop-dot')).not.toBeNull();
   expect(window.MockAudioInstances[0].src).toContain('resources/track1-zh-HK.mp3');
 
   act(() => { vi.advanceTimersByTime(65000); });
@@ -53,11 +66,46 @@ test('starting the timer auto-starts the recorded voice loop, pausing stops both
 
   fireEvent.click(screen.getByRole('button', { name: /暫停計時/ }));
   expect(screen.getByRole('button', { name: /繼續計時/ })).toBeInTheDocument();
-  expect(screen.getByText('啟動循環播報')).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: '播放' })).toBeInTheDocument();
+  expect(loopBtn).toHaveAttribute('aria-pressed', 'false');
+  expect(loopBtn.querySelector('.emergency-pb-loop-dot')).toBeNull();
 
   fireEvent.click(screen.getByRole('button', { name: '重設' }));
   expect(screen.getByText('00:00')).toBeInTheDocument();
   expect(screen.getByRole('button', { name: /開始發作計時/ })).toBeInTheDocument();
+});
+
+test('playback bar toggles play/pause, seeks current audio via slider, and toggles loop dot', () => {
+  renderEmergency('en');
+
+  fireEvent.click(screen.getByRole('button', { name: 'Play' }));
+  const audio = window.MockAudioInstances[0];
+  expect(screen.getByRole('button', { name: 'Pause' })).toBeInTheDocument();
+  expect(audio.src).toContain('resources/track1-en.mp3');
+
+  act(() => {
+    audio.duration = 20;
+    audio.emit('durationchange');
+    audio.currentTime = 5;
+    audio.emit('timeupdate');
+  });
+
+  const slider = screen.getByRole('slider', { name: 'Playback position' });
+  expect(slider).not.toBeDisabled();
+  expect(slider.style.getPropertyValue('--progress')).toBe('25%');
+
+  fireEvent.change(slider, { target: { value: '10' } });
+  expect(audio.currentTime).toBe(10);
+  expect(slider.style.getPropertyValue('--progress')).toBe('50%');
+
+  const loopBtn = screen.getByRole('button', { name: 'Toggle loop' });
+  fireEvent.click(loopBtn);
+  expect(loopBtn).toHaveAttribute('aria-pressed', 'true');
+  expect(loopBtn.querySelector('.emergency-pb-loop-dot')).not.toBeNull();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Pause' }));
+  expect(screen.getByRole('button', { name: 'Play' })).toBeInTheDocument();
+  expect(loopBtn).toHaveAttribute('aria-pressed', 'true');
 });
 
 test('tapping a tile highlights it, updates the live prompt, and plays the corresponding track', () => {
@@ -96,7 +144,6 @@ test('video recording starts timer silently if idle, opens preview modal on capt
   const { container, unmount } = renderEmergency('zh-HK');
 
   fireEvent.click(screen.getByRole('button', { name: /錄影發作過程/ }));
-  // Timer started silently
   expect(screen.getByRole('button', { name: /暫停計時/ })).toBeInTheDocument();
 
   const fileInput = container.querySelector('input[type="file"]');

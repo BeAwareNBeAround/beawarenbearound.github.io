@@ -283,7 +283,7 @@ msgid "whatIs.awareTime"
 msgstr "<0>Why we track the time—and when to call an ambulance:</0> During a seizure, the brain consumes massive amounts of energy and oxygen. Most seizures stop naturally within 1 to 3 minutes. Call an ambulance immediately if it lasts <1>longer than 5 minutes</1>, as the brain may be unable to \"switch off\" the storm on its own and needs emergency medication. You should also call an ambulance right away in these situations, even if the seizure is shorter than 5 minutes:"
 
 #. js-lingui-explicit-id
-#: src/pages/EmergencyPage.jsx:206
+#: src/pages/EmergencyPage.jsx:236
 msgid "emergency.timerLabel"
 msgstr "⏱️ Seizure Timer (Call 999 if over 5 mins)"
 
@@ -308,7 +308,7 @@ msgid "emergency.btnStart"
 msgstr "▶ Start Seizure Timer"
 
 #. js-lingui-explicit-id
-#: src/pages/EmergencyPage.jsx:231
+#: src/pages/EmergencyPage.jsx:261
 msgid "emergency.dontsStrip"
 msgstr "⚠️ Nothing in mouth · Do NOT restrain · Gently roll to side"
 
@@ -448,7 +448,7 @@ msgid "setup.summary"
 msgstr "📲 Setup & Guide"
 
 #. js-lingui-explicit-id
-#: src/pages/EmergencyPage.jsx:239
+#: src/pages/EmergencyPage.jsx:269
 msgid "emergency.recordVideoBtn"
 msgstr "📹 Record Seizure Video (For Doctor)"
 
@@ -456,11 +456,6 @@ msgstr "📹 Record Seizure Video (For Doctor)"
 #: src/components/EmergencyVideoModal.jsx:82
 msgid "emergency.videoModalTitle"
 msgstr "📹 Seizure Video Recorded"
-
-#. js-lingui-explicit-id
-#: src/pages/EmergencyPage.jsx:195
-msgid "emergency.liveBadgeLooping"
-msgstr "🔊 Looping"
 
 #. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:238
@@ -478,7 +473,7 @@ msgid "report.fixture.b40e4fbf02"
 msgstr "🔬 3. Investigation Findings"
 
 #. js-lingui-explicit-id
-#: src/pages/EmergencyPage.jsx:243
+#: src/pages/EmergencyPage.jsx:273
 msgid "emergency.call999Btn"
 msgstr "🚑 CALL 999 AMBULANCE"
 
@@ -717,11 +712,6 @@ msgstr "C"
 #: src/pages/FirstAidPage.jsx:21
 msgid "header.slogan"
 msgstr "C A R E"
-
-#. js-lingui-explicit-id
-#: src/pages/EmergencyPage.jsx:150
-msgid "emergency.loopHeaderTitle"
-msgstr "C.A.R.E. Looping Voice Guide"
 
 #. js-lingui-explicit-id
 #: src/pages/DiaryDashboardPage.jsx:44
@@ -1042,7 +1032,7 @@ msgid "emergency.badge"
 msgstr "EMERGENCY"
 
 #. js-lingui-explicit-id
-#: src/pages/EmergencyPage.jsx:229
+#: src/pages/EmergencyPage.jsx:259
 msgid "emergency.actionsAriaLabel"
 msgstr "Emergency Actions"
 
@@ -1434,14 +1424,9 @@ msgid "report.fixture.97531e9c67"
 msgstr "Long-term outpatient report (Level A - Quarterly overview)"
 
 #. js-lingui-explicit-id
-#: src/pages/EmergencyPage.jsx:147
+#: src/pages/EmergencyPage.jsx:150
 msgid "emergency.loopAriaLabel"
 msgstr "Looping First-Aid Announcement"
-
-#. js-lingui-explicit-id
-#: src/pages/EmergencyPage.jsx:161
-msgid "emergency.loopOnBtn"
-msgstr "Looping Voice"
 
 #. js-lingui-explicit-id
 #: src/data/mockReportA.js:15
@@ -1820,6 +1805,11 @@ msgid "diary.past7"
 msgstr "Past 7 days"
 
 #. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:185
+msgid "emergency.pause"
+msgstr "Pause"
+
+#. js-lingui-explicit-id
 #: src/components/FirstAidPlaylist.jsx:135
 msgid "playlist.pause"
 msgstr "Pause"
@@ -1874,6 +1864,11 @@ msgid "diary.health"
 msgstr "Physiology and health"
 
 #. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:186
+msgid "emergency.play"
+msgstr "Play"
+
+#. js-lingui-explicit-id
 #: src/components/FirstAidPlaylist.jsx:135
 msgid "playlist.play"
 msgstr "Play"
@@ -1888,6 +1883,11 @@ msgstr "Play all once"
 #: src/pages/FirstAidPage.jsx:71
 msgid "playlist.error"
 msgstr "Playback failed. Press play to try again."
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:211
+msgid "emergency.seekLabel"
+msgstr "Playback position"
 
 #. js-lingui-explicit-id
 #: src/components/FirstAidPlaylist.jsx:62
@@ -2050,7 +2050,7 @@ msgid "report.period"
 msgstr "Report period"
 
 #. js-lingui-explicit-id
-#: src/pages/EmergencyPage.jsx:224
+#: src/pages/EmergencyPage.jsx:254
 msgid "emergency.btnReset"
 msgstr "Reset"
 
@@ -2163,7 +2163,7 @@ msgid "diary.eventLog.time"
 msgstr "Seizure time"
 
 #. js-lingui-explicit-id
-#: src/pages/EmergencyPage.jsx:204
+#: src/pages/EmergencyPage.jsx:234
 msgid "emergency.timerAriaLabel"
 msgstr "Seizure Timer"
 
@@ -2297,11 +2297,6 @@ msgstr "Speed {rate}×"
 #: src/data/mockReportB.js:90
 msgid "report.fixture.7fd7a227e9"
 msgstr "Start date"
-
-#. js-lingui-explicit-id
-#: src/pages/EmergencyPage.jsx:162
-msgid "emergency.loopOffBtn"
-msgstr "Start Voice Loop"
 
 #. js-lingui-explicit-id
 #: src/pages/EmergencyPage.jsx:91
@@ -2487,6 +2482,11 @@ msgstr "To install, use your browser's Add to Home Screen option."
 #: src/components/diary/ReportControls.jsx:10
 msgid "report.toggle"
 msgstr "Toggle B&W / Color Mode"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:219
+msgid "emergency.loopToggle"
+msgstr "Toggle loop"
 
 #. js-lingui-explicit-id
 #: src/data/mockReportA.js:19

@@ -96,15 +96,18 @@ export default function EmergencyPage({ language }) {
       ? t({ id: 'emergency.btnResume', message: '▶ Resume Timer' })
       : t({ id: 'emergency.btnStart', message: '▶ Start Seizure Timer' });
 
+  const isPlaying = voice.phase === 'playing';
+  const hasDuration = Number.isFinite(voice.duration) && voice.duration > 0;
+  const clampedTime = hasDuration ? Math.min(Math.max(voice.currentTime, 0), voice.duration) : 0;
+  const progressPercent = hasDuration ? (clampedTime / voice.duration) * 100 : 0;
+
   function handleToggleTimer() {
     if (timer.isRunning) {
       timer.pause();
       voice.stopLoop();
     } else {
       timer.start();
-      if (!voice.isLooping) {
-        voice.startLoop(voice.activeStepId ?? 1);
-      }
+      voice.startLoop(1);
     }
   }
 
@@ -145,25 +148,6 @@ export default function EmergencyPage({ language }) {
   return (
     <div className="emergency-workspace">
       <section className="emergency-loop-card" aria-label={t({ id: 'emergency.loopAriaLabel', message: 'Looping First-Aid Announcement' })}>
-        <div className="emergency-loop-header">
-          <span className="emergency-loop-title">
-            {t({ id: 'emergency.loopHeaderTitle', message: 'C.A.R.E. Looping Voice Guide' })}
-          </span>
-          <button
-            type="button"
-            className={`emergency-loop-toggle${voice.isLooping ? ' active' : ''}`}
-            onClick={voice.toggleLoop}
-            aria-pressed={voice.isLooping}
-          >
-            <span aria-hidden="true">{voice.isLooping ? '🔊' : '🔇'}</span>
-            <span>
-              {voice.isLooping
-                ? t({ id: 'emergency.loopOnBtn', message: 'Looping Voice' })
-                : t({ id: 'emergency.loopOffBtn', message: 'Start Voice Loop' })}
-            </span>
-          </button>
-        </div>
-
         <div className="emergency-loop-body">
           <div className="emergency-keypad-frame">
             <div className="emergency-care-row">
@@ -188,16 +172,62 @@ export default function EmergencyPage({ language }) {
           </div>
 
           <div className="emergency-live-prompt" aria-live="polite">
-            <div className="emergency-live-step">
-              <span>{liveStepTitle}</span>
-              {voice.isLooping && (
-                <span className="emergency-live-badge">
-                  {t({ id: 'emergency.liveBadgeLooping', message: '🔊 Looping' })}
-                </span>
-              )}
-            </div>
+            <div className="emergency-live-step">{liveStepTitle}</div>
             <div className="emergency-live-desc">{liveStepDesc}</div>
           </div>
+        </div>
+
+        <div className="emergency-playback-bar">
+          <button
+            type="button"
+            className="emergency-pb-btn"
+            aria-label={isPlaying
+              ? t({ id: 'emergency.pause', message: 'Pause' })
+              : t({ id: 'emergency.play', message: 'Play' })}
+            onClick={voice.togglePlayPause}
+          >
+            {isPlaying ? (
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <rect x="6" y="4.5" width="4.5" height="15" rx="1.4" />
+                <rect x="13.5" y="4.5" width="4.5" height="15" rx="1.4" />
+              </svg>
+            ) : (
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M7 5.2v13.6c0 .8.9 1.3 1.6.9l10.8-6.8c.6-.4.6-1.4 0-1.8L8.6 4.3C7.9 3.9 7 4.4 7 5.2Z" />
+              </svg>
+            )}
+          </button>
+
+          <div className="emergency-pb-slider-wrap">
+            <input
+              type="range"
+              className="emergency-pb-slider"
+              min={0}
+              max={hasDuration ? voice.duration : 0}
+              step="any"
+              value={clampedTime}
+              disabled={!hasDuration}
+              style={{ '--progress': `${progressPercent}%` }}
+              aria-label={t({ id: 'emergency.seekLabel', message: 'Playback position' })}
+              onChange={(event) => voice.seek(Number(event.target.value))}
+            />
+          </div>
+
+          <button
+            type="button"
+            className={`emergency-pb-btn${voice.isLooping ? ' is-looping' : ''}`}
+            aria-label={t({ id: 'emergency.loopToggle', message: 'Toggle loop' })}
+            aria-pressed={voice.isLooping}
+            onClick={voice.toggleLoop}
+          >
+            <svg className="emergency-pb-loop-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="m17 2 4 4-4 4" />
+              <path d="M3 11v-1a4 4 0 0 1 4-4h14" />
+              <path d="m7 22-4-4 4-4" />
+              <path d="M21 13v1a4 4 0 0 1-4 4H3" />
+            </svg>
+            {voice.isLooping && <span className="emergency-pb-loop-dot" aria-hidden="true" />}
+          </button>
         </div>
       </section>
 

@@ -67,28 +67,28 @@ test('timer, tiles, 5-minute alert, video preview modal, tel:999, and English 37
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto('/emergency');
 
-  // Switch to English and verify no header clipping at 375px.
+  // Switch to English and verify single-row bottom playback bar fits at 375px with no top red header.
   await page.getByRole('button', { name: '語言' }).click();
   await page.getByRole('menuitem', { name: 'EN', exact: true }).click();
-  await expect(page.getByText('C.A.R.E. Looping Voice Guide')).toBeVisible();
+  await expect(page.locator('.emergency-loop-header')).toHaveCount(0);
+  await expect(page.locator('.emergency-playback-bar')).toBeVisible();
 
-  const headerBounds = await page.evaluate(() => {
-    const header = document.querySelector('.emergency-loop-header').getBoundingClientRect();
-    const title = document.querySelector('.emergency-loop-title').getBoundingClientRect();
-    const toggle = document.querySelector('.emergency-loop-toggle').getBoundingClientRect();
+  const barBounds = await page.evaluate(() => {
+    const bar = document.querySelector('.emergency-playback-bar').getBoundingClientRect();
+    const children = [...document.querySelectorAll('.emergency-playback-bar > *')].map((el) => el.getBoundingClientRect());
     return {
-      headerRight: header.right,
-      titleRight: title.right,
-      toggleRight: toggle.right,
+      barRight: bar.right,
       scrollWidth: document.documentElement.scrollWidth,
+      allInside: children.every((r) => r.left >= bar.left - 1 && r.right <= bar.right + 1),
     };
   });
-  expect(headerBounds.scrollWidth).toBeLessThanOrEqual(375);
-  expect(headerBounds.titleRight).toBeLessThanOrEqual(headerBounds.headerRight + 1);
-  expect(headerBounds.toggleRight).toBeLessThanOrEqual(headerBounds.headerRight + 1);
+  expect(barBounds.scrollWidth).toBeLessThanOrEqual(375);
+  expect(barBounds.allInside).toBe(true);
 
-  // Start timer and advance past 5 minutes.
+  // Start timer: always enables loop (dot visible) and advances past 5 minutes.
   await page.getByRole('button', { name: /Start Seizure Timer/ }).click();
+  await expect(page.getByRole('button', { name: 'Pause', exact: true })).toBeVisible();
+  await expect(page.locator('.emergency-pb-loop-dot')).toBeVisible();
   await page.clock.runFor(305000);
   await expect(page.locator('.emergency-timer-display')).toHaveText('05:05');
   await expect(page.locator('body')).toHaveClass(/is-alert-5min/);

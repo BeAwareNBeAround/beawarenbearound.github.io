@@ -283,7 +283,7 @@ msgid "whatIs.awareTime"
 msgstr "<0>為何要記錄時間——以及何時必須召喚救護車：</0>發作期間，大腦會消耗大量能量和氧氣。大多數腦癇發作會在 1 至 3 分鐘內自然停止。但如果抽搐持續<1>超過 5 分鐘</1>，代表大腦可能無法自行「煞停」這場電流風暴，必須立即召喚救護車，由醫護人員使用緊急藥物介入。此外，即使發作時間不足 5 分鐘，如出現以下情況亦應立即召喚救護車："
 
 #. js-lingui-explicit-id
-#: src/pages/EmergencyPage.jsx:206
+#: src/pages/EmergencyPage.jsx:236
 msgid "emergency.timerLabel"
 msgstr "⏱️ 發作計時器（超過 5 分鐘須致電 999）"
 
@@ -308,7 +308,7 @@ msgid "emergency.btnStart"
 msgstr "▶ 開始發作計時"
 
 #. js-lingui-explicit-id
-#: src/pages/EmergencyPage.jsx:231
+#: src/pages/EmergencyPage.jsx:261
 msgid "emergency.dontsStrip"
 msgstr "⚠️ 切勿塞物入口 · 切勿強行按壓 · 安全時輕輕翻側"
 
@@ -448,7 +448,7 @@ msgid "setup.summary"
 msgstr "📲 安裝及使用指南"
 
 #. js-lingui-explicit-id
-#: src/pages/EmergencyPage.jsx:239
+#: src/pages/EmergencyPage.jsx:269
 msgid "emergency.recordVideoBtn"
 msgstr "📹 錄影發作過程（供醫生診斷）"
 
@@ -456,11 +456,6 @@ msgstr "📹 錄影發作過程（供醫生診斷）"
 #: src/components/EmergencyVideoModal.jsx:82
 msgid "emergency.videoModalTitle"
 msgstr "📹 已錄製發作影片"
-
-#. js-lingui-explicit-id
-#: src/pages/EmergencyPage.jsx:195
-msgid "emergency.liveBadgeLooping"
-msgstr "🔊 循環中"
 
 #. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:238
@@ -478,7 +473,7 @@ msgid "report.fixture.b40e4fbf02"
 msgstr "🔬 3. 檢查報告摘要 (Investigation Findings)"
 
 #. js-lingui-explicit-id
-#: src/pages/EmergencyPage.jsx:243
+#: src/pages/EmergencyPage.jsx:273
 msgid "emergency.call999Btn"
 msgstr "🚑 立即致電 999 召喚救護車"
 
@@ -717,11 +712,6 @@ msgstr "守"
 #: src/pages/FirstAidPage.jsx:21
 msgid "header.slogan"
 msgstr "守、望、相、助"
-
-#. js-lingui-explicit-id
-#: src/pages/EmergencyPage.jsx:150
-msgid "emergency.loopHeaderTitle"
-msgstr "守望相助 循環語音指示"
 
 #. js-lingui-explicit-id
 #: src/pages/DiaryDashboardPage.jsx:44
@@ -1042,7 +1032,7 @@ msgid "emergency.badge"
 msgstr "緊急模式"
 
 #. js-lingui-explicit-id
-#: src/pages/EmergencyPage.jsx:229
+#: src/pages/EmergencyPage.jsx:259
 msgid "emergency.actionsAriaLabel"
 msgstr "緊急行動"
 
@@ -1434,14 +1424,9 @@ msgid "report.fixture.97531e9c67"
 msgstr "長期追蹤門診報告 (Level A - 季度概覽)"
 
 #. js-lingui-explicit-id
-#: src/pages/EmergencyPage.jsx:147
+#: src/pages/EmergencyPage.jsx:150
 msgid "emergency.loopAriaLabel"
 msgstr "循環急救語音指示"
-
-#. js-lingui-explicit-id
-#: src/pages/EmergencyPage.jsx:161
-msgid "emergency.loopOnBtn"
-msgstr "循環播報中"
 
 #. js-lingui-explicit-id
 #: src/data/mockReportA.js:15
@@ -1820,6 +1805,11 @@ msgid "diary.past7"
 msgstr "過去 7 天"
 
 #. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:185
+msgid "emergency.pause"
+msgstr "暫停"
+
+#. js-lingui-explicit-id
 #: src/components/FirstAidPlaylist.jsx:135
 msgid "playlist.pause"
 msgstr "暫停"
@@ -1874,6 +1864,11 @@ msgid "diary.health"
 msgstr "生理及健康"
 
 #. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:186
+msgid "emergency.play"
+msgstr "播放"
+
+#. js-lingui-explicit-id
 #: src/components/FirstAidPlaylist.jsx:135
 msgid "playlist.play"
 msgstr "播放"
@@ -1888,6 +1883,11 @@ msgstr "全部播放一次"
 #: src/pages/FirstAidPage.jsx:71
 msgid "playlist.error"
 msgstr "播放失敗，請按播放重試。"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:211
+msgid "emergency.seekLabel"
+msgstr "播放位置"
 
 #. js-lingui-explicit-id
 #: src/components/FirstAidPlaylist.jsx:62
@@ -2050,7 +2050,7 @@ msgid "report.period"
 msgstr "報告生成區間"
 
 #. js-lingui-explicit-id
-#: src/pages/EmergencyPage.jsx:224
+#: src/pages/EmergencyPage.jsx:254
 msgid "emergency.btnReset"
 msgstr "重設"
 
@@ -2163,7 +2163,7 @@ msgid "diary.eventLog.time"
 msgstr "發作時間"
 
 #. js-lingui-explicit-id
-#: src/pages/EmergencyPage.jsx:204
+#: src/pages/EmergencyPage.jsx:234
 msgid "emergency.timerAriaLabel"
 msgstr "發作計時器"
 
@@ -2297,11 +2297,6 @@ msgstr "速度 {rate}×"
 #: src/data/mockReportB.js:90
 msgid "report.fixture.7fd7a227e9"
 msgstr "開始日期"
-
-#. js-lingui-explicit-id
-#: src/pages/EmergencyPage.jsx:162
-msgid "emergency.loopOffBtn"
-msgstr "啟動循環播報"
 
 #. js-lingui-explicit-id
 #: src/pages/EmergencyPage.jsx:91
@@ -2487,6 +2482,11 @@ msgstr "請使用瀏覽器的「加入主畫面」選項安裝。"
 #: src/components/diary/ReportControls.jsx:10
 msgid "report.toggle"
 msgstr "切換 黑白/彩色 模式"
+
+#. js-lingui-explicit-id
+#: src/pages/EmergencyPage.jsx:219
+msgid "emergency.loopToggle"
+msgstr "循環播放"
 
 #. js-lingui-explicit-id
 #: src/data/mockReportA.js:19

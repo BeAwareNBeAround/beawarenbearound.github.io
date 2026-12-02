@@ -55,7 +55,7 @@ body.page-emergency .emergency-workspace {
   text-align: left;
 }
 
-/* Zone 1: Looping First-Aid Voice Guide Card */
+/* Zone 1: Simplified Voice Guide Card (no top header; bottom red playback bar) */
 body.page-emergency .emergency-loop-card {
   background: var(--surface-color);
   border: 1.5px solid var(--border-color);
@@ -64,48 +64,144 @@ body.page-emergency .emergency-loop-card {
   box-shadow: var(--em-shadow);
 }
 
-body.page-emergency .emergency-loop-header {
-  background: var(--em-card-red-header);
-  color: #ffffff;
-  padding: 8px 12px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px 8px;
+body.page-emergency .emergency-loop-body {
+  padding: 12px 12px 10px;
 }
 
-body.page-emergency .emergency-loop-title {
-  font-size: 0.9rem;
-  font-weight: 800;
-  line-height: 1.25;
+body.page-emergency .emergency-playback-bar {
+  background: var(--em-card-red-header);
+  color: #ffffff;
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+}
+
+body.page-emergency .emergency-pb-btn {
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #ffffff;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  position: relative;
+  transition: background-color 0.15s, transform 0.1s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body.page-emergency .emergency-pb-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+body.page-emergency .emergency-pb-btn:active {
+  transform: scale(0.93);
+}
+
+body.page-emergency .emergency-pb-btn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+body.page-emergency .emergency-pb-loop-svg {
+  transform: translateY(-2px);
+}
+
+body.page-emergency .emergency-pb-btn:not(.is-looping) .emergency-pb-loop-svg {
+  opacity: 0.78;
+}
+
+body.page-emergency .emergency-pb-loop-dot {
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  width: 4.5px;
+  height: 4.5px;
+  border-radius: 50%;
+  background: #ffffff;
+  transform: translateX(-50%);
+}
+
+body.page-emergency .emergency-pb-slider-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
   min-width: 0;
 }
 
-body.page-emergency .emergency-loop-toggle {
-  border: 1.5px solid rgba(255, 255, 255, 0.85);
-  background: rgba(255, 255, 255, 0.16);
-  color: #ffffff;
-  border-radius: 999px;
-  padding: 4px 10px;
-  font-size: 0.76rem;
-  font-weight: 800;
+body.page-emergency .emergency-pb-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 32px;
+  background: transparent;
   cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  white-space: nowrap;
-  flex-shrink: 0;
-  transition: background 0.15s;
 }
 
-body.page-emergency .emergency-loop-toggle.active {
+body.page-emergency .emergency-pb-slider:disabled {
+  cursor: default;
+}
+
+body.page-emergency .emergency-pb-slider:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+body.page-emergency .emergency-pb-slider::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    #ffffff 0%,
+    #ffffff var(--progress, 0%),
+    rgba(255, 255, 255, 0.36) var(--progress, 0%),
+    rgba(255, 255, 255, 0.36) 100%
+  );
+}
+
+body.page-emergency .emergency-pb-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
   background: #ffffff;
-  color: var(--em-card-red-header);
+  border: none;
+  margin-top: -5.5px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+  transition: transform 0.12s ease;
 }
 
-body.page-emergency .emergency-loop-body {
-  padding: 10px 12px 12px;
+body.page-emergency .emergency-pb-slider:active::-webkit-slider-thumb {
+  transform: scale(1.18);
+}
+
+body.page-emergency .emergency-pb-slider::-moz-range-track {
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.36);
+}
+
+body.page-emergency .emergency-pb-slider::-moz-range-progress {
+  height: 3px;
+  border-radius: 999px;
+  background: #ffffff;
+}
+
+body.page-emergency .emergency-pb-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: none;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
 }
 
 body.page-emergency .emergency-keypad-frame {

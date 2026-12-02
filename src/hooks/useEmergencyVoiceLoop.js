@@ -16,11 +16,14 @@ export function useEmergencyVoiceLoop({
   const [isLooping, setIsLooping] = useState(false);
   const [activeStepId, setActiveStepId] = useState(null);
   const [phase, setPhase] = useState('idle');
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(NaN);
 
   const audioRef = useRef(null);
   const listenersRef = useRef([]);
   const expectedSrcRef = useRef(null);
   const isLoopingRef = useRef(false);
+  const phaseRef = useRef('idle');
   const activeStepIdRef = useRef(null);
   const nextStepIdRef = useRef(1);
   const gapTimerRef = useRef(null);
@@ -30,6 +33,11 @@ export function useEmergencyVoiceLoop({
   const gapMsRef = useRef(gapMs);
   const alertGapMsRef = useRef(alertGapMs);
   const playNextInLoopRef = useRef(null);
+
+  const applyPhase = useCallback((nextPhase) => {
+    phaseRef.current = nextPhase;
+    setPhase(nextPhase);
+  }, []);
 
   const clearGapTimer = useCallback(() => {
     if (gapTimerRef.current !== null) {
@@ -46,10 +54,19 @@ export function useEmergencyVoiceLoop({
       return Boolean(expected) && resolveSource(audio.src) === resolveSource(expected);
     };
     const listeners = [
+      ['timeupdate', () => {
+        if (!isCurrentSource()) return;
+        setCurrentTime(audio.currentTime);
+      }],
+      ['durationchange', () => {
+        if (!isCurrentSource()) return;
+        const mediaDuration = audio.duration;
+        setDuration(Number.isFinite(mediaDuration) && mediaDuration > 0 ? mediaDuration : NaN);
+      }],
       ['ended', () => {
         if (!isCurrentSource()) return;
         if (!isLoopingRef.current) {
-          setPhase('idle');
+          applyPhase('idle');
           return;
         }
         clearGapTimer();
@@ -61,14 +78,14 @@ export function useEmergencyVoiceLoop({
       }],
       ['error', () => {
         if (!isCurrentSource()) return;
-        setPhase('idle');
+        applyPhase('idle');
       }],
     ];
     for (const [eventType, handler] of listeners) audio.addEventListener(eventType, handler);
     listenersRef.current = listeners;
     audioRef.current = audio;
     return audio;
-  }, [clearGapTimer]);
+  }, [applyPhase, clearGapTimer]);
 
   const playTrack = useCallback((stepId) => {
     const source = getActionAudioSource(stepId, localeRef.current);
@@ -79,11 +96,13 @@ export function useEmergencyVoiceLoop({
     expectedSrcRef.current = source;
     activeStepIdRef.current = stepId;
     setActiveStepId(stepId);
-    setPhase('playing');
+    setCurrentTime(0);
+    setDuration(NaN);
+    applyPhase('playing');
     audio.currentTime = 0;
     audio.src = source;
     audio.play().catch(() => {});
-  }, [clearGapTimer, getAudio]);
+  }, [applyPhase, clearGapTimer, getAudio]);
 
   const playNextInLoop = useCallback(() => {
     clearGapTimer();
@@ -125,16 +144,47 @@ export function useEmergencyVoiceLoop({
     setIsLooping(false);
     clearGapTimer();
     if (audioRef.current) audioRef.current.pause();
-    setPhase('idle');
-  }, [clearGapTimer]);
+    applyPhase('idle');
+  }, [applyPhase, clearGapTimer]);
 
   const toggleLoop = useCallback(() => {
-    if (isLoopingRef.current) {
-      stopLoop();
-    } else {
-      startLoop();
+    const next = !isLoopingRef.current;
+    isLoopingRef.current = next;
+    setIsLooping(next);
+    if (next) {
+      const currentStep = activeStepIdRef.current ?? 1;
+      nextStepIdRef.current = (currentStep % TRACK_IDS.length) + 1;
+    } else if (gapTimerRef.current !== null) {
+      clearGapTimer();
+      applyPhase('idle');
     }
-  }, [startLoop, stopLoop]);
+  }, [applyPhase, clearGapTimer]);
+
+  const togglePlayPause = useCallback(() => {
+    if (phaseRef.current === 'playing') {
+      clearGapTimer();
+      if (audioRef.current) audioRef.current.pause();
+      applyPhase('paused');
+      return;
+    }
+    if (phaseRef.current === 'paused' && audioRef.current && expectedSrcRef.current) {
+      applyPhase('playing');
+      audioRef.current.play().catch(() => {});
+      return;
+    }
+    const targetStep = isOver5MinRef.current ? 4 : (activeStepIdRef.current ?? 1);
+    nextStepIdRef.current = (targetStep % TRACK_IDS.length) + 1;
+    playTrack(targetStep);
+  }, [applyPhase, clearGapTimer, playTrack]);
+
+  const seek = useCallback((seconds) => {
+    if (!Number.isFinite(seconds)) return;
+    const audio = audioRef.current;
+    if (!audio || !Number.isFinite(audio.duration) || audio.duration <= 0) return;
+    const target = Math.min(Math.max(seconds, 0), audio.duration);
+    audio.currentTime = target;
+    setCurrentTime(target);
+  }, []);
 
   const playStep = useCallback((stepId) => {
     if (!TRACK_IDS.includes(stepId)) return;
@@ -149,8 +199,8 @@ export function useEmergencyVoiceLoop({
     suspendedLoopRef.current = isLoopingRef.current;
     clearGapTimer();
     if (audioRef.current) audioRef.current.pause();
-    setPhase('paused');
-  }, [clearGapTimer]);
+    applyPhase('paused');
+  }, [applyPhase, clearGapTimer]);
 
   const resumeIfSuspended = useCallback(() => {
     if (suspendedLoopRef.current && isLoopingRef.current) {
@@ -164,6 +214,8 @@ export function useEmergencyVoiceLoop({
     activeStepIdRef.current = null;
     nextStepIdRef.current = 1;
     setActiveStepId(null);
+    setCurrentTime(0);
+    setDuration(NaN);
   }, [stopLoop]);
 
   useEffect(() => {
@@ -172,12 +224,17 @@ export function useEmergencyVoiceLoop({
     if (prevLocale === locale) return;
     clearGapTimer();
     if (audioRef.current) audioRef.current.pause();
-    if (isLoopingRef.current && !suspendedLoopRef.current) {
+    if (phaseRef.current === 'playing' && !suspendedLoopRef.current) {
       const targetStep = isOver5MinRef.current ? 4 : (activeStepIdRef.current ?? 1);
       nextStepIdRef.current = (targetStep % TRACK_IDS.length) + 1;
       playTrack(targetStep);
+    } else {
+      expectedSrcRef.current = null;
+      setCurrentTime(0);
+      setDuration(NaN);
+      applyPhase('idle');
     }
-  }, [clearGapTimer, locale, playTrack]);
+  }, [applyPhase, clearGapTimer, locale, playTrack]);
 
   useEffect(() => () => {
     clearGapTimer();
@@ -194,9 +251,13 @@ export function useEmergencyVoiceLoop({
     isLooping,
     activeStepId,
     phase,
+    currentTime,
+    duration,
     startLoop,
     stopLoop,
     toggleLoop,
+    togglePlayPause,
+    seek,
     playStep,
     suspend,
     resumeIfSuspended,
