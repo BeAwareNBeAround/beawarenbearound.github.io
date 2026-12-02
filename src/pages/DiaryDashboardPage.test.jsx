@@ -282,17 +282,19 @@ test('keeps focus in monthly modal and restores the trigger', () => {
   fireEvent.click(trigger);
   const dialog = screen.getByRole('dialog', { name: '2026年 9月 記錄' });
   const close = screen.getByRole('button', { name: '關閉' });
+  const titleBtn = screen.getByRole('button', { name: '2026年 9月 記錄' });
   expect(close).toHaveFocus();
-  // Shift+Tab from the first focusable control wraps to the last focusable control inside dialog.
+  // Shift+Tab from the first focusable control (title button) wraps to the last focusable control inside dialog.
+  titleBtn.focus();
   const reverseTab = new KeyboardEvent('keydown', { key: 'Tab', shiftKey: true, bubbles: true, cancelable: true });
-  close.dispatchEvent(reverseTab);
+  titleBtn.dispatchEvent(reverseTab);
   expect(reverseTab.defaultPrevented).toBe(true);
   expect(dialog).toContainElement(document.activeElement);
-  // Tab from the last focusable control wraps back to close.
+  // Tab from the last focusable control wraps back to the first focusable control.
   const tab = new KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true });
   document.activeElement.dispatchEvent(tab);
   expect(tab.defaultPrevented).toBe(true);
-  expect(close).toHaveFocus();
+  expect(titleBtn).toHaveFocus();
   fireEvent.keyDown(window, { key: 'Escape' });
   expect(trigger).toHaveFocus();
 });

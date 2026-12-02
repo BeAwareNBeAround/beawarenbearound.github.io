@@ -141,3 +141,53 @@ test('daily records calendar renders live indicators, greys out future dates, na
   await expect(page).toHaveURL(/\/diary\/entries\?date=2026-09-09$/);
   await expect(page.locator('.recent-empty')).toHaveText('此日期尚無記錄。');
 });
+
+test('weekly calendar cards fill CSS grid with 2px gap and monthly modal title opens Year/Month dial', async ({ page }) => {
+  await page.clock.install({ time: PINNED_NOW });
+  mockCounterRoute(page, { initialTotal: 100 });
+  await page.setViewportSize({ width: 1024, height: 800 });
+  await page.goto('/diary');
+
+  // 1. Weekly calendar uses CSS Grid with 2px gap and fills full inner width (540 - 32 = 508px).
+  const gridMetrics = await page.evaluate(() => {
+    const strip = document.querySelector('#cal-past-7');
+    const style = getComputedStyle(strip);
+    const cards = [...strip.querySelectorAll('.calendar-day')].map((el) => el.getBoundingClientRect());
+    const gaps = [];
+    for (let i = 1; i < cards.length; i += 1) {
+      gaps.push(Math.round((cards[i].left - cards[i - 1].right) * 10) / 10);
+    }
+    const totalSpan = Math.round(cards[cards.length - 1].right - cards[0].left);
+    const innerWidth = Math.round(strip.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight));
+    return { display: style.display, gap: style.gap, gaps, totalSpan, innerWidth };
+  });
+  expect(gridMetrics.display).toBe('grid');
+  expect(gridMetrics.gap).toBe('2px');
+  expect(gridMetrics.gaps).toEqual([2, 2, 2, 2, 2, 2]);
+  expect(Math.abs(gridMetrics.totalSpan - gridMetrics.innerWidth)).toBeLessThanOrEqual(2);
+
+  // 2. Open monthly modal and click title to open Year/Month dial (past 50 years).
+  await page.locator('.month-button').click();
+  await expect(page.locator('#monthlyModal h2')).toHaveText('2026年 9月 記錄');
+  await page.locator('#monthlyModal .modal-title-btn').click();
+  await expect(page.getByTestId('year-month-dial')).toBeVisible();
+
+  // Future month (10月) disabled in 2026; selecting 2020 enables 12月.
+  await expect(page.getByRole('button', { name: '10月' })).toBeDisabled();
+  await page.getByRole('button', { name: '2020年' }).click();
+  await expect(page.getByRole('button', { name: '12月' })).toBeEnabled();
+  await page.getByRole('button', { name: '12月' }).click();
+
+  // Cancel discards changes and returns to 2026年 9月.
+  await page.getByRole('button', { name: '取消' }).click();
+  await expect(page.getByTestId('year-month-dial')).toHaveCount(0);
+  await expect(page.locator('#monthlyModal h2')).toHaveText('2026年 9月 記錄');
+
+  // Re-open dial, pick 1985年 3月, and Confirm -> calendar jumps directly to 1985年 3月.
+  await page.locator('#monthlyModal .modal-title-btn').click();
+  await page.getByRole('button', { name: '1985年' }).click();
+  await page.getByRole('button', { name: '3月' }).click();
+  await page.getByRole('button', { name: '確定' }).click();
+  await expect(page.getByTestId('year-month-dial')).toHaveCount(0);
+  await expect(page.locator('#monthlyModal h2')).toHaveText('1985年 3月 記錄');
+});
