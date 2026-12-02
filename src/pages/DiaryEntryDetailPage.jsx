@@ -18,6 +18,7 @@ import {
   triggerTagOptions,
 } from '../utils/entryPresentation';
 import { deleteEntry, getEntry } from '../services/diaryEntries';
+import { formatMedicationDose } from '../utils/medicationDisplay';
 import '../styles/entry-detail.css';
 
 // Each record type is edited through its own form route; the detail page's
@@ -180,15 +181,24 @@ export default function DiaryEntryDetailPage() {
                 <div className="form-section">
                   <div className="section-header">{t({ id: 'medication.detail.items', message: 'Medications taken' })}</div>
                   <div className="med-detail-items">
-                    {entry.data.items.map((item, index) => (
-                      <div key={`${item.medicationId ?? item.name}-${index}`} className="med-detail-row">
-                        <MedicationPhoto photoId={item.photoId} alt={item.name} size="sm" />
-                        <div className="med-detail-info">
-                          <strong>{item.name}</strong>
-                          {item.dose && <span>{`${item.dose} ${item.unit || ''}`.trim()}</span>}
+                    {entry.data.items.map((item, index) => {
+                      const formattedDose = formatMedicationDose(item.dose, item.unit);
+                      return (
+                        <div key={`${item.medicationId ?? item.name}-${index}`} className="med-detail-row">
+                          <MedicationPhoto
+                            photoId={item.photoId}
+                            icon={item.icon ?? undefined}
+                            iconColor={item.iconColor ?? undefined}
+                            alt={item.name}
+                            size="sm"
+                          />
+                          <div className="med-detail-info">
+                            <strong>{item.name}</strong>
+                            {formattedDose && <span>{formattedDose}</span>}
+                          </div>
                         </div>
-                      </div>
-                    ))}
+                      );
+                    })}
                   </div>
                 </div>
               )}

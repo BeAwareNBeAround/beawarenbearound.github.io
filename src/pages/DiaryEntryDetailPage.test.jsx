@@ -179,6 +179,35 @@ test('renders a medication entry read-only with slot, status, items, and notes',
   expect(screen.getByText('delayed after work')).toBeInTheDocument();
 });
 
+test('renders multi-medicine medication detail with snapshotted icons and localized units in zh-HK', async () => {
+  getEntry.mockResolvedValueOnce({
+    id: 'm2',
+    type: 'medication',
+    time: '2026-09-15T08:10',
+    createdAt: '',
+    updatedAt: '',
+    data: {
+      mode: 'adhoc',
+      date: '2026-09-15',
+      slot: null,
+      status: 'taken',
+      items: [
+        { medicationId: null, photoId: null, icon: 'oval-pill', iconColor: 'yellow', name: 'Keppra', dose: '1', unit: 'tablet', status: 'taken' },
+        { medicationId: null, photoId: null, icon: 'liquid-bottle', iconColor: 'green', name: 'Epidiolex', dose: '5', unit: 'ml', status: 'taken' },
+      ],
+      notes: '',
+    },
+  });
+
+  const { container } = renderDetail({ path: '/diary/entry/m2', locale: 'zh-HK' });
+  expect(await screen.findByText('Keppra')).toBeInTheDocument();
+  expect(screen.getByText('1 粒')).toBeInTheDocument();
+  expect(screen.getByText('Epidiolex')).toBeInTheDocument();
+  expect(screen.getByText('5 ml')).toBeInTheDocument();
+  expect(container.querySelector('svg[data-med-icon="oval-pill"]')).toHaveAttribute('data-med-color', 'yellow');
+  expect(container.querySelector('svg[data-med-icon="liquid-bottle"]')).toHaveAttribute('data-med-color', 'green');
+});
+
 test('an unknown id shows the not-found line with only a back control', async () => {
   const { container } = renderDetail();
 

@@ -223,7 +223,7 @@ msgid "diary.sideEffects.addBtn"
 msgstr "+ 新增副作用"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:185
+#: src/utils/entryPresentation.js:189
 msgid "diary.recent.moreCount"
 msgstr "+{count} 項"
 
@@ -604,7 +604,7 @@ msgid "action.safe"
 msgstr "望"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:106
+#: src/utils/entryPresentation.js:107
 msgid "diary.eventLog.aura.abdominal"
 msgstr "腹部 (胃部不適/向上移)"
 
@@ -649,7 +649,7 @@ msgid "report.fixture.1ef47edf35"
 msgstr "發病年齡 (Age of Onset)"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:118
+#: src/utils/entryPresentation.js:119
 msgid "diary.eventLog.trigger.alcohol"
 msgstr "飲酒"
 
@@ -665,7 +665,7 @@ msgstr "全部"
 
 #. js-lingui-explicit-id
 #: src/pages/DiaryEntriesPage.jsx:100
-#: src/pages/DiaryEntryDetailPage.jsx:98
+#: src/pages/DiaryEntryDetailPage.jsx:99
 msgid "diary.entries.title"
 msgstr "全部記錄"
 
@@ -680,7 +680,7 @@ msgid "setup.androidLabel"
 msgstr "Android："
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryEntryDetailPage.jsx:225
+#: src/pages/DiaryEntryDetailPage.jsx:235
 msgid "diary.entry.deletePrompt"
 msgstr "確定要刪除這筆記錄嗎？它將從此裝置永久移除，無法復原。"
 
@@ -710,7 +710,7 @@ msgid "medication.card.prnDoseFormatted"
 msgstr "需要時 {formatted}"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:103
+#: src/utils/entryPresentation.js:104
 msgid "diary.eventLog.aura.auditory"
 msgstr "聽覺 (如耳鳴/雜音)"
 
@@ -720,7 +720,7 @@ msgid "profile.a3"
 msgstr "聽覺 (人聲/音樂等幻覺)"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryEntryDetailPage.jsx:133
+#: src/pages/DiaryEntryDetailPage.jsx:134
 msgid "diary.entry.auras"
 msgstr "先兆"
 
@@ -730,7 +730,7 @@ msgid "diary.eventLog.auras"
 msgstr "預兆 (可多選)"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:107
+#: src/utils/entryPresentation.js:108
 msgid "diary.eventLog.aura.autonomic"
 msgstr "自律神經 (心悸/流汗)"
 
@@ -768,7 +768,7 @@ msgstr "Be Aware n' Be Around"
 #: src/components/diary/MedicationFormDialog.jsx:26
 #: src/components/diary/MedicationSection.jsx:24
 #: src/pages/MedicationEventPage.jsx:30
-#: src/utils/entryPresentation.js:25
+#: src/utils/entryPresentation.js:26
 msgid "medication.slot.bedtime"
 msgstr "睡前"
 
@@ -798,7 +798,7 @@ msgid "profile.remarkPlaceholder"
 msgstr "簡短說明..."
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:120
+#: src/utils/entryPresentation.js:121
 msgid "diary.eventLog.trigger.light"
 msgstr "強光/閃光"
 
@@ -841,7 +841,7 @@ msgstr "取消"
 
 #. js-lingui-explicit-id
 #: src/components/diary/MedicationSection.jsx:241
-#: src/pages/DiaryEntryDetailPage.jsx:226
+#: src/pages/DiaryEntryDetailPage.jsx:236
 msgid "diary.entry.deleteCancel"
 msgstr "取消"
 
@@ -902,17 +902,17 @@ msgid "diary.close"
 msgstr "關閉"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:68
+#: src/utils/entryPresentation.js:69
 msgid "diary.headacheLog.cluster"
 msgstr "叢集 / 連續多次"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:72
+#: src/utils/entryPresentation.js:73
 msgid "diary.eventLog.cluster"
 msgstr "叢集 / 連續多次"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:92
+#: src/utils/entryPresentation.js:93
 msgid "diary.healthState.urti"
 msgstr "傷風感冒 (URTI)"
 
@@ -1027,7 +1027,7 @@ msgstr "預設份量"
 
 #. js-lingui-explicit-id
 #: src/components/diary/MedicationSection.jsx:242
-#: src/pages/DiaryEntryDetailPage.jsx:227
+#: src/pages/DiaryEntryDetailPage.jsx:237
 msgid "diary.entry.deleteConfirm"
 msgstr "刪除"
 
@@ -1038,12 +1038,12 @@ msgid "medication.action.delete"
 msgstr "刪除"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryEntryDetailPage.jsx:216
+#: src/pages/DiaryEntryDetailPage.jsx:226
 msgid "diary.entry.delete"
 msgstr "刪除記錄"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryEntryDetailPage.jsx:224
+#: src/pages/DiaryEntryDetailPage.jsx:234
 msgid "diary.entry.deleteTitle"
 msgstr "刪除記錄？"
 
@@ -1068,7 +1068,7 @@ msgid "nav.diary"
 msgstr "日記"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:79
+#: src/utils/entryPresentation.js:80
 msgid "diary.sideEffects.dizziness"
 msgstr "頭暈/不穩"
 
@@ -1103,7 +1103,7 @@ msgid "medication.unit.drop"
 msgstr "滴"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:78
+#: src/utils/entryPresentation.js:79
 msgid "diary.sideEffects.drowsiness"
 msgstr "嗜睡/疲倦"
 
@@ -1160,7 +1160,7 @@ msgid "report.fixture.3d4c6cd105"
 msgstr "心臟超聲波"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryEntryDetailPage.jsx:101
+#: src/pages/DiaryEntryDetailPage.jsx:102
 msgid "diary.entry.edit"
 msgstr "編輯"
 
@@ -1313,7 +1313,7 @@ msgid "diary.entry.deleted"
 msgstr "記錄已刪除"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryEntryDetailPage.jsx:233
+#: src/pages/DiaryEntryDetailPage.jsx:243
 #: src/pages/EventLogPage.jsx:218
 #: src/pages/HealthStatePage.jsx:171
 #: src/pages/MedicationEventPage.jsx:673
@@ -1368,7 +1368,7 @@ msgstr "估計發作次數"
 #: src/components/diary/MedicationFormDialog.jsx:25
 #: src/components/diary/MedicationSection.jsx:23
 #: src/pages/MedicationEventPage.jsx:29
-#: src/utils/entryPresentation.js:23
+#: src/utils/entryPresentation.js:24
 msgid "medication.slot.evening"
 msgstr "晚上"
 
@@ -1398,13 +1398,13 @@ msgid "report.fixture.5b4fadcf5c"
 msgstr "匯出日期：2026-09-20 | 頁數：3 / 3"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryEntryDetailPage.jsx:208
+#: src/pages/DiaryEntryDetailPage.jsx:218
 #: src/pages/SideEffectsPage.jsx:202
 msgid "diary.sideEffects.notes"
 msgstr "額外觀察 / 備註"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:94
+#: src/utils/entryPresentation.js:95
 msgid "diary.healthState.stress"
 msgstr "極度悲傷/壓力"
 
@@ -1414,7 +1414,7 @@ msgid "report.fixture.79efc63abc"
 msgstr "家族病史 (Family History)"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:116
+#: src/utils/entryPresentation.js:117
 msgid "diary.eventLog.trigger.illness"
 msgstr "發燒/感冒"
 
@@ -1519,7 +1519,7 @@ msgid "medication.color.green"
 msgstr "綠色"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:80
+#: src/utils/entryPresentation.js:81
 msgid "diary.sideEffects.tremor"
 msgstr "手部震顫"
 
@@ -1529,7 +1529,7 @@ msgid "report.fixture.ed147a309e"
 msgstr "手震副作用逐漸改善。"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryEntryDetailPage.jsx:202
+#: src/pages/DiaryEntryDetailPage.jsx:212
 #: src/pages/EventLogPage.jsx:124
 msgid "diary.headacheLog.notes"
 msgstr "頭痛描述 / 備註"
@@ -1537,12 +1537,12 @@ msgstr "頭痛描述 / 備註"
 #. js-lingui-explicit-id
 #: src/pages/EventLogPage.jsx:115
 #: src/pages/EventMenuPage.jsx:22
-#: src/utils/entryPresentation.js:39
+#: src/utils/entryPresentation.js:40
 msgid "diary.headache"
 msgstr "頭痛記錄"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryEntryDetailPage.jsx:122
+#: src/pages/DiaryEntryDetailPage.jsx:123
 #: src/pages/EventLogPage.jsx:121
 msgid "diary.headacheLog.severityPattern"
 msgstr "頭痛程度與模式"
@@ -1553,7 +1553,7 @@ msgid "diary.headacheLog.time"
 msgstr "頭痛時間"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryEntryDetailPage.jsx:209
+#: src/pages/DiaryEntryDetailPage.jsx:219
 #: src/pages/HealthStatePage.jsx:146
 msgid "diary.healthState.notes"
 msgstr "健康狀況備註"
@@ -1564,7 +1564,7 @@ msgid "diary.healthState.selectTitle"
 msgstr "健康狀況 (可多選)"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryEntryDetailPage.jsx:154
+#: src/pages/DiaryEntryDetailPage.jsx:155
 msgid "diary.entry.healthTitle"
 msgstr "已記錄的健康狀況"
 
@@ -1705,7 +1705,7 @@ msgid "report.fixture.0ac4da82de"
 msgstr "重大事件："
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:59
+#: src/utils/entryPresentation.js:60
 msgid "diary.eventLog.major"
 msgstr "大發作"
 
@@ -1802,7 +1802,7 @@ msgstr "藥物外觀相片（選填）"
 #. js-lingui-explicit-id
 #: src/pages/EventMenuPage.jsx:28
 #: src/pages/MedicationEventPage.jsx:319
-#: src/utils/entryPresentation.js:41
+#: src/utils/entryPresentation.js:42
 msgid "diary.meds"
 msgstr "服藥記錄"
 
@@ -1819,7 +1819,7 @@ msgid "report.medTaken"
 msgstr "已服藥"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryEntryDetailPage.jsx:181
+#: src/pages/DiaryEntryDetailPage.jsx:182
 msgid "medication.detail.items"
 msgstr "已服用藥物"
 
@@ -1834,17 +1834,17 @@ msgid "profile.l7"
 msgstr "記憶力下降"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:81
+#: src/utils/entryPresentation.js:82
 msgid "diary.sideEffects.memory"
 msgstr "記憶力/專注力下降"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:91
+#: src/utils/entryPresentation.js:92
 msgid "diary.healthState.period"
 msgstr "女性生理期"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:117
+#: src/utils/entryPresentation.js:118
 msgid "diary.eventLog.trigger.menstruation"
 msgstr "月經"
 
@@ -1854,12 +1854,12 @@ msgid "profile.t4"
 msgstr "月經"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:56
+#: src/utils/entryPresentation.js:57
 msgid "diary.headacheLog.minor"
 msgstr "輕度/中度頭痛"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:60
+#: src/utils/entryPresentation.js:61
 msgid "diary.eventLog.minor"
 msgstr "小發作"
 
@@ -1879,7 +1879,7 @@ msgid "report.fixture.7cd9ffdbc5"
 msgstr "漏晚藥"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:114
+#: src/utils/entryPresentation.js:115
 msgid "diary.eventLog.trigger.medication"
 msgstr "忘記依時服藥"
 
@@ -1904,7 +1904,7 @@ msgid "report.mon"
 msgstr "一"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:82
+#: src/utils/entryPresentation.js:83
 msgid "diary.sideEffects.mood"
 msgstr "情緒波動/易怒"
 
@@ -1912,7 +1912,7 @@ msgstr "情緒波動/易怒"
 #: src/components/diary/MedicationFormDialog.jsx:23
 #: src/components/diary/MedicationSection.jsx:21
 #: src/pages/MedicationEventPage.jsx:27
-#: src/utils/entryPresentation.js:19
+#: src/utils/entryPresentation.js:20
 msgid "medication.slot.morning"
 msgstr "早上"
 
@@ -1967,7 +1967,7 @@ msgid "report.fixture.cc8b6b96d2"
 msgstr "姓名："
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:84
+#: src/utils/entryPresentation.js:85
 msgid "diary.sideEffects.gi"
 msgstr "噁心/腸胃不適"
 
@@ -1997,7 +1997,7 @@ msgid "report.fixture.7b7a8d3ca9"
 msgstr "Nil (無腦癇家族史)"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:100
+#: src/utils/entryPresentation.js:101
 msgid "diary.eventLog.aura.none"
 msgstr "無預兆"
 
@@ -2045,7 +2045,7 @@ msgstr "無結構異常"
 #: src/components/diary/MedicationFormDialog.jsx:24
 #: src/components/diary/MedicationSection.jsx:22
 #: src/pages/MedicationEventPage.jsx:28
-#: src/utils/entryPresentation.js:21
+#: src/utils/entryPresentation.js:22
 msgid "medication.slot.noon"
 msgstr "中午"
 
@@ -2105,7 +2105,7 @@ msgid "report.fixture.a753d9b93e"
 msgstr "備註：無特殊誘因，辦公室發作。"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryEntryDetailPage.jsx:206
+#: src/pages/DiaryEntryDetailPage.jsx:216
 #: src/pages/MedicationEventPage.jsx:646
 msgid "medication.log.notes"
 msgstr "備註（選填）"
@@ -2235,7 +2235,7 @@ msgid "profile.phoneExample"
 msgstr "電話 (包含區號, 例: 85298765432)"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:102
+#: src/utils/entryPresentation.js:103
 msgid "diary.eventLog.aura.sensory"
 msgstr "身體感覺 (如麻木/刺痛)"
 
@@ -2251,7 +2251,7 @@ msgstr "生理及健康狀況"
 
 #. js-lingui-explicit-id
 #: src/pages/EventMenuPage.jsx:40
-#: src/utils/entryPresentation.js:43
+#: src/utils/entryPresentation.js:44
 msgid "diary.health"
 msgstr "生理及健康"
 
@@ -2342,7 +2342,7 @@ msgid "profile.a6"
 msgstr "心理 (似曾相識/恐懼/錯覺)"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:104
+#: src/utils/entryPresentation.js:105
 msgid "diary.eventLog.aura.psychic"
 msgstr "心理 (如恐懼/似曾相識)"
 
@@ -2403,12 +2403,12 @@ msgid "diary.recentEntries"
 msgstr "近期記錄"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryEntryDetailPage.jsx:109
+#: src/pages/DiaryEntryDetailPage.jsx:110
 msgid "diary.entry.notFound"
 msgstr "找不到此記錄。"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryEntryDetailPage.jsx:113
+#: src/pages/DiaryEntryDetailPage.jsx:114
 #: src/pages/HealthStatePage.jsx:118
 #: src/pages/MedicationEventPage.jsx:630
 #: src/pages/SideEffectsPage.jsx:138
@@ -2424,8 +2424,8 @@ msgstr "已記錄藥物"
 #: src/components/diary/MedicationSection.jsx:120
 #: src/pages/DiaryDashboardPage.jsx:113
 #: src/pages/DiaryEntriesPage.jsx:140
-#: src/pages/DiaryEntryDetailPage.jsx:107
-#: src/pages/DiaryEntryDetailPage.jsx:234
+#: src/pages/DiaryEntryDetailPage.jsx:108
+#: src/pages/DiaryEntryDetailPage.jsx:244
 msgid "diary.recordsUnavailable"
 msgstr "無法讀取記錄 — 此裝置暫時無法開啟日記儲存空間。"
 
@@ -2511,8 +2511,8 @@ msgstr "急救 / 額外藥物"
 
 #. js-lingui-explicit-id
 #: src/components/diary/MedicationFormDialog.jsx:338
-#: src/pages/DiaryEntryDetailPage.jsx:171
-#: src/utils/entryPresentation.js:169
+#: src/pages/DiaryEntryDetailPage.jsx:172
+#: src/utils/entryPresentation.js:170
 msgid "medication.schedule.prn"
 msgstr "急救 / 需要時 (PRN)"
 
@@ -2613,7 +2613,7 @@ msgid "report.seizureDay"
 msgstr "發作日"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryEntryDetailPage.jsx:204
+#: src/pages/DiaryEntryDetailPage.jsx:214
 #: src/pages/EventLogPage.jsx:125
 msgid "diary.eventLog.notes"
 msgstr "發作描述 / 備註"
@@ -2641,12 +2641,12 @@ msgstr "發作頻率減半，仍有突破性發作。"
 #. js-lingui-explicit-id
 #: src/pages/EventLogPage.jsx:116
 #: src/pages/EventMenuPage.jsx:16
-#: src/utils/entryPresentation.js:48
+#: src/utils/entryPresentation.js:49
 msgid "diary.seizure"
 msgstr "腦癇記錄"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryEntryDetailPage.jsx:123
+#: src/pages/DiaryEntryDetailPage.jsx:124
 #: src/pages/EventLogPage.jsx:122
 msgid "diary.eventLog.severityPattern"
 msgstr "發作程度與模式"
@@ -2690,7 +2690,7 @@ msgid "playlist.settings"
 msgstr "播放設定"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:55
+#: src/utils/entryPresentation.js:56
 msgid "diary.headacheLog.major"
 msgstr "劇烈頭痛"
 
@@ -2722,12 +2722,12 @@ msgstr "購物"
 #. js-lingui-explicit-id
 #: src/pages/EventMenuPage.jsx:34
 #: src/pages/SideEffectsPage.jsx:129
-#: src/utils/entryPresentation.js:45
+#: src/utils/entryPresentation.js:46
 msgid "diary.sideEffects"
 msgstr "副作用"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryEntryDetailPage.jsx:155
+#: src/pages/DiaryEntryDetailPage.jsx:156
 msgid "diary.entry.sideEffectsTitle"
 msgstr "已記錄的副作用"
 
@@ -2748,22 +2748,22 @@ msgid "medication.card.since"
 msgstr "開始日期：{0}"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:67
+#: src/utils/entryPresentation.js:68
 msgid "diary.headacheLog.single"
 msgstr "單次頭痛"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:71
+#: src/utils/entryPresentation.js:72
 msgid "diary.eventLog.single"
 msgstr "單次發作"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:83
+#: src/utils/entryPresentation.js:84
 msgid "diary.sideEffects.rash"
 msgstr "皮疹/過敏"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:113
+#: src/utils/entryPresentation.js:114
 msgid "diary.eventLog.trigger.sleep"
 msgstr "熬夜/睡眠不足"
 
@@ -2778,7 +2778,7 @@ msgid "profile.a4"
 msgstr "嗅覺 (不舒服氣味)"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:105
+#: src/utils/entryPresentation.js:106
 msgid "diary.eventLog.aura.smellTaste"
 msgstr "嗅覺/味覺 (不舒服氣味)"
 
@@ -2875,7 +2875,7 @@ msgid "medication.action.stop"
 msgstr "停藥"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:115
+#: src/utils/entryPresentation.js:116
 msgid "diary.eventLog.trigger.stress"
 msgstr "壓力/緊張"
 
@@ -2911,7 +2911,7 @@ msgid "report.sun"
 msgstr "日"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:93
+#: src/utils/entryPresentation.js:94
 msgid "diary.healthState.surgery"
 msgstr "手術"
 
@@ -2939,14 +2939,14 @@ msgstr "正常"
 #. js-lingui-explicit-id
 #: src/pages/MedicationEventPage.jsx:442
 #: src/pages/MedicationEventPage.jsx:622
-#: src/utils/entryPresentation.js:32
+#: src/utils/entryPresentation.js:33
 msgid "medication.status.late"
 msgstr "遲服"
 
 #. js-lingui-explicit-id
 #: src/pages/MedicationEventPage.jsx:430
 #: src/pages/MedicationEventPage.jsx:610
-#: src/utils/entryPresentation.js:33
+#: src/utils/entryPresentation.js:34
 msgid "medication.status.taken"
 msgstr "準時已服"
 
@@ -3021,7 +3021,7 @@ msgid "report.fixture.09558b2cc6"
 msgstr "時間"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryEntryDetailPage.jsx:166
+#: src/pages/DiaryEntryDetailPage.jsx:167
 msgid "medication.detail.slotStatus"
 msgstr "服藥時段與狀態"
 
@@ -3061,7 +3061,7 @@ msgid "report.fixture.b764971415"
 msgstr "90天內總發作"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryEntryDetailPage.jsx:141
+#: src/pages/DiaryEntryDetailPage.jsx:142
 msgid "diary.entry.triggers"
 msgstr "誘因"
 
@@ -3142,7 +3142,7 @@ msgid "medication.photo.zoom"
 msgstr "查看 {alt} 的相片"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:101
+#: src/utils/entryPresentation.js:102
 msgid "diary.eventLog.aura.visual"
 msgstr "視覺 (如閃光/幻覺)"
 
@@ -3159,7 +3159,7 @@ msgid "playlist.volume"
 msgstr "音量"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:119
+#: src/utils/entryPresentation.js:120
 msgid "diary.eventLog.trigger.weather"
 msgstr "天氣轉變"
 
@@ -3179,7 +3179,7 @@ msgid "report.wed"
 msgstr "三"
 
 #. js-lingui-explicit-id
-#: src/utils/entryPresentation.js:85
+#: src/utils/entryPresentation.js:86
 msgid "diary.sideEffects.weight"
 msgstr "體重變化"
 

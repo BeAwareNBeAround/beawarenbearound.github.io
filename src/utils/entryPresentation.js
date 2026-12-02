@@ -4,6 +4,7 @@
 // labels from here too, so label strings have exactly one source.
 import { t } from '@lingui/core/macro';
 import { i18n } from '../i18n/setup';
+import { formatMedicationDose } from './medicationDisplay';
 
 export const ENTRY_ICONS = {
   seizure: '⚡',
@@ -170,7 +171,10 @@ export function entrySummary(entry) {
         : '';
     const statusText = medicationStatusLabel(data.status);
     const itemsText = (data.items ?? [])
-      .map((item) => (item.dose ? `${item.name} ${item.dose}${item.unit || ''}` : item.name))
+      .map((item) => {
+        const formatted = formatMedicationDose(item.dose, item.unit);
+        return formatted ? `${item.name} ${formatted}` : item.name;
+      })
       .filter(Boolean)
       .join(', ');
     const prefix = context ? `${context} · ${statusText}` : statusText;

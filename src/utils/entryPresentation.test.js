@@ -154,7 +154,7 @@ describe('entryPresentation', () => {
           ],
           notes: '',
         },
-      })).toBe('Morning · Taken on time (Levetiracetam 500mg, Lamotrigine 50mg)');
+      })).toBe('Morning · Taken on time (Levetiracetam 500 mg, Lamotrigine 50 mg)');
 
       expect(entrySummary({
         type: 'medication',
@@ -166,7 +166,24 @@ describe('entryPresentation', () => {
           items: [{ name: 'Clobazam', dose: '10', unit: 'mg', status: 'late' }],
           notes: '',
         },
-      })).toBe('Rescue / PRN · Taken late (Clobazam 10mg)');
+      })).toBe('Rescue / PRN · Taken late (Clobazam 10 mg)');
+
+      activateLocale('zh-HK');
+      expect(entrySummary({
+        type: 'medication',
+        data: {
+          mode: 'adhoc',
+          date: '2026-09-14',
+          slot: null,
+          status: 'taken',
+          items: [
+            { name: 'Keppra', dose: '1', unit: 'tablet', status: 'taken' },
+            { name: 'Clobazam', dose: '半', unit: 'tablet', status: 'taken' },
+          ],
+          notes: '',
+        },
+      })).toBe('準時已服 (Keppra 1 粒, Clobazam 半 粒)');
+      activateLocale('en');
     });
   });
 });
