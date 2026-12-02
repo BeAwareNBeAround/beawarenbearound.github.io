@@ -45,6 +45,7 @@ const deleteLabels = {
 };
 
 async function openDiary(page, menu, { seed }) {
+  await page.clock.install({ time: new Date('2026-09-14T12:00:00') });
   mockExternalRequests(page);
   // Without startViewTransition, navigateWithViewTransition takes its plain
   // navigate fallback: screenshots can never catch a transition crossfade

@@ -43,6 +43,46 @@ export async function seedDiaryEntries(page, rows) {
   }, rows);
 }
 
+export async function seedMedications(page, rows) {
+  await page.evaluate(async (medications) => {
+    await new Promise((resolve, reject) => {
+      const request = indexedDB.open('beaware-diary', 2);
+      request.onupgradeneeded = () => {
+        const db = request.result;
+        let store;
+        if (!db.objectStoreNames.contains('entries')) {
+          store = db.createObjectStore('entries', { keyPath: 'id' });
+        } else {
+          store = request.transaction.objectStore('entries');
+        }
+        if (!store.indexNames.contains('by_time')) {
+          store.createIndex('by_time', ['time', 'id']);
+        }
+        if (!store.indexNames.contains('by_type_time')) {
+          store.createIndex('by_type_time', ['type', 'time', 'id']);
+        }
+        if (!db.objectStoreNames.contains('medications')) {
+          db.createObjectStore('medications', { keyPath: 'id' });
+        }
+        if (!db.objectStoreNames.contains('medicationPhotos')) {
+          db.createObjectStore('medicationPhotos', { keyPath: 'id' });
+        }
+      };
+      request.onsuccess = () => {
+        const db = request.result;
+        const transaction = db.transaction('medications', 'readwrite');
+        for (const row of medications) transaction.objectStore('medications').put(row);
+        transaction.oncomplete = () => {
+          db.close();
+          resolve();
+        };
+        transaction.onerror = () => reject(transaction.error);
+      };
+      request.onerror = () => reject(request.error);
+    });
+  }, rows);
+}
+
 // Five pinned 2026-09 rows covering every recordable type; the retired
 // fixture's dates, so list ordering assertions are deterministic.
 export const journeySeedEntries = [

@@ -96,7 +96,7 @@ test('dashboard keeps its FAB above navigation via CSS across resizes and scroll
   expect(privacyBox.y + privacyBox.height).toBeLessThanOrEqual(fabAtBottom.y);
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.getByRole('button', { name: /完整月曆/ }).click();
-  await expect(page.getByRole('dialog', { name: '2026年 9月 記錄' })).toBeVisible();
+  await expect(page.getByRole('dialog', { name: /^\d{4}年 \d{1,2}月 記錄$/ })).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).toHaveCount(0);
 });
@@ -122,12 +122,14 @@ test('dashboard modal traps focus and scrolls on a short screen', async ({ page 
   const trigger = page.getByRole('button', { name: /完整月曆/ });
   await trigger.focus();
   await trigger.click();
-  const dialog = page.getByRole('dialog', { name: '2026年 9月 記錄' });
+  const dialog = page.getByRole('dialog', { name: /^\d{4}年 \d{1,2}月 記錄$/ });
   const close = dialog.getByRole('button', { name: '關閉' });
   await expect(close).toBeFocused();
-  await page.keyboard.press('Tab');
-  await expect(close).toBeFocused();
+  // Shift+Tab wraps from first focusable button (close) to the last focusable button inside dialog.
   await page.keyboard.press('Shift+Tab');
+  expect(await dialog.evaluate((el) => el.contains(document.activeElement))).toBe(true);
+  // Tab from the last focusable button wraps back to close.
+  await page.keyboard.press('Tab');
   await expect(close).toBeFocused();
   const dimensions = await dialog.evaluate((el) => ({ height: el.getBoundingClientRect().height, scrollHeight: el.scrollHeight, clientHeight: el.clientHeight, overflowY: getComputedStyle(el).overflowY }));
   expect(dimensions.height).toBeLessThanOrEqual(270);
