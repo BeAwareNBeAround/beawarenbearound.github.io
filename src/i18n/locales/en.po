@@ -606,6 +606,11 @@ msgid "profile.available"
 msgstr "Available"
 
 #. js-lingui-explicit-id
+#: src/components/AppHeader.jsx:76
+msgid "emergency.back"
+msgstr "Back"
+
+#. js-lingui-explicit-id
 #: src/pages/profileMessages.js:9
 msgid "profile.basics"
 msgstr "Basic and important information"
@@ -664,6 +669,11 @@ msgstr "Call"
 #: src/pages/FirstAidPage.jsx:33
 msgid "action.stayShort"
 msgstr "Calmly"
+
+#. js-lingui-explicit-id
+#: src/App.jsx:113
+msgid "emergency.quitCancel"
+msgstr "Cancel"
 
 #. js-lingui-explicit-id
 #: src/pages/DiaryEntryDetailPage.jsx:184
@@ -921,7 +931,7 @@ msgid "report.fixture.77e94207d6"
 msgstr "EFHK complete epilepsy diary history (continued)"
 
 #. js-lingui-explicit-id
-#: src/components/AppHeader.jsx:68
+#: src/components/AppHeader.jsx:102
 msgid "header.brandTitle"
 msgstr "EFHK Epilepsy Toolkit"
 
@@ -939,6 +949,16 @@ msgstr "Electroencephalogram (EEG)"
 #: src/pages/FirstAidPage.jsx:36
 msgid "action.helpShort"
 msgstr "Emergency"
+
+#. js-lingui-explicit-id
+#: src/components/BottomNav.jsx:24
+msgid "nav.emergency"
+msgstr "Emergency"
+
+#. js-lingui-explicit-id
+#: src/components/AppHeader.jsx:106
+msgid "emergency.badge"
+msgstr "EMERGENCY"
 
 #. js-lingui-explicit-id
 #: src/data/mockReportB.js:61
@@ -1025,7 +1045,7 @@ msgid "diary.dashboard.title"
 msgstr "Epilepsy and Headache Tracking"
 
 #. js-lingui-explicit-id
-#: src/components/AppHeader.jsx:64
+#: src/components/AppHeader.jsx:98
 #: src/components/diary/A4Page.jsx:14
 #: src/pages/ReportLevelAPage.jsx:26
 msgid "organization.logoAlt"
@@ -1300,8 +1320,8 @@ msgid "report.fixture.1c8ebe35b5"
 msgstr "Key: [T1]=FAS | [T2]=FIAS | [T3]=Absence | [T4]=Myoclonic | [T5]=GTCS"
 
 #. js-lingui-explicit-id
-#: src/components/AppHeader.jsx:76
-#: src/components/AppHeader.jsx:101
+#: src/components/AppHeader.jsx:115
+#: src/components/AppHeader.jsx:140
 msgid "language.selectorLabel"
 msgstr "Language"
 
@@ -1311,6 +1331,11 @@ msgstr "Language"
 #: src/pages/SideEffectsPage.jsx:218
 msgid "diary.eventLog.leave"
 msgstr "Leave"
+
+#. js-lingui-explicit-id
+#: src/App.jsx:112
+msgid "emergency.quitPrompt"
+msgstr "Leaving Emergency Mode will stop the seizure timer and voice guide."
 
 #. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:39
@@ -1822,6 +1847,16 @@ msgstr "Q2: Can I use the app offline?"
 #: src/pages/FirstAidPage.jsx:234
 msgid "faq.question4"
 msgstr "Q3: How does the counter work?"
+
+#. js-lingui-explicit-id
+#: src/App.jsx:114
+msgid "emergency.quitConfirm"
+msgstr "Quit"
+
+#. js-lingui-explicit-id
+#: src/App.jsx:111
+msgid "emergency.quitTitle"
+msgstr "Quit Emergency Mode?"
 
 #. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:29

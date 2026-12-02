@@ -5,7 +5,14 @@ import './AppHeader.css';
 
 const logoUrl = 'https://epilepsy.org.hk/wp-content/uploads/elementor/thumbs/EFHK-abb-Logo-Ver-%E5%9C%93%E5%BA%95-rsi4tzw9b949vi84j6y5gkdzbj2s5xn3mit7czgz2g.png';
 
-export function AppHeader({ language, onLanguageChange, onNavigateHome, hidden = false }) {
+export function AppHeader({
+  language,
+  onLanguageChange,
+  onNavigateHome,
+  hidden = false,
+  emergencyMode = false,
+  onBack,
+}) {
   const [langMenuOpen, setLangMenuOpen] = useState(false);
   const langMenuRef = useRef(null);
 
@@ -46,6 +53,10 @@ export function AppHeader({ language, onLanguageChange, onNavigateHome, hidden =
       return;
     }
     event.preventDefault();
+    if (emergencyMode && onBack) {
+      onBack();
+      return;
+    }
     if (onNavigateHome) {
       onNavigateHome();
       return;
@@ -58,6 +69,29 @@ export function AppHeader({ language, onLanguageChange, onNavigateHome, hidden =
   return (
     <header className={`app-header${hidden ? ' is-hidden' : ''}`}>
       <div className="app-header-inner">
+        {emergencyMode && (
+          <button
+            type="button"
+            className="app-header-back-btn"
+            aria-label={t({ id: 'emergency.back', message: 'Back' })}
+            onClick={onBack}
+          >
+            <svg
+              aria-hidden="true"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M19 12H5" />
+              <path d="m12 19-7-7 7-7" />
+            </svg>
+          </button>
+        )}
         <a href="./" className="app-header-home-link" onClick={handleHomeClick}>
           <img
             src={logoUrl}
@@ -67,6 +101,11 @@ export function AppHeader({ language, onLanguageChange, onNavigateHome, hidden =
           <span className="app-header-title">
             {t({ id: 'header.brandTitle', message: 'EFHK Epilepsy Toolkit' })}
           </span>
+          {emergencyMode && (
+            <span className="app-header-emergency-pill">
+              {t({ id: 'emergency.badge', message: 'EMERGENCY' })}
+            </span>
+          )}
         </a>
 
         <div className="lang-menu" ref={langMenuRef}>

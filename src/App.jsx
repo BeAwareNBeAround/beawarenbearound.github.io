@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { t } from '@lingui/core/macro';
 import { useLingui } from '@lingui/react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { activateLocale, i18n } from './i18n/setup';
@@ -7,6 +8,7 @@ import { useAutoHideChrome } from './hooks/useAutoHideChrome';
 import { useClickCounter } from './hooks/useClickCounter';
 import { AppHeader } from './components/AppHeader';
 import { BottomNav } from './components/BottomNav';
+import ConfirmDialog from './components/diary/ConfirmDialog';
 import FirstAidPage from './pages/FirstAidPage';
 import DiaryDashboardPage from './pages/DiaryDashboardPage';
 import DiaryEntriesPage from './pages/DiaryEntriesPage';
@@ -20,6 +22,7 @@ import ProfilePage from './pages/ProfilePage';
 import ReportLevelAPage from './pages/ReportLevelAPage';
 import ReportLevelBPage from './pages/ReportLevelBPage';
 import ResourcePage from './pages/ResourcePage';
+import EmergencyPage from './pages/EmergencyPage';
 import { resolveRouterBasename } from './utils/routerBase';
 
 // App shell (PLAN06 M13): owns the shared chrome (header + bottom nav),
@@ -31,13 +34,15 @@ import { resolveRouterBasename } from './utils/routerBase';
 export function AppRoutes() {
   useLingui();
   const navigate = useNavigate();
-  const { pathname } = useLocation();
+  const { pathname, key: locationKey } = useLocation();
   const isReport = pathname.startsWith('/diary/report/');
   const isEventRoute = pathname.startsWith('/diary/event');
+  const isEmergency = pathname === '/emergency';
   // Diary list/detail sub-views use their own .diary-subheader instead of
   // the shared AppHeader (BottomNav stays visible).
   const isEntriesRoute = pathname === '/diary/entries' || pathname.startsWith('/diary/entry/');
   const chromeHidden = useAutoHideChrome();
+  const [emergencyQuitOpen, setEmergencyQuitOpen] = useState(false);
   // Captured once at app load so tab switches never change the tracked URL.
   const [targetUrl] = useState(() => window.location.href);
   // Seeded from the activated catalog so shell state and catalogs can
@@ -61,13 +66,24 @@ export function AppRoutes() {
     }
   }
 
+  function handleQuitEmergency() {
+    setEmergencyQuitOpen(false);
+    if (locationKey !== 'default') {
+      navigate(-1);
+      return;
+    }
+    navigate('/');
+  }
+
   return (
     <main className={isReport ? 'main--report' : undefined}>
       {!isReport && !isEventRoute && !isEntriesRoute && <AppHeader
         language={language}
         onLanguageChange={changeLanguage}
         onNavigateHome={navigateHome}
-        hidden={chromeHidden}
+        hidden={!isEmergency && chromeHidden}
+        emergencyMode={isEmergency}
+        onBack={isEmergency ? () => setEmergencyQuitOpen(true) : undefined}
       />}
       <Routes>
         <Route path="/" element={<FirstAidPage counter={counter} language={language} />} />
@@ -86,8 +102,20 @@ export function AppRoutes() {
         <Route path="/diary/report/level-a" element={<ReportLevelAPage />} />
         <Route path="/diary/report/level-b" element={<ReportLevelBPage />} />
         <Route path="/resource" element={<ResourcePage />} />
+        <Route path="/emergency" element={<EmergencyPage language={language} />} />
       </Routes>
-      {!isReport && <BottomNav hidden={chromeHidden} />}
+      {!isReport && !isEmergency && <BottomNav hidden={chromeHidden} />}
+      {isEmergency && emergencyQuitOpen && (
+        <ConfirmDialog
+          id="emergency-quit-dialog"
+          title={t({ id: 'emergency.quitTitle', message: 'Quit Emergency Mode?' })}
+          prompt={t({ id: 'emergency.quitPrompt', message: 'Leaving Emergency Mode will stop the seizure timer and voice guide.' })}
+          cancelLabel={t({ id: 'emergency.quitCancel', message: 'Cancel' })}
+          confirmLabel={t({ id: 'emergency.quitConfirm', message: 'Quit' })}
+          onCancel={() => setEmergencyQuitOpen(false)}
+          onConfirm={handleQuitEmergency}
+        />
+      )}
     </main>
   );
 }

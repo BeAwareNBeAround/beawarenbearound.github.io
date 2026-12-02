@@ -606,6 +606,11 @@ msgid "profile.available"
 msgstr "已提供"
 
 #. js-lingui-explicit-id
+#: src/components/AppHeader.jsx:76
+msgid "emergency.back"
+msgstr "返回"
+
+#. js-lingui-explicit-id
 #: src/pages/profileMessages.js:9
 msgid "profile.basics"
 msgstr "基本與重要資料"
@@ -664,6 +669,11 @@ msgstr "致電"
 #: src/pages/FirstAidPage.jsx:33
 msgid "action.stayShort"
 msgstr "守候計時"
+
+#. js-lingui-explicit-id
+#: src/App.jsx:113
+msgid "emergency.quitCancel"
+msgstr "取消"
 
 #. js-lingui-explicit-id
 #: src/pages/DiaryEntryDetailPage.jsx:184
@@ -921,7 +931,7 @@ msgid "report.fixture.77e94207d6"
 msgstr "EFHK 腦癇日誌歷史總記錄 (接續)"
 
 #. js-lingui-explicit-id
-#: src/components/AppHeader.jsx:68
+#: src/components/AppHeader.jsx:102
 msgid "header.brandTitle"
 msgstr "腦癎錦囊"
 
@@ -939,6 +949,16 @@ msgstr "腦電圖 (EEG)"
 #: src/pages/FirstAidPage.jsx:36
 msgid "action.helpShort"
 msgstr "適時求助"
+
+#. js-lingui-explicit-id
+#: src/components/BottomNav.jsx:24
+msgid "nav.emergency"
+msgstr "緊急"
+
+#. js-lingui-explicit-id
+#: src/components/AppHeader.jsx:106
+msgid "emergency.badge"
+msgstr "緊急模式"
 
 #. js-lingui-explicit-id
 #: src/data/mockReportB.js:61
@@ -1025,7 +1045,7 @@ msgid "diary.dashboard.title"
 msgstr "腦癇及頭痛追蹤"
 
 #. js-lingui-explicit-id
-#: src/components/AppHeader.jsx:64
+#: src/components/AppHeader.jsx:98
 #: src/components/diary/A4Page.jsx:14
 #: src/pages/ReportLevelAPage.jsx:26
 msgid "organization.logoAlt"
@@ -1300,8 +1320,8 @@ msgid "report.fixture.1c8ebe35b5"
 msgstr "標籤對照：[T1]=FAS | [T2]=FIAS | [T3]=Absence | [T4]=Myoclonic | [T5]=GTCS"
 
 #. js-lingui-explicit-id
-#: src/components/AppHeader.jsx:76
-#: src/components/AppHeader.jsx:101
+#: src/components/AppHeader.jsx:115
+#: src/components/AppHeader.jsx:140
 msgid "language.selectorLabel"
 msgstr "語言"
 
@@ -1311,6 +1331,11 @@ msgstr "語言"
 #: src/pages/SideEffectsPage.jsx:218
 msgid "diary.eventLog.leave"
 msgstr "確定離開"
+
+#. js-lingui-explicit-id
+#: src/App.jsx:112
+msgid "emergency.quitPrompt"
+msgstr "離開緊急模式會停止發作計時器同語音指引。"
 
 #. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:39
@@ -1822,6 +1847,16 @@ msgstr "Q2: 如何確保離線時也能使用？"
 #: src/pages/FirstAidPage.jsx:234
 msgid "faq.question4"
 msgstr "Q3: 為什麼點擊次數沒有立即更新？"
+
+#. js-lingui-explicit-id
+#: src/App.jsx:114
+msgid "emergency.quitConfirm"
+msgstr "退出"
+
+#. js-lingui-explicit-id
+#: src/App.jsx:111
+msgid "emergency.quitTitle"
+msgstr "退出緊急模式？"
 
 #. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:29

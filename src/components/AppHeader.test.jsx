@@ -127,3 +127,21 @@ test('closes the language menu on Escape and outside pointerdown, but stays open
   fireEvent.pointerDown(document.body);
   expect(screen.queryByRole('menuitem')).not.toBeInTheDocument();
 });
+
+test('renders a Back button and emergency badge in emergencyMode and routes Back and brand clicks through onBack', () => {
+  const onBack = vi.fn();
+  const onNavigateHome = vi.fn();
+  renderHeader('zh-HK', { emergencyMode: true, onBack, onNavigateHome });
+
+  const backButton = screen.getByRole('button', { name: '返回' });
+  expect(backButton).toBeInTheDocument();
+  expect(screen.getByText('緊急模式')).toHaveClass('app-header-emergency-pill');
+
+  fireEvent.click(backButton);
+  expect(onBack).toHaveBeenCalledTimes(1);
+  expect(onNavigateHome).not.toHaveBeenCalled();
+
+  fireEvent.click(screen.getByRole('link', { name: /腦癎錦囊/ }));
+  expect(onBack).toHaveBeenCalledTimes(2);
+  expect(onNavigateHome).not.toHaveBeenCalled();
+});

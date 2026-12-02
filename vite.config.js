@@ -23,6 +23,7 @@ const STATIC_ROUTES = [
   'diary/report/level-a',
   'diary/report/level-b',
   'resource',
+  'emergency',
 ];
 
 function staticRouteHtmlPlugin() {

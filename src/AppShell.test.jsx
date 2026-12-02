@@ -115,12 +115,16 @@ test('renders the bottom nav on every route with the active tab marked', async (
   const firstAidTab = await screen.findByRole('link', { name: '指南' });
   const diaryTab = screen.getByRole('link', { name: '日記' });
   const resourceTab = screen.getByRole('link', { name: '資源' });
+  const emergencyTab = screen.getByRole('link', { name: '緊急' });
   expect(firstAidTab).toHaveAttribute('aria-current', 'page');
   expect(diaryTab).not.toHaveAttribute('aria-current');
   expect(resourceTab).not.toHaveAttribute('aria-current');
+  expect(emergencyTab).not.toHaveAttribute('aria-current');
+  expect(emergencyTab).toHaveAttribute('href', '/emergency');
   expect(firstAidTab.querySelector('svg')).toBeInTheDocument();
   expect(diaryTab.querySelector('svg')).toBeInTheDocument();
   expect(resourceTab.querySelector('svg')).toBeInTheDocument();
+  expect(emergencyTab.querySelector('svg')).toBeInTheDocument();
 });
 
 test('switches to the diary dashboard and back via the bottom nav without re-counting the visit', async () => {
@@ -157,12 +161,14 @@ test('localizes the bottom tab labels when the app language changes', async () =
   expect(screen.getByRole('link', { name: '指南' })).toBeInTheDocument();
   expect(screen.getByRole('link', { name: '日记' })).toBeInTheDocument();
   expect(screen.getByRole('link', { name: '资源' })).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: '紧急' })).toBeInTheDocument();
 
   fireEvent.click(screen.getByRole('button', { name: '语言' }));
   fireEvent.click(screen.getByRole('menuitem', { name: 'EN' }));
   expect(screen.getByRole('link', { name: 'First Aid' })).toBeInTheDocument();
   expect(screen.getByRole('link', { name: 'Diary' })).toBeInTheDocument();
   expect(screen.getByRole('link', { name: 'Resource' })).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: 'Emergency' })).toBeInTheDocument();
 });
 
 test('auto-hides the header and bottom nav on downward scroll, closes any open language menu, and reveals them after scrolling up at least 5vh', async () => {
@@ -198,6 +204,51 @@ test('auto-hides the header and bottom nav on downward scroll, closes any open l
   expect(header).not.toHaveClass('is-hidden');
   expect(bottomNav).not.toHaveClass('is-hidden');
   expect(screen.queryByRole('menuitem')).not.toBeInTheDocument();
+});
+
+test('emergency mode hides the bottom nav, keeps the header pinned, and confirms before quitting via Back', async () => {
+  Object.defineProperty(window, 'innerHeight', { value: 800, configurable: true, writable: true });
+  Object.defineProperty(window, 'scrollY', { value: 0, configurable: true, writable: true });
+  const { container, counter } = renderShell(['/']);
+
+  expect(await screen.findByRole('heading', { name: "Be Aware n' Be Around" })).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('link', { name: '緊急' }));
+
+  expect(container.querySelector('.bottom-nav')).toBeNull();
+  const header = screen.getByRole('banner');
+  expect(screen.getByText('緊急模式')).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: '返回' })).toBeInTheDocument();
+
+  // Scrolling down must not hide the top bar in emergency mode.
+  window.scrollY = 200;
+  fireEvent.scroll(window);
+  expect(header).not.toHaveClass('is-hidden');
+
+  // Clicking Back opens a native confirmation dialog with Cancel focused.
+  fireEvent.click(screen.getByRole('button', { name: '返回' }));
+  const dialog = screen.getByRole('dialog', { name: '退出緊急模式？' });
+  expect(dialog).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: '取消' })).toHaveFocus();
+
+  // Cancelling keeps the user in emergency mode.
+  fireEvent.click(screen.getByRole('button', { name: '取消' }));
+  expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  expect(screen.getByText('緊急模式')).toBeInTheDocument();
+
+  // Confirming quits emergency mode and returns to the previous route without extra visit POST.
+  fireEvent.click(screen.getByRole('button', { name: '返回' }));
+  fireEvent.click(screen.getByRole('button', { name: '退出' }));
+  expect(await screen.findByRole('heading', { name: "Be Aware n' Be Around" })).toBeInTheDocument();
+  expect(container.querySelector('.bottom-nav')).not.toBeNull();
+  expect(visitPosts(counter.requests)).toHaveLength(1);
+});
+
+test('quitting emergency mode when opened directly falls back to /', async () => {
+  renderShell(['/emergency']);
+
+  fireEvent.click(await screen.findByRole('button', { name: '返回' }));
+  fireEvent.click(screen.getByRole('button', { name: '退出' }));
+  expect(await screen.findByRole('heading', { name: "Be Aware n' Be Around" })).toBeInTheDocument();
 });
 
 test('resolveRouterBasename defaults to "/" and normalizes subfolder base paths', () => {
