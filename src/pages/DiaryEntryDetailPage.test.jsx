@@ -12,6 +12,7 @@ vi.mock('../services/diaryEntries', () => ({
   updateEntry: vi.fn(async () => undefined),
   deleteEntry: vi.fn(async () => true),
   listEntries: vi.fn(async () => []),
+  listEntriesByDateRange: vi.fn(async () => []),
   listRecent: vi.fn(async () => []),
 }));
 
@@ -329,4 +330,102 @@ test('mounting with navigation state { saved: true } shows the saved toast for 2
   } finally {
     vi.useRealTimers();
   }
+});
+
+test.each([
+  ['seizure'],
+  ['headache'],
+  ['medication'],
+  ['sideEffects'],
+  ['health'],
+])('from /diary: detail → Edit → Back (without saving) → Back returns to /diary (%s)', async (type) => {
+  const entry = entries[type];
+  getEntry.mockResolvedValue(entry);
+  renderDetail({ path: `/diary/entry/${entry.id}`, from: '/diary' });
+
+  await screen.findByRole('button', { name: 'Edit' });
+  fireEvent.click(screen.getByRole('button', { name: 'Edit' }));
+
+  // Wait for editor to settle (Save button appears once editing entry loads).
+  await screen.findByRole('button', { name: 'Save' });
+  fireEvent.click(screen.getByRole('button', { name: '← Back' }));
+
+  // Back on single record detail view.
+  await screen.findByRole('button', { name: 'Edit' });
+  expect(screen.getByTestId('location').textContent).toBe(`/diary/entry/${entry.id}`);
+
+  // Clicking Back again must return to /diary, NOT loop back to the editor.
+  fireEvent.click(screen.getByRole('button', { name: '← Back' }));
+  expect(screen.getByTestId('location').textContent).toBe('/diary');
+});
+
+test('from /diary/entries?date=2026-09-15: detail → Edit → Back → Back preserves date filter', async () => {
+  getEntry.mockResolvedValue(entries.medication);
+  renderDetail({ path: '/diary/entry/m1', from: '/diary/entries?date=2026-09-15' });
+
+  await screen.findByRole('button', { name: 'Edit' });
+  fireEvent.click(screen.getByRole('button', { name: 'Edit' }));
+
+  await screen.findByRole('button', { name: 'Save' });
+  fireEvent.click(screen.getByRole('button', { name: '← Back' }));
+
+  await screen.findByRole('button', { name: 'Edit' });
+  fireEvent.click(screen.getByRole('button', { name: '← Back' }));
+  expect(screen.getByTestId('location').textContent).toBe('/diary/entries?date=2026-09-15');
+});
+
+test('from /diary: detail → Edit → Save → shows saved toast on detail → Back returns to /diary', async () => {
+  getEntry.mockResolvedValue(entries.seizure);
+  renderDetail({ path: '/diary/entry/e1', from: '/diary' });
+
+  await screen.findByRole('button', { name: 'Edit' });
+  fireEvent.click(screen.getByRole('button', { name: 'Edit' }));
+
+  await screen.findByRole('button', { name: 'Save' });
+  await act(async () => {
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+    await Promise.resolve();
+  });
+
+  await screen.findByRole('button', { name: 'Edit' });
+  expect(screen.getByTestId('location').textContent).toBe('/diary/entry/e1');
+  expect(screen.getByRole('status')).toHaveTextContent('Entry saved!');
+
+  fireEvent.click(screen.getByRole('button', { name: '← Back' }));
+  expect(screen.getByTestId('location').textContent).toBe('/diary');
+});
+
+test('from /diary: detail → Edit → dirty change → Back → Leave → Back returns to /diary', async () => {
+  getEntry.mockResolvedValue(entries.seizure);
+  renderDetail({ path: '/diary/entry/e1', from: '/diary' });
+
+  await screen.findByRole('button', { name: 'Edit' });
+  fireEvent.click(screen.getByRole('button', { name: 'Edit' }));
+
+  await screen.findByRole('button', { name: 'Save' });
+  fireEvent.click(screen.getByRole('button', { name: 'Major seizure' }));
+  fireEvent.click(screen.getByRole('button', { name: '← Back' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Leave' }));
+
+  await screen.findByRole('button', { name: 'Edit' });
+  fireEvent.click(screen.getByRole('button', { name: '← Back' }));
+  expect(screen.getByTestId('location').textContent).toBe('/diary');
+});
+
+test('direct deep-link to /diary/entry/:id (no prior history) falls back to /diary on Back', async () => {
+  getEntry.mockResolvedValueOnce(entries.seizure);
+  activateLocale('en');
+  vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, json: async () => ({ status: 'success', metrics: {} }) })));
+  render(
+    <I18nProvider i18n={i18n}>
+      <MemoryRouter initialEntries={['/diary/entry/e1']}>
+        <Location />
+        <AppRoutes />
+      </MemoryRouter>
+    </I18nProvider>,
+  );
+
+  await screen.findByRole('button', { name: 'Edit' });
+  fireEvent.click(screen.getByRole('button', { name: '← Back' }));
+  expect(screen.getByTestId('location').textContent).toBe('/diary');
 });

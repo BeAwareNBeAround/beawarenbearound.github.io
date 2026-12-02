@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { t } from '@lingui/core/macro';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import SubViewLayout from '../components/SubViewLayout';
 import CustomItemList from '../components/diary/CustomItemList';
 import ConfirmDialog from '../components/diary/ConfirmDialog';
@@ -8,6 +8,7 @@ import TagCloud from '../components/diary/TagCloud';
 import usePageBodyClass from '../hooks/usePageBodyClass';
 import { useEditingEntry } from '../hooks/useEditingEntry';
 import { useUnsavedChanges } from '../hooks/useUnsavedGuard';
+import { markEntrySaved } from '../utils/entrySavedNotice';
 import { navigateWithViewTransition } from '../utils/viewTransition';
 import { healthTagOptions } from '../utils/entryPresentation';
 import { addEntry, updateEntry } from '../services/diaryEntries';
@@ -16,6 +17,7 @@ import '../styles/event-log.css';
 
 export default function HealthStatePage() {
   const navigate = useNavigate();
+  const location = useLocation();
   usePageBodyClass('page-event-log');
   const [eventTime, setEventTime] = useState(localNowValue);
   const [selected, setSelected] = useState([]);
@@ -79,7 +81,12 @@ export default function HealthStatePage() {
         await updateEntry(editingEntry.id, { time: eventTime, data });
         setIsDirty(false);
         // Back to the detail view that Edit came from; it hosts the toast.
-        navigateWithViewTransition(navigate, `/diary/entry/${editingEntry.id}`, 'vt-slide-out-right', { state: { saved: true } });
+        if (location.state?.fromDetail) {
+          markEntrySaved(editingEntry.id);
+          navigateWithViewTransition(navigate, -1, 'vt-slide-out-right');
+        } else {
+          navigateWithViewTransition(navigate, `/diary/entry/${editingEntry.id}`, 'vt-slide-out-right', { replace: true, state: { saved: true } });
+        }
         return;
       }
       await addEntry({ type: 'health', time: eventTime, data });
@@ -92,8 +99,15 @@ export default function HealthStatePage() {
 
   function leaveToMenu() {
     setLeaveConfirmOpen(false);
-    const destination = editingEntry ? `/diary/entry/${editingEntry.id}` : '/diary/event';
-    navigateWithViewTransition(navigate, destination, 'vt-slide-out-right');
+    if (editingEntry) {
+      if (location.state?.fromDetail) {
+        navigateWithViewTransition(navigate, -1, 'vt-slide-out-right');
+        return;
+      }
+      navigateWithViewTransition(navigate, `/diary/entry/${editingEntry.id}`, 'vt-slide-out-right', { replace: true });
+      return;
+    }
+    navigateWithViewTransition(navigate, '/diary/event', 'vt-slide-out-right');
   }
 
   function handleBack() {

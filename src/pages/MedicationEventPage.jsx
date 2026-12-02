@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { t } from '@lingui/core/macro';
 import { useLingui } from '@lingui/react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import SubViewLayout from '../components/SubViewLayout';
 import ConfirmDialog from '../components/diary/ConfirmDialog';
 import MedicationPhoto from '../components/diary/MedicationPhoto';
@@ -18,6 +18,7 @@ import {
 } from '../utils/medicationDisplay';
 import { defaultSlotForHour, deriveDailySlotsForDate } from '../utils/medicationSchedule';
 import { localNowValue } from '../utils/localNowValue';
+import { markEntrySaved } from '../utils/entrySavedNotice';
 import { navigateWithViewTransition } from '../utils/viewTransition';
 import '../styles/event-log.css';
 import '../styles/medication-event.css';
@@ -64,6 +65,7 @@ function hydrateItemsFromEntry(entryItems) {
 export default function MedicationEventPage() {
   const { i18n } = useLingui();
   const navigate = useNavigate();
+  const location = useLocation();
   usePageBodyClass('page-event-log');
 
   const initialNow = useMemo(() => localNowValue(), []);
@@ -281,7 +283,12 @@ export default function MedicationEventPage() {
       if (editingEntry) {
         await updateEntry(editingEntry.id, { time: eventTime, data });
         setIsDirty(false);
-        navigateWithViewTransition(navigate, `/diary/entry/${editingEntry.id}`, 'vt-slide-out-right', { state: { saved: true } });
+        if (location.state?.fromDetail) {
+          markEntrySaved(editingEntry.id);
+          navigateWithViewTransition(navigate, -1, 'vt-slide-out-right');
+        } else {
+          navigateWithViewTransition(navigate, `/diary/entry/${editingEntry.id}`, 'vt-slide-out-right', { replace: true, state: { saved: true } });
+        }
         return;
       }
       await addEntry({ type: 'medication', time: eventTime, data });
@@ -294,8 +301,15 @@ export default function MedicationEventPage() {
 
   function leaveToMenu() {
     setLeaveConfirmOpen(false);
-    const destination = editingEntry ? `/diary/entry/${editingEntry.id}` : '/diary/event';
-    navigateWithViewTransition(navigate, destination, 'vt-slide-out-right');
+    if (editingEntry) {
+      if (location.state?.fromDetail) {
+        navigateWithViewTransition(navigate, -1, 'vt-slide-out-right');
+        return;
+      }
+      navigateWithViewTransition(navigate, `/diary/entry/${editingEntry.id}`, 'vt-slide-out-right', { replace: true });
+      return;
+    }
+    navigateWithViewTransition(navigate, '/diary/event', 'vt-slide-out-right');
   }
 
   function handleBack() {

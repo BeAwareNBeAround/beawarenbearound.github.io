@@ -18,6 +18,7 @@ import {
   triggerTagOptions,
 } from '../utils/entryPresentation';
 import { deleteEntry, getEntry } from '../services/diaryEntries';
+import { clearEntrySaved, hasEntrySaved } from '../utils/entrySavedNotice';
 import { formatMedicationDose } from '../utils/medicationDisplay';
 import '../styles/entry-detail.css';
 
@@ -40,8 +41,13 @@ export default function DiaryEntryDetailPage() {
   const [status, setStatus] = useState('loading'); // loading | ready | missing | error
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [deleteFailed, setDeleteFailed] = useState(false);
-  // Set by M19-006's edit-save via router navigation state.
-  const [savedToast, setSavedToast] = useState(Boolean(location.state?.saved));
+  // Set by edit-save via router navigation state (direct mount) or the
+  // StrictMode-safe entrySavedNotice helper (when editor pops via navigate(-1)).
+  const [savedToast, setSavedToast] = useState(() => Boolean(location.state?.saved) || hasEntrySaved(id));
+
+  useEffect(() => {
+    if (hasEntrySaved(id)) clearEntrySaved(id);
+  }, [id]);
 
   const load = useCallback(() => {
     getEntry(id)
@@ -67,11 +73,20 @@ export default function DiaryEntryDetailPage() {
   }, [savedToast]);
 
   function goBack() {
-    navigateWithViewTransition(navigate, -1, 'vt-slide-out-right');
+    if (location.key !== 'default') {
+      navigateWithViewTransition(navigate, -1, 'vt-slide-out-right');
+      return;
+    }
+    navigateWithViewTransition(navigate, '/diary', 'vt-slide-out-right');
   }
 
   function openEdit() {
-    navigateWithViewTransition(navigate, `${EDIT_ROUTES[entry.type]}?edit=${entry.id}`, 'vt-slide-in-right');
+    navigateWithViewTransition(
+      navigate,
+      `${EDIT_ROUTES[entry.type]}?edit=${entry.id}`,
+      'vt-slide-in-right',
+      { state: { fromDetail: true } },
+    );
   }
 
   function confirmDelete() {
