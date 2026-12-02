@@ -59,7 +59,7 @@ msgid "report.fixture.7c32d40e5e"
 msgstr "--- End of system records; all historical data shown in full ---"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryEntriesPage.jsx:92
+#: src/pages/DiaryEntriesPage.jsx:93
 msgid "diary.entries.end"
 msgstr "— End of list —"
 
@@ -583,7 +583,7 @@ msgid "profile.t2"
 msgstr "Alcohol"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryEntriesPage.jsx:75
+#: src/pages/DiaryEntriesPage.jsx:76
 #: src/pages/DiaryEntryDetailPage.jsx:94
 msgid "diary.entries.title"
 msgstr "All entries"
@@ -1097,7 +1097,7 @@ msgid "profile.surgeriesPlaceholder"
 msgstr "Enter surgical history..."
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryEntriesPage.jsx:95
+#: src/pages/DiaryEntriesPage.jsx:96
 msgid "diary.entry.deleted"
 msgstr "Entry deleted"
 
@@ -1679,7 +1679,7 @@ msgid "diary.recent.empty"
 msgstr "No entries yet — tap the ✏️ button below to record your first one."
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryEntriesPage.jsx:84
+#: src/pages/DiaryEntriesPage.jsx:85
 msgid "diary.entries.empty"
 msgstr "No entries yet. Saved records will appear here."
 
@@ -1988,7 +1988,7 @@ msgstr "Record time"
 
 #. js-lingui-explicit-id
 #: src/pages/DiaryDashboardPage.jsx:68
-#: src/pages/DiaryEntriesPage.jsx:80
+#: src/pages/DiaryEntriesPage.jsx:81
 #: src/pages/DiaryEntryDetailPage.jsx:103
 #: src/pages/DiaryEntryDetailPage.jsx:193
 msgid "diary.recordsUnavailable"

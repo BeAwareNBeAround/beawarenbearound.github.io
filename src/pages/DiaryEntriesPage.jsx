@@ -37,13 +37,14 @@ export default function DiaryEntriesPage() {
     loadingRef.current = true;
     listEntries({ limit: PAGE_SIZE, before })
       .then((page) => {
+        loadingRef.current = false;
         setEntries((prev) => (before ? [...prev, ...page] : page));
         setHasMore(page.length === PAGE_SIZE);
         setStatus('ready');
       })
-      .catch(() => setStatus('error'))
-      .finally(() => {
+      .catch(() => {
         loadingRef.current = false;
+        setStatus('error');
       });
   }, []);
 

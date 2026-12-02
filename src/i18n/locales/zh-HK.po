@@ -59,7 +59,7 @@ msgid "report.fixture.7c32d40e5e"
 msgstr "--- 系統紀錄至此，以上為歷年全部無刪減資料 ---"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryEntriesPage.jsx:92
+#: src/pages/DiaryEntriesPage.jsx:93
 msgid "diary.entries.end"
 msgstr "— 已顯示全部記錄 —"
 
@@ -583,7 +583,7 @@ msgid "profile.t2"
 msgstr "飲酒"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryEntriesPage.jsx:75
+#: src/pages/DiaryEntriesPage.jsx:76
 #: src/pages/DiaryEntryDetailPage.jsx:94
 msgid "diary.entries.title"
 msgstr "全部記錄"
@@ -1097,7 +1097,7 @@ msgid "profile.surgeriesPlaceholder"
 msgstr "輸入手術紀錄..."
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryEntriesPage.jsx:95
+#: src/pages/DiaryEntriesPage.jsx:96
 msgid "diary.entry.deleted"
 msgstr "記錄已刪除"
 
@@ -1679,7 +1679,7 @@ msgid "diary.recent.empty"
 msgstr "尚無記錄 — 點擊右下角 ✏️ 按鈕開始記錄。"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryEntriesPage.jsx:84
+#: src/pages/DiaryEntriesPage.jsx:85
 msgid "diary.entries.empty"
 msgstr "尚無記錄。已儲存的記錄會顯示在這裡。"
 
@@ -1988,7 +1988,7 @@ msgstr "記錄時間"
 
 #. js-lingui-explicit-id
 #: src/pages/DiaryDashboardPage.jsx:68
-#: src/pages/DiaryEntriesPage.jsx:80
+#: src/pages/DiaryEntriesPage.jsx:81
 #: src/pages/DiaryEntryDetailPage.jsx:103
 #: src/pages/DiaryEntryDetailPage.jsx:193
 msgid "diary.recordsUnavailable"
