@@ -43,14 +43,29 @@ test('Resource view renders locale-specific EFHK links, untargeted Online course
   const igLink = page.getByRole('link', { name: /Instagram/ });
   await expect(fbLink).toHaveAttribute('href', 'https://www.facebook.com/EFHK.org');
   await expect(fbLink).toHaveAttribute('target', '_blank');
+  await expect(fbLink.locator('svg[data-social-icon="facebook"]')).toBeVisible();
   await expect(igLink).toHaveAttribute('href', 'https://instagram.com/efhkorg');
   await expect(igLink).toHaveAttribute('target', '_blank');
+  await expect(igLink.locator('svg[data-social-icon="instagram"]')).toBeVisible();
 
   // Back button returns to /resource
   await page.getByRole('button', { name: '← Back' }).click();
   await expect(page).toHaveURL(/\/resource$/);
   await expect(page.locator('.app-header')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Epilepsy Foundation of Hong Kong Resource Centre' })).toBeVisible();
+
+  // Navigate to Online courses coming-soon sub-view and return
+  await page.getByRole('button', { name: /📚 Online courses/ }).click();
+  await expect(page).toHaveURL(/\/resource\/courses$/);
+  await expect(page.locator('.app-header')).toHaveCount(0);
+  await expect(page.locator('.subview-header')).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Online courses' })).toBeVisible();
+  await expect(page.getByText('Coming soon')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Resource' })).toHaveAttribute('aria-current', 'page');
+
+  await page.getByRole('button', { name: '← Back' }).click();
+  await expect(page).toHaveURL(/\/resource$/);
+  await expect(page.locator('.app-header')).toBeVisible();
 });
 
 test('Social media sub-view header spans full width on wide viewports with centered 540px inner controls', async ({ page }) => {
