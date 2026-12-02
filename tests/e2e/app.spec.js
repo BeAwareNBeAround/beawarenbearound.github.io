@@ -349,7 +349,7 @@ test('event log fields stay inside their form sections on mobile', async ({ page
   await page.getByRole('link', { name: '日記', exact: true }).click();
   await page.locator('#fabRecord').click();
   await page.locator('#btn-attack').click();
-  for (const selector of ['.datetime-picker', '.textarea-box']) {
+  for (const selector of ['.rtp-field-row', '.textarea-box']) {
     const control = page.locator(selector);
     const bounds = await control.boundingBox();
     const section = await control.locator('xpath=ancestor::div[contains(concat(" ", normalize-space(@class), " "), " form-section ")]').boundingBox();

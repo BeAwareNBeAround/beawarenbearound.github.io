@@ -5,6 +5,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import SubViewLayout from '../components/SubViewLayout';
 import ConfirmDialog from '../components/diary/ConfirmDialog';
 import MedicationPhoto from '../components/diary/MedicationPhoto';
+import RecordTimePicker from '../components/diary/RecordTimePicker';
 import usePageBodyClass from '../hooks/usePageBodyClass';
 import { useEditingEntry } from '../hooks/useEditingEntry';
 import { useUnsavedChanges } from '../hooks/useUnsavedGuard';
@@ -624,13 +625,11 @@ export default function MedicationEventPage() {
             <label className="section-header" htmlFor="med-event-time">
               {t({ id: 'diary.recordTime', message: 'Record time' })}
             </label>
-            <input
+            <RecordTimePicker
               id="med-event-time"
-              type="datetime-local"
-              className="datetime-picker"
               value={eventTime}
-              onChange={(e) => {
-                setEventTime(e.target.value);
+              onChange={(next) => {
+                setEventTime(next);
                 setIsDirty(true);
               }}
             />

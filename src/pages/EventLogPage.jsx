@@ -4,6 +4,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import SubViewLayout from '../components/SubViewLayout';
 import ConfirmDialog from '../components/diary/ConfirmDialog';
 import OptionGroup from '../components/diary/OptionGroup';
+import RecordTimePicker from '../components/diary/RecordTimePicker';
 import TagCloud from '../components/diary/TagCloud';
 import usePageBodyClass from '../hooks/usePageBodyClass';
 import { useEditingEntry } from '../hooks/useEditingEntry';
@@ -129,13 +130,12 @@ export default function EventLogPage({ variant = 'seizure' }) {
         <>
       <div className="form-section" style={{ marginTop: 0, borderTop: 'none' }}>
         <label className="section-header" htmlFor="event-time">{timeLabel}</label>
-        <input
+        <RecordTimePicker
           id="event-time"
-          type="datetime-local"
-          className="datetime-picker"
           value={eventTime}
-          onChange={(e) => {
-            setEventTime(e.target.value);
+          modalTitle={timeLabel}
+          onChange={(next) => {
+            setEventTime(next);
             setIsDirty(true);
           }}
         />

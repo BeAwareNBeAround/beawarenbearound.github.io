@@ -57,7 +57,7 @@ test.each([
   expect(container.querySelectorAll('header')).toHaveLength(1);
   expect(container.querySelector('.app-header')).toBeNull();
   expect(container.querySelector('.bottom-nav a[href="/diary"]')).toHaveAttribute('aria-current', 'page');
-  expect(container.querySelector('input[type="datetime-local"]')).toHaveValue('2026-09-17T17:30');
+  expect(container.querySelector('#event-time')).toHaveAttribute('data-value', '2026-09-17T17:30');
 });
 
 test('back returns to /diary/event immediately when unchanged and cleans up the body class on unmount', () => {
@@ -148,7 +148,7 @@ test('severity and pattern options toggle and the cluster counter has a floor an
   unmount();
 
   const { container: headacheContainer } = renderApp('zh-HK', '/diary/event/headache');
-  expect(screen.getByLabelText('頭痛時間')).toHaveValue('2026-09-17T17:30');
+  expect(screen.getByLabelText('頭痛時間')).toHaveAttribute('data-value', '2026-09-17T17:30');
   const mild = screen.getByRole('button', { name: '輕度/中度頭痛' });
   fireEvent.click(mild);
   expect(mild).toHaveClass('active');
@@ -290,7 +290,7 @@ test('editing a stored seizure pre-fills every control', async () => {
   const { container } = renderApp('en', '/diary/event/seizure?edit=e1');
   await settleEditLoad();
 
-  expect(screen.getByLabelText('Seizure time')).toHaveValue('2026-09-15T16:00');
+  expect(screen.getByLabelText('Seizure time')).toHaveAttribute('data-value', '2026-09-15T16:00');
   expect(screen.getByRole('button', { name: 'Minor seizure' })).toHaveAttribute('aria-pressed', 'true');
   expect(screen.getByRole('button', { name: 'Cluster / repeated seizures' })).toHaveAttribute('aria-pressed', 'true');
   expect(container.querySelector('#attack-count')).toHaveTextContent('3');
@@ -330,7 +330,7 @@ test('an unknown edit id falls back to create-mode defaults and drops the edit p
   renderApp('en', '/diary/event/seizure?edit=nope');
   await settleEditLoad();
 
-  expect(screen.getByLabelText('Seizure time')).toHaveValue('2026-09-17T17:30');
+  expect(screen.getByLabelText('Seizure time')).toHaveAttribute('data-value', '2026-09-17T17:30');
   expect(screen.getByTestId('location').textContent).toBe('/diary/event/seizure');
 
   await act(async () => {

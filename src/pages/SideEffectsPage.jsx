@@ -3,6 +3,7 @@ import { t } from '@lingui/core/macro';
 import { useLocation, useNavigate } from 'react-router-dom';
 import SubViewLayout from '../components/SubViewLayout';
 import ConfirmDialog from '../components/diary/ConfirmDialog';
+import RecordTimePicker from '../components/diary/RecordTimePicker';
 import TagCloud from '../components/diary/TagCloud';
 import usePageBodyClass from '../hooks/usePageBodyClass';
 import { useEditingEntry } from '../hooks/useEditingEntry';
@@ -129,13 +130,11 @@ export default function SideEffectsPage() {
         <>
       <div className="form-section" style={{ marginTop: 0, borderTop: 'none' }}>
         <label className="section-header" htmlFor="event-time">{t({ id: 'diary.recordTime', message: 'Record time' })}</label>
-        <input
+        <RecordTimePicker
           id="event-time"
-          type="datetime-local"
-          className="datetime-picker"
           value={eventTime}
-          onChange={(e) => {
-            setEventTime(e.target.value);
+          onChange={(next) => {
+            setEventTime(next);
             setIsDirty(true);
           }}
         />

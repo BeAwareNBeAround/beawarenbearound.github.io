@@ -108,9 +108,7 @@ test.describe('diary view baselines', () => {
     await openDiary(page, '繁體', { seed: true });
     await page.locator('#fabRecord').click();
     await page.locator('#btn-health').click();
-    // The form defaults its time to the current wall clock (localNowValue), so
-    // the baseline would rot daily without pinning the field to a fixed value.
-    await page.fill('#event-time', '2026-09-14T15:30');
+    // The clock is pinned in openDiary, so #event-time defaults deterministically to 2026-09-14T12:00.
     await page.getByLabel('健康狀況備註').fill('第一天經痛');
     await page.getByRole('button', { name: '← 返回' }).click();
     await expect(page.getByRole('dialog', { name: '尚未儲存' })).toBeVisible();

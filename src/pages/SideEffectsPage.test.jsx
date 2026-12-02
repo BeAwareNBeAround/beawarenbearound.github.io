@@ -59,7 +59,7 @@ test.each([
   expect(within(subheader).getByRole('button', { name: back })).toBeVisible();
   expect(within(subheader).getByText(title)).toBeVisible();
   expect(within(subheader).getByRole('button', { name: save })).toBeVisible();
-  expect(container.querySelector('#event-time')).toHaveValue('2026-09-17T17:30');
+  expect(container.querySelector('#event-time')).toHaveAttribute('data-value', '2026-09-17T17:30');
   expect(screen.getByRole('button', { name: firstTag })).toBeVisible();
   expect(screen.getByRole('button', { name: tremorTag })).toBeVisible();
 });
@@ -168,7 +168,7 @@ test('editing a side-effects entry pre-selects stored tags including custom labe
   renderApp('en', '/diary/event/side-effects?edit=s1');
   await settleEditLoad();
 
-  expect(screen.getByLabelText('Record time')).toHaveValue('2026-09-14T08:00');
+  expect(screen.getByLabelText('Record time')).toHaveAttribute('data-value', '2026-09-14T08:00');
   expect(screen.getByRole('button', { name: 'Drowsiness/fatigue' })).toHaveAttribute('aria-pressed', 'true');
   expect(screen.getByRole('button', { name: 'Blurred vision' })).toHaveAttribute('aria-pressed', 'true');
   expect(screen.getByLabelText('Extra observations / notes')).toHaveValue('two hours after dosing');

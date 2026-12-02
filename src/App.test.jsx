@@ -351,9 +351,8 @@ test('does not describe the unreachable toy mode in the setup or FAQ sub-views',
   expect(within(setupCard).queryByText('開啟錄音模式後，點擊任何顏色按鍵錄製聲音（最長60秒），關閉後點擊按鍵即可播放。')).not.toBeInTheDocument();
   expect(within(setupCard).getByText('點擊顏色按鍵，手機會播放該步驟的急救指示。')).toBeInTheDocument();
   fireEvent.click(screen.getByRole('button', { name: '← 返回' }));
-  await waitFor(() => expect(window.location.pathname).toBe('/'));
-
-  fireEvent.click(screen.getByRole('button', { name: '❓ 常見問題 (FAQ)' }));
+  const faqBtn = await screen.findByRole('button', { name: '❓ 常見問題 (FAQ)' });
+  fireEvent.click(faqBtn);
   const faqCard = document.querySelector('.guide-subview-card');
   expect(within(faqCard).queryByRole('heading', { name: 'Q2: 玩具模式錄音失敗怎麼辦？' })).not.toBeInTheDocument();
   expect(within(faqCard).queryByText('錄音功能需要麥克風權限。請允許瀏覽器存取麥克風，並確保裝置未處於靜音模式。')).not.toBeInTheDocument();

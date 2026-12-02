@@ -59,7 +59,7 @@ test.each([
   expect(within(subheader).getByRole('button', { name: back })).toBeVisible();
   expect(within(subheader).getByText(title)).toBeVisible();
   expect(within(subheader).getByRole('button', { name: save })).toBeVisible();
-  expect(container.querySelector('#event-time')).toHaveValue('2026-09-17T17:30');
+  expect(container.querySelector('#event-time')).toHaveAttribute('data-value', '2026-09-17T17:30');
   expect(screen.getByRole('button', { name: periodTag })).toBeVisible();
   expect(screen.getByRole('button', { name: urtiTag })).toBeVisible();
 });
@@ -149,7 +149,7 @@ test('editing a health entry pre-selects tags and pre-fills stored custom item t
   renderApp('zh-HK', '/diary/event/health?edit=h1');
   await settleEditLoad();
 
-  expect(screen.getByLabelText('記錄時間')).toHaveValue('2026-09-13T19:30');
+  expect(screen.getByLabelText('記錄時間')).toHaveAttribute('data-value', '2026-09-13T19:30');
   expect(screen.getByRole('button', { name: '女性生理期' })).toHaveAttribute('aria-pressed', 'true');
   expect(screen.getByDisplayValue('高強度訓練')).toBeInTheDocument();
   expect(screen.getByLabelText('健康狀況備註')).toHaveValue('第一天經痛');

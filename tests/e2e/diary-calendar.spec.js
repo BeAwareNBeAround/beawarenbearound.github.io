@@ -191,3 +191,27 @@ test('weekly calendar cards fill CSS grid with 2px gap and monthly modal title o
   await expect(page.getByTestId('year-month-dial')).toHaveCount(0);
   await expect(page.locator('#monthlyModal h2')).toHaveText('1985年 3月 記錄');
 });
+
+test('RecordTimePicker selects date via calendar and time via dial and persists chosen timestamp', async ({ page }) => {
+  await page.clock.install({ time: PINNED_NOW });
+  mockCounterRoute(page, { initialTotal: 100 });
+  await page.goto('/diary/event/seizure');
+
+  // Open custom RecordTimePicker modal (no native datetime-local input).
+  await expect(page.locator('input[type="datetime-local"]')).toHaveCount(0);
+  await page.locator('#event-time').click();
+  const modal = page.locator('#recordTimeModal');
+  await expect(modal).toBeVisible();
+
+  // Select 2026-09-10 on calendar grid, then switch to Time tab and select 08:25.
+  await modal.locator('[data-date="2026-09-10"]').click();
+  await modal.getByRole('tab', { name: /12:00/ }).click();
+  await modal.getByRole('group', { name: '選擇小時' }).getByRole('button', { name: '08' }).click();
+  await modal.getByRole('group', { name: '選擇分鐘' }).getByRole('button', { name: '25' }).click();
+  await modal.getByRole('button', { name: '確定' }).click();
+
+  await expect(page.locator('#event-time')).toHaveAttribute('data-value', '2026-09-10T08:25');
+  await page.getByRole('button', { name: '儲存', exact: true }).click();
+  await expect(page).toHaveURL(/\/diary$/);
+  await expect(page.locator('.recent-entries-list .recent-entry-card').first()).toContainText('2026-09-10 08:25');
+});
