@@ -1,5 +1,6 @@
 import { t } from '@lingui/core/macro';
 import { useNavigate } from 'react-router-dom';
+import SubViewLayout from '../components/SubViewLayout';
 import usePageBodyClass from '../hooks/usePageBodyClass';
 import { navigateWithViewTransition } from '../utils/viewTransition';
 import '../styles/event-log.css';
@@ -42,18 +43,10 @@ export default function EventMenuPage() {
   ];
 
   return (
-    <div className="app-container">
-      <header className="diary-subheader">
-        <button
-          type="button"
-          className="back-btn"
-          onClick={() => navigateWithViewTransition(navigate, '/diary', 'vt-slide-out-right')}
-        >
-          {t({ id: 'diary.eventLog.back', message: '← Back' })}
-        </button>
-        <div className="header-title">{t({ id: 'diary.eventLog.title', message: 'New Entry' })}</div>
-        <span aria-hidden="true" style={{ width: '56px' }} />
-      </header>
+    <SubViewLayout
+      title={t({ id: 'diary.eventLog.title', message: 'New Entry' })}
+      onBack={() => navigateWithViewTransition(navigate, '/diary', 'vt-slide-out-right')}
+    >
       <div className="event-menu-list">
         {menuItems.map((item) => (
           <button
@@ -68,6 +61,6 @@ export default function EventMenuPage() {
           </button>
         ))}
       </div>
-    </div>
+    </SubViewLayout>
   );
 }

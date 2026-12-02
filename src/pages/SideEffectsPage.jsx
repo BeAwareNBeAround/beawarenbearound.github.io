@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { t } from '@lingui/core/macro';
 import { useNavigate } from 'react-router-dom';
+import SubViewLayout from '../components/SubViewLayout';
 import ConfirmDialog from '../components/diary/ConfirmDialog';
 import TagCloud from '../components/diary/TagCloud';
 import usePageBodyClass from '../hooks/usePageBodyClass';
@@ -122,12 +123,13 @@ export default function SideEffectsPage() {
   }
 
   return (
-    <div className="app-container">
-      <header className="diary-subheader">
-        <button type="button" className="back-btn" onClick={handleBack}>{t({ id: 'diary.eventLog.back', message: '← Back' })}</button>
-        <div className="header-title">{t({ id: 'diary.sideEffects', message: 'Side effects' })}</div>
-        {settled && <button type="button" className="save-btn" onClick={handleSave}>{t({ id: 'diary.eventLog.save', message: 'Save' })}</button>}
-      </header>
+    <SubViewLayout
+      title={t({ id: 'diary.sideEffects', message: 'Side effects' })}
+      onBack={handleBack}
+      action={settled ? (
+        <button type="button" className="subview-action-btn save-btn" onClick={handleSave}>{t({ id: 'diary.eventLog.save', message: 'Save' })}</button>
+      ) : null}
+    >
       {settled && (
         <>
       <div className="form-section" style={{ marginTop: 0, borderTop: 'none' }}>
@@ -222,6 +224,6 @@ export default function SideEffectsPage() {
       )}
       {saveCount > 0 && <div role="status" className="event-log-toast">{t({ id: 'diary.eventLog.saved', message: 'Entry saved!' })}</div>}
       {errorCount > 0 && <div role="status" className="event-log-toast">{t({ id: 'diary.eventLog.saveError', message: 'Could not save the record. Storage is unavailable on this device.' })}</div>}
-    </div>
+    </SubViewLayout>
   );
 }
