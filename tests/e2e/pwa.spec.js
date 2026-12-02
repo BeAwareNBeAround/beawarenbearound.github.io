@@ -33,6 +33,14 @@ test('precaches every locale recording under a relative asset path', async ({ re
     }
   }
   expect(swSource).not.toContain('"/resources/');
+  expect(swSource).toContain('icon-192.png');
+  expect(swSource).toContain('icon-512.png');
+  expect(swSource).toContain('skipWaiting');
+  expect(swSource).toContain('clientsClaim');
+  expect(swSource).toContain('cleanupOutdatedCaches');
+
+  const urls = [...swSource.matchAll(/url:"([^"]+)"/g)].map((m) => m[1]);
+  expect(new Set(urls).size).toBe(urls.length);
 });
 
 test('plays a cached recording after the service worker activates offline', async ({ page, context }) => {
@@ -69,4 +77,13 @@ test('plays a cached recording after the service worker activates offline', asyn
   expect(Number.isFinite(max)).toBe(true);
   expect(max).toBeGreaterThan(0);
   await expect(page.locator('.playlist-seek-range')).toHaveAttribute('aria-valuetext', /\/ [1-9]|\d+:[0-5]\d$/);
+
+  // Also verify offline audio playback on /emergency/ (trailing slash): route-safe
+  // /resources/... URLs must hit the precache rather than resolving to /emergency/resources/.
+  await page.goto('/emergency/');
+  await expect(page.getByRole('button', { name: /錄影發作過程（可供醫生參考）/ })).toBeVisible();
+  await page.getByRole('button', { name: /守 守候計時/ }).click();
+  await expect
+    .poll(async () => Number(await page.getAttribute('.emergency-pb-slider', 'max')), { timeout: 20000 })
+    .toBeGreaterThan(0);
 });

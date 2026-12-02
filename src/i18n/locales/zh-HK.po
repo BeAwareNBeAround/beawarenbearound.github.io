@@ -685,7 +685,7 @@ msgid "diary.entry.deletePrompt"
 msgstr "確定要刪除這筆記錄嗎？它將從此裝置永久移除，無法復原。"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:138
+#: src/App.jsx:146
 #: src/pages/EventLogPage.jsx:225
 #: src/pages/HealthStatePage.jsx:178
 #: src/pages/MedicationEventPage.jsx:680
@@ -835,7 +835,7 @@ msgid "action.stayShort"
 msgstr "守候計時"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:155
+#: src/App.jsx:163
 msgid "emergency.quitCancel"
 msgstr "取消"
 
@@ -1661,7 +1661,7 @@ msgid "diary.calendar.late"
 msgstr "遲服: {late}"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:140
+#: src/App.jsx:148
 #: src/pages/EventLogPage.jsx:227
 #: src/pages/HealthStatePage.jsx:180
 #: src/pages/MedicationEventPage.jsx:682
@@ -1670,7 +1670,7 @@ msgid "diary.eventLog.leave"
 msgstr "確定離開"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:154
+#: src/App.jsx:162
 msgid "emergency.quitPrompt"
 msgstr "離開緊急模式會停止發作計時器同語音指引。"
 
@@ -2372,12 +2372,12 @@ msgid "medication.log.quickTitle"
 msgstr "快速記錄用藥"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:156
+#: src/App.jsx:164
 msgid "emergency.quitConfirm"
 msgstr "退出"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:153
+#: src/App.jsx:161
 msgid "emergency.quitTitle"
 msgstr "退出緊急模式？"
 
@@ -2831,7 +2831,7 @@ msgid "report.fixture.252475c9cb"
 msgstr "狀態："
 
 #. js-lingui-explicit-id
-#: src/App.jsx:139
+#: src/App.jsx:147
 #: src/pages/EventLogPage.jsx:226
 #: src/pages/HealthStatePage.jsx:179
 #: src/pages/MedicationEventPage.jsx:681
@@ -3118,7 +3118,7 @@ msgid "playlist.unmute"
 msgstr "取消靜音"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:137
+#: src/App.jsx:145
 #: src/pages/EventLogPage.jsx:224
 #: src/pages/HealthStatePage.jsx:177
 #: src/pages/MedicationEventPage.jsx:679

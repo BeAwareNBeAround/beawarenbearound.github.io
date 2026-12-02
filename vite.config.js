@@ -72,10 +72,37 @@ export default defineConfig({
     babel({ plugins: ['@lingui/babel-plugin-lingui-macro'] }),
     VitePWA({
       registerType: 'autoUpdate',
-      // Default globPatterns omit audio: precache the action recordings
-      // (placeholder until the real recordings arrive) so Education Mode
-      // keeps working offline.
-      includeAssets: ['resources/*.mp3'],
+      injectRegister: false,
+      includeManifestIcons: false,
+      workbox: {
+        // Precache all app shell bundles, icons (including 3 MB icon-512.png),
+        // and audio recordings so every route and voice guide works offline.
+        globPatterns: ['**/*.{js,css,html,ico,png,svg,webp,woff2,mp3,m4a,ogg,wav}'],
+        maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
+        cleanupOutdatedCaches: true,
+        clientsClaim: true,
+        skipWaiting: true,
+        runtimeCaching: [
+          {
+            urlPattern: ({ url }) => url.origin === self.location.origin && /\/resources\/.+\.(?:mp3|m4a|ogg|wav)$/i.test(url.pathname),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'audio-media-cache',
+              rangeRequests: true,
+              cacheableResponse: { statuses: [0, 200, 206] },
+            },
+          },
+          {
+            urlPattern: /^https:\/\/epilepsy\.org\.hk\/wp-content\/uploads\/.*\.(?:png|jpg|jpeg|webp|svg)$/i,
+            handler: 'StaleWhileRevalidate',
+            options: {
+              cacheName: 'efhk-external-media',
+              expiration: { maxEntries: 16, maxAgeSeconds: 30 * 24 * 60 * 60 },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
+        ],
+      },
       manifest: {
         name: "香港腦癇基金會 - 守望相助 (EFHK Be Aware n' Be Around)",
         short_name: 'EFHK 守望相助',

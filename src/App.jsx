@@ -1,9 +1,10 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { t } from '@lingui/core/macro';
 import { useLingui } from '@lingui/react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { activateLocale, i18n } from './i18n/setup';
 import { getInstallId } from './services/install';
+import { flushPendingPwaReload, setPwaReloadGuard } from './services/pwa';
 import { useAutoHideChrome } from './hooks/useAutoHideChrome';
 import { useClickCounter } from './hooks/useClickCounter';
 import { UnsavedGuardContext } from './hooks/useUnsavedGuard';
@@ -54,6 +55,7 @@ export function AppRoutes() {
   const unsavedGuard = useMemo(() => ({
     setDirty(flag) {
       dirtyRef.current = Boolean(flag);
+      if (!dirtyRef.current) flushPendingPwaReload();
     },
     isDirty() {
       return dirtyRef.current;
@@ -66,6 +68,12 @@ export function AppRoutes() {
       proceed();
     },
   }), []);
+
+  useEffect(() => {
+    setPwaReloadGuard(() => isEmergency || dirtyRef.current);
+    if (!isEmergency && !dirtyRef.current) flushPendingPwaReload();
+    return () => setPwaReloadGuard(() => false);
+  }, [isEmergency]);
   // Captured once at app load so tab switches never change the tracked URL.
   const [targetUrl] = useState(() => window.location.href);
   // Seeded from the activated catalog so shell state and catalogs can

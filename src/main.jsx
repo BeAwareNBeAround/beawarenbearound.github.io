@@ -3,7 +3,10 @@ import { createRoot } from 'react-dom/client';
 import { I18nProvider } from '@lingui/react';
 import App from './App';
 import { i18n } from './i18n/setup';
+import { initPwaUpdates } from './services/pwa';
 import './styles.css';
+
+initPwaUpdates();
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
