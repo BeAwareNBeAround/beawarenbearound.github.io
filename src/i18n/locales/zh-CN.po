@@ -14,124 +14,29 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:30
-#~ msgid "mode.label"
-#~ msgstr "应用模式："
+#: src/App.jsx:201
+msgid "whatIs.aroundHeading"
+msgstr "“Be Around”—— 陪伴的力量（保护与守候）"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:127
-#~ msgid "status.microphoneRequired"
-#~ msgstr "需要麦克风权限才能进行录音。"
+#: src/App.jsx:169
+msgid "whatIs.campaignBody"
+msgstr "“Be Aware n' Be Around”（守望相助）是由香港脑痫基金会发起的公众教育计划。我们不仅希望大众牢记急救步骤，更希望通过科普癫痫发作时的真实生理过程，以科学知识和同理心化解公众的恐惧与误解，转化为安全、有效的实际帮助。"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:101
-#~ msgid "status.noRecording"
-#~ msgstr "此按键尚未有录音。"
-
-#. js-lingui-explicit-id
-#: src/App.jsx:120
-#~ msgid "status.playbackMode"
-#~ msgstr "播放模式：开启。"
-
-#. js-lingui-explicit-id
-#: src/App.jsx:101
-#~ msgid "status.playingRecording"
-#~ msgstr "播放按键 {id}..."
-
-#. js-lingui-explicit-id
-#: src/App.jsx:99
-#~ msgid "status.recordingBusy"
-#~ msgstr "请先停止目前的录音！"
-
-#. js-lingui-explicit-id
-#: src/App.jsx:125
-#~ msgid "status.readyToRecord"
-#~ msgstr "准备录音。"
-
-#. js-lingui-explicit-id
-#: src/App.jsx:33
-#~ msgid "record.off"
-#~ msgstr "录音模式：关闭"
-
-#. js-lingui-explicit-id
-#: src/App.jsx:34
-#~ msgid "record.on"
-#~ msgstr "录音模式：开启 (请点击按键)"
-
-#. js-lingui-explicit-id
-#: src/App.jsx:99
-#~ msgid "status.recording"
-#~ msgstr "正在按键 {id} 录音... (最长60秒)"
-
-#. js-lingui-explicit-id
-#: src/App.jsx:19
-#~ msgid "status.toyDefault"
-#~ msgstr "玩具模式：准备就绪。"
-
-#. js-lingui-explicit-id
-#: src/App.jsx:185
-#~ msgid "faq.question2"
-#~ msgstr "Q2: 玩具模式录音失败怎么办？"
-
-#. js-lingui-explicit-id
-#: src/App.jsx:186
-#~ msgid "faq.answer2"
-#~ msgstr "录音功能需要麦克风权限。请允许浏览器访问麦克风，并确保设备未处于静音模式。"
-
-#. js-lingui-explicit-id
-#: src/App.jsx:26
-#~ msgid "mode.toy"
-#~ msgstr "玩具模式 (录音/播放)"
-
-#. js-lingui-explicit-id
-#: src/App.jsx:168
-#~ msgid "setup.toyInstructions"
-#~ msgstr "开启录音模式后，点击任何彩色按键录制声音（最长60秒），关闭后点击按键即可播放。"
-
-#. js-lingui-explicit-id
-#: src/App.jsx:82
-#~ msgid "education.step4"
-#~ msgstr "助。寻求协助。陪伴患者直至清醒，若超过五分钟请召唤救护车。"
-
-#. js-lingui-explicit-id
-#: src/App.jsx:80
-#~ msgid "education.step2"
-#~ msgstr "望。观察并保护患者。移开附近危险物品，用软物垫着患者头部。"
-
-#. js-lingui-explicit-id
-#: src/App.jsx:81
-#~ msgid "education.step3"
-#~ msgstr "相。将患者轻轻翻侧，保持呼吸道畅通。切勿强行将任何物品塞入患者口中。"
-
-#. js-lingui-explicit-id
-#: src/App.jsx:79
-#~ msgid "education.step1"
-#~ msgstr "守。保持镇定，记录抽搐开始及持续的时间。"
-
-#. js-lingui-explicit-id
-#: src/components/FirstAidPlaylist.jsx:112
-#~ msgid "playlist.next"
-#~ msgstr "下一段"
-
-#. js-lingui-explicit-id
-#: src/components/FirstAidPlaylist.jsx:100
-#~ msgid "playlist.previous"
-#~ msgstr "上一段"
-
-#. js-lingui-explicit-id
-#: src/App.jsx:134
-#~ msgid "organization.name"
-#~ msgstr "Epilepsy Foundation of Hong Kong"
-
-#. js-lingui-explicit-id
-#: src/App.jsx:133
-#~ msgid "organization.nameChinese"
-#~ msgstr "香港脑痫基金会"
+#: src/App.jsx:172
+msgid "whatIs.awareHeading"
+msgstr "“Be Aware”—— 知识的力量（保持警觉与科学认知）"
 
 #. js-lingui-explicit-id
 #: src/App.jsx:45
 msgid "guide.step2"
 msgstr "观察并保护患者。移开附近危险物品，用软物垫着患者头部。"
+
+#. js-lingui-explicit-id
+#: src/App.jsx:196
+msgid "whatIs.ambulanceBreathing"
+msgstr "<0>呼吸困难或苏醒缓慢：</0>抽搐停止后，患者呼吸费力、口唇或面色发紫（发绀），或迟迟无法正常恢复意识。"
 
 #. js-lingui-explicit-id
 #: src/App.jsx:44
@@ -144,9 +49,69 @@ msgid "guide.step4"
 msgstr "寻求协助。陪伴患者直至清醒，若超过五分钟请召唤救护车。"
 
 #. js-lingui-explicit-id
+#: src/App.jsx:191
+msgid "whatIs.ambulanceFirst"
+msgstr "<0>首次发作（或病史不明）：</0>若患者此前没有癫痫病史，突发抽搐可能是脑卒中（中风）、颅脑外伤或严重感染等其他急危重症的预警信号。"
+
+#. js-lingui-explicit-id
+#: src/App.jsx:193
+msgid "whatIs.ambulanceInjury"
+msgstr "<0>发生外伤：</0>患者跌倒撞击头部，或出现割伤流血及疑似骨折。"
+
+#. js-lingui-explicit-id
+#: src/App.jsx:195
+msgid "whatIs.ambulancePregnancy"
+msgstr "<0>孕妇或患有其他严重基础疾病：</0>孕期发作可能影响胎儿供氧，或是子痫等危及生命的并发症表现；糖尿病或心脏病患者发作后同样需要及时接受医疗检查。"
+
+#. js-lingui-explicit-id
+#: src/App.jsx:190
+msgid "whatIs.ambulanceRepeated"
+msgstr "<0>连续发作：</0>患者尚未完全恢复意识便再次发作，大脑得不到任何恢复时间。"
+
+#. js-lingui-explicit-id
 #: src/App.jsx:46
 msgid "guide.step3"
 msgstr "将患者轻轻翻侧，保持呼吸道畅通。切勿强行将任何物品塞入患者口中。"
+
+#. js-lingui-explicit-id
+#: src/App.jsx:194
+msgid "whatIs.ambulanceWater"
+msgstr "<0>在水中发作：</0>即使患者事后看似状态良好，发作时呛水仍可能引发迟发性肺部并发症或溺水风险，必须及时就医评估。"
+
+#. js-lingui-explicit-id
+#: src/App.jsx:192
+msgid "whatIs.ambulancePattern"
+msgstr "<0>发作模式改变（致家属／照顾者）：</0>若患者此次的发作模式或症状，与其平常的癫痫发作情况明显不同。"
+
+#. js-lingui-explicit-id
+#: src/App.jsx:197
+msgid "whatIs.ambulanceDoubt"
+msgstr "<0>如有任何疑虑：</0>如果您对情况感到怀疑、不安，或不确定患者是否安全，请相信您的直觉，立即呼叫救护车寻求帮助。"
+
+#. js-lingui-explicit-id
+#: src/App.jsx:176
+msgid "whatIs.awareMouth"
+msgstr "<0>为什么绝不能往患者嘴里塞任何东西（破除“咬舌”误区）：</0>许多人会试图把勺子、毛巾甚至手指塞进患者嘴里，以为这样能防止他们咬伤或“吞下”舌头。事实上，舌头底部与口腔紧密相连，从解剖结构上来说根本<0>不可能</0>被吞下去。至于咬伤舌头，如果真的发生，通常在异常电流袭来、上下颌猛然闭合的<0>第一秒</0>就已经发生了，远远快于旁人的反应速度。一旦牙关紧闭，其不自主的咬合力极大；强行撬开嘴巴或塞入异物根本无法防止咬舌，反而会硌断牙齿、造成下颌损伤，甚至堵塞气道引发窒息。轻微的舌头咬伤很快就能自行愈合，但气道受阻却会危及生命。"
+
+#. js-lingui-explicit-id
+#: src/App.jsx:181
+msgid "whatIs.awareRestrain"
+msgstr "<0>为什么绝不能强行按压或束缚肢体：</0>按住患者等同于直接对抗其高度紧张锁死的神经系统。这样做无法终止大脑中的电流风暴，强大的对抗外力反而容易导致患者关节脱位或肌肉撕裂。"
+
+#. js-lingui-explicit-id
+#: src/App.jsx:205
+msgid "whatIs.aroundSide"
+msgstr "<0>为什么要将患者翻身侧卧（复原体位）：</0>发作期间，大脑会暂时失去对吞咽等自主反射的控制，导致唾液或分泌物积聚在口腔中。在安全且<1>不强行用力</1>的前提下（切勿在剧烈抽搐时硬扳身体，应待抽搐缓和或能轻柔引导时），轻轻将患者翻转为侧卧姿势（复原体位／稳定侧卧位），利用重力让口腔内的分泌物自然流出，从而保持气道通畅，确保呼吸安全。"
+
+#. js-lingui-explicit-id
+#: src/App.jsx:210
+msgid "whatIs.aroundStay"
+msgstr "<0>为什么要留在患者身边陪伴：</0>电流风暴平息后，大脑处于极度疲惫的状态，就像电脑死机后正在重新启动一样。在这段“发作后期”，患者可能会感到困惑、嗜睡或定向障碍。平静地陪伴在侧，既能守护患者的尊严，也能为他们提供安心的支持，直到他们的大脑完全恢复清晰。"
+
+#. js-lingui-explicit-id
+#: src/App.jsx:186
+msgid "whatIs.awareTime"
+msgstr "<0>为什么要记录时间——以及何时必须呼叫救护车：</0>发作期间，大脑会消耗大量能量和氧气。绝大多数发作会在 1 到 3 分钟内自行停止。但如果抽搐持续<1>超过 5 分钟</1>，说明大脑可能无法自行“关闭”这场电流风暴，必须立即拨打急救电话呼叫救护车，由专业医护人员给予紧急药物干预。此外，即便发作时间短于 5 分钟，遇到以下情况也应立即呼叫救护车："
 
 #. js-lingui-explicit-id
 #: src/App.jsx:153
@@ -161,7 +126,7 @@ msgstr "❓ 常见问题 (FAQ)"
 #. js-lingui-explicit-id
 #: src/App.jsx:34
 msgid "whatIs.summary"
-msgstr "💡 什么是 Be Aware n' Be Around?"
+msgstr "💡 什么是「守、望、相、助」"
 
 #. js-lingui-explicit-id
 #: src/App.jsx:33
@@ -174,7 +139,7 @@ msgid "setup.summary"
 msgstr "📲 安装及使用指南"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:185
+#: src/App.jsx:225
 msgid "footer.linkLabel"
 msgstr "🔗 了解更多 Epilepsy Foundation HK"
 
@@ -184,7 +149,7 @@ msgid "action.safe"
 msgstr "望"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:178
+#: src/App.jsx:218
 msgid "faq.answer1"
 msgstr "点击按键会播放预录的语音。请检查媒体音量、关闭静音模式；若音频未能加载，请刷新页面。"
 
@@ -194,44 +159,19 @@ msgid "video.title"
 msgstr "急性癫痫发作处理动画"
 
 #. js-lingui-explicit-id
+#: src/App.jsx:171
+msgid "whatIs.scienceBody"
+msgstr "急性癫痫发作，本质上是大脑内部一场短暂而剧烈的“异常电流风暴”。这股突如其来的电信号激增会暂时接管神经系统，导致患者意识丧失、肌肉不受控制地抽搐。理解了这一原理，每一项急救原则都显得合情合理："
+
+#. js-lingui-explicit-id
 #: src/App.jsx:160
 msgid "setup.androidLabel"
 msgstr "Android："
 
 #. js-lingui-explicit-id
-#: src/App.jsx:172
-msgid "whatIs.environmentLabel"
-msgstr "评估环境："
-
-#. js-lingui-explicit-id
-#: src/App.jsx:170
-msgid "whatIs.tagline3"
-msgstr "知道该做什么，在最需要时陪伴左右。"
-
-#. js-lingui-explicit-id
-#: src/App.jsx:173
-msgid "whatIs.aroundHeading"
-msgstr "Be Around（实际保护与照顾）"
-
-#. js-lingui-explicit-id
-#: src/App.jsx:171
-msgid "whatIs.awareHeading"
-msgstr "Be Aware（保持警觉与急救知识）"
-
-#. js-lingui-explicit-id
 #: src/App.jsx:109
 msgid "app.title"
 msgstr "Be Aware n' Be Around"
-
-#. js-lingui-explicit-id
-#: src/App.jsx:168
-msgid "whatIs.tagline1"
-msgstr "留意发作时间，陪伴患者安全恢复。"
-
-#. js-lingui-explicit-id
-#: src/App.jsx:169
-msgid "whatIs.tagline2"
-msgstr "Be Aware：不要压制。Be Around：保护并陪伴。"
 
 #. js-lingui-explicit-id
 #: src/App.jsx:25
@@ -242,11 +182,6 @@ msgstr "守"
 #: src/App.jsx:19
 msgid "header.slogan"
 msgstr "守、望、相、助"
-
-#. js-lingui-explicit-id
-#: src/App.jsx:174
-msgid "whatIs.secureText"
-msgstr "移开硬物，并在患者头下垫上软物。"
 
 #. js-lingui-explicit-id
 #: src/App.jsx:63
@@ -305,6 +240,11 @@ msgid "playlist.cardLabel"
 msgstr "急救语音指引"
 
 #. js-lingui-explicit-id
+#: src/App.jsx:173
+msgid "whatIs.awareIntro"
+msgstr "长期以来，癫痫伴随着许多恐惧和危险的误区。“Be Aware”倡导旁观者保持冷静，依据医学事实采取行动："
+
+#. js-lingui-explicit-id
 #: src/App.jsx:159
 msgid "setup.installHeading"
 msgstr "如何安装至手机"
@@ -315,7 +255,7 @@ msgid "setup.operateHeading"
 msgstr "如何操作"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:180
+#: src/App.jsx:220
 msgid "faq.answer3"
 msgstr "首次成功加载后，安装此 PWA 或加入主屏幕即可离线使用。"
 
@@ -323,11 +263,6 @@ msgstr "首次成功加载后，安装此 PWA 或加入主屏幕即可离线使�
 #: src/App.jsx:160
 msgid "setup.iosLabel"
 msgstr "iPhone (iOS)："
-
-#. js-lingui-explicit-id
-#: src/App.jsx:172
-msgid "whatIs.dontsLabel"
-msgstr "了解不要做什么："
 
 #. js-lingui-explicit-id
 #: src/components/AppHeader.jsx:71
@@ -344,16 +279,6 @@ msgstr "加载中…"
 #: src/components/FirstAidPlaylist.jsx:151
 msgid "playlist.mute"
 msgstr "静音"
-
-#. js-lingui-explicit-id
-#: src/App.jsx:172
-msgid "whatIs.dontsText"
-msgstr "切勿压制患者的动作或把任何物品放入口中。"
-
-#. js-lingui-explicit-id
-#: src/App.jsx:172
-msgid "whatIs.recognizeText"
-msgstr "记下发作开始时间；如超过五分钟，请呼叫紧急服务。"
 
 #. js-lingui-explicit-id
 #: src/App.jsx:160
@@ -397,27 +322,17 @@ msgid "status.playingEducation"
 msgstr "播放教育步骤 {id}..."
 
 #. js-lingui-explicit-id
-#: src/App.jsx:174
-msgid "whatIs.positionLabel"
-msgstr "安全摆位："
-
-#. js-lingui-explicit-id
-#: src/App.jsx:174
-msgid "whatIs.supportLabel"
-msgstr "提供支持："
-
-#. js-lingui-explicit-id
-#: src/App.jsx:177
+#: src/App.jsx:217
 msgid "faq.question1"
 msgstr "Q1: 为什么教育模式没有声音？"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:179
+#: src/App.jsx:219
 msgid "faq.question3"
 msgstr "Q2: 如何确保离线时也能使用？"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:181
+#: src/App.jsx:221
 msgid "faq.question4"
 msgstr "Q3: 为什么点击次数没有立即更新？"
 
@@ -425,11 +340,6 @@ msgstr "Q3: 为什么点击次数没有立即更新？"
 #: src/App.jsx:27
 msgid "action.side"
 msgstr "相"
-
-#. js-lingui-explicit-id
-#: src/App.jsx:172
-msgid "whatIs.recognizeLabel"
-msgstr "识别与计时："
 
 #. js-lingui-explicit-id
 #: src/components/FirstAidPlaylist.jsx:205
@@ -451,11 +361,6 @@ msgstr "不重复"
 #: src/components/FirstAidPlaylist.jsx:212
 msgid "playlist.repeatOne"
 msgstr "单曲重复"
-
-#. js-lingui-explicit-id
-#: src/App.jsx:174
-msgid "whatIs.secureLabel"
-msgstr "清理周边环境："
 
 #. js-lingui-explicit-id
 #: src/App.jsx:30
@@ -485,16 +390,6 @@ msgid "playlist.speedOption"
 msgstr "速度 {rate}×"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:172
-msgid "whatIs.environmentText"
-msgstr "留意尖角、水域或楼梯等实际危险。"
-
-#. js-lingui-explicit-id
-#: src/App.jsx:174
-msgid "whatIs.supportText"
-msgstr "陪伴患者直至完全清醒，并给予平静的安慰。"
-
-#. js-lingui-explicit-id
 #: src/App.jsx:162
 msgid "setup.educationInstructions"
 msgstr "点击彩色按键，手机会播放该步骤的急救指示。"
@@ -505,19 +400,19 @@ msgid "header.secondarySubtitle"
 msgstr "点按下面 4 个按键了解口诀"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:182
+#: src/App.jsx:222
 msgid "faq.answer4"
 msgstr "计数器显示所有用户点击过应用动作按钮的总次数。"
+
+#. js-lingui-explicit-id
+#: src/App.jsx:170
+msgid "whatIs.scienceHeading"
+msgstr "癫痫发作背后的科学原理"
 
 #. js-lingui-explicit-id
 #: src/App.jsx:94
 msgid "install.fallbackAlert"
 msgstr "请使用浏览器的「加入主屏幕」选项安装。"
-
-#. js-lingui-explicit-id
-#: src/App.jsx:174
-msgid "whatIs.positionText"
-msgstr "将患者轻轻翻侧，保持呼吸道畅通。"
 
 #. js-lingui-explicit-id
 #: src/components/FirstAidPlaylist.jsx:150
@@ -533,3 +428,13 @@ msgstr "请使用设备的音量按键调整音量。"
 #: src/components/FirstAidPlaylist.jsx:164
 msgid "playlist.volume"
 msgstr "音量"
+
+#. js-lingui-explicit-id
+#: src/App.jsx:168
+msgid "whatIs.campaignHeading"
+msgstr "什么是“Be Aware n' Be Around”公众教育活动？"
+
+#. js-lingui-explicit-id
+#: src/App.jsx:202
+msgid "whatIs.aroundIntro"
+msgstr "当有人在公共场所突然发作时，路人常常因惊慌而躲避。“Be Around”呼吁人与人之间的温暖连接，在患者最脆弱的恢复阶段给予切实的保护："
