@@ -1,16 +1,31 @@
 // Shared Playwright helpers for diary specs: seed rows into the same
-// IndexedDB store/schema the app opens (M19 device-local storage). Each test
-// runs in a fresh browser context, so IndexedDB always starts empty and
-// seeding after the first goto() is hermetic.
+// IndexedDB store/schema the app opens (M19 + M25 device-local storage).
+// Each test runs in a fresh browser context, so IndexedDB always starts
+// empty and seeding after the first goto() is hermetic.
 
 export async function seedDiaryEntries(page, rows) {
   await page.evaluate(async (entries) => {
     await new Promise((resolve, reject) => {
-      const request = indexedDB.open('beaware-diary', 1);
+      const request = indexedDB.open('beaware-diary', 2);
       request.onupgradeneeded = () => {
         const db = request.result;
+        let store;
         if (!db.objectStoreNames.contains('entries')) {
-          db.createObjectStore('entries', { keyPath: 'id' }).createIndex('by_time', ['time', 'id']);
+          store = db.createObjectStore('entries', { keyPath: 'id' });
+        } else {
+          store = request.transaction.objectStore('entries');
+        }
+        if (!store.indexNames.contains('by_time')) {
+          store.createIndex('by_time', ['time', 'id']);
+        }
+        if (!store.indexNames.contains('by_type_time')) {
+          store.createIndex('by_type_time', ['type', 'time', 'id']);
+        }
+        if (!db.objectStoreNames.contains('medications')) {
+          db.createObjectStore('medications', { keyPath: 'id' });
+        }
+        if (!db.objectStoreNames.contains('medicationPhotos')) {
+          db.createObjectStore('medicationPhotos', { keyPath: 'id' });
         }
       };
       request.onsuccess = () => {

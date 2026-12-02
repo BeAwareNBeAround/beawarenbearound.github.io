@@ -151,7 +151,7 @@ test('medical profile works with keyboard and retains the diary shell', async ({
   await page.goto('/diary');
   await page.locator('.profile-card').click();
   await expect(page).toHaveURL(/\/diary\/profile$/);
-  await expect(page.locator('.app-header')).toBeVisible();
+  await expect(page.locator('.subview-header.diary-subheader')).toBeVisible();
   await expect(page.locator('.bottom-nav a[href="/diary"]')).toHaveAttribute('aria-current', 'page');
   const section = page.getByTestId('accordion-contacts');
   const toggle = section.locator('.accordion-header');
@@ -210,10 +210,10 @@ test('complete diary journey includes recent entries, 5-icon event menu, sub-vie
   await expect(page.getByRole('button', { name: '劇烈頭痛' })).toBeVisible();
   await page.getByRole('button', { name: '← 返回' }).click();
 
-  // 3. Medication coming soon view
+  // 3. Medication record view
   await page.locator('#btn-meds').click();
   await expect(page).toHaveURL(/\/diary\/event\/medication$/);
-  await expect(page.getByText('即將推出')).toBeVisible();
+  await expect(page.locator('#med-custom-name')).toBeVisible();
   await page.getByRole('button', { name: '← 返回' }).click();
 
   // 4. Side effects view

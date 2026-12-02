@@ -190,15 +190,14 @@ test.each([['zh-HK', '儲存', '記錄已儲存！'], ['zh-CN', '保存', '记�
 });
 
 test.each([
-  ['zh-HK', '← 返回', '服藥記錄', '即將推出'],
-  ['zh-CN', '← 返回', '服药记录', '即将推出'],
-  ['en', '← Back', 'Medication record', 'Coming soon'],
-])('renders the medication coming soon view at /diary/event/medication in %s', (locale, back, title, comingSoon) => {
+  ['zh-HK', '← 返回', '服藥記錄'],
+  ['zh-CN', '← 返回', '服药记录'],
+  ['en', '← Back', 'Medication record'],
+])('renders the medication form view at /diary/event/medication in %s', async (locale, back, title) => {
   const { container } = renderApp(locale, '/diary/event/medication');
   expect(container.querySelector('.app-header')).toBeNull();
   const subheader = container.querySelector('.diary-subheader');
   expect(within(subheader).getByText(title)).toBeVisible();
-  expect(screen.getByText(comingSoon)).toBeVisible();
   fireEvent.click(within(subheader).getByRole('button', { name: back }));
   expect(screen.getByTestId('location')).toHaveTextContent('/diary/event');
 });
