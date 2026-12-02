@@ -131,6 +131,60 @@ describe('diaryEntries', () => {
       const paged = [...firstPage, ...secondPage, ...thirdPage];
       expect(paged.map((e) => e.id)).toEqual(ordered.map((e) => e.id));
     });
+
+    it('filters by type using by_type_time with stable newest-first pagination', async () => {
+      await addEntry(entry({ type: 'seizure', time: '2026-09-10T10:00', data: { tag: 's1' } }), factory);
+      await addEntry(entry({ type: 'medication', time: '2026-09-11T08:00', data: { tag: 'm1' } }), factory);
+      await addEntry(entry({ type: 'seizure', time: '2026-09-12T10:00', data: { tag: 's2' } }), factory);
+      await addEntry(entry({ type: 'medication', time: '2026-09-12T20:00', data: { tag: 'm2' } }), factory);
+      await addEntry(entry({ type: 'headache', time: '2026-09-13T09:00', data: { tag: 'h1' } }), factory);
+      await addEntry(entry({ type: 'medication', time: '2026-09-14T08:00', data: { tag: 'm3' } }), factory);
+
+      const page1 = await listEntries({ limit: 2, type: 'medication' }, factory);
+      expect(page1.map((e) => e.data.tag)).toEqual(['m3', 'm2']);
+
+      const last = page1.at(-1);
+      const page2 = await listEntries({ limit: 2, before: [last.time, last.id], type: 'medication' }, factory);
+      expect(page2.map((e) => e.data.tag)).toEqual(['m1']);
+
+      const seizures = await listEntries({ limit: 10, type: 'seizure' }, factory);
+      expect(seizures.map((e) => e.data.tag)).toEqual(['s2', 's1']);
+
+      const all = await listEntries({ limit: 10, type: 'all' }, factory);
+      expect(all).toHaveLength(6);
+    });
+
+    it('upgrades an existing v1 database cleanly and preserves entries', async () => {
+      // Seed a v1 database directly before calling diaryEntries.
+      await new Promise((resolve, reject) => {
+        const req = factory.open('beaware-diary', 1);
+        req.onupgradeneeded = () => {
+          req.result.createObjectStore('entries', { keyPath: 'id' }).createIndex('by_time', ['time', 'id']);
+        };
+        req.onsuccess = () => {
+          const db = req.result;
+          const tx = db.transaction('entries', 'readwrite');
+          tx.objectStore('entries').put({
+            id: 'legacy-1',
+            type: 'seizure',
+            time: '2026-09-01T09:00',
+            createdAt: '2026-09-01T09:00:00.000Z',
+            updatedAt: '2026-09-01T09:00:00.000Z',
+            data: { notes: 'from v1' },
+          });
+          tx.oncomplete = () => {
+            db.close();
+            resolve();
+          };
+          tx.onerror = () => reject(tx.error);
+        };
+        req.onerror = () => reject(req.error);
+      });
+
+      const found = await listEntries({ limit: 10, type: 'seizure' }, factory);
+      expect(found).toHaveLength(1);
+      expect(found[0].id).toBe('legacy-1');
+    });
   });
 
   describe('listRecent', () => {
