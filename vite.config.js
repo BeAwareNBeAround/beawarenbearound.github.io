@@ -81,10 +81,13 @@ export default defineConfig({
         // Precache all app shell bundles, icons (including 3 MB icon-512.png),
         // and audio recordings so every route and voice guide works offline.
         globPatterns: ['**/*.{js,css,html,ico,png,svg,webp,woff2,mp3,m4a,ogg,wav}'],
+        globIgnores: ['sw-range-requests.js'],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         cleanupOutdatedCaches: true,
         clientsClaim: true,
         skipWaiting: true,
+        // Handle Range requests for precached audio before PrecacheRoute runs.
+        importScripts: ['sw-range-requests.js'],
         runtimeCaching: [
           {
             urlPattern: ({ url }) => url.origin === self.location.origin && /\/resources\/.+\.(?:mp3|m4a|ogg|wav)$/i.test(url.pathname),
