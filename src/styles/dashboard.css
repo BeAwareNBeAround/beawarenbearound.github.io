@@ -113,22 +113,42 @@ body.page-dashboard .profile-card { width: calc(100% - 32px); text-align: left; 
 body.page-dashboard .report-card { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 16px; }
 body.page-dashboard .report-card button { flex: 1; background: var(--surface-color); border: 1px solid var(--border-color); border-radius: 8px; padding: 10px 6px; color: var(--efhk-flame); font-weight: 700; cursor: pointer; }
 body.page-dashboard .data-records-card { display: flex; flex-direction: column; gap: 8px; margin: 0 16px 8px; }
-body.page-dashboard .data-records-card button { width: 100%; background: var(--surface-color); border: 1px solid var(--border-color); border-radius: 8px; padding: 10px 6px; color: var(--efhk-flame); font-weight: 700; cursor: pointer; }
 body.page-dashboard .data-records-card button:disabled { opacity: 0.6; cursor: default; }
-body.page-dashboard .cloud-sync-block { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; padding-top: 10px; border-top: 1px dashed var(--border-color); }
-body.page-dashboard .cloud-sync-hint { font-size: 11px; line-height: 1.4; color: var(--text-secondary); padding: 0 2px; }
-body.page-dashboard .cloud-sync-status { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border-radius: 8px; background: var(--surface-color); border: 1px solid var(--border-color); font-size: 12px; color: var(--text-primary); }
-body.page-dashboard .cloud-sync-status.is-synced { border-color: rgba(52, 199, 89, 0.45); background: #f3fbf5; }
-body.page-dashboard .cloud-sync-status.is-pending-auth,
-body.page-dashboard .cloud-sync-status.is-offline { border-color: rgba(245, 124, 0, 0.45); background: var(--efhk-flame-light); }
-body.page-dashboard .cloud-sync-status.is-conflict,
-body.page-dashboard .cloud-sync-status.is-passphrase-required,
-body.page-dashboard .cloud-sync-status.is-error { border-color: rgba(255, 59, 48, 0.45); background: #fff5f5; }
-body.page-dashboard .cloud-sync-status-text { font-weight: 700; line-height: 1.35; }
-body.page-dashboard .cloud-sync-encryption-badge { font-size: 11px; color: var(--text-secondary); }
-body.page-dashboard .data-records-card button.cloud-sync-primary-btn { border-color: var(--efhk-flame); background: var(--efhk-flame-light); }
-body.page-dashboard .data-records-card button.cloud-sync-alert-btn { border-color: var(--record-red); background: #fff5f5; color: #c62828; }
-body.page-dashboard .data-records-card button.cloud-sync-disconnect-btn { color: var(--text-secondary); font-weight: 600; }
+body.page-dashboard .local-backup-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+body.page-dashboard .local-backup-actions button { width: 100%; background: var(--surface-color); border: 1px solid var(--border-color); border-radius: 8px; padding: 10px 6px; color: var(--efhk-flame); font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; }
+body.page-dashboard .cloud-sync-card { background: var(--surface-color); border: 1px solid var(--border-color); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02); }
+body.page-dashboard .cloud-sync-card.is-conflict { border-color: rgba(255, 59, 48, 0.45); }
+body.page-dashboard .cloud-sync-card.is-pending { border-color: rgba(245, 124, 0, 0.45); }
+body.page-dashboard .cloud-sync-card-head { display: flex; align-items: flex-start; gap: 10px; }
+body.page-dashboard .cloud-sync-card-icon { width: 38px; height: 38px; min-width: 38px; border-radius: 50%; background: var(--efhk-flame-light); display: flex; align-items: center; justify-content: center; font-size: 20px; }
+body.page-dashboard .cloud-sync-card-meta { flex: 1; min-width: 0; }
+body.page-dashboard .cloud-sync-card-title-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+body.page-dashboard .cloud-sync-card-title { font-size: 14px; font-weight: 700; color: var(--text-primary); }
+body.page-dashboard .cloud-sync-status-pill { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+body.page-dashboard .cloud-sync-status-dot { width: 7px; height: 7px; border-radius: 50%; }
+body.page-dashboard .cloud-sync-status-pill.is-synced { background: #E9F8EE; color: #1E7E34; }
+body.page-dashboard .cloud-sync-status-pill.is-synced .cloud-sync-status-dot { background: var(--med-taken); }
+body.page-dashboard .cloud-sync-status-pill.is-pending { background: var(--efhk-flame-light); color: #B85600; }
+body.page-dashboard .cloud-sync-status-pill.is-pending .cloud-sync-status-dot { background: var(--efhk-flame); }
+body.page-dashboard .cloud-sync-status-pill.is-conflict { background: #FFECEB; color: #C62828; }
+body.page-dashboard .cloud-sync-status-pill.is-conflict .cloud-sync-status-dot { background: var(--record-red); }
+body.page-dashboard .cloud-sync-status-pill.is-offline { background: #F2F2F7; color: #6E6E73; }
+body.page-dashboard .cloud-sync-status-pill.is-offline .cloud-sync-status-dot { background: #8E8E93; }
+body.page-dashboard .cloud-sync-card-sub { margin-top: 4px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 11px; color: var(--text-secondary); line-height: 1.35; }
+body.page-dashboard .cloud-sync-encryption-badge { display: inline-flex; align-items: center; gap: 3px; padding: 1px 6px; border-radius: 6px; background: #F2F2F7; color: var(--text-secondary); font-size: 11px; font-weight: 600; }
+body.page-dashboard .cloud-sync-encryption-badge.is-encrypted { background: #EEF6FF; color: #1565C0; }
+body.page-dashboard .cloud-sync-card-divider { height: 1px; background: var(--border-color); margin: 0 -2px; }
+body.page-dashboard .cloud-sync-btn-row { display: flex; gap: 8px; }
+body.page-dashboard .cloud-sync-btn { width: 100%; border-radius: 8px; padding: 9px 10px; font-size: 13px; font-weight: 700; cursor: pointer; border: 1px solid var(--border-color); background: var(--surface-color); color: var(--efhk-flame); text-align: center; font-family: inherit; }
+body.page-dashboard .cloud-sync-btn-row .cloud-sync-btn { width: auto; }
+body.page-dashboard .cloud-sync-btn-grow { flex: 1; min-width: 0; }
+body.page-dashboard .cloud-sync-btn-primary { background: var(--efhk-flame); border-color: var(--efhk-flame); color: #FFFFFF; }
+body.page-dashboard .cloud-sync-btn-soft { background: var(--efhk-flame-light); border-color: rgba(245, 124, 0, 0.35); color: var(--efhk-flame); }
+body.page-dashboard .cloud-sync-btn-danger-soft { background: #FFF5F5; border-color: rgba(255, 59, 48, 0.45); color: #C62828; }
+body.page-dashboard .cloud-sync-btn-secondary { background: #F9F9F9; border-color: var(--border-color); color: var(--text-primary); font-weight: 600; font-size: 12px; padding: 8px 10px; }
+body.page-dashboard .cloud-sync-btn-muted { background: var(--surface-color); border-color: var(--border-color); color: var(--text-secondary); font-weight: 600; font-size: 12px; padding: 8px 10px; }
+body.page-dashboard .cloud-sync-settings-toggle { white-space: nowrap; flex-shrink: 0; }
+body.page-dashboard .cloud-sync-settings-drawer { background: #F9F9F9; border: 1px solid var(--border-color); border-radius: 8px; padding: 8px; display: flex; flex-direction: column; gap: 6px; }
 body.page-dashboard .cloud-sync-notice-body { padding: 0 4px; display: flex; flex-direction: column; gap: 16px; font-size: 14px; line-height: 1.5; color: var(--text-primary); }
 body.page-dashboard .cloud-sync-notice-actions { display: flex; justify-content: flex-end; }
 body.page-dashboard .backup-status-toast { position: fixed; bottom: calc(80px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); max-width: calc(100vw - 24px); background: #1c1c1e; color: #ffffff; padding: 10px 16px; border-radius: 10px; font-size: 13px; font-weight: 600; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22); z-index: 3000; text-align: center; }

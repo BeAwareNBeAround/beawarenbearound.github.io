@@ -111,7 +111,7 @@ msgid "whatIs.awareHeading"
 msgstr "“Be Aware”—— 知识的力量（保持警觉与科学认知）"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:473
+#: src/pages/DiaryDashboardPage.jsx:503
 msgid "diary.profileDesc"
 msgstr "(选填) 建议填写综合诊断资料、发作类型、脑电图等数据，有助于为您的主诊医生生成更精准完整的 PDF 报告。"
 
@@ -183,9 +183,19 @@ msgid "medication.field.slotTime"
 msgstr "{0} 时间"
 
 #. js-lingui-explicit-id
+#: src/pages/DiaryDashboardPage.jsx:356
+msgid "diary.sync.status.conflict"
+msgstr "有 {conflictsCount} 项冲突待您决定"
+
+#. js-lingui-explicit-id
 #: src/App.jsx:190
 msgid "diary.flash.saved"
 msgstr "{savedFlashType}已保存"
+
+#. js-lingui-explicit-id
+#: src/pages/DiaryDashboardPage.jsx:375
+msgid "diary.sync.status.offlinePending"
+msgstr "{unsyncedCount} 项更改待上线后同步"
 
 #. js-lingui-explicit-id
 #: src/pages/ReportLevelAPage.jsx:71
@@ -363,9 +373,14 @@ msgid "emergency.btnStart"
 msgstr "▶ 开始发作计时"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:511
+#: src/pages/DiaryDashboardPage.jsx:566
 msgid "diary.sync.connectBtn"
 msgstr "☁️ 连接 Google 云端硬盘同步"
+
+#. js-lingui-explicit-id
+#: src/pages/DiaryDashboardPage.jsx:620
+msgid "diary.sync.settingsBtn"
+msgstr "⚙️ 设置"
 
 #. js-lingui-explicit-id
 #: src/pages/EmergencyPage.jsx:261
@@ -378,7 +393,7 @@ msgid "emergency.timerAlert"
 msgstr "⚠️ 发作已超过 5 分钟！请立即呼叫救护车！"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:538
+#: src/pages/DiaryDashboardPage.jsx:578
 msgid "diary.sync.resolveConflictsBtn"
 msgstr "⚠️ 解决同步冲突（{conflictsCount}）"
 
@@ -470,7 +485,7 @@ msgid "report.fixture.0344073394"
 msgstr "📅 5. 发作与状态明细 (Comprehensive Daily Ledger) - 近期纪录"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:439
+#: src/pages/DiaryDashboardPage.jsx:469
 msgid "diary.fullCalendar"
 msgstr "📅 完整月历 ➔"
 
@@ -480,17 +495,17 @@ msgid "diary.hub.events"
 msgstr "📅 最新活动"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:476
+#: src/pages/DiaryDashboardPage.jsx:506
 msgid "diary.reportA"
 msgstr "📊 门诊报告 (Level A)"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:477
+#: src/pages/DiaryDashboardPage.jsx:507
 msgid "diary.reportB"
 msgstr "📋 历史总记 (Level B)"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:469
+#: src/pages/DiaryDashboardPage.jsx:499
 msgid "diary.recent.viewAll"
 msgstr "📋 查看完整记录 ➔"
 
@@ -505,12 +520,12 @@ msgid "diary.hub.contact"
 msgstr "📞 联系我们"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:493
+#: src/pages/DiaryDashboardPage.jsx:665
 msgid "diary.dataRecords.export"
 msgstr "📤 导出数据"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:486
+#: src/pages/DiaryDashboardPage.jsx:658
 msgid "diary.dataRecords.import"
 msgstr "📥 导入数据"
 
@@ -541,42 +556,47 @@ msgid "emergency.videoModalTitle"
 msgstr "📹 已录制发作视频"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:562
+#: src/pages/DiaryDashboardPage.jsx:610
 msgid "diary.sync.syncNowBtn"
-msgstr "🔄 立即与 Google 云端硬盘同步"
+msgstr "🔄 立即同步"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:561
+#: src/pages/DiaryDashboardPage.jsx:609
+msgid "diary.sync.syncNowCountBtn"
+msgstr "🔄 立即同步 ({unsyncedCount})"
+
+#. js-lingui-explicit-id
+#: src/pages/DiaryDashboardPage.jsx:607
 msgid "diary.sync.syncingBtn"
 msgstr "🔄 同步中…"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:582
+#: src/pages/DiaryDashboardPage.jsx:645
 msgid "diary.sync.disconnectBtn"
 msgstr "🔌 断开 Google 云端硬盘连接"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:573
+#: src/pages/DiaryDashboardPage.jsx:636
 msgid "diary.sync.managePassphraseBtn"
 msgstr "🔐 更改或停用备份密码"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:574
+#: src/pages/DiaryDashboardPage.jsx:637
 msgid "diary.sync.setPassphraseBtn"
 msgstr "🔐 设置备份密码（选填）"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:551
+#: src/pages/DiaryDashboardPage.jsx:591
 msgid "diary.sync.unlockBtn"
 msgstr "🔑 解锁加密备份"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:527
+#: src/pages/DiaryDashboardPage.jsx:544
 msgid "diary.sync.badgeEncrypted"
-msgstr "🔒 已使用密码加密"
+msgstr "🔒 密码加密"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:528
+#: src/pages/DiaryDashboardPage.jsx:545
 msgid "diary.sync.badgeUnencrypted"
 msgstr "🔓 未加密"
 
@@ -722,6 +742,13 @@ msgid "faq.answer1"
 msgstr "点击按键会播放预录的语音。请检查媒体音量、关闭静音模式；若音频未能加载，请刷新页面。"
 
 #. js-lingui-explicit-id
+#: src/pages/DiaryDashboardPage.jsx:355
+#: src/pages/DiaryDashboardPage.jsx:363
+#: src/pages/DiaryDashboardPage.jsx:395
+msgid "diary.sync.pill.actionNeeded"
+msgstr "需要处理"
+
+#. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:159
 msgid "video.title"
 msgstr "急性癫痫发作处理动画"
@@ -838,12 +865,12 @@ msgid "diary.eventLog.auras"
 msgstr "预兆 (可多选)"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:786
+#: src/pages/DiaryDashboardPage.jsx:876
 msgid "diary.sync.disconnectPrompt"
 msgstr "此设备将停止自动云端备份。您的本机日记记录及 Google 云端硬盘上的现有备份均不会被删除。"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:514
+#: src/pages/DiaryDashboardPage.jsx:550
 msgid "diary.sync.connectHint"
 msgstr "自动双向备份会私密存储在您 Google 云端硬盘的隐藏应用文件夹中。"
 
@@ -873,27 +900,27 @@ msgid "emergency.videoModalClose"
 msgstr "返回急救"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:320
+#: src/pages/DiaryDashboardPage.jsx:321
 msgid "diary.sync.passphraseRemoved"
 msgstr "已停用备份加密。"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:141
+#: src/pages/DiaryDashboardPage.jsx:142
 msgid "diary.dataRecords.fileTooLarge"
 msgstr "备份文件过大，无法导入。"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:307
+#: src/pages/DiaryDashboardPage.jsx:308
 msgid "diary.sync.passphraseSaved"
 msgstr "备份密码已保存于此设备。"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:818
+#: src/pages/DiaryDashboardPage.jsx:908
 msgid "diary.dataRecords.confirmMeta"
 msgstr "备份版本：{backupVersion}"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:817
+#: src/pages/DiaryDashboardPage.jsx:907
 msgid "diary.dataRecords.confirmMetaDated"
 msgstr "备份版本：{backupVersion}（{exportedAtText}）"
 
@@ -957,7 +984,7 @@ msgid "header.slogan"
 msgstr "守、望、相、助"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:434
+#: src/pages/DiaryDashboardPage.jsx:464
 msgid "diary.calendarView"
 msgstr "日历视图"
 
@@ -985,8 +1012,8 @@ msgstr "取消"
 #. js-lingui-explicit-id
 #: src/components/diary/PassphraseDialog.jsx:292
 #: src/components/diary/SyncConflictDialog.jsx:226
-#: src/pages/DiaryDashboardPage.jsx:790
-#: src/pages/DiaryDashboardPage.jsx:832
+#: src/pages/DiaryDashboardPage.jsx:880
+#: src/pages/DiaryDashboardPage.jsx:922
 msgid "diary.dataRecords.cancel"
 msgstr "取消"
 
@@ -1023,7 +1050,7 @@ msgid "profile.l5"
 msgstr "照顾儿童"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:499
+#: src/pages/DiaryDashboardPage.jsx:672
 msgid "diary.dataRecords.importFile"
 msgstr "选择要导入的备份文件"
 
@@ -1105,6 +1132,11 @@ msgid "diary.passphrase.confirmLabel"
 msgstr "确认密码"
 
 #. js-lingui-explicit-id
+#: src/pages/DiaryDashboardPage.jsx:402
+msgid "diary.sync.status.synced"
+msgstr "已连接 Google 云端硬盘"
+
+#. js-lingui-explicit-id
 #: src/components/diary/ContactCard.jsx:21
 msgid "profile.contact"
 msgstr "联系人"
@@ -1115,17 +1147,17 @@ msgid "profile.contact1"
 msgstr "联系人 1"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:819
+#: src/pages/DiaryDashboardPage.jsx:909
 msgid "diary.dataRecords.confirmCounts"
 msgstr "包含 {entriesCount} 条日记记录及 {medicationsCount} 项药物资料。"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:121
+#: src/pages/DiaryDashboardPage.jsx:122
 msgid "diary.dataRecords.exportError"
 msgstr "未能导出日记数据，请再试一次。"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:223
+#: src/pages/DiaryDashboardPage.jsx:224
 msgid "diary.dataRecords.importError"
 msgstr "未能导入日记数据，本机现有数据未受影响。"
 
@@ -1138,7 +1170,7 @@ msgid "diary.eventLog.saveError"
 msgstr "未能保存记录。此设备的存储空间暂时不可用。"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:271
+#: src/pages/DiaryDashboardPage.jsx:272
 msgid "diary.sync.toastError"
 msgstr "未能与 Google 云端硬盘同步，请再试一次。"
 
@@ -1169,7 +1201,7 @@ msgid "report.modeColor"
 msgstr "目前模式：全彩 (Color)"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:260
+#: src/pages/DiaryDashboardPage.jsx:261
 msgid "diary.sync.toastOffline"
 msgstr "目前离线，恢复连接后将自动同步更改。"
 
@@ -1179,12 +1211,12 @@ msgid "profile.lifeLabel"
 msgstr "有困难或不能做到的日常生活："
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:433
+#: src/pages/DiaryDashboardPage.jsx:463
 msgid "diary.daily"
 msgstr "日常记录"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:479
+#: src/pages/DiaryDashboardPage.jsx:509
 msgid "diary.dataRecords"
 msgstr "数据记录"
 
@@ -1281,17 +1313,17 @@ msgid "diary.passphrase.removeAction"
 msgstr "停用加密"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:791
+#: src/pages/DiaryDashboardPage.jsx:881
 msgid "diary.sync.disconnectConfirm"
 msgstr "断开连接"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:785
+#: src/pages/DiaryDashboardPage.jsx:875
 msgid "diary.sync.disconnectTitle"
 msgstr "断开 Google 云端硬盘连接？"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:332
+#: src/pages/DiaryDashboardPage.jsx:334
 msgid "diary.sync.toastDisconnected"
 msgstr "已断开 Google 云端硬盘连接，本机记录已保留。"
 
@@ -1486,7 +1518,7 @@ msgid "diary.passphrase.encryptToggle"
 msgstr "使用密码加密备份（选填）"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:350
+#: src/pages/DiaryDashboardPage.jsx:364
 msgid "diary.sync.status.passphraseRequired"
 msgstr "云端备份已加密・请输入密码解锁"
 
@@ -1551,7 +1583,7 @@ msgid "diary.eventLog.saved"
 msgstr "记录已保存！"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:431
+#: src/pages/DiaryDashboardPage.jsx:461
 msgid "diary.dashboard.title"
 msgstr "癫痫及头痛追踪"
 
@@ -1637,7 +1669,7 @@ msgid "diary.passphrase.exportTitle"
 msgstr "导出日记备份"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:116
+#: src/pages/DiaryDashboardPage.jsx:117
 msgid "diary.dataRecords.exportSuccess"
 msgstr "已导出备份文件 {filename}（{version}）"
 
@@ -1734,7 +1766,7 @@ msgstr "服用频率"
 
 #. js-lingui-explicit-id
 #: src/components/diary/RecordTimePicker.jsx:97
-#: src/pages/DiaryDashboardPage.jsx:426
+#: src/pages/DiaryDashboardPage.jsx:456
 msgid "diary.weekday.fri"
 msgstr "五"
 
@@ -1769,29 +1801,24 @@ msgid "diary.sync.conflict.googleDrive"
 msgstr "Google 云端硬盘"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:253
+#: src/pages/DiaryDashboardPage.jsx:523
+msgid "diary.sync.cardTitle"
+msgstr "Google 云端硬盘同步"
+
+#. js-lingui-explicit-id
+#: src/pages/DiaryDashboardPage.jsx:254
 msgid "diary.sync.toastSynced"
 msgstr "Google 云端硬盘同步完成。"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:765
+#: src/pages/DiaryDashboardPage.jsx:855
 msgid "diary.sync.notConfiguredMessage"
 msgstr "此网站尚未正确设置 Google 云端硬盘同步功能，请联系网站管理员协助。"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:760
+#: src/pages/DiaryDashboardPage.jsx:850
 msgid "diary.sync.notConfiguredTitle"
 msgstr "Google 云端硬盘同步尚未设置"
-
-#. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:373
-msgid "diary.sync.status.synced"
-msgstr "已与 Google 云端硬盘同步"
-
-#. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:372
-msgid "diary.sync.status.syncedAt"
-msgstr "已与 Google 云端硬盘同步・{lastSyncedLabel}"
 
 #. js-lingui-explicit-id
 #: src/utils/medicationDisplay.js:53
@@ -1900,17 +1927,17 @@ msgstr "如新剂量的药丸外观不同，请更换照片（仅存储于本机
 
 #. js-lingui-explicit-id
 #: src/components/diary/calendarLabel.js:16
-#: src/pages/DiaryDashboardPage.jsx:456
+#: src/pages/DiaryDashboardPage.jsx:486
 msgid "diary.legend.illness"
 msgstr "疾病/压力"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:830
+#: src/pages/DiaryDashboardPage.jsx:920
 msgid "diary.dataRecords.confirmTitle"
 msgstr "导入并合并数据？"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:215
+#: src/pages/DiaryDashboardPage.jsx:216
 msgid "diary.dataRecords.importSuccess"
 msgstr "导入完成：新增 {added} 条、更新 {updated} 条、跳过 {skipped} 条"
 
@@ -1920,13 +1947,13 @@ msgid "diary.passphrase.noRecoveryTitle"
 msgstr "重要提示："
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:823
+#: src/pages/DiaryDashboardPage.jsx:913
 msgid "diary.dataRecords.confirmMergeNote"
 msgstr "导入的数据将与本机现有数据合并；如记录 ID 相同，会保留较新的版本。"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:187
-#: src/pages/DiaryDashboardPage.jsx:239
+#: src/pages/DiaryDashboardPage.jsx:188
+#: src/pages/DiaryDashboardPage.jsx:240
 msgid "diary.passphrase.invalidError"
 msgstr "密码不正确，请再试一次。"
 
@@ -2000,6 +2027,11 @@ msgstr "标签对照：[T1]=FAS | [T2]=FIAS | [T3]=Absence | [T4]=Myoclonic | [T
 #: src/components/AppHeader.jsx:140
 msgid "language.selectorLabel"
 msgstr "语言"
+
+#. js-lingui-explicit-id
+#: src/pages/DiaryDashboardPage.jsx:401
+msgid "diary.sync.status.syncedAt"
+msgstr "最后同步：{lastSyncedLabel}"
 
 #. js-lingui-explicit-id
 #: src/components/diary/calendarLabel.js:11
@@ -2103,7 +2135,7 @@ msgid "diary.sync.conflict.medHeading"
 msgstr "药物・{0}"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:453
+#: src/pages/DiaryDashboardPage.jsx:483
 msgid "diary.legend.meds"
 msgstr "服药(绿=吃/橙=迟/黄=漏)"
 
@@ -2217,7 +2249,7 @@ msgid "profile.t4"
 msgstr "月经"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:833
+#: src/pages/DiaryDashboardPage.jsx:923
 msgid "diary.dataRecords.confirmAction"
 msgstr "合并导入"
 
@@ -2268,7 +2300,7 @@ msgstr "忘记按时服药"
 
 #. js-lingui-explicit-id
 #: src/components/diary/RecordTimePicker.jsx:93
-#: src/pages/DiaryDashboardPage.jsx:422
+#: src/pages/DiaryDashboardPage.jsx:452
 msgid "diary.weekday.mon"
 msgstr "一"
 
@@ -2316,7 +2348,7 @@ msgid "report.fixture.fd5436428e"
 msgstr "陈太太（妻子）"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:709
+#: src/pages/DiaryDashboardPage.jsx:799
 msgid "diary.monthMeds"
 msgstr "多频服药(绿/橙/黄)"
 
@@ -2326,7 +2358,7 @@ msgid "playlist.mute"
 msgstr "静音"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:471
+#: src/pages/DiaryDashboardPage.jsx:501
 msgid "diary.medicalData"
 msgstr "我的医疗资料"
 
@@ -2367,7 +2399,7 @@ msgstr "新增记录"
 
 #. js-lingui-explicit-id
 #: src/components/diary/RecordTimePicker.jsx:269
-#: src/pages/DiaryDashboardPage.jsx:662
+#: src/pages/DiaryDashboardPage.jsx:752
 msgid "diary.calendar.nextMonth"
 msgstr "下个月"
 
@@ -2397,7 +2429,7 @@ msgid "diary.entries.emptyDate"
 msgstr "此日期尚无记录。"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:462
+#: src/pages/DiaryDashboardPage.jsx:492
 msgid "diary.recent.empty"
 msgstr "尚无记录 — 点击右下角 ✏️ 按钮开始记录。"
 
@@ -2512,17 +2544,22 @@ msgid "report.fixture.cf20cd9e7a"
 msgstr "刚起床时发生。近期 Valproate 引起的手部震颤越来越明显，导致无法顺利进行精细器械操作，压力极大。"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:356
-msgid "diary.sync.status.offlinePending"
-msgstr "离线・有 {unsyncedCount} 项更改待连接后同步"
+#: src/pages/DiaryDashboardPage.jsx:373
+msgid "diary.sync.pill.offline"
+msgstr "离线"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:360
+#: src/pages/DiaryDashboardPage.jsx:379
 msgid "diary.sync.status.offline"
-msgstr "离线・已连接 Google 云端硬盘"
+msgstr "目前离线・上线后将自动同步"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:776
+#: src/pages/DiaryDashboardPage.jsx:372
+msgid "diary.sync.pill.offlineCount"
+msgstr "离线 ({unsyncedCount})"
+
+#. js-lingui-explicit-id
+#: src/pages/DiaryDashboardPage.jsx:866
 msgid "diary.sync.notConfiguredClose"
 msgstr "知道了"
 
@@ -2608,7 +2645,7 @@ msgid "medication.pastToggle"
 msgstr "过往 / 已停用药物 ({0})"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:435
+#: src/pages/DiaryDashboardPage.jsx:465
 msgid "diary.past7"
 msgstr "过去 7 天"
 
@@ -2623,9 +2660,19 @@ msgid "playlist.pause"
 msgstr "暂停"
 
 #. js-lingui-explicit-id
+#: src/pages/DiaryDashboardPage.jsx:385
+msgid "diary.sync.pill.pending"
+msgstr "待同步"
+
+#. js-lingui-explicit-id
+#: src/pages/DiaryDashboardPage.jsx:384
+msgid "diary.sync.pill.pendingCount"
+msgstr "待同步 ({unsyncedCount})"
+
+#. js-lingui-explicit-id
 #: src/components/diary/calendarLabel.js:15
-#: src/pages/DiaryDashboardPage.jsx:455
-#: src/pages/DiaryDashboardPage.jsx:711
+#: src/pages/DiaryDashboardPage.jsx:485
+#: src/pages/DiaryDashboardPage.jsx:801
 msgid "diary.legend.period"
 msgstr "生理期"
 
@@ -2636,7 +2683,7 @@ msgid "report.periodIllness"
 msgstr "生理期/疾病"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:473
+#: src/pages/DiaryDashboardPage.jsx:503
 msgid "diary.profile"
 msgstr "个人医疗档案"
 
@@ -2723,7 +2770,7 @@ msgstr "旧药停用，提升至目标单药治疗剂量。"
 
 #. js-lingui-explicit-id
 #: src/components/diary/RecordTimePicker.jsx:250
-#: src/pages/DiaryDashboardPage.jsx:643
+#: src/pages/DiaryDashboardPage.jsx:733
 msgid "diary.calendar.prevMonth"
 msgstr "上个月"
 
@@ -2733,7 +2780,7 @@ msgid "profile.surgeries"
 msgstr "曾做过的手术"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:587
+#: src/pages/DiaryDashboardPage.jsx:677
 msgid "diary.privacy"
 msgstr "隐私保障：资料仅储存于本机或您的云端，绝不上传至基金会。"
 
@@ -2820,13 +2867,13 @@ msgid "report.fixture.ee9f9e7a1b"
 msgstr "更改原因 (Why)"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:458
+#: src/pages/DiaryDashboardPage.jsx:488
 msgid "diary.recentEntries"
 msgstr "近期记录"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:588
-#: src/pages/DiaryDashboardPage.jsx:588
+#: src/pages/DiaryDashboardPage.jsx:678
+#: src/pages/DiaryDashboardPage.jsx:678
 msgid "diary.emergencyVideo"
 msgstr "记录"
 
@@ -2851,7 +2898,7 @@ msgstr "已记录药物"
 
 #. js-lingui-explicit-id
 #: src/components/diary/MedicationSection.jsx:120
-#: src/pages/DiaryDashboardPage.jsx:460
+#: src/pages/DiaryDashboardPage.jsx:490
 #: src/pages/DiaryEntriesPage.jsx:140
 #: src/pages/DiaryEntryDetailPage.jsx:117
 #: src/pages/DiaryEntryDetailPage.jsx:253
@@ -2961,7 +3008,7 @@ msgid "nav.resource"
 msgstr "资源"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:252
+#: src/pages/DiaryDashboardPage.jsx:253
 msgid "diary.sync.toastRestored"
 msgstr "已从 Google 云端硬盘还原日记备份。"
 
@@ -2993,7 +3040,7 @@ msgstr "圆形药丸"
 
 #. js-lingui-explicit-id
 #: src/components/diary/RecordTimePicker.jsx:98
-#: src/pages/DiaryDashboardPage.jsx:427
+#: src/pages/DiaryDashboardPage.jsx:457
 msgid "diary.weekday.sat"
 msgstr "六"
 
@@ -3113,8 +3160,8 @@ msgstr "无发作天数"
 
 #. js-lingui-explicit-id
 #: src/components/diary/calendarLabel.js:14
-#: src/pages/DiaryDashboardPage.jsx:454
-#: src/pages/DiaryDashboardPage.jsx:710
+#: src/pages/DiaryDashboardPage.jsx:484
+#: src/pages/DiaryDashboardPage.jsx:800
 msgid "diary.legend.event"
 msgstr "发作/头痛"
 
@@ -3144,14 +3191,14 @@ msgid "diary.calendar.selectYear"
 msgstr "选择年份"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:367
-msgid "diary.sync.status.pendingAuth"
-msgstr "登录已超时・请按「立即同步」重新连接"
+#: src/pages/DiaryDashboardPage.jsx:387
+msgid "diary.sync.status.pendingAuthCount"
+msgstr "登录已超时・{unsyncedCount} 项更改待上传"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:363
-msgid "diary.sync.status.pendingAuthCount"
-msgstr "登录已超时・有 {unsyncedCount} 项未同步更改，请按「立即同步」"
+#: src/pages/DiaryDashboardPage.jsx:391
+msgid "diary.sync.status.pendingAuth"
+msgstr "登录已超时・请按「立即同步」重新连接"
 
 #. js-lingui-explicit-id
 #: src/components/diary/PassphraseDialog.jsx:116
@@ -3387,7 +3434,7 @@ msgstr "建议份量"
 
 #. js-lingui-explicit-id
 #: src/components/diary/RecordTimePicker.jsx:92
-#: src/pages/DiaryDashboardPage.jsx:421
+#: src/pages/DiaryDashboardPage.jsx:451
 msgid "diary.weekday.sun"
 msgstr "日"
 
@@ -3402,19 +3449,24 @@ msgid "diary.healthState.surgery"
 msgstr "手术"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:369
+#: src/pages/DiaryDashboardPage.jsx:396
 msgid "diary.sync.status.error"
 msgstr "同步发生错误・请按「立即同步」重试"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:345
-msgid "diary.sync.status.conflict"
-msgstr "同步已暂停・有 {conflictsCount} 项冲突待您决定"
+#: src/pages/DiaryDashboardPage.jsx:399
+msgid "diary.sync.pill.synced"
+msgstr "已同步"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:343
+#: src/pages/DiaryDashboardPage.jsx:351
 msgid "diary.sync.status.syncing"
 msgstr "正在与 Google 云端硬盘同步…"
+
+#. js-lingui-explicit-id
+#: src/pages/DiaryDashboardPage.jsx:350
+msgid "diary.sync.pill.syncing"
+msgstr "同步中…"
 
 #. js-lingui-explicit-id
 #: src/data/mockReportB.js:213
@@ -3502,7 +3554,7 @@ msgid "diary.sync.conflict.intro"
 msgstr "以下记录同时在此设备与 Google 云端硬盘上被更改。请为每项选择要保留的版本。"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:801
+#: src/pages/DiaryDashboardPage.jsx:891
 msgid "diary.passphrase.unlockImportDesc"
 msgstr "此备份文件已加密，请输入导出时设置的密码。"
 
@@ -3512,7 +3564,7 @@ msgid "diary.sync.conflict.thisDevice"
 msgstr "此设备"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:146
+#: src/pages/DiaryDashboardPage.jsx:147
 msgid "diary.dataRecords.invalidFile"
 msgstr "此文件不是有效的备份文件（.zip、.json 或 .enc）。"
 
@@ -3522,13 +3574,13 @@ msgid "medication.delete.usedWarning"
 msgstr "此药物已有过去的服药记录。删除可能会影响日历上的漏服记录统计，建议改用「调整剂量」或「停药」。现有的日记记录仍会保留所记录的药物资料。"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:436
+#: src/pages/DiaryDashboardPage.jsx:466
 msgid "diary.thisWeek"
 msgstr "本周"
 
 #. js-lingui-explicit-id
 #: src/components/diary/RecordTimePicker.jsx:96
-#: src/pages/DiaryDashboardPage.jsx:425
+#: src/pages/DiaryDashboardPage.jsx:455
 msgid "diary.weekday.thu"
 msgstr "四"
 
@@ -3563,7 +3615,7 @@ msgid "install.fallbackAlert"
 msgstr "请使用浏览器的「加入主屏幕」选项安装。"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:655
+#: src/pages/DiaryDashboardPage.jsx:745
 msgid "diary.calendar.today"
 msgstr "今天"
 
@@ -3599,7 +3651,7 @@ msgstr "诱因与生活影响"
 
 #. js-lingui-explicit-id
 #: src/components/diary/RecordTimePicker.jsx:94
-#: src/pages/DiaryDashboardPage.jsx:423
+#: src/pages/DiaryDashboardPage.jsx:453
 msgid "diary.weekday.tue"
 msgstr "二"
 
@@ -3655,12 +3707,12 @@ msgid "diary.eventLog.unsavedTitle"
 msgstr "尚未保存"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:133
+#: src/pages/DiaryDashboardPage.jsx:134
 msgid "diary.dataRecords.unsupportedVersion"
 msgstr "不支持的备份版本（{unsupportedVersion}），请更新应用程序后再试。"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:712
+#: src/pages/DiaryDashboardPage.jsx:802
 msgid "diary.monthIllness"
 msgstr "URTI/手术/压力等"
 
@@ -3703,7 +3755,7 @@ msgstr "天气转变"
 
 #. js-lingui-explicit-id
 #: src/components/diary/RecordTimePicker.jsx:95
-#: src/pages/DiaryDashboardPage.jsx:424
+#: src/pages/DiaryDashboardPage.jsx:454
 msgid "diary.weekday.wed"
 msgstr "三"
 
@@ -3773,7 +3825,7 @@ msgid "diary.passphrase.whenBody"
 msgstr "当您在另一台设备或浏览器导入/还原此备份，或清除浏览器数据后，均需输入此密码。"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:732
+#: src/pages/DiaryDashboardPage.jsx:822
 msgid "diary.sync.unlockDesc"
 msgstr "您的 Google 云端硬盘备份已加密。请输入备份密码以在此设备解锁并同步。"
 

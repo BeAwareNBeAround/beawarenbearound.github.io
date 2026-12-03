@@ -111,7 +111,7 @@ msgid "whatIs.awareHeading"
 msgstr "「Be Aware」—— 知識的力量（保持警覺與認知）"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:473
+#: src/pages/DiaryDashboardPage.jsx:503
 msgid "diary.profileDesc"
 msgstr "(選填) 建議填寫綜合診斷資料、發作類型、腦電圖等數據，有助於為您的主診醫生生成更精準完整的 PDF 報告。"
 
@@ -183,9 +183,19 @@ msgid "medication.field.slotTime"
 msgstr "{0} 時間"
 
 #. js-lingui-explicit-id
+#: src/pages/DiaryDashboardPage.jsx:356
+msgid "diary.sync.status.conflict"
+msgstr "有 {conflictsCount} 項衝突待您決定"
+
+#. js-lingui-explicit-id
 #: src/App.jsx:190
 msgid "diary.flash.saved"
 msgstr "{savedFlashType}已儲存"
+
+#. js-lingui-explicit-id
+#: src/pages/DiaryDashboardPage.jsx:375
+msgid "diary.sync.status.offlinePending"
+msgstr "{unsyncedCount} 項更改待上線後同步"
 
 #. js-lingui-explicit-id
 #: src/pages/ReportLevelAPage.jsx:71
@@ -363,9 +373,14 @@ msgid "emergency.btnStart"
 msgstr "▶ 開始發作計時"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:511
+#: src/pages/DiaryDashboardPage.jsx:566
 msgid "diary.sync.connectBtn"
 msgstr "☁️ 連接 Google 雲端硬碟同步"
+
+#. js-lingui-explicit-id
+#: src/pages/DiaryDashboardPage.jsx:620
+msgid "diary.sync.settingsBtn"
+msgstr "⚙️ 設定"
 
 #. js-lingui-explicit-id
 #: src/pages/EmergencyPage.jsx:261
@@ -378,7 +393,7 @@ msgid "emergency.timerAlert"
 msgstr "⚠️ 發作已超過 5 分鐘！請立即致電 999！"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:538
+#: src/pages/DiaryDashboardPage.jsx:578
 msgid "diary.sync.resolveConflictsBtn"
 msgstr "⚠️ 解決同步衝突（{conflictsCount}）"
 
@@ -470,7 +485,7 @@ msgid "report.fixture.0344073394"
 msgstr "📅 5. 發作與狀態明細 (Comprehensive Daily Ledger) - 近期紀錄"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:439
+#: src/pages/DiaryDashboardPage.jsx:469
 msgid "diary.fullCalendar"
 msgstr "📅 完整月曆 ➔"
 
@@ -480,17 +495,17 @@ msgid "diary.hub.events"
 msgstr "📅 最新活動"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:476
+#: src/pages/DiaryDashboardPage.jsx:506
 msgid "diary.reportA"
 msgstr "📊 門診報告 (Level A)"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:477
+#: src/pages/DiaryDashboardPage.jsx:507
 msgid "diary.reportB"
 msgstr "📋 歷史總記 (Level B)"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:469
+#: src/pages/DiaryDashboardPage.jsx:499
 msgid "diary.recent.viewAll"
 msgstr "📋 查看完整記錄 ➔"
 
@@ -505,12 +520,12 @@ msgid "diary.hub.contact"
 msgstr "📞 聯絡我們"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:493
+#: src/pages/DiaryDashboardPage.jsx:665
 msgid "diary.dataRecords.export"
 msgstr "📤 匯出資料"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:486
+#: src/pages/DiaryDashboardPage.jsx:658
 msgid "diary.dataRecords.import"
 msgstr "📥 匯入資料"
 
@@ -541,42 +556,47 @@ msgid "emergency.videoModalTitle"
 msgstr "📹 已錄製發作影片"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:562
+#: src/pages/DiaryDashboardPage.jsx:610
 msgid "diary.sync.syncNowBtn"
-msgstr "🔄 立即與 Google 雲端硬碟同步"
+msgstr "🔄 立即同步"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:561
+#: src/pages/DiaryDashboardPage.jsx:609
+msgid "diary.sync.syncNowCountBtn"
+msgstr "🔄 立即同步 ({unsyncedCount})"
+
+#. js-lingui-explicit-id
+#: src/pages/DiaryDashboardPage.jsx:607
 msgid "diary.sync.syncingBtn"
 msgstr "🔄 同步中…"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:582
+#: src/pages/DiaryDashboardPage.jsx:645
 msgid "diary.sync.disconnectBtn"
 msgstr "🔌 中斷 Google 雲端硬碟連線"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:573
+#: src/pages/DiaryDashboardPage.jsx:636
 msgid "diary.sync.managePassphraseBtn"
 msgstr "🔐 變更或停用備份密碼"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:574
+#: src/pages/DiaryDashboardPage.jsx:637
 msgid "diary.sync.setPassphraseBtn"
 msgstr "🔐 設定備份密碼（選填）"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:551
+#: src/pages/DiaryDashboardPage.jsx:591
 msgid "diary.sync.unlockBtn"
 msgstr "🔑 解鎖加密備份"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:527
+#: src/pages/DiaryDashboardPage.jsx:544
 msgid "diary.sync.badgeEncrypted"
-msgstr "🔒 已使用密碼加密"
+msgstr "🔒 密碼加密"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:528
+#: src/pages/DiaryDashboardPage.jsx:545
 msgid "diary.sync.badgeUnencrypted"
 msgstr "🔓 未加密"
 
@@ -722,6 +742,13 @@ msgid "faq.answer1"
 msgstr "點擊按鍵會播放預錄的語音。請檢查媒體音量、關閉靜音模式；若音訊未能載入，請重新整理頁面。"
 
 #. js-lingui-explicit-id
+#: src/pages/DiaryDashboardPage.jsx:355
+#: src/pages/DiaryDashboardPage.jsx:363
+#: src/pages/DiaryDashboardPage.jsx:395
+msgid "diary.sync.pill.actionNeeded"
+msgstr "需要處理"
+
+#. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:159
 msgid "video.title"
 msgstr "急性腦癇發作處理動畫"
@@ -838,12 +865,12 @@ msgid "diary.eventLog.auras"
 msgstr "預兆 (可多選)"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:786
+#: src/pages/DiaryDashboardPage.jsx:876
 msgid "diary.sync.disconnectPrompt"
 msgstr "此裝置將停止自動雲端備份。您的本機日記記錄及 Google 雲端硬碟上的現有備份均不會被刪除。"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:514
+#: src/pages/DiaryDashboardPage.jsx:550
 msgid "diary.sync.connectHint"
 msgstr "自動雙向備份會私密儲存於您 Google 雲端硬碟的隱藏應用程式資料夾中。"
 
@@ -873,27 +900,27 @@ msgid "emergency.videoModalClose"
 msgstr "返回急救"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:320
+#: src/pages/DiaryDashboardPage.jsx:321
 msgid "diary.sync.passphraseRemoved"
 msgstr "已停用備份加密。"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:141
+#: src/pages/DiaryDashboardPage.jsx:142
 msgid "diary.dataRecords.fileTooLarge"
 msgstr "備份檔案過大，無法匯入。"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:307
+#: src/pages/DiaryDashboardPage.jsx:308
 msgid "diary.sync.passphraseSaved"
 msgstr "備份密碼已儲存於此裝置。"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:818
+#: src/pages/DiaryDashboardPage.jsx:908
 msgid "diary.dataRecords.confirmMeta"
 msgstr "備份版本：{backupVersion}"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:817
+#: src/pages/DiaryDashboardPage.jsx:907
 msgid "diary.dataRecords.confirmMetaDated"
 msgstr "備份版本：{backupVersion}（{exportedAtText}）"
 
@@ -957,7 +984,7 @@ msgid "header.slogan"
 msgstr "守、望、相、助"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:434
+#: src/pages/DiaryDashboardPage.jsx:464
 msgid "diary.calendarView"
 msgstr "日曆檢視"
 
@@ -985,8 +1012,8 @@ msgstr "取消"
 #. js-lingui-explicit-id
 #: src/components/diary/PassphraseDialog.jsx:292
 #: src/components/diary/SyncConflictDialog.jsx:226
-#: src/pages/DiaryDashboardPage.jsx:790
-#: src/pages/DiaryDashboardPage.jsx:832
+#: src/pages/DiaryDashboardPage.jsx:880
+#: src/pages/DiaryDashboardPage.jsx:922
 msgid "diary.dataRecords.cancel"
 msgstr "取消"
 
@@ -1023,7 +1050,7 @@ msgid "profile.l5"
 msgstr "照顧兒童"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:499
+#: src/pages/DiaryDashboardPage.jsx:672
 msgid "diary.dataRecords.importFile"
 msgstr "選擇要匯入的備份檔案"
 
@@ -1105,6 +1132,11 @@ msgid "diary.passphrase.confirmLabel"
 msgstr "確認密碼"
 
 #. js-lingui-explicit-id
+#: src/pages/DiaryDashboardPage.jsx:402
+msgid "diary.sync.status.synced"
+msgstr "已連接 Google 雲端硬碟"
+
+#. js-lingui-explicit-id
 #: src/components/diary/ContactCard.jsx:21
 msgid "profile.contact"
 msgstr "聯絡人"
@@ -1115,17 +1147,17 @@ msgid "profile.contact1"
 msgstr "聯絡人 1"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:819
+#: src/pages/DiaryDashboardPage.jsx:909
 msgid "diary.dataRecords.confirmCounts"
 msgstr "包含 {entriesCount} 筆日記記錄及 {medicationsCount} 項藥物資料。"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:121
+#: src/pages/DiaryDashboardPage.jsx:122
 msgid "diary.dataRecords.exportError"
 msgstr "未能匯出日記資料，請再試一次。"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:223
+#: src/pages/DiaryDashboardPage.jsx:224
 msgid "diary.dataRecords.importError"
 msgstr "未能匯入日記資料，本機現有資料未受影響。"
 
@@ -1138,7 +1170,7 @@ msgid "diary.eventLog.saveError"
 msgstr "未能儲存記錄。此裝置的儲存空間暫時無法使用。"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:271
+#: src/pages/DiaryDashboardPage.jsx:272
 msgid "diary.sync.toastError"
 msgstr "未能與 Google 雲端硬碟同步，請再試一次。"
 
@@ -1169,7 +1201,7 @@ msgid "report.modeColor"
 msgstr "目前模式：全彩 (Color)"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:260
+#: src/pages/DiaryDashboardPage.jsx:261
 msgid "diary.sync.toastOffline"
 msgstr "目前離線，恢復連線後將自動同步更改。"
 
@@ -1179,12 +1211,12 @@ msgid "profile.lifeLabel"
 msgstr "有困難或不能做到的日常生活："
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:433
+#: src/pages/DiaryDashboardPage.jsx:463
 msgid "diary.daily"
 msgstr "日常記錄"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:479
+#: src/pages/DiaryDashboardPage.jsx:509
 msgid "diary.dataRecords"
 msgstr "資料紀錄"
 
@@ -1281,17 +1313,17 @@ msgid "diary.passphrase.removeAction"
 msgstr "停用加密"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:791
+#: src/pages/DiaryDashboardPage.jsx:881
 msgid "diary.sync.disconnectConfirm"
 msgstr "中斷連線"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:785
+#: src/pages/DiaryDashboardPage.jsx:875
 msgid "diary.sync.disconnectTitle"
 msgstr "中斷 Google 雲端硬碟連線？"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:332
+#: src/pages/DiaryDashboardPage.jsx:334
 msgid "diary.sync.toastDisconnected"
 msgstr "已中斷 Google 雲端硬碟連線，本機記錄已保留。"
 
@@ -1486,7 +1518,7 @@ msgid "diary.passphrase.encryptToggle"
 msgstr "使用密碼加密備份（選填）"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:350
+#: src/pages/DiaryDashboardPage.jsx:364
 msgid "diary.sync.status.passphraseRequired"
 msgstr "雲端備份已加密・請輸入密碼解鎖"
 
@@ -1551,7 +1583,7 @@ msgid "diary.eventLog.saved"
 msgstr "記錄已儲存！"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:431
+#: src/pages/DiaryDashboardPage.jsx:461
 msgid "diary.dashboard.title"
 msgstr "腦癇及頭痛追蹤"
 
@@ -1637,7 +1669,7 @@ msgid "diary.passphrase.exportTitle"
 msgstr "匯出日記備份"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:116
+#: src/pages/DiaryDashboardPage.jsx:117
 msgid "diary.dataRecords.exportSuccess"
 msgstr "已匯出備份檔 {filename}（{version}）"
 
@@ -1734,7 +1766,7 @@ msgstr "服用頻率"
 
 #. js-lingui-explicit-id
 #: src/components/diary/RecordTimePicker.jsx:97
-#: src/pages/DiaryDashboardPage.jsx:426
+#: src/pages/DiaryDashboardPage.jsx:456
 msgid "diary.weekday.fri"
 msgstr "五"
 
@@ -1769,29 +1801,24 @@ msgid "diary.sync.conflict.googleDrive"
 msgstr "Google 雲端硬碟"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:253
+#: src/pages/DiaryDashboardPage.jsx:523
+msgid "diary.sync.cardTitle"
+msgstr "Google 雲端硬碟同步"
+
+#. js-lingui-explicit-id
+#: src/pages/DiaryDashboardPage.jsx:254
 msgid "diary.sync.toastSynced"
 msgstr "Google 雲端硬碟同步完成。"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:765
+#: src/pages/DiaryDashboardPage.jsx:855
 msgid "diary.sync.notConfiguredMessage"
 msgstr "此網站尚未正確設定 Google 雲端硬碟同步功能，請聯絡網站管理員協助。"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:760
+#: src/pages/DiaryDashboardPage.jsx:850
 msgid "diary.sync.notConfiguredTitle"
 msgstr "Google 雲端硬碟同步尚未設定"
-
-#. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:373
-msgid "diary.sync.status.synced"
-msgstr "已與 Google 雲端硬碟同步"
-
-#. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:372
-msgid "diary.sync.status.syncedAt"
-msgstr "已與 Google 雲端硬碟同步・{lastSyncedLabel}"
 
 #. js-lingui-explicit-id
 #: src/utils/medicationDisplay.js:53
@@ -1900,17 +1927,17 @@ msgstr "如新劑量的藥丸外觀不同，請更換相片（僅儲存於本機
 
 #. js-lingui-explicit-id
 #: src/components/diary/calendarLabel.js:16
-#: src/pages/DiaryDashboardPage.jsx:456
+#: src/pages/DiaryDashboardPage.jsx:486
 msgid "diary.legend.illness"
 msgstr "疾病/壓力"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:830
+#: src/pages/DiaryDashboardPage.jsx:920
 msgid "diary.dataRecords.confirmTitle"
 msgstr "匯入並合併資料？"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:215
+#: src/pages/DiaryDashboardPage.jsx:216
 msgid "diary.dataRecords.importSuccess"
 msgstr "匯入完成：新增 {added} 筆、更新 {updated} 筆、略過 {skipped} 筆"
 
@@ -1920,13 +1947,13 @@ msgid "diary.passphrase.noRecoveryTitle"
 msgstr "重要提示："
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:823
+#: src/pages/DiaryDashboardPage.jsx:913
 msgid "diary.dataRecords.confirmMergeNote"
 msgstr "匯入的資料將與本機現有資料合併；如記錄 ID 相同，會保留較新的版本。"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:187
-#: src/pages/DiaryDashboardPage.jsx:239
+#: src/pages/DiaryDashboardPage.jsx:188
+#: src/pages/DiaryDashboardPage.jsx:240
 msgid "diary.passphrase.invalidError"
 msgstr "密碼不正確，請再試一次。"
 
@@ -2000,6 +2027,11 @@ msgstr "標籤對照：[T1]=FAS | [T2]=FIAS | [T3]=Absence | [T4]=Myoclonic | [T
 #: src/components/AppHeader.jsx:140
 msgid "language.selectorLabel"
 msgstr "語言"
+
+#. js-lingui-explicit-id
+#: src/pages/DiaryDashboardPage.jsx:401
+msgid "diary.sync.status.syncedAt"
+msgstr "最後同步：{lastSyncedLabel}"
 
 #. js-lingui-explicit-id
 #: src/components/diary/calendarLabel.js:11
@@ -2103,7 +2135,7 @@ msgid "diary.sync.conflict.medHeading"
 msgstr "藥物・{0}"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:453
+#: src/pages/DiaryDashboardPage.jsx:483
 msgid "diary.legend.meds"
 msgstr "服藥(綠=吃/橙=遲/黃=漏)"
 
@@ -2217,7 +2249,7 @@ msgid "profile.t4"
 msgstr "月經"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:833
+#: src/pages/DiaryDashboardPage.jsx:923
 msgid "diary.dataRecords.confirmAction"
 msgstr "合併匯入"
 
@@ -2268,7 +2300,7 @@ msgstr "忘記依時服藥"
 
 #. js-lingui-explicit-id
 #: src/components/diary/RecordTimePicker.jsx:93
-#: src/pages/DiaryDashboardPage.jsx:422
+#: src/pages/DiaryDashboardPage.jsx:452
 msgid "diary.weekday.mon"
 msgstr "一"
 
@@ -2316,7 +2348,7 @@ msgid "report.fixture.fd5436428e"
 msgstr "陳太太（妻子）"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:709
+#: src/pages/DiaryDashboardPage.jsx:799
 msgid "diary.monthMeds"
 msgstr "多頻服藥(綠/橙/黃)"
 
@@ -2326,7 +2358,7 @@ msgid "playlist.mute"
 msgstr "靜音"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:471
+#: src/pages/DiaryDashboardPage.jsx:501
 msgid "diary.medicalData"
 msgstr "我的醫療資料"
 
@@ -2367,7 +2399,7 @@ msgstr "新增記錄"
 
 #. js-lingui-explicit-id
 #: src/components/diary/RecordTimePicker.jsx:269
-#: src/pages/DiaryDashboardPage.jsx:662
+#: src/pages/DiaryDashboardPage.jsx:752
 msgid "diary.calendar.nextMonth"
 msgstr "下個月"
 
@@ -2397,7 +2429,7 @@ msgid "diary.entries.emptyDate"
 msgstr "此日期尚無記錄。"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:462
+#: src/pages/DiaryDashboardPage.jsx:492
 msgid "diary.recent.empty"
 msgstr "尚無記錄 — 點擊右下角 ✏️ 按鈕開始記錄。"
 
@@ -2512,17 +2544,22 @@ msgid "report.fixture.cf20cd9e7a"
 msgstr "剛起床時發生。近期 Valproate 引起的手部震顫越來越明顯，導致無法順利進行精細器械操作，壓力極大。"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:356
-msgid "diary.sync.status.offlinePending"
-msgstr "離線・有 {unsyncedCount} 項更改待連線後同步"
+#: src/pages/DiaryDashboardPage.jsx:373
+msgid "diary.sync.pill.offline"
+msgstr "離線"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:360
+#: src/pages/DiaryDashboardPage.jsx:379
 msgid "diary.sync.status.offline"
-msgstr "離線・已連接 Google 雲端硬碟"
+msgstr "目前離線・上線後將自動同步"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:776
+#: src/pages/DiaryDashboardPage.jsx:372
+msgid "diary.sync.pill.offlineCount"
+msgstr "離線 ({unsyncedCount})"
+
+#. js-lingui-explicit-id
+#: src/pages/DiaryDashboardPage.jsx:866
 msgid "diary.sync.notConfiguredClose"
 msgstr "知道了"
 
@@ -2608,7 +2645,7 @@ msgid "medication.pastToggle"
 msgstr "過往 / 已停用藥物 ({0})"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:435
+#: src/pages/DiaryDashboardPage.jsx:465
 msgid "diary.past7"
 msgstr "過去 7 天"
 
@@ -2623,9 +2660,19 @@ msgid "playlist.pause"
 msgstr "暫停"
 
 #. js-lingui-explicit-id
+#: src/pages/DiaryDashboardPage.jsx:385
+msgid "diary.sync.pill.pending"
+msgstr "待同步"
+
+#. js-lingui-explicit-id
+#: src/pages/DiaryDashboardPage.jsx:384
+msgid "diary.sync.pill.pendingCount"
+msgstr "待同步 ({unsyncedCount})"
+
+#. js-lingui-explicit-id
 #: src/components/diary/calendarLabel.js:15
-#: src/pages/DiaryDashboardPage.jsx:455
-#: src/pages/DiaryDashboardPage.jsx:711
+#: src/pages/DiaryDashboardPage.jsx:485
+#: src/pages/DiaryDashboardPage.jsx:801
 msgid "diary.legend.period"
 msgstr "生理期"
 
@@ -2636,7 +2683,7 @@ msgid "report.periodIllness"
 msgstr "生理期/疾病"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:473
+#: src/pages/DiaryDashboardPage.jsx:503
 msgid "diary.profile"
 msgstr "個人醫療檔案"
 
@@ -2723,7 +2770,7 @@ msgstr "舊藥停用，提升至目標單藥治療劑量。"
 
 #. js-lingui-explicit-id
 #: src/components/diary/RecordTimePicker.jsx:250
-#: src/pages/DiaryDashboardPage.jsx:643
+#: src/pages/DiaryDashboardPage.jsx:733
 msgid "diary.calendar.prevMonth"
 msgstr "上個月"
 
@@ -2733,7 +2780,7 @@ msgid "profile.surgeries"
 msgstr "曾做過的手術"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:587
+#: src/pages/DiaryDashboardPage.jsx:677
 msgid "diary.privacy"
 msgstr "隱私保障：資料僅儲存於本機或您的雲端，絕不上傳至基金會。"
 
@@ -2820,13 +2867,13 @@ msgid "report.fixture.ee9f9e7a1b"
 msgstr "更改原因 (Why)"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:458
+#: src/pages/DiaryDashboardPage.jsx:488
 msgid "diary.recentEntries"
 msgstr "近期記錄"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:588
-#: src/pages/DiaryDashboardPage.jsx:588
+#: src/pages/DiaryDashboardPage.jsx:678
+#: src/pages/DiaryDashboardPage.jsx:678
 msgid "diary.emergencyVideo"
 msgstr "紀錄"
 
@@ -2851,7 +2898,7 @@ msgstr "已記錄藥物"
 
 #. js-lingui-explicit-id
 #: src/components/diary/MedicationSection.jsx:120
-#: src/pages/DiaryDashboardPage.jsx:460
+#: src/pages/DiaryDashboardPage.jsx:490
 #: src/pages/DiaryEntriesPage.jsx:140
 #: src/pages/DiaryEntryDetailPage.jsx:117
 #: src/pages/DiaryEntryDetailPage.jsx:253
@@ -2961,7 +3008,7 @@ msgid "nav.resource"
 msgstr "資源"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:252
+#: src/pages/DiaryDashboardPage.jsx:253
 msgid "diary.sync.toastRestored"
 msgstr "已從 Google 雲端硬碟還原日記備份。"
 
@@ -2993,7 +3040,7 @@ msgstr "圓形藥丸"
 
 #. js-lingui-explicit-id
 #: src/components/diary/RecordTimePicker.jsx:98
-#: src/pages/DiaryDashboardPage.jsx:427
+#: src/pages/DiaryDashboardPage.jsx:457
 msgid "diary.weekday.sat"
 msgstr "六"
 
@@ -3113,8 +3160,8 @@ msgstr "無發作天數"
 
 #. js-lingui-explicit-id
 #: src/components/diary/calendarLabel.js:14
-#: src/pages/DiaryDashboardPage.jsx:454
-#: src/pages/DiaryDashboardPage.jsx:710
+#: src/pages/DiaryDashboardPage.jsx:484
+#: src/pages/DiaryDashboardPage.jsx:800
 msgid "diary.legend.event"
 msgstr "發作/頭痛"
 
@@ -3144,14 +3191,14 @@ msgid "diary.calendar.selectYear"
 msgstr "選擇年份"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:367
-msgid "diary.sync.status.pendingAuth"
-msgstr "登入已逾時・請按「立即同步」重新連接"
+#: src/pages/DiaryDashboardPage.jsx:387
+msgid "diary.sync.status.pendingAuthCount"
+msgstr "登入已逾時・{unsyncedCount} 項更改待上傳"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:363
-msgid "diary.sync.status.pendingAuthCount"
-msgstr "登入已逾時・有 {unsyncedCount} 項未同步更改，請按「立即同步」"
+#: src/pages/DiaryDashboardPage.jsx:391
+msgid "diary.sync.status.pendingAuth"
+msgstr "登入已逾時・請按「立即同步」重新連線"
 
 #. js-lingui-explicit-id
 #: src/components/diary/PassphraseDialog.jsx:116
@@ -3387,7 +3434,7 @@ msgstr "建議份量"
 
 #. js-lingui-explicit-id
 #: src/components/diary/RecordTimePicker.jsx:92
-#: src/pages/DiaryDashboardPage.jsx:421
+#: src/pages/DiaryDashboardPage.jsx:451
 msgid "diary.weekday.sun"
 msgstr "日"
 
@@ -3402,19 +3449,24 @@ msgid "diary.healthState.surgery"
 msgstr "手術"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:369
+#: src/pages/DiaryDashboardPage.jsx:396
 msgid "diary.sync.status.error"
 msgstr "同步發生錯誤・請按「立即同步」重試"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:345
-msgid "diary.sync.status.conflict"
-msgstr "同步已暫停・有 {conflictsCount} 項衝突待您決定"
+#: src/pages/DiaryDashboardPage.jsx:399
+msgid "diary.sync.pill.synced"
+msgstr "已同步"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:343
+#: src/pages/DiaryDashboardPage.jsx:351
 msgid "diary.sync.status.syncing"
 msgstr "正在與 Google 雲端硬碟同步…"
+
+#. js-lingui-explicit-id
+#: src/pages/DiaryDashboardPage.jsx:350
+msgid "diary.sync.pill.syncing"
+msgstr "同步中…"
 
 #. js-lingui-explicit-id
 #: src/data/mockReportB.js:213
@@ -3502,7 +3554,7 @@ msgid "diary.sync.conflict.intro"
 msgstr "以下記錄同時在此裝置與 Google 雲端硬碟上被更改。請為每項選擇要保留的版本。"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:801
+#: src/pages/DiaryDashboardPage.jsx:891
 msgid "diary.passphrase.unlockImportDesc"
 msgstr "此備份檔案已加密，請輸入匯出時設定的密碼。"
 
@@ -3512,7 +3564,7 @@ msgid "diary.sync.conflict.thisDevice"
 msgstr "此裝置"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:146
+#: src/pages/DiaryDashboardPage.jsx:147
 msgid "diary.dataRecords.invalidFile"
 msgstr "此檔案不是有效的備份檔（.zip、.json 或 .enc）。"
 
@@ -3522,13 +3574,13 @@ msgid "medication.delete.usedWarning"
 msgstr "此藥物已有過去的服藥記錄。刪除可能會影響日曆上的漏服記錄統計，建議改用「調整劑量」或「停藥」。現有的日記記錄仍會保留所記錄的藥物資料。"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:436
+#: src/pages/DiaryDashboardPage.jsx:466
 msgid "diary.thisWeek"
 msgstr "本週"
 
 #. js-lingui-explicit-id
 #: src/components/diary/RecordTimePicker.jsx:96
-#: src/pages/DiaryDashboardPage.jsx:425
+#: src/pages/DiaryDashboardPage.jsx:455
 msgid "diary.weekday.thu"
 msgstr "四"
 
@@ -3563,7 +3615,7 @@ msgid "install.fallbackAlert"
 msgstr "請使用瀏覽器的「加入主畫面」選項安裝。"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:655
+#: src/pages/DiaryDashboardPage.jsx:745
 msgid "diary.calendar.today"
 msgstr "今天"
 
@@ -3599,7 +3651,7 @@ msgstr "誘因與生活影響"
 
 #. js-lingui-explicit-id
 #: src/components/diary/RecordTimePicker.jsx:94
-#: src/pages/DiaryDashboardPage.jsx:423
+#: src/pages/DiaryDashboardPage.jsx:453
 msgid "diary.weekday.tue"
 msgstr "二"
 
@@ -3655,12 +3707,12 @@ msgid "diary.eventLog.unsavedTitle"
 msgstr "尚未儲存"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:133
+#: src/pages/DiaryDashboardPage.jsx:134
 msgid "diary.dataRecords.unsupportedVersion"
 msgstr "不支援的備份版本（{unsupportedVersion}），請更新應用程式後再試。"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:712
+#: src/pages/DiaryDashboardPage.jsx:802
 msgid "diary.monthIllness"
 msgstr "URTI/手術/壓力等"
 
@@ -3703,7 +3755,7 @@ msgstr "天氣轉變"
 
 #. js-lingui-explicit-id
 #: src/components/diary/RecordTimePicker.jsx:95
-#: src/pages/DiaryDashboardPage.jsx:424
+#: src/pages/DiaryDashboardPage.jsx:454
 msgid "diary.weekday.wed"
 msgstr "三"
 
@@ -3773,7 +3825,7 @@ msgid "diary.passphrase.whenBody"
 msgstr "當您在另一部裝置或瀏覽器匯入／還原此備份，或清除瀏覽器資料後，均需輸入此密碼。"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:732
+#: src/pages/DiaryDashboardPage.jsx:822
 msgid "diary.sync.unlockDesc"
 msgstr "您的 Google 雲端硬碟備份已加密。請輸入備份密碼以於此裝置解鎖並同步。"
 

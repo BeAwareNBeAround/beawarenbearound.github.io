@@ -184,7 +184,7 @@ test.describe('Google Drive two-way diary sync & encryption (PLAN25 M34)', () =>
 
     // Device A connects Google Drive -> uploads snapshot #1
     await pageA.getByRole('button', { name: '☁️ 連接 Google 雲端硬碟同步' }).click();
-    await expect(pageA.locator('.cloud-sync-status')).toContainText('已與 Google 雲端硬碟同步');
+    await expect(pageA.locator('.cloud-sync-status-pill')).toContainText('已同步');
     expect(drive.files.size).toBe(1);
 
     // Fresh Device B connects -> restores without overwriting Drive
@@ -211,8 +211,8 @@ test.describe('Google Drive two-way diary sync & encryption (PLAN25 M34)', () =>
         data: { severity: 'major', pattern: 'single', clusterCount: 2, auras: [], triggers: [], notes: 'Edited on Device A' },
       },
     ]);
-    await pageA.getByRole('button', { name: '🔄 立即與 Google 雲端硬碟同步' }).click();
-    await expect(pageA.locator('.cloud-sync-status')).toContainText('已與 Google 雲端硬碟同步');
+    await pageA.getByRole('button', { name: /🔄 立即同步/ }).click();
+    await expect(pageA.locator('.cloud-sync-status-pill')).toContainText('已同步');
     expect(drive.files.size).toBe(2);
 
     await seedDiaryEntries(pageB, [
@@ -225,7 +225,7 @@ test.describe('Google Drive two-way diary sync & encryption (PLAN25 M34)', () =>
         data: { severity: 'minor', pattern: 'single', clusterCount: 2, auras: [], triggers: [], notes: 'Edited on Device B' },
       },
     ]);
-    await pageB.getByRole('button', { name: '🔄 立即與 Google 雲端硬碟同步' }).click();
+    await pageB.getByRole('button', { name: /🔄 立即同步/ }).click();
 
     const conflictDialog = pageB.getByRole('dialog', { name: '解決同步衝突' });
     await expect(conflictDialog).toBeVisible();
@@ -238,7 +238,7 @@ test.describe('Google Drive two-way diary sync & encryption (PLAN25 M34)', () =>
     await expect(pageB.locator('.recent-entries-list .recent-entry-card')).toHaveCount(2);
 
     // Device A syncs and receives both entries
-    await pageA.getByRole('button', { name: '🔄 立即與 Google 雲端硬碟同步' }).click();
+    await pageA.getByRole('button', { name: /🔄 立即同步/ }).click();
     await expect(pageA.locator('.recent-entries-list .recent-entry-card')).toHaveCount(2);
 
     await ctxA.close();
@@ -256,7 +256,7 @@ test.describe('Google Drive two-way diary sync & encryption (PLAN25 M34)', () =>
 
     await pageA.goto('/diary');
     await pageA.getByRole('button', { name: '☁️ 連接 Google 雲端硬碟同步' }).click();
-    await expect(pageA.locator('.cloud-sync-status')).toContainText('已與 Google 雲端硬碟同步');
+    await expect(pageA.locator('.cloud-sync-status-pill')).toContainText('已同步');
 
     // Simulate expired token + new local entry -> shows pending-auth without popup, 1 tap syncs
     await pageA.evaluate(() => globalThis.__BEAWARE_GOOGLE_AUTH_MOCK__.__expireToken());
@@ -271,14 +271,16 @@ test.describe('Google Drive two-way diary sync & encryption (PLAN25 M34)', () =>
       },
     ]);
     await pageA.reload();
-    await expect(pageA.locator('.cloud-sync-status')).toContainText('登入已逾時');
-    await expect(pageA.locator('.cloud-sync-status')).toContainText('1 項未同步更改');
+    await expect(pageA.locator('.cloud-sync-status-pill')).toContainText('待同步 (1)');
+    await expect(pageA.locator('.cloud-sync-status-text')).toContainText('登入已逾時');
 
-    await pageA.getByRole('button', { name: '🔄 立即與 Google 雲端硬碟同步' }).click();
-    await expect(pageA.locator('.cloud-sync-status')).toContainText('已與 Google 雲端硬碟同步');
+    await pageA.getByRole('button', { name: /🔄 立即同步/ }).click();
+    await expect(pageA.locator('.cloud-sync-status-pill')).toContainText('已同步');
 
-    // Enable cloud backup passphrase on Device A
+    // Open collapsible settings drawer to enable cloud backup passphrase on Device A
     const countBeforeEncrypt = drive.files.size;
+    await expect(pageA.getByRole('button', { name: '🔐 設定備份密碼（選填）' })).toBeHidden();
+    await pageA.getByRole('button', { name: /⚙️ 設定/ }).click();
     await pageA.getByRole('button', { name: '🔐 設定備份密碼（選填）' }).click();
     const passDialog = pageA.getByRole('dialog', { name: '設定備份密碼' });
     await passDialog.getByLabel('備份密碼').fill('cloud-secret-99');
@@ -286,9 +288,9 @@ test.describe('Google Drive two-way diary sync & encryption (PLAN25 M34)', () =>
     await passDialog.getByLabel('我明白忘記密碼後將無法復原加密備份。').check();
     await passDialog.getByRole('button', { name: '儲存密碼' }).click();
 
-    await expect(pageA.locator('.cloud-sync-encryption-badge')).toContainText('已使用密碼加密');
+    await expect(pageA.locator('.cloud-sync-encryption-badge')).toContainText('密碼加密');
     await expect.poll(() => drive.files.size).toBeGreaterThan(countBeforeEncrypt);
-    await expect(pageA.locator('.cloud-sync-status')).toContainText('已與 Google 雲端硬碟同步');
+    await expect(pageA.locator('.cloud-sync-status-pill')).toContainText('已同步');
 
     // Verify latest Drive file starts with BAWE magic bytes
     const latestFile = [...drive.files.values()].at(-1);
@@ -314,7 +316,7 @@ test.describe('Google Drive two-way diary sync & encryption (PLAN25 M34)', () =>
     await unlockDialog.getByRole('button', { name: '解鎖並繼續' }).click();
     await expect(unlockDialog).toBeHidden();
     await expect(pageB.locator('.recent-entries-list .recent-entry-card')).toHaveCount(1);
-    await expect(pageB.locator('.cloud-sync-encryption-badge')).toContainText('已使用密碼加密');
+    await expect(pageB.locator('.cloud-sync-encryption-badge')).toContainText('密碼加密');
 
     await ctxA.close();
     await ctxB.close();

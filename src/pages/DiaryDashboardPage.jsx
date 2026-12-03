@@ -79,6 +79,7 @@ export default function DiaryDashboardPage() {
   const [cloudPassphraseError, setCloudPassphraseError] = useState('');
   const [disconnectConfirmOpen, setDisconnectConfirmOpen] = useState(false);
   const [syncNotConfiguredOpen, setSyncNotConfiguredOpen] = useState(false);
+  const [syncSettingsOpen, setSyncSettingsOpen] = useState(false);
   const sync = useDiarySync();
   const prevRemoteSeqRef = useRef(sync.remoteChangeSeq);
   const fileInputRef = useRef(null);
@@ -326,6 +327,7 @@ export default function DiaryDashboardPage() {
 
   const handleDisconnectGoogleDrive = useCallback(async () => {
     setDisconnectConfirmOpen(false);
+    setSyncSettingsOpen(false);
     await sync.disconnect();
     showBackupNotice(
       'status',
@@ -337,42 +339,70 @@ export default function DiaryDashboardPage() {
   const lastSyncedLabel = formatExportedTimestamp(sync.lastSyncedAt);
   const unsyncedCount = sync.unsyncedCount;
   const conflictsCount = sync.pendingConflicts.length;
+  const isConnectedSync = sync.configured && sync.connected;
   let syncStatusText = '';
-  if (sync.connected) {
+  let syncPillText = '';
+  let syncPillTone = 'synced';
+  let syncCardToneClass = '';
+  if (isConnectedSync) {
     if (sync.status === 'syncing') {
+      syncPillTone = 'pending';
+      syncPillText = t({ id: 'diary.sync.pill.syncing', message: 'Syncing…' });
       syncStatusText = t({ id: 'diary.sync.status.syncing', message: 'Syncing with Google Drive…' });
     } else if (sync.status === 'conflict') {
+      syncPillTone = 'conflict';
+      syncCardToneClass = 'is-conflict';
+      syncPillText = t({ id: 'diary.sync.pill.actionNeeded', message: 'Action needed' });
       syncStatusText = t({
         id: 'diary.sync.status.conflict',
-        message: `Sync paused · ${conflictsCount} conflict(s) need your decision`,
+        message: `${conflictsCount} conflict(s) need your decision`,
       });
     } else if (sync.status === 'passphrase-required') {
+      syncPillTone = 'conflict';
+      syncCardToneClass = 'is-conflict';
+      syncPillText = t({ id: 'diary.sync.pill.actionNeeded', message: 'Action needed' });
       syncStatusText = t({
         id: 'diary.sync.status.passphraseRequired',
-        message: 'Encrypted cloud backup · Enter passphrase to unlock',
+        message: 'Encrypted backup · Enter passphrase to unlock',
       });
     } else if (sync.status === 'offline') {
+      syncPillTone = 'offline';
+      syncCardToneClass = 'is-pending';
+      syncPillText = unsyncedCount > 0
+        ? t({ id: 'diary.sync.pill.offlineCount', message: `Offline (${unsyncedCount})` })
+        : t({ id: 'diary.sync.pill.offline', message: 'Offline' });
       syncStatusText = unsyncedCount > 0
         ? t({
             id: 'diary.sync.status.offlinePending',
-            message: `Offline · ${unsyncedCount} unsynced change(s) will sync when online`,
+            message: `${unsyncedCount} unsynced change(s) will sync when online`,
           })
-        : t({ id: 'diary.sync.status.offline', message: 'Offline · Connected to Google Drive' });
+        : t({ id: 'diary.sync.status.offline', message: 'Offline · Will sync automatically when online' });
     } else if (sync.status === 'pending-auth') {
+      syncPillTone = 'pending';
+      syncCardToneClass = 'is-pending';
+      syncPillText = unsyncedCount > 0
+        ? t({ id: 'diary.sync.pill.pendingCount', message: `Pending (${unsyncedCount})` })
+        : t({ id: 'diary.sync.pill.pending', message: 'Pending' });
       syncStatusText = unsyncedCount > 0
         ? t({
             id: 'diary.sync.status.pendingAuthCount',
-            message: `Session expired · ${unsyncedCount} unsynced change(s) — tap Sync now`,
+            message: `Session expired · ${unsyncedCount} unsynced change(s)`,
           })
-        : t({ id: 'diary.sync.status.pendingAuth', message: 'Session expired — tap Sync now to reconnect' });
+        : t({ id: 'diary.sync.status.pendingAuth', message: 'Session expired · Tap Sync now to reconnect' });
     } else if (sync.status === 'error') {
-      syncStatusText = t({ id: 'diary.sync.status.error', message: 'Sync error — tap Sync now to retry' });
+      syncPillTone = 'conflict';
+      syncCardToneClass = 'is-conflict';
+      syncPillText = t({ id: 'diary.sync.pill.actionNeeded', message: 'Action needed' });
+      syncStatusText = t({ id: 'diary.sync.status.error', message: 'Sync error · Tap Sync now to retry' });
     } else {
+      syncPillTone = 'synced';
+      syncPillText = t({ id: 'diary.sync.pill.synced', message: 'Synced' });
       syncStatusText = lastSyncedLabel
-        ? t({ id: 'diary.sync.status.syncedAt', message: `Google Drive synced · ${lastSyncedLabel}` })
-        : t({ id: 'diary.sync.status.synced', message: 'Google Drive synced' });
+        ? t({ id: 'diary.sync.status.syncedAt', message: `Last synced: ${lastSyncedLabel}` })
+        : t({ id: 'diary.sync.status.synced', message: 'Connected to Google Drive' });
     }
   }
+  const emphasizeSyncBtn = unsyncedCount > 0 || sync.status === 'pending-auth' || sync.status === 'error';
 
   const openMonthlyModal = useCallback(() => {
     setMonthPickerOpen(false);
@@ -478,20 +508,163 @@ export default function DiaryDashboardPage() {
       </div>
       <div className="section-title">{t({ id: 'diary.dataRecords', message: 'Data records' })}</div>
       <div className="data-records-card">
-        <button
-          type="button"
-          disabled={backupBusy || syncBusy}
-          onClick={() => fileInputRef.current?.click()}
+        <div
+          className={[
+            'cloud-sync-card',
+            isConnectedSync ? 'is-connected' : '',
+            syncCardToneClass,
+          ].filter(Boolean).join(' ')}
         >
-          {t({ id: 'diary.dataRecords.import', message: '📥 Import data' })}
-        </button>
-        <button
-          type="button"
-          disabled={backupBusy || syncBusy}
-          onClick={() => setExportDialogOpen(true)}
-        >
-          {t({ id: 'diary.dataRecords.export', message: '📤 Export data' })}
-        </button>
+          <div className="cloud-sync-card-head">
+            <div className="cloud-sync-card-icon" aria-hidden="true">☁️</div>
+            <div className="cloud-sync-card-meta">
+              <div className="cloud-sync-card-title-row">
+                <span className="cloud-sync-card-title">
+                  {t({ id: 'diary.sync.cardTitle', message: 'Google Drive sync' })}
+                </span>
+                {isConnectedSync && (
+                  <span className={`cloud-sync-status-pill is-${syncPillTone}`}>
+                    <span className="cloud-sync-status-dot" aria-hidden="true" />
+                    {syncPillText}
+                  </span>
+                )}
+              </div>
+              <div className="cloud-sync-card-sub">
+                {isConnectedSync ? (
+                  <>
+                    <span className="cloud-sync-status-text">{syncStatusText}</span>
+                    <span
+                      className={
+                        sync.encryptionEnabled
+                          ? 'cloud-sync-encryption-badge is-encrypted'
+                          : 'cloud-sync-encryption-badge'
+                      }
+                    >
+                      {sync.encryptionEnabled
+                        ? t({ id: 'diary.sync.badgeEncrypted', message: '🔒 Passphrase encrypted' })
+                        : t({ id: 'diary.sync.badgeUnencrypted', message: '🔓 Not encrypted' })}
+                    </span>
+                  </>
+                ) : (
+                  <span>
+                    {t({
+                      id: 'diary.sync.connectHint',
+                      message: 'Automatic two-way backup stored privately in your Google Drive hidden app folder.',
+                    })}
+                  </span>
+                )}
+              </div>
+            </div>
+          </div>
+          {!isConnectedSync && (
+            <button
+              type="button"
+              className="cloud-sync-btn cloud-sync-btn-soft cloud-sync-connect-btn"
+              disabled={backupBusy || syncBusy}
+              onClick={handleConnectGoogleDrive}
+            >
+              {t({ id: 'diary.sync.connectBtn', message: '☁️ Connect Google Drive sync' })}
+            </button>
+          )}
+          {isConnectedSync && (
+            <>
+              {conflictsCount > 0 && (
+                <button
+                  type="button"
+                  className="cloud-sync-btn cloud-sync-btn-danger-soft cloud-sync-alert-btn"
+                  disabled={syncBusy}
+                  onClick={() => setSyncConflictOpen(true)}
+                >
+                  {t({ id: 'diary.sync.resolveConflictsBtn', message: `⚠️ Resolve sync conflicts (${conflictsCount})` })}
+                </button>
+              )}
+              {sync.status === 'passphrase-required' && (
+                <button
+                  type="button"
+                  className="cloud-sync-btn cloud-sync-btn-danger-soft cloud-sync-alert-btn"
+                  disabled={syncBusy}
+                  onClick={() => {
+                    setCloudPassphraseError('');
+                    setCloudPassphraseMode('unlock');
+                  }}
+                >
+                  {t({ id: 'diary.sync.unlockBtn', message: '🔑 Unlock encrypted backup' })}
+                </button>
+              )}
+              <div className="cloud-sync-card-divider" aria-hidden="true" />
+              <div className="cloud-sync-btn-row">
+                <button
+                  type="button"
+                  className={[
+                    'cloud-sync-btn',
+                    'cloud-sync-btn-grow',
+                    emphasizeSyncBtn ? 'cloud-sync-btn-primary cloud-sync-primary-btn' : 'cloud-sync-btn-soft',
+                  ].join(' ')}
+                  disabled={backupBusy || syncBusy}
+                  onClick={handleSyncNow}
+                >
+                  {syncBusy
+                    ? t({ id: 'diary.sync.syncingBtn', message: '🔄 Syncing…' })
+                    : unsyncedCount > 0
+                      ? t({ id: 'diary.sync.syncNowCountBtn', message: `🔄 Sync now (${unsyncedCount})` })
+                      : t({ id: 'diary.sync.syncNowBtn', message: '🔄 Sync now' })}
+                </button>
+                <button
+                  type="button"
+                  className="cloud-sync-btn cloud-sync-btn-secondary cloud-sync-settings-toggle"
+                  aria-expanded={syncSettingsOpen}
+                  aria-controls="cloudSyncSettingsDrawer"
+                  disabled={backupBusy || syncBusy}
+                  onClick={() => setSyncSettingsOpen((open) => !open)}
+                >
+                  {t({ id: 'diary.sync.settingsBtn', message: '⚙️ Settings' })}{' '}
+                  <span aria-hidden="true">{syncSettingsOpen ? '▴' : '▾'}</span>
+                </button>
+              </div>
+              {syncSettingsOpen && (
+                <div id="cloudSyncSettingsDrawer" className="cloud-sync-settings-drawer">
+                  <button
+                    type="button"
+                    className="cloud-sync-btn cloud-sync-btn-secondary"
+                    disabled={backupBusy || syncBusy}
+                    onClick={() => {
+                      setCloudPassphraseError('');
+                      setCloudPassphraseMode('setup');
+                    }}
+                  >
+                    {sync.encryptionEnabled
+                      ? t({ id: 'diary.sync.managePassphraseBtn', message: '🔐 Change or disable backup passphrase' })
+                      : t({ id: 'diary.sync.setPassphraseBtn', message: '🔐 Set backup passphrase (optional)' })}
+                  </button>
+                  <button
+                    type="button"
+                    className="cloud-sync-btn cloud-sync-btn-muted cloud-sync-disconnect-btn"
+                    disabled={backupBusy || syncBusy}
+                    onClick={() => setDisconnectConfirmOpen(true)}
+                  >
+                    {t({ id: 'diary.sync.disconnectBtn', message: '🔌 Disconnect Google Drive' })}
+                  </button>
+                </div>
+              )}
+            </>
+          )}
+        </div>
+        <div className="local-backup-actions">
+          <button
+            type="button"
+            disabled={backupBusy || syncBusy}
+            onClick={() => fileInputRef.current?.click()}
+          >
+            {t({ id: 'diary.dataRecords.import', message: '📥 Import data' })}
+          </button>
+          <button
+            type="button"
+            disabled={backupBusy || syncBusy}
+            onClick={() => setExportDialogOpen(true)}
+          >
+            {t({ id: 'diary.dataRecords.export', message: '📤 Export data' })}
+          </button>
+        </div>
         <input
           ref={fileInputRef}
           type="file"
@@ -500,89 +673,6 @@ export default function DiaryDashboardPage() {
           hidden
           onChange={handleImportFileChange}
         />
-        {!sync.connected && (
-          <div className="cloud-sync-block">
-            <button
-              type="button"
-              className="cloud-sync-connect-btn"
-              disabled={backupBusy || syncBusy}
-              onClick={handleConnectGoogleDrive}
-            >
-              {t({ id: 'diary.sync.connectBtn', message: '☁️ Connect Google Drive sync' })}
-            </button>
-            <p className="cloud-sync-hint">
-              {t({
-                id: 'diary.sync.connectHint',
-                message: 'Automatic two-way backup stored privately in your Google Drive hidden app folder.',
-              })}
-            </p>
-          </div>
-        )}
-        {sync.configured && sync.connected && (
-          <div className="cloud-sync-block is-connected">
-            <div className={`cloud-sync-status is-${sync.status}`} role="status">
-              <span className="cloud-sync-status-text">{syncStatusText}</span>
-              <span className="cloud-sync-encryption-badge">
-                {sync.encryptionEnabled
-                  ? t({ id: 'diary.sync.badgeEncrypted', message: '🔒 Passphrase encrypted' })
-                  : t({ id: 'diary.sync.badgeUnencrypted', message: '🔓 Not encrypted' })}
-              </span>
-            </div>
-            {conflictsCount > 0 && (
-              <button
-                type="button"
-                className="cloud-sync-alert-btn"
-                disabled={syncBusy}
-                onClick={() => setSyncConflictOpen(true)}
-              >
-                {t({ id: 'diary.sync.resolveConflictsBtn', message: `⚠️ Resolve sync conflicts (${conflictsCount})` })}
-              </button>
-            )}
-            {sync.status === 'passphrase-required' && (
-              <button
-                type="button"
-                className="cloud-sync-alert-btn"
-                disabled={syncBusy}
-                onClick={() => {
-                  setCloudPassphraseError('');
-                  setCloudPassphraseMode('unlock');
-                }}
-              >
-                {t({ id: 'diary.sync.unlockBtn', message: '🔑 Unlock encrypted backup' })}
-              </button>
-            )}
-            <button
-              type="button"
-              className={unsyncedCount > 0 || sync.status === 'pending-auth' ? 'cloud-sync-primary-btn' : undefined}
-              disabled={backupBusy || syncBusy}
-              onClick={handleSyncNow}
-            >
-              {syncBusy
-                ? t({ id: 'diary.sync.syncingBtn', message: '🔄 Syncing…' })
-                : t({ id: 'diary.sync.syncNowBtn', message: '🔄 Sync with Google Drive now' })}
-            </button>
-            <button
-              type="button"
-              disabled={backupBusy || syncBusy}
-              onClick={() => {
-                setCloudPassphraseError('');
-                setCloudPassphraseMode('setup');
-              }}
-            >
-              {sync.encryptionEnabled
-                ? t({ id: 'diary.sync.managePassphraseBtn', message: '🔐 Change or disable backup passphrase' })
-                : t({ id: 'diary.sync.setPassphraseBtn', message: '🔐 Set backup passphrase (optional)' })}
-            </button>
-            <button
-              type="button"
-              className="cloud-sync-disconnect-btn"
-              disabled={backupBusy || syncBusy}
-              onClick={() => setDisconnectConfirmOpen(true)}
-            >
-              {t({ id: 'diary.sync.disconnectBtn', message: '🔌 Disconnect Google Drive' })}
-            </button>
-          </div>
-        )}
       </div>
       <div className="privacy-note"><span aria-hidden="true">🔒</span><span>{t({ id: 'diary.privacy', message: 'Privacy: data is stored only on your device or in your cloud, never uploaded to the Foundation.' })}</span></div>
       <button type="button" className="fab-record" id="fabRecord" title={t({ id: 'diary.emergencyVideo', message: 'Record' })} aria-label={t({ id: 'diary.emergencyVideo', message: 'Record' })} onClick={openEventMenu}>

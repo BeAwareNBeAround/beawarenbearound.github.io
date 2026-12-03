@@ -466,7 +466,7 @@ test.each([
   ['zh-HK', '資料紀錄', '📥 匯入資料', '📤 匯出資料'],
   ['zh-CN', '数据记录', '📥 导入数据', '📤 导出数据'],
   ['en', 'Data records', '📥 Import data', '📤 Export data'],
-])('renders the single-column data records section with import and export buttons in %s', async (locale, heading, importLabel, exportLabel) => {
+])('renders the unified cloud sync card above 2-column local import/export buttons in %s', async (locale, heading, importLabel, exportLabel) => {
   const { container } = renderApp('/diary', locale);
   await act(async () => {
     await Promise.resolve();
@@ -475,11 +475,17 @@ test.each([
   expect(screen.getByText(heading)).toBeInTheDocument();
   const card = container.querySelector('.data-records-card');
   expect(card).not.toBeNull();
-  const buttons = card.querySelectorAll('button');
-  expect(buttons).toHaveLength(3);
-  expect(buttons[0]).toHaveTextContent(importLabel);
-  expect(buttons[1]).toHaveTextContent(exportLabel);
-  expect(buttons[2]).toHaveClass('cloud-sync-connect-btn');
+  const syncCard = card.querySelector('.cloud-sync-card');
+  const localActions = card.querySelector('.local-backup-actions');
+  expect(syncCard).not.toBeNull();
+  expect(localActions).not.toBeNull();
+  expect(syncCard.compareDocumentPosition(localActions) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+
+  expect(syncCard.querySelector('.cloud-sync-connect-btn')).not.toBeNull();
+  const localButtons = localActions.querySelectorAll('button');
+  expect(localButtons).toHaveLength(2);
+  expect(localButtons[0]).toHaveTextContent(importLabel);
+  expect(localButtons[1]).toHaveTextContent(exportLabel);
 
   // Section appears between .report-card and .privacy-note
   const reportCard = container.querySelector('.report-card');
@@ -735,7 +741,7 @@ test('shows localized error message for unsupported version or invalid backup fi
   expect(screen.getByRole('alert')).toHaveTextContent(/valid backup/i);
 });
 
-test('renders inline Google Drive connect button when configured and handles connected sync, conflict, passphrase, and disconnect flows', async () => {
+test('renders unified Google Drive sync card with status pill, collapsible settings drawer, conflict, passphrase, and disconnect flows', async () => {
   const mockSync = {
     ...defaultSyncMock(),
     configured: true,
@@ -743,23 +749,59 @@ test('renders inline Google Drive connect button when configured and handles con
   };
   useDiarySync.mockImplementation(() => mockSync);
 
-  const { rerender } = renderApp('/diary', 'en');
+  const { container, rerender } = renderApp('/diary', 'en');
   await act(async () => {
     await Promise.resolve();
   });
 
   const connectBtn = screen.getByRole('button', { name: /Connect Google Drive sync/i });
   expect(connectBtn).toBeInTheDocument();
+  expect(screen.getByText('Google Drive sync')).toBeInTheDocument();
   fireEvent.click(connectBtn);
   await act(async () => {
     await Promise.resolve();
   });
   expect(mockSync.connectAndSync).toHaveBeenCalledTimes(1);
 
-  // Switch to connected state with pending auth + conflict
+  // Switch to connected synced state: drawer is collapsed by default
   mockSync.connected = true;
+  mockSync.status = 'synced';
+  mockSync.lastSyncedAt = '2026-09-14T04:15:00.000Z';
+  mockSync.encryptionEnabled = false;
+
+  rerender(
+    <I18nProvider i18n={i18n}>
+      <MemoryRouter initialEntries={['/diary']}>
+        <AppRoutes />
+      </MemoryRouter>
+    </I18nProvider>,
+  );
+
+  expect(container.querySelector('.cloud-sync-status-pill')).toHaveTextContent('Synced');
+  expect(container.querySelector('.cloud-sync-status-text')).toHaveTextContent(/Last synced:/i);
+  expect(container.querySelector('.cloud-sync-encryption-badge')).toHaveTextContent(/Not encrypted/i);
+  expect(screen.getByRole('button', { name: /Sync now/i })).toBeInTheDocument();
+
+  const settingsToggle = screen.getByRole('button', { name: /Settings/i });
+  expect(settingsToggle).toHaveAttribute('aria-expanded', 'false');
+  expect(screen.queryByRole('button', { name: /Disconnect Google Drive/i })).not.toBeInTheDocument();
+  expect(screen.queryByRole('button', { name: /Set backup passphrase/i })).not.toBeInTheDocument();
+
+  // Expand settings drawer -> passphrase and disconnect controls become visible
+  fireEvent.click(settingsToggle);
+  expect(settingsToggle).toHaveAttribute('aria-expanded', 'true');
+  expect(screen.getByRole('button', { name: /Set backup passphrase/i })).toBeVisible();
+  expect(screen.getByRole('button', { name: /Disconnect Google Drive/i })).toBeVisible();
+
+  // Collapse settings drawer again
+  fireEvent.click(settingsToggle);
+  expect(settingsToggle).toHaveAttribute('aria-expanded', 'false');
+  expect(screen.queryByRole('button', { name: /Disconnect Google Drive/i })).not.toBeInTheDocument();
+
+  // Switch to connected state with conflict + unsynced count + encryption enabled
   mockSync.status = 'conflict';
   mockSync.unsyncedCount = 2;
+  mockSync.encryptionEnabled = true;
   mockSync.pendingConflicts = [
     {
       key: 'entries:c1',
@@ -781,6 +823,10 @@ test('renders inline Google Drive connect button when configured and handles con
     </I18nProvider>,
   );
 
+  expect(container.querySelector('.cloud-sync-card')).toHaveClass('is-conflict');
+  expect(container.querySelector('.cloud-sync-status-pill')).toHaveTextContent('Action needed');
+  expect(container.querySelector('.cloud-sync-encryption-badge')).toHaveClass('is-encrypted');
+  expect(screen.getByRole('button', { name: /Sync now \(2\)/i })).toHaveClass('cloud-sync-btn-primary');
   expect(screen.getByText(/1 conflict\(s\) need your decision/i)).toBeInTheDocument();
   fireEvent.click(screen.getByRole('button', { name: /Resolve sync conflicts \(1\)/i }));
   const conflictDialog = screen.getByRole('dialog');
@@ -791,7 +837,8 @@ test('renders inline Google Drive connect button when configured and handles con
   });
   expect(mockSync.resolveConflictsAndSync).toHaveBeenCalledWith({ 'entries:c1': 'keep-both' });
 
-  // Disconnect confirmation
+  // Open settings drawer to disconnect
+  fireEvent.click(screen.getByRole('button', { name: /Settings/i }));
   fireEvent.click(screen.getByRole('button', { name: /Disconnect Google Drive/i }));
   const discDialog = screen.getByRole('dialog');
   fireEvent.click(within(discDialog).getByRole('button', { name: 'Disconnect' }));

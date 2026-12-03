@@ -71,24 +71,28 @@ async function readPhotoBytes(page, id) {
 }
 
 test.describe('Diary data backup import/export (PLAN24 M31)', () => {
-  test('renders single-column 資料紀錄 buttons, exports a v0.2 zip with photos, and merges back into IndexedDB', async ({ page }) => {
+  test('renders 2-column local backup buttons below cloud sync card, exports a v0.2 zip with photos, and merges back into IndexedDB', async ({ page }) => {
     await page.clock.install({ time: new Date('2026-09-14T12:00:00') });
     mockCounterRoute(page);
 
     await page.goto('/diary');
     await expect(page.getByText('資料紀錄')).toBeVisible();
 
+    const syncCard = page.locator('.data-records-card .cloud-sync-card');
     const importBtn = page.getByRole('button', { name: '📥 匯入資料' });
     const exportBtn = page.getByRole('button', { name: '📤 匯出資料' });
+    await expect(syncCard).toBeVisible();
     await expect(importBtn).toBeVisible();
     await expect(exportBtn).toBeVisible();
 
-    // Verify single-column vertical layout (stacked, equal full width)
+    // Verify cloud sync card sits above side-by-side equal-width import/export buttons
+    const syncBox = await syncCard.boundingBox();
     const importBox = await importBtn.boundingBox();
     const exportBox = await exportBtn.boundingBox();
-    expect(importBox.y + importBox.height).toBeLessThanOrEqual(exportBox.y);
+    expect(syncBox.y + syncBox.height).toBeLessThanOrEqual(importBox.y);
+    expect(Math.abs(importBox.y - exportBox.y)).toBeLessThanOrEqual(1);
+    expect(importBox.x + importBox.width).toBeLessThanOrEqual(exportBox.x);
     expect(Math.abs(importBox.width - exportBox.width)).toBeLessThanOrEqual(1);
-    expect(Math.abs(importBox.x - exportBox.x)).toBeLessThanOrEqual(1);
 
     // Seed entries, a medication, and a real binary photo Blob
     const photoBytes = [0x52, 0x49, 0x46, 0x46, 0x10, 0x20, 0x30, 0x40];
