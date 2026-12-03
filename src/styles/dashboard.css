@@ -112,6 +112,11 @@ body.page-dashboard .calendar-selector, body.page-dashboard .month-button { bord
 body.page-dashboard .profile-card { width: calc(100% - 32px); text-align: left; font: inherit; color: inherit; }
 body.page-dashboard .report-card { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 16px; }
 body.page-dashboard .report-card button { flex: 1; background: var(--surface-color); border: 1px solid var(--border-color); border-radius: 8px; padding: 10px 6px; color: var(--efhk-flame); font-weight: 700; cursor: pointer; }
+body.page-dashboard .data-records-card { display: flex; flex-direction: column; gap: 8px; margin: 0 16px 8px; }
+body.page-dashboard .data-records-card button { width: 100%; background: var(--surface-color); border: 1px solid var(--border-color); border-radius: 8px; padding: 10px 6px; color: var(--efhk-flame); font-weight: 700; cursor: pointer; }
+body.page-dashboard .data-records-card button:disabled { opacity: 0.6; cursor: default; }
+body.page-dashboard .backup-status-toast { position: fixed; bottom: calc(80px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); max-width: calc(100vw - 24px); background: #1c1c1e; color: #ffffff; padding: 10px 16px; border-radius: 10px; font-size: 13px; font-weight: 600; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22); z-index: 3000; text-align: center; }
+body.page-dashboard .backup-status-toast.is-error { background: #c62828; }
 body.page-dashboard .legend-line { width: 12px; height: 3px; }
 body.page-dashboard .legend-line.period { background: var(--line-period); }
 body.page-dashboard .legend-line.illness { background: var(--line-illness); }

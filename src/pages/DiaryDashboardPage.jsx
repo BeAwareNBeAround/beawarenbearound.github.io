@@ -1,19 +1,54 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { t } from '@lingui/core/macro';
 import { i18n } from '../i18n/setup';
 import CalendarDay from '../components/diary/CalendarDay';
 import { calendarLabel } from '../components/diary/calendarLabel';
+import ConfirmDialog from '../components/diary/ConfirmDialog';
 import EntryCard from '../components/diary/EntryCard';
 import Modal from '../components/diary/Modal';
 import YearMonthDial from '../components/diary/YearMonthDial';
 import usePageBodyClass from '../hooks/usePageBodyClass';
 import { useDiaryCalendar } from '../hooks/useDiaryCalendar';
 import { useRecentEntries } from '../hooks/useRecentEntries';
+import {
+  BackupError,
+  exportDiaryBackup,
+  mergeDiaryBackup,
+  parseDiaryBackup,
+} from '../services/diaryBackup';
 import { parseDateParts, WEEKDAY_KEYS } from '../utils/diaryCalendar';
 import { navigateWithViewTransition } from '../utils/viewTransition';
 import '../styles/dashboard.css';
 import '../styles/entry-cards.css';
+
+const BACKUP_TOAST_DURATION_MS = 5000;
+const EXPORT_URL_REVOKE_DELAY_MS = 1000;
+
+function formatExportedTimestamp(iso) {
+  if (!iso) return '';
+  const dt = new Date(iso);
+  if (Number.isNaN(dt.getTime())) return '';
+  const y = dt.getFullYear();
+  const m = String(dt.getMonth() + 1).padStart(2, '0');
+  const d = String(dt.getDate()).padStart(2, '0');
+  const hh = String(dt.getHours()).padStart(2, '0');
+  const mm = String(dt.getMinutes()).padStart(2, '0');
+  return `${y}-${m}-${d} ${hh}:${mm}`;
+}
+
+function triggerBlobDownload(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  link.style.display = 'none';
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  // Defer revocation briefly so iOS Safari / standalone PWAs finish initiating the download.
+  setTimeout(() => URL.revokeObjectURL(url), EXPORT_URL_REVOKE_DELAY_MS);
+}
 
 function formatMonthTitle(year, monthIndex, locale) {
   if (locale === 'zh-HK') return `${year}年 ${monthIndex + 1}月 記錄`;
@@ -26,12 +61,114 @@ function formatMonthTitle(year, monthIndex, locale) {
 export default function DiaryDashboardPage() {
   const navigate = useNavigate();
   usePageBodyClass('page-dashboard');
-  const { entries, loading, error } = useRecentEntries(5);
+  const [refreshKey, setRefreshKey] = useState(0);
+  const { entries, loading, error } = useRecentEntries(5, refreshKey);
   const [calendarView, setCalendarView] = useState('past7');
   const [monthModalYear, setMonthModalYear] = useState(null);
   const [monthPickerOpen, setMonthPickerOpen] = useState(false);
-  const { todayStr, past7Days, thisWeekDays, monthGrid } = useDiaryCalendar(monthModalYear);
+  const [backupBusy, setBackupBusy] = useState(false);
+  const [pendingImport, setPendingImport] = useState(null);
+  const [backupNotice, setBackupNotice] = useState(null);
+  const fileInputRef = useRef(null);
+  const noticeTimerRef = useRef(null);
+  const { todayStr, past7Days, thisWeekDays, monthGrid } = useDiaryCalendar(monthModalYear, refreshKey);
   const todayParts = parseDateParts(todayStr);
+
+  const showBackupNotice = useCallback((type, message) => {
+    clearTimeout(noticeTimerRef.current);
+    setBackupNotice({ type, message });
+    noticeTimerRef.current = setTimeout(() => setBackupNotice(null), BACKUP_TOAST_DURATION_MS);
+  }, []);
+
+  useEffect(() => () => clearTimeout(noticeTimerRef.current), []);
+
+  const handleExportData = useCallback(async () => {
+    if (backupBusy) return;
+    setBackupBusy(true);
+    try {
+      const { blob, filename, version } = await exportDiaryBackup();
+      triggerBlobDownload(blob, filename);
+      showBackupNotice(
+        'status',
+        t({ id: 'diary.dataRecords.exportSuccess', message: `Exported ${filename} (${version})` }),
+      );
+    } catch {
+      showBackupNotice(
+        'error',
+        t({ id: 'diary.dataRecords.exportError', message: 'Could not export diary data. Please try again.' }),
+      );
+    } finally {
+      setBackupBusy(false);
+    }
+  }, [backupBusy, showBackupNotice]);
+
+  const handleImportFileChange = useCallback(async (event) => {
+    const file = event.target.files?.[0];
+    // Reset so selecting the same filename again still triggers onChange.
+    event.target.value = '';
+    if (!file || backupBusy) return;
+
+    setBackupBusy(true);
+    try {
+      const parsed = await parseDiaryBackup(file);
+      setPendingImport(parsed);
+    } catch (err) {
+      if (err instanceof BackupError && err.code === 'UNSUPPORTED_VERSION') {
+        const unsupportedVersion = err.version ?? '';
+        showBackupNotice(
+          'error',
+          t({
+            id: 'diary.dataRecords.unsupportedVersion',
+            message: `Unsupported backup version (${unsupportedVersion}). Please update the app and try again.`,
+          }),
+        );
+      } else if (err instanceof BackupError && err.code === 'FILE_TOO_LARGE') {
+        showBackupNotice(
+          'error',
+          t({ id: 'diary.dataRecords.fileTooLarge', message: 'Backup file is too large to import.' }),
+        );
+      } else {
+        showBackupNotice(
+          'error',
+          t({
+            id: 'diary.dataRecords.invalidFile',
+            message: 'This file is not a valid backup archive (.zip or .json).',
+          }),
+        );
+      }
+    } finally {
+      setBackupBusy(false);
+    }
+  }, [backupBusy, showBackupNotice]);
+
+  const handleConfirmImport = useCallback(async () => {
+    const parsed = pendingImport;
+    setPendingImport(null);
+    if (!parsed) return;
+
+    setBackupBusy(true);
+    try {
+      const res = await mergeDiaryBackup(parsed);
+      setRefreshKey((k) => k + 1);
+      const added = res.entries.added + res.medications.added;
+      const updated = res.entries.updated + res.medications.updated;
+      const skipped = res.entries.skipped + res.medications.skipped;
+      showBackupNotice(
+        'status',
+        t({
+          id: 'diary.dataRecords.importSuccess',
+          message: `Import complete: ${added} added, ${updated} updated, ${skipped} skipped`,
+        }),
+      );
+    } catch {
+      showBackupNotice(
+        'error',
+        t({ id: 'diary.dataRecords.importError', message: 'Could not import diary data. Existing data was not changed.' }),
+      );
+    } finally {
+      setBackupBusy(false);
+    }
+  }, [pendingImport, showBackupNotice]);
 
   const openMonthlyModal = useCallback(() => {
     setMonthPickerOpen(false);
@@ -134,6 +271,31 @@ export default function DiaryDashboardPage() {
       <div className="report-card">
         <button data-report="level-a" onClick={() => navigate('/diary/report/level-a')}>{t({ id: 'diary.reportA', message: '📊 Clinic report (Level A)' })}</button>
         <button data-report="level-b" onClick={() => navigate('/diary/report/level-b')}>{t({ id: 'diary.reportB', message: '📋 Historical summary (Level B)' })}</button>
+      </div>
+      <div className="section-title">{t({ id: 'diary.dataRecords', message: 'Data records' })}</div>
+      <div className="data-records-card">
+        <button
+          type="button"
+          disabled={backupBusy}
+          onClick={() => fileInputRef.current?.click()}
+        >
+          {t({ id: 'diary.dataRecords.import', message: '📥 Import data' })}
+        </button>
+        <button
+          type="button"
+          disabled={backupBusy}
+          onClick={handleExportData}
+        >
+          {t({ id: 'diary.dataRecords.export', message: '📤 Export data' })}
+        </button>
+        <input
+          ref={fileInputRef}
+          type="file"
+          accept=".zip,.json,application/zip,application/json"
+          aria-label={t({ id: 'diary.dataRecords.importFile', message: 'Choose backup file to import' })}
+          hidden
+          onChange={handleImportFileChange}
+        />
       </div>
       <div className="privacy-note"><span aria-hidden="true">🔒</span><span>{t({ id: 'diary.privacy', message: 'Privacy: data is stored only on your device or in your cloud, never uploaded to the Foundation.' })}</span></div>
       <button type="button" className="fab-record" id="fabRecord" title={t({ id: 'diary.emergencyVideo', message: 'Record' })} aria-label={t({ id: 'diary.emergencyVideo', message: 'Record' })} onClick={openEventMenu}>
@@ -265,6 +427,43 @@ export default function DiaryDashboardPage() {
             </>
           )}
         </Modal>
+      )}
+      {pendingImport && (() => {
+        const backupVersion = pendingImport.version;
+        const exportedAtText = formatExportedTimestamp(pendingImport.exportedAt);
+        const entriesCount = pendingImport.summary.entries;
+        const medicationsCount = pendingImport.summary.medications;
+        const headerLine = exportedAtText
+          ? t({ id: 'diary.dataRecords.confirmMetaDated', message: `Backup version: ${backupVersion} (${exportedAtText})` })
+          : t({ id: 'diary.dataRecords.confirmMeta', message: `Backup version: ${backupVersion}` });
+        const countsLine = t({
+          id: 'diary.dataRecords.confirmCounts',
+          message: `Contains ${entriesCount} diary entries and ${medicationsCount} medications.`,
+        });
+        const mergeNote = t({
+          id: 'diary.dataRecords.confirmMergeNote',
+          message: 'Imported records will be merged with existing data on this device; when IDs match, the newer version is kept.',
+        });
+        return (
+          <ConfirmDialog
+            id="importConfirmModal"
+            title={t({ id: 'diary.dataRecords.confirmTitle', message: 'Import and merge data?' })}
+            prompt={`${headerLine}\n${countsLine}\n\n${mergeNote}`}
+            cancelLabel={t({ id: 'diary.dataRecords.cancel', message: 'Cancel' })}
+            confirmLabel={t({ id: 'diary.dataRecords.confirmAction', message: 'Merge & import' })}
+            confirmVariant="primary"
+            onCancel={() => setPendingImport(null)}
+            onConfirm={handleConfirmImport}
+          />
+        );
+      })()}
+      {backupNotice && (
+        <div
+          role={backupNotice.type === 'error' ? 'alert' : 'status'}
+          className={backupNotice.type === 'error' ? 'backup-status-toast is-error' : 'backup-status-toast'}
+        >
+          {backupNotice.message}
+        </div>
       )}
     </div>
   );

@@ -12,7 +12,7 @@ import {
 // Loads baseline medications and IndexedDB diary entries for the visible
 // weekly window (union of past7 and thisWeek) and, when opened, the currently
 // viewed month in #monthlyModal (PLAN20 M27).
-export function useDiaryCalendar(monthYear = null) {
+export function useDiaryCalendar(monthYear = null, refreshKey = 0) {
   const [todayStr] = useState(() => localTodayDate());
   const [medications, setMedications] = useState([]);
   const [weekEntries, setWeekEntries] = useState([]);
@@ -41,7 +41,7 @@ export function useDiaryCalendar(monthYear = null) {
     return () => {
       active = false;
     };
-  }, [weekStart, weekEnd]);
+  }, [weekStart, weekEnd, refreshKey]);
 
   const monthYearKey = monthYear ? `${monthYear.year}-${monthYear.month}` : null;
   const monthGridBase = useMemo(
@@ -67,7 +67,7 @@ export function useDiaryCalendar(monthYear = null) {
     return () => {
       active = false;
     };
-  }, [monthGridBase]);
+  }, [monthGridBase, refreshKey]);
 
   const past7Days = useMemo(
     () => summarizeCalendarDays(past7Base, weekEntries, medications, todayStr),

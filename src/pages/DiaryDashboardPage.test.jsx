@@ -6,6 +6,22 @@ import { AppRoutes } from '../App';
 import { activateLocale, i18n } from '../i18n/setup';
 import { listEntriesByDateRange, listRecent } from '../services/diaryEntries';
 import { listMedications } from '../services/medications';
+import {
+  BackupError,
+  exportDiaryBackup,
+  mergeDiaryBackup,
+  parseDiaryBackup,
+} from '../services/diaryBackup';
+
+vi.mock('../services/diaryBackup', async () => {
+  const actual = await vi.importActual('../services/diaryBackup');
+  return {
+    ...actual,
+    exportDiaryBackup: vi.fn(),
+    parseDiaryBackup: vi.fn(),
+    mergeDiaryBackup: vi.fn(),
+  };
+});
 
 vi.mock('../services/diaryEntries', () => ({
   addEntry: vi.fn(async (input) => ({ id: 'stub-entry', createdAt: '', updatedAt: '', ...input })),
@@ -80,6 +96,9 @@ beforeEach(() => {
   listEntriesByDateRange.mockResolvedValue([]);
   listMedications.mockReset();
   listMedications.mockResolvedValue([]);
+  exportDiaryBackup.mockReset();
+  parseDiaryBackup.mockReset();
+  mergeDiaryBackup.mockReset();
 });
 
 afterEach(() => {
@@ -415,4 +434,153 @@ test('localizes day indicator descriptions in simplified Chinese', async () => {
     await Promise.resolve();
   });
   expect(container.querySelectorAll('#cal-past-7 .calendar-day')[6]).toHaveAccessibleName('一 14, 已服: 1, 未记录: 2, 生理期, 疾病/压力');
+});
+
+test.each([
+  ['zh-HK', '資料紀錄', '📥 匯入資料', '📤 匯出資料'],
+  ['zh-CN', '数据记录', '📥 导入数据', '📤 导出数据'],
+  ['en', 'Data records', '📥 Import data', '📤 Export data'],
+])('renders the single-column data records section with import and export buttons in %s', async (locale, heading, importLabel, exportLabel) => {
+  const { container } = renderApp('/diary', locale);
+  await act(async () => {
+    await Promise.resolve();
+  });
+
+  expect(screen.getByText(heading)).toBeInTheDocument();
+  const card = container.querySelector('.data-records-card');
+  expect(card).not.toBeNull();
+  const buttons = card.querySelectorAll('button');
+  expect(buttons).toHaveLength(2);
+  expect(buttons[0]).toHaveTextContent(importLabel);
+  expect(buttons[1]).toHaveTextContent(exportLabel);
+
+  // Section appears between .report-card and .privacy-note
+  const reportCard = container.querySelector('.report-card');
+  const privacyNote = container.querySelector('.privacy-note');
+  expect(reportCard.compareDocumentPosition(card) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  expect(card.compareDocumentPosition(privacyNote) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+});
+
+test('exports diary data as a zip download and displays a status toast', async () => {
+  const fakeBlob = new Blob(['zip-bytes'], { type: 'application/zip' });
+  exportDiaryBackup.mockResolvedValueOnce({
+    blob: fakeBlob,
+    filename: 'beaware-diary-20260914-120000.zip',
+    exportedAt: '2026-09-14T04:00:00.000Z',
+    version: 'v0.1',
+    summary: { entries: 2, medications: 1, photos: 0 },
+  });
+
+  const createObjectURL = vi.fn(() => 'blob:mock-export-url');
+  const revokeObjectURL = vi.fn();
+  vi.stubGlobal('URL', { ...window.URL, createObjectURL, revokeObjectURL });
+  const clickSpy = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+
+  renderApp('/diary', 'zh-HK');
+  await act(async () => {
+    await Promise.resolve();
+  });
+
+  fireEvent.click(screen.getByRole('button', { name: '📤 匯出資料' }));
+  await act(async () => {
+    await Promise.resolve();
+    await Promise.resolve();
+  });
+
+  expect(exportDiaryBackup).toHaveBeenCalledTimes(1);
+  expect(createObjectURL).toHaveBeenCalledWith(fakeBlob);
+  expect(clickSpy).toHaveBeenCalledTimes(1);
+  expect(screen.getByRole('status')).toHaveTextContent('beaware-diary-20260914-120000.zip');
+
+  await act(async () => {
+    vi.advanceTimersByTime(1500);
+  });
+  expect(revokeObjectURL).toHaveBeenCalledWith('blob:mock-export-url');
+});
+
+test('validates selected backup file, confirms merge, refreshes dashboard hooks, and shows summary toast', async () => {
+  const parsed = {
+    app: 'beaware-diary',
+    version: 'v0.1',
+    exportedAt: '2026-09-14T04:00:00.000Z',
+    stores: { entries: [], medications: [], medicationPhotos: [] },
+    summary: { entries: 4, medications: 2, photos: 1 },
+  };
+  parseDiaryBackup.mockResolvedValue(parsed);
+  mergeDiaryBackup.mockResolvedValueOnce({
+    entries: { added: 3, updated: 1, skipped: 0 },
+    medications: { added: 1, updated: 0, skipped: 1 },
+    photos: { added: 1, updated: 0, skipped: 0 },
+  });
+
+  const { container } = renderApp('/diary', 'en');
+  await act(async () => {
+    await Promise.resolve();
+  });
+  const initialListRecentCalls = listRecent.mock.calls.length;
+  const initialCalendarCalls = listEntriesByDateRange.mock.calls.length;
+
+  const input = container.querySelector('input[type="file"]');
+  expect(input).not.toBeNull();
+  const file = new File(['mock'], 'backup.zip', { type: 'application/zip' });
+
+  // Cancel flow first: opens confirm dialog, cancel does not merge
+  fireEvent.change(input, { target: { files: [file] } });
+  await act(async () => {
+    await Promise.resolve();
+    await Promise.resolve();
+  });
+
+  expect(parseDiaryBackup).toHaveBeenCalledWith(file);
+  expect(screen.getByRole('heading', { name: 'Import and merge data?' })).toBeInTheDocument();
+  expect(screen.getByText(/v0\.1/)).toBeInTheDocument();
+  expect(screen.getByText(/4 diary entries/)).toBeInTheDocument();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+  expect(mergeDiaryBackup).not.toHaveBeenCalled();
+
+  // Confirm flow: merges and refreshes dashboard data
+  fireEvent.change(input, { target: { files: [file] } });
+  await act(async () => {
+    await Promise.resolve();
+    await Promise.resolve();
+  });
+  fireEvent.click(screen.getByRole('button', { name: 'Merge & import' }));
+  await act(async () => {
+    await Promise.resolve();
+    await Promise.resolve();
+  });
+
+  expect(mergeDiaryBackup).toHaveBeenCalledWith(parsed);
+  expect(listRecent.mock.calls.length).toBeGreaterThan(initialListRecentCalls);
+  expect(listEntriesByDateRange.mock.calls.length).toBeGreaterThan(initialCalendarCalls);
+  expect(screen.getByRole('status')).toHaveTextContent('4 added, 1 updated, 1 skipped');
+});
+
+test('shows localized error message for unsupported version or invalid backup file without opening confirm dialog', async () => {
+  parseDiaryBackup.mockRejectedValueOnce(new BackupError('UNSUPPORTED_VERSION', 'Unsupported', { version: 'v2.0' }));
+
+  const { container } = renderApp('/diary', 'en');
+  await act(async () => {
+    await Promise.resolve();
+  });
+
+  const input = container.querySelector('input[type="file"]');
+  const file = new File(['mock'], 'future.zip', { type: 'application/zip' });
+  fireEvent.change(input, { target: { files: [file] } });
+  await act(async () => {
+    await Promise.resolve();
+    await Promise.resolve();
+  });
+
+  expect(screen.queryByRole('heading', { name: 'Import and merge data?' })).toBeNull();
+  expect(screen.getByRole('alert')).toHaveTextContent(/v2\.0/);
+
+  parseDiaryBackup.mockRejectedValueOnce(new BackupError('INVALID_ARCHIVE', 'Corrupt'));
+  fireEvent.change(input, { target: { files: [file] } });
+  await act(async () => {
+    await Promise.resolve();
+    await Promise.resolve();
+  });
+  expect(screen.getByRole('alert')).toHaveTextContent(/valid backup/i);
 });

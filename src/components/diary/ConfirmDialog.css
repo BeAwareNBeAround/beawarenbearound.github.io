@@ -7,6 +7,7 @@
    the sticky subheader (1000) or the toasts (3000), and ::backdrop is the
    dimmed transparent scrim the page behind shows through. margin: auto is what
    centres a modal dialog; the box carries the drop shadow. */
+body.page-dashboard .confirm-dialog,
 body.page-diary-entry-detail .confirm-dialog,
 body.page-event-log .confirm-dialog,
 body.page-profile .confirm-dialog,
@@ -23,6 +24,7 @@ body.page-emergency .confirm-dialog {
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
 }
 
+body.page-dashboard .confirm-dialog::backdrop,
 body.page-diary-entry-detail .confirm-dialog::backdrop,
 body.page-event-log .confirm-dialog::backdrop,
 body.page-profile .confirm-dialog::backdrop,
@@ -31,27 +33,38 @@ body.page-emergency .confirm-dialog::backdrop {
     backdrop-filter: blur(2px);
 }
 
+body.page-dashboard .confirm-dialog-title,
 body.page-diary-entry-detail .confirm-dialog-title,
 body.page-event-log .confirm-dialog-title,
 body.page-profile .confirm-dialog-title,
 body.page-emergency .confirm-dialog-title { font-size: 18px; font-weight: 700; color: var(--efhk-flame); margin: 0 0 12px; }
 
+body.page-dashboard .confirm-dialog-prompt,
 body.page-diary-entry-detail .confirm-dialog-prompt,
 body.page-event-log .confirm-dialog-prompt,
 body.page-profile .confirm-dialog-prompt,
-body.page-emergency .confirm-dialog-prompt { font-size: 14px; line-height: 1.5; color: var(--text-primary); margin: 0; }
+body.page-emergency .confirm-dialog-prompt { font-size: 14px; line-height: 1.5; color: var(--text-primary); margin: 0; white-space: pre-line; }
 
+body.page-dashboard .confirm-dialog-actions,
 body.page-diary-entry-detail .confirm-dialog-actions,
 body.page-event-log .confirm-dialog-actions,
 body.page-profile .confirm-dialog-actions,
 body.page-emergency .confirm-dialog-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
 
+body.page-dashboard .confirm-cancel-btn,
 body.page-diary-entry-detail .confirm-cancel-btn,
 body.page-event-log .confirm-cancel-btn,
 body.page-profile .confirm-cancel-btn,
 body.page-emergency .confirm-cancel-btn { padding: 8px 16px; border: 1px solid var(--border-color); border-radius: 8px; background: var(--surface-color); color: var(--text-primary); font-size: 14px; font-weight: 700; cursor: pointer; }
 
+body.page-dashboard .confirm-destructive-btn,
 body.page-diary-entry-detail .confirm-destructive-btn,
 body.page-event-log .confirm-destructive-btn,
 body.page-profile .confirm-destructive-btn,
 body.page-emergency .confirm-destructive-btn { padding: 8px 16px; border: none; border-radius: 8px; background: var(--record-red); color: #ffffff; font-size: 14px; font-weight: 700; cursor: pointer; }
+
+body.page-dashboard .confirm-primary-btn,
+body.page-diary-entry-detail .confirm-primary-btn,
+body.page-event-log .confirm-primary-btn,
+body.page-profile .confirm-primary-btn,
+body.page-emergency .confirm-primary-btn { padding: 8px 16px; border: none; border-radius: 8px; background: var(--efhk-flame); color: #ffffff; font-size: 14px; font-weight: 700; cursor: pointer; }

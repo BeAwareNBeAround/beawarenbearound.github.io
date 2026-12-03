@@ -20,7 +20,16 @@ const SCROLL_LOCK_CLASS = 'dialog-open';
  * handling or focus trap. The cancel button holds focus on open so the
  * destructive action is never the keyboard default.
  */
-export default function ConfirmDialog({ id, title, prompt, cancelLabel, confirmLabel, onCancel, onConfirm }) {
+export default function ConfirmDialog({
+  id,
+  title,
+  prompt,
+  cancelLabel,
+  confirmLabel,
+  confirmVariant = 'destructive',
+  onCancel,
+  onConfirm,
+}) {
   const dialogRef = useRef(null);
   const cancelRef = useRef(null);
   const onCancelRef = useRef(onCancel);
@@ -97,7 +106,11 @@ export default function ConfirmDialog({ id, title, prompt, cancelLabel, confirmL
         <button ref={cancelRef} type="button" className="confirm-cancel-btn" onClick={() => resolveWith(onCancelRef.current)}>
           {cancelLabel}
         </button>
-        <button type="button" className="confirm-destructive-btn" onClick={() => resolveWith(onConfirmRef.current)}>
+        <button
+          type="button"
+          className={confirmVariant === 'primary' ? 'confirm-primary-btn' : 'confirm-destructive-btn'}
+          onClick={() => resolveWith(onConfirmRef.current)}
+        >
           {confirmLabel}
         </button>
       </div>
