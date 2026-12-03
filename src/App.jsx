@@ -5,6 +5,7 @@ import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate } from
 import { activateLocale, i18n } from './i18n/setup';
 import { getInstallId } from './services/install';
 import { flushPendingPwaReload, setPwaReloadGuard } from './services/pwa';
+import { diarySyncCoordinator } from './services/diarySyncCoordinator';
 import { useAutoHideChrome } from './hooks/useAutoHideChrome';
 import { useClickCounter } from './hooks/useClickCounter';
 import { UnsavedGuardContext } from './hooks/useUnsavedGuard';
@@ -93,8 +94,23 @@ export function AppRoutes() {
   }), []);
 
   useEffect(() => {
-    setPwaReloadGuard(() => isEmergency || dirtyRef.current);
-    if (!isEmergency && !dirtyRef.current) flushPendingPwaReload();
+    const stopSync = diarySyncCoordinator.start();
+    const unsubSync = diarySyncCoordinator.subscribe(() => {
+      if (!diarySyncCoordinator.isSyncInFlight() && !isEmergency && !dirtyRef.current) {
+        flushPendingPwaReload();
+      }
+    });
+    return () => {
+      unsubSync();
+      stopSync();
+    };
+  }, [isEmergency]);
+
+  useEffect(() => {
+    setPwaReloadGuard(() => isEmergency || dirtyRef.current || diarySyncCoordinator.isSyncInFlight());
+    if (!isEmergency && !dirtyRef.current && !diarySyncCoordinator.isSyncInFlight()) {
+      flushPendingPwaReload();
+    }
     return () => setPwaReloadGuard(() => false);
   }, [isEmergency]);
   // Captured once at app load so tab switches never change the tracked URL.

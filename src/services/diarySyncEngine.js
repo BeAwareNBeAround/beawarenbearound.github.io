@@ -9,6 +9,10 @@ import {
   parseDiaryBackup,
 } from './diaryBackup';
 import {
+  isEncryptedBackupBytes,
+  parseEncryptedEnvelope,
+} from './diaryCrypto';
+import {
   ENTRIES_STORE,
   MEDICATION_PHOTOS_STORE,
   MEDICATIONS_STORE,
@@ -574,6 +578,7 @@ export function applyConflictResolutions(diffResult, resolutions = {}) {
 
 async function downloadAndParseSnapshot(driveClient, accessToken, fileId, { passphrase, keyHandle }) {
   const bytes = await driveClient.downloadSnapshot(accessToken, fileId);
+  const envelopeHeader = isEncryptedBackupBytes(bytes) ? parseEncryptedEnvelope(bytes).header : null;
   const parsed = await parseDiaryBackup(bytes, { passphrase, keyHandle });
   const state = {
     [ENTRIES_STORE]: parsed.stores.entries ?? [],
@@ -582,7 +587,7 @@ async function downloadAndParseSnapshot(driveClient, accessToken, fileId, { pass
     tombstones: parsed.stores.tombstones ?? [],
   };
   const hashes = await computeStateHashes(state);
-  return { state, hashes, parsed };
+  return { state, hashes, parsed, envelopeHeader };
 }
 
 function mergeKnownSnapshotIntoList(list, knownSnapshot) {
@@ -615,6 +620,7 @@ export async function runDiarySync({
     let uploaded = false;
     let appliedRemote = false;
     let restored = false;
+    let unlockedHeader = null;
 
     const persistSyncState = async (headId, latestHashes) => {
       await setSyncMeta(
@@ -717,12 +723,23 @@ export async function runDiarySync({
             passphrase,
             keyHandle,
           });
+          if (remote.envelopeHeader && passphrase) {
+            unlockedHeader = remote.envelopeHeader;
+          }
           await replaceLocalStateAtomically(remote.state, factory);
           appliedRemote = true;
           restored = true;
           await persistSyncState(activeHeads[0].id, remote.hashes);
           const pruned = await pruneBestEffort(snapshots);
-          return { status: 'synced', headId: activeHeads[0].id, uploaded: false, appliedRemote, restored, pruned };
+          return {
+            status: 'synced',
+            headId: activeHeads[0].id,
+            uploaded: false,
+            appliedRemote,
+            restored,
+            pruned,
+            unlockedHeader,
+          };
         } catch (err) {
           if (err instanceof BackupError && err.code === 'PASSPHRASE_REQUIRED') {
             return { status: 'passphrase-required', headId: activeHeads[0].id };
@@ -769,6 +786,9 @@ export async function runDiarySync({
             passphrase,
             keyHandle,
           });
+          if (remote.envelopeHeader && passphrase) {
+            unlockedHeader = remote.envelopeHeader;
+          }
         } catch (err) {
           if (err instanceof BackupError && err.code === 'PASSPHRASE_REQUIRED') {
             return { status: 'passphrase-required', headId: remoteHead.id };
@@ -849,14 +869,14 @@ export async function runDiarySync({
       if (!anyNeedsUpload && activeHeads.length === 1) {
         await persistSyncState(activeHeads[0].id, workingHashes);
         const pruned = await pruneBestEffort(snapshots);
-        return { status: 'synced', headId: activeHeads[0].id, uploaded, appliedRemote, restored, pruned };
+        return { status: 'synced', headId: activeHeads[0].id, uploaded, appliedRemote, restored, pruned, unlockedHeader };
       }
 
       const up = await uploadWithConvergence(activeHeads.map((h) => h.id));
       if (up.status === 'synced') {
         await persistSyncState(up.finalHeadId, workingHashes);
         const pruned = await pruneBestEffort(up.latestSnapshots);
-        return { status: 'synced', headId: up.finalHeadId, uploaded, appliedRemote, restored, pruned };
+        return { status: 'synced', headId: up.finalHeadId, uploaded, appliedRemote, restored, pruned, unlockedHeader };
       }
       knownUploadedHead = up.createdHead;
     }
