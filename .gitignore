@@ -7,5 +7,10 @@ coverage/
 playwright-report/
 test-results/
 
+# Ignore local environment overrides (keep .env.example tracked)
+.env
+.env.local
+.env.*.local
+
 # Ignore OS-specific files
 .DS_Store
