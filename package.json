@@ -20,6 +20,7 @@
     "@lingui/core": "^6.7.0",
     "@lingui/react": "^6.7.0",
     "@vitejs/plugin-react": "latest",
+    "fflate": "^0.8.3",
     "react": "latest",
     "react-dom": "latest",
     "react-router-dom": "^7.18.4",
