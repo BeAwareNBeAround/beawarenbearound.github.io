@@ -476,9 +476,10 @@ test.each([
   const card = container.querySelector('.data-records-card');
   expect(card).not.toBeNull();
   const buttons = card.querySelectorAll('button');
-  expect(buttons).toHaveLength(2);
+  expect(buttons).toHaveLength(3);
   expect(buttons[0]).toHaveTextContent(importLabel);
   expect(buttons[1]).toHaveTextContent(exportLabel);
+  expect(buttons[2]).toHaveClass('cloud-sync-connect-btn');
 
   // Section appears between .report-card and .privacy-note
   const reportCard = container.querySelector('.report-card');
@@ -800,5 +801,31 @@ test('renders inline Google Drive connect button when configured and handles con
   expect(mockSync.disconnect).toHaveBeenCalledTimes(1);
 
   // Restore default unconfigured mock
+  useDiarySync.mockImplementation(() => defaultSyncMock());
+});
+
+test('opens a localized administrator notice dialog when Google Drive sync is not configured properly', async () => {
+  const unconfiguredSync = {
+    ...defaultSyncMock(),
+    configured: false,
+    connected: false,
+  };
+  useDiarySync.mockImplementation(() => unconfiguredSync);
+
+  renderApp('/diary', 'en');
+  await act(async () => {
+    await Promise.resolve();
+  });
+
+  fireEvent.click(screen.getByRole('button', { name: /Connect Google Drive sync/i }));
+  expect(unconfiguredSync.connectAndSync).not.toHaveBeenCalled();
+
+  const dialog = screen.getByRole('dialog', { name: 'Google Drive sync not configured' });
+  expect(dialog).toBeVisible();
+  expect(dialog).toHaveTextContent(/contact the website administrator/i);
+
+  fireEvent.click(within(dialog).getByRole('button', { name: 'OK' }));
+  expect(screen.queryByRole('dialog', { name: 'Google Drive sync not configured' })).not.toBeInTheDocument();
+
   useDiarySync.mockImplementation(() => defaultSyncMock());
 });

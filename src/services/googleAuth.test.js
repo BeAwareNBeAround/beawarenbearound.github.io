@@ -4,7 +4,10 @@ import {
   GoogleAuthError,
   TOKEN_EXPIRY_BUFFER_MS,
   createGoogleAuthAdapter,
+  isValidGoogleClientId,
 } from './googleAuth';
+
+const VALID_CLIENT_ID = '123456789012-abc123def456.apps.googleusercontent.com';
 
 describe('googleAuth adapter (PLAN25 M33-001)', () => {
   beforeEach(() => {
@@ -15,18 +18,25 @@ describe('googleAuth adapter (PLAN25 M33-001)', () => {
     delete globalThis.__BEAWARE_GOOGLE_AUTH_MOCK__;
   });
 
-  it('reports unconfigured and rejects with NOT_CONFIGURED when clientId is blank', async () => {
-    const auth = createGoogleAuthAdapter({ clientId: '' });
-    expect(auth.isConfigured()).toBe(false);
-    expect(auth.getCachedToken()).toBeNull();
-    await expect(auth.requestAccessToken()).rejects.toSatisfy(
-      (err) => err instanceof GoogleAuthError && err.code === 'NOT_CONFIGURED',
-    );
+  it('reports unconfigured and rejects with NOT_CONFIGURED when clientId is blank or malformed/placeholder', async () => {
+    expect(isValidGoogleClientId('')).toBe(false);
+    expect(isValidGoogleClientId('preview-placeholder.apps.googleusercontent.com')).toBe(false);
+    expect(isValidGoogleClientId('not-a-client-id')).toBe(false);
+    expect(isValidGoogleClientId(VALID_CLIENT_ID)).toBe(true);
+
+    for (const badId of ['', '   ', 'preview-placeholder.apps.googleusercontent.com']) {
+      const auth = createGoogleAuthAdapter({ clientId: badId });
+      expect(auth.isConfigured()).toBe(false);
+      expect(auth.getCachedToken()).toBeNull();
+      await expect(auth.requestAccessToken()).rejects.toSatisfy(
+        (err) => err instanceof GoogleAuthError && err.code === 'NOT_CONFIGURED',
+      );
+    }
   });
 
   it('rejects cleanly with OFFLINE when navigator is offline', async () => {
     const auth = createGoogleAuthAdapter({
-      clientId: 'test-client.apps.googleusercontent.com',
+      clientId: VALID_CLIENT_ID,
       isOnline: () => false,
     });
     expect(auth.isConfigured()).toBe(true);
@@ -56,7 +66,7 @@ describe('googleAuth adapter (PLAN25 M33-001)', () => {
     const scriptLoader = vi.fn(async () => fakeGis);
 
     const auth = createGoogleAuthAdapter({
-      clientId: 'client-123.apps.googleusercontent.com',
+      clientId: VALID_CLIENT_ID,
       scriptLoader,
       isOnline: () => true,
       now: () => nowMs,
@@ -69,7 +79,7 @@ describe('googleAuth adapter (PLAN25 M33-001)', () => {
     });
     expect(scriptLoader).toHaveBeenCalledTimes(1);
     expect(fakeGis.accounts.oauth2.initTokenClient).toHaveBeenCalledWith(expect.objectContaining({
-      client_id: 'client-123.apps.googleusercontent.com',
+      client_id: VALID_CLIENT_ID,
       scope: GOOGLE_DRIVE_APPDATA_SCOPE,
     }));
     expect(requestAccessTokenSpy).toHaveBeenCalledWith({ prompt: 'select_account' });
@@ -89,9 +99,9 @@ describe('googleAuth adapter (PLAN25 M33-001)', () => {
     expect(auth.getCachedToken()).toBeNull();
   });
 
-  it('maps GIS popup_closed, popup_failed_to_open, and access_denied errors to typed GoogleAuthError codes', async () => {
+  it('maps GIS popup_closed, popup_failed_to_open, access_denied, and invalid_client errors to typed GoogleAuthError codes', async () => {
     const makeAdapter = (trigger) => createGoogleAuthAdapter({
-      clientId: 'client-123.apps.googleusercontent.com',
+      clientId: VALID_CLIENT_ID,
       isOnline: () => true,
       scriptLoader: async () => ({
         accounts: {
@@ -116,5 +126,9 @@ describe('googleAuth adapter (PLAN25 M33-001)', () => {
     await expect(
       makeAdapter((cfg) => cfg.callback({ error: 'access_denied' })).requestAccessToken(),
     ).rejects.toMatchObject({ code: 'ACCESS_DENIED' });
+
+    await expect(
+      makeAdapter((cfg) => cfg.callback({ error: 'invalid_client' })).requestAccessToken(),
+    ).rejects.toMatchObject({ code: 'NOT_CONFIGURED' });
   });
 });

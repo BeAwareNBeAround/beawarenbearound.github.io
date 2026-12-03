@@ -5,6 +5,11 @@
 export const GOOGLE_DRIVE_APPDATA_SCOPE = 'https://www.googleapis.com/auth/drive.appdata';
 export const GIS_SCRIPT_URL = 'https://accounts.google.com/gsi/client';
 export const TOKEN_EXPIRY_BUFFER_MS = 60 * 1000;
+export const GOOGLE_OAUTH_CLIENT_ID_RE = /^\d+-[A-Za-z0-9_-]+\.apps\.googleusercontent\.com$/;
+
+export function isValidGoogleClientId(value) {
+  return typeof value === 'string' && GOOGLE_OAUTH_CLIENT_ID_RE.test(value.trim());
+}
 
 export class GoogleAuthError extends Error {
   constructor(code, message, extra = {}) {
@@ -88,7 +93,7 @@ export function createGoogleAuthAdapter({
     if (mock && typeof mock.isConfigured === 'function') {
       return Boolean(mock.isConfigured());
     }
-    return Boolean(typeof clientId === 'string' && clientId.trim());
+    return isValidGoogleClientId(clientId);
   }
 
   function getCachedToken() {
@@ -155,7 +160,12 @@ export function createGoogleAuthAdapter({
         scope,
         callback: (response) => {
           if (!response || response.error) {
-            const errCode = response?.error === 'access_denied' ? 'ACCESS_DENIED' : 'TOKEN_ERROR';
+            let errCode = 'TOKEN_ERROR';
+            if (response?.error === 'access_denied') {
+              errCode = 'ACCESS_DENIED';
+            } else if (response?.error === 'invalid_client' || response?.error === 'unauthorized_client') {
+              errCode = 'NOT_CONFIGURED';
+            }
             finish(reject, new GoogleAuthError(errCode, response?.error_description || response?.error || 'Failed to acquire access token'));
             return;
           }

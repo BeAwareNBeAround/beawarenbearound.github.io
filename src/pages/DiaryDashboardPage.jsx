@@ -78,6 +78,7 @@ export default function DiaryDashboardPage() {
   const [cloudPassphraseMode, setCloudPassphraseMode] = useState(null); // 'setup' | 'unlock' | null
   const [cloudPassphraseError, setCloudPassphraseError] = useState('');
   const [disconnectConfirmOpen, setDisconnectConfirmOpen] = useState(false);
+  const [syncNotConfiguredOpen, setSyncNotConfiguredOpen] = useState(false);
   const sync = useDiarySync();
   const prevRemoteSeqRef = useRef(sync.remoteChangeSeq);
   const fileInputRef = useRef(null);
@@ -261,6 +262,10 @@ export default function DiaryDashboardPage() {
       return;
     }
     if (result.status === 'error') {
+      if (result.code === 'NOT_CONFIGURED' || result.error?.code === 'NOT_CONFIGURED') {
+        setSyncNotConfiguredOpen(true);
+        return;
+      }
       showBackupNotice(
         'error',
         t({ id: 'diary.sync.toastError', message: 'Could not sync with Google Drive. Please try again.' }),
@@ -269,6 +274,10 @@ export default function DiaryDashboardPage() {
   }, [showBackupNotice]);
 
   const handleConnectGoogleDrive = useCallback(async () => {
+    if (!sync.configured) {
+      setSyncNotConfiguredOpen(true);
+      return;
+    }
     const res = await sync.connectAndSync();
     handleSyncResultFeedback(res);
   }, [sync, handleSyncResultFeedback]);
@@ -491,7 +500,7 @@ export default function DiaryDashboardPage() {
           hidden
           onChange={handleImportFileChange}
         />
-        {sync.configured && !sync.connected && (
+        {!sync.connected && (
           <div className="cloud-sync-block">
             <button
               type="button"
@@ -744,6 +753,31 @@ export default function DiaryDashboardPage() {
           onCancel={() => setSyncConflictOpen(false)}
           onResolve={handleResolveConflicts}
         />
+      )}
+      {syncNotConfiguredOpen && (
+        <Modal
+          id="syncNotConfiguredModal"
+          title={t({ id: 'diary.sync.notConfiguredTitle', message: 'Google Drive sync not configured' })}
+          onClose={() => setSyncNotConfiguredOpen(false)}
+        >
+          <div className="cloud-sync-notice-body">
+            <p>
+              {t({
+                id: 'diary.sync.notConfiguredMessage',
+                message: 'Google Drive sync has not been set up properly on this website yet. Please contact the website administrator for assistance.',
+              })}
+            </p>
+            <div className="cloud-sync-notice-actions">
+              <button
+                type="button"
+                className="confirm-primary-btn"
+                onClick={() => setSyncNotConfiguredOpen(false)}
+              >
+                {t({ id: 'diary.sync.notConfiguredClose', message: 'OK' })}
+              </button>
+            </div>
+          </div>
+        </Modal>
       )}
       {disconnectConfirmOpen && (
         <ConfirmDialog

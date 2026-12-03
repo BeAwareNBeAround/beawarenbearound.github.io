@@ -125,6 +125,26 @@ async function installMockGoogleAuth(context, { tokenValid = true } = {}) {
 }
 
 test.describe('Google Drive two-way diary sync & encryption (PLAN25 M34)', () => {
+  test('shows administrator notice dialog instead of opening Google error when sync is not configured', async ({ page }) => {
+    mockCounterRoute(page);
+    await page.goto('/diary');
+
+    const connectBtn = page.getByRole('button', { name: '☁️ 連接 Google 雲端硬碟同步' });
+    await expect(connectBtn).toBeVisible();
+
+    let popupOpened = false;
+    page.on('popup', () => { popupOpened = true; });
+
+    await connectBtn.click();
+    const dialog = page.getByRole('dialog', { name: 'Google 雲端硬碟同步尚未設定' });
+    await expect(dialog).toBeVisible();
+    await expect(dialog).toContainText('網站管理員');
+    expect(popupOpened).toBe(false);
+
+    await dialog.getByRole('button', { name: '知道了' }).click();
+    await expect(dialog).toBeHidden();
+  });
+
   test('connects Google Drive on Device A, restores on fresh Device B, and converges two-device conflicts', async ({ browser }) => {
     const drive = createMockDriveServer();
 
