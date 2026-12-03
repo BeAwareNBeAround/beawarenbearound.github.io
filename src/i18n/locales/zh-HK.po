@@ -111,7 +111,7 @@ msgid "whatIs.awareHeading"
 msgstr "「Be Aware」—— 知識的力量（保持警覺與認知）"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:269
+#: src/pages/DiaryDashboardPage.jsx:310
 msgid "diary.profileDesc"
 msgstr "(選填) 建議填寫綜合診斷資料、發作類型、腦電圖等數據，有助於為您的主診醫生生成更精準完整的 PDF 報告。"
 
@@ -460,7 +460,7 @@ msgid "report.fixture.0344073394"
 msgstr "📅 5. 發作與狀態明細 (Comprehensive Daily Ledger) - 近期紀錄"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:235
+#: src/pages/DiaryDashboardPage.jsx:276
 msgid "diary.fullCalendar"
 msgstr "📅 完整月曆 ➔"
 
@@ -470,17 +470,17 @@ msgid "diary.hub.events"
 msgstr "📅 最新活動"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:272
+#: src/pages/DiaryDashboardPage.jsx:313
 msgid "diary.reportA"
 msgstr "📊 門診報告 (Level A)"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:273
+#: src/pages/DiaryDashboardPage.jsx:314
 msgid "diary.reportB"
 msgstr "📋 歷史總記 (Level B)"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:265
+#: src/pages/DiaryDashboardPage.jsx:306
 msgid "diary.recent.viewAll"
 msgstr "📋 查看完整記錄 ➔"
 
@@ -495,12 +495,12 @@ msgid "diary.hub.contact"
 msgstr "📞 聯絡我們"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:289
+#: src/pages/DiaryDashboardPage.jsx:330
 msgid "diary.dataRecords.export"
 msgstr "📤 匯出資料"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:282
+#: src/pages/DiaryDashboardPage.jsx:323
 msgid "diary.dataRecords.import"
 msgstr "📥 匯入資料"
 
@@ -808,17 +808,17 @@ msgid "emergency.videoModalClose"
 msgstr "返回急救"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:128
+#: src/pages/DiaryDashboardPage.jsx:125
 msgid "diary.dataRecords.fileTooLarge"
 msgstr "備份檔案過大，無法匯入。"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:438
+#: src/pages/DiaryDashboardPage.jsx:502
 msgid "diary.dataRecords.confirmMeta"
 msgstr "備份版本：{backupVersion}"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:437
+#: src/pages/DiaryDashboardPage.jsx:501
 msgid "diary.dataRecords.confirmMetaDated"
 msgstr "備份版本：{backupVersion}（{exportedAtText}）"
 
@@ -882,7 +882,7 @@ msgid "header.slogan"
 msgstr "守、望、相、助"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:230
+#: src/pages/DiaryDashboardPage.jsx:271
 msgid "diary.calendarView"
 msgstr "日曆檢視"
 
@@ -908,7 +908,8 @@ msgid "emergency.quitCancel"
 msgstr "取消"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:452
+#: src/components/diary/PassphraseDialog.jsx:275
+#: src/pages/DiaryDashboardPage.jsx:516
 msgid "diary.dataRecords.cancel"
 msgstr "取消"
 
@@ -945,7 +946,7 @@ msgid "profile.l5"
 msgstr "照顧兒童"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:295
+#: src/pages/DiaryDashboardPage.jsx:336
 msgid "diary.dataRecords.importFile"
 msgstr "選擇要匯入的備份檔案"
 
@@ -1022,6 +1023,11 @@ msgid "diary.calendar.dialConfirm"
 msgstr "確定"
 
 #. js-lingui-explicit-id
+#: src/components/diary/PassphraseDialog.jsx:225
+msgid "diary.passphrase.confirmLabel"
+msgstr "確認密碼"
+
+#. js-lingui-explicit-id
 #: src/components/diary/ContactCard.jsx:21
 msgid "profile.contact"
 msgstr "聯絡人"
@@ -1032,17 +1038,17 @@ msgid "profile.contact1"
 msgstr "聯絡人 1"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:439
+#: src/pages/DiaryDashboardPage.jsx:503
 msgid "diary.dataRecords.confirmCounts"
 msgstr "包含 {entriesCount} 筆日記記錄及 {medicationsCount} 項藥物資料。"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:98
+#: src/pages/DiaryDashboardPage.jsx:105
 msgid "diary.dataRecords.exportError"
 msgstr "未能匯出日記資料，請再試一次。"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:166
+#: src/pages/DiaryDashboardPage.jsx:207
 msgid "diary.dataRecords.importError"
 msgstr "未能匯入日記資料，本機現有資料未受影響。"
 
@@ -1086,12 +1092,12 @@ msgid "profile.lifeLabel"
 msgstr "有困難或不能做到的日常生活："
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:229
+#: src/pages/DiaryDashboardPage.jsx:270
 msgid "diary.daily"
 msgstr "日常記錄"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:275
+#: src/pages/DiaryDashboardPage.jsx:316
 msgid "diary.dataRecords"
 msgstr "資料紀錄"
 
@@ -1353,6 +1359,16 @@ msgid "diary.profile.contactEmergencyMsg"
 msgstr "緊急通知：我目前可能正在經歷腦癇發作，請協助我。"
 
 #. js-lingui-explicit-id
+#: src/components/diary/PassphraseDialog.jsx:120
+msgid "diary.passphrase.encryptAndExport"
+msgstr "加密並匯出 (.enc)"
+
+#. js-lingui-explicit-id
+#: src/components/diary/PassphraseDialog.jsx:155
+msgid "diary.passphrase.encryptToggle"
+msgstr "使用密碼加密備份（選填）"
+
+#. js-lingui-explicit-id
 #: src/data/mockReportB.js:91
 msgid "report.fixture.27eefa5237"
 msgstr "結束日期"
@@ -1361,6 +1377,11 @@ msgstr "結束日期"
 #: src/pages/HealthStatePage.jsx:147
 msgid "diary.healthState.notesPlaceholder"
 msgstr "輸入其他生理或健康狀況備註..."
+
+#. js-lingui-explicit-id
+#: src/components/diary/PassphraseDialog.jsx:115
+msgid "diary.passphrase.unlockTitle"
+msgstr "輸入備份密碼"
 
 #. js-lingui-explicit-id
 #: src/pages/profileMessages.js:30
@@ -1408,7 +1429,7 @@ msgid "diary.eventLog.saved"
 msgstr "記錄已儲存！"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:227
+#: src/pages/DiaryDashboardPage.jsx:268
 msgid "diary.dashboard.title"
 msgstr "腦癇及頭痛追蹤"
 
@@ -1469,6 +1490,11 @@ msgid "profile.l2"
 msgstr "運動"
 
 #. js-lingui-explicit-id
+#: src/components/diary/PassphraseDialog.jsx:121
+msgid "diary.passphrase.exportStandard"
+msgstr "匯出 (.zip)"
+
+#. js-lingui-explicit-id
 #: src/data/mockReportB.js:22
 msgid "report.fixture.02f5e456ad"
 msgstr "匯出日期：2026-09-20 | 頁數：1 / 3"
@@ -1484,9 +1510,19 @@ msgid "report.fixture.5b4fadcf5c"
 msgstr "匯出日期：2026-09-20 | 頁數：3 / 3"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:93
+#: src/components/diary/PassphraseDialog.jsx:112
+msgid "diary.passphrase.exportTitle"
+msgstr "匯出日記備份"
+
+#. js-lingui-explicit-id
+#: src/pages/DiaryDashboardPage.jsx:100
 msgid "diary.dataRecords.exportSuccess"
 msgstr "已匯出備份檔 {filename}（{version}）"
+
+#. js-lingui-explicit-id
+#: src/components/diary/PassphraseDialog.jsx:161
+msgid "diary.passphrase.standardExportHint"
+msgstr "匯出標準 .zip 檔案，日後無需密碼即可直接匯入。"
 
 #. js-lingui-explicit-id
 #: src/pages/DiaryEntryDetailPage.jsx:227
@@ -1576,7 +1612,7 @@ msgstr "服用頻率"
 
 #. js-lingui-explicit-id
 #: src/components/diary/RecordTimePicker.jsx:97
-#: src/pages/DiaryDashboardPage.jsx:222
+#: src/pages/DiaryDashboardPage.jsx:263
 msgid "diary.weekday.fri"
 msgstr "五"
 
@@ -1661,6 +1697,11 @@ msgid "diary.entry.healthTitle"
 msgstr "已記錄的健康狀況"
 
 #. js-lingui-explicit-id
+#: src/components/diary/PassphraseDialog.jsx:216
+msgid "diary.passphrase.hide"
+msgstr "隱藏"
+
+#. js-lingui-explicit-id
 #: src/pages/GuideSubViewPage.jsx:54
 msgid "whatIs.awareIntro"
 msgstr "過去大眾對腦癇充滿恐懼與危險的迷思。「Be Aware」鼓勵旁觀者保持冷靜，按醫學事實行事："
@@ -1691,6 +1732,11 @@ msgid "diary.hub.about"
 msgstr "ℹ️ 關於我們"
 
 #. js-lingui-explicit-id
+#: src/components/diary/PassphraseDialog.jsx:252
+msgid "diary.passphrase.ackNoRecovery"
+msgstr "我明白忘記密碼後將無法復原加密備份。"
+
+#. js-lingui-explicit-id
 #: src/components/diary/MedicationFormDialog.jsx:265
 msgid "medication.color.groupLabel"
 msgstr "圖示顏色"
@@ -1702,24 +1748,34 @@ msgstr "如新劑量的藥丸外觀不同，請更換相片（僅儲存於本機
 
 #. js-lingui-explicit-id
 #: src/components/diary/calendarLabel.js:16
-#: src/pages/DiaryDashboardPage.jsx:252
+#: src/pages/DiaryDashboardPage.jsx:293
 msgid "diary.legend.illness"
 msgstr "疾病/壓力"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:450
+#: src/pages/DiaryDashboardPage.jsx:514
 msgid "diary.dataRecords.confirmTitle"
 msgstr "匯入並合併資料？"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:158
+#: src/pages/DiaryDashboardPage.jsx:199
 msgid "diary.dataRecords.importSuccess"
 msgstr "匯入完成：新增 {added} 筆、更新 {updated} 筆、略過 {skipped} 筆"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:443
+#: src/components/diary/PassphraseDialog.jsx:185
+msgid "diary.passphrase.noRecoveryTitle"
+msgstr "重要提示："
+
+#. js-lingui-explicit-id
+#: src/pages/DiaryDashboardPage.jsx:507
 msgid "diary.dataRecords.confirmMergeNote"
 msgstr "匯入的資料將與本機現有資料合併；如記錄 ID 相同，會保留較新的版本。"
+
+#. js-lingui-explicit-id
+#: src/pages/DiaryDashboardPage.jsx:171
+msgid "diary.passphrase.invalidError"
+msgstr "密碼不正確，請再試一次。"
 
 #. js-lingui-explicit-id
 #: src/components/diary/MedicationFormDialog.jsx:485
@@ -1863,7 +1919,7 @@ msgid "report.fixture.62f790cc83"
 msgstr "服藥"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:249
+#: src/pages/DiaryDashboardPage.jsx:290
 msgid "diary.legend.meds"
 msgstr "服藥(綠=吃/橙=遲/黃=漏)"
 
@@ -1966,7 +2022,7 @@ msgid "profile.t4"
 msgstr "月經"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:453
+#: src/pages/DiaryDashboardPage.jsx:517
 msgid "diary.dataRecords.confirmAction"
 msgstr "合併匯入"
 
@@ -2017,7 +2073,7 @@ msgstr "忘記依時服藥"
 
 #. js-lingui-explicit-id
 #: src/components/diary/RecordTimePicker.jsx:93
-#: src/pages/DiaryDashboardPage.jsx:218
+#: src/pages/DiaryDashboardPage.jsx:259
 msgid "diary.weekday.mon"
 msgstr "一"
 
@@ -2065,7 +2121,7 @@ msgid "report.fixture.fd5436428e"
 msgstr "陳太太（妻子）"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:422
+#: src/pages/DiaryDashboardPage.jsx:463
 msgid "diary.monthMeds"
 msgstr "多頻服藥(綠/橙/黃)"
 
@@ -2075,7 +2131,7 @@ msgid "playlist.mute"
 msgstr "靜音"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:267
+#: src/pages/DiaryDashboardPage.jsx:308
 msgid "diary.medicalData"
 msgstr "我的醫療資料"
 
@@ -2100,6 +2156,11 @@ msgid "diary.sideEffects.gi"
 msgstr "噁心/腸胃不適"
 
 #. js-lingui-explicit-id
+#: src/components/diary/PassphraseDialog.jsx:186
+msgid "diary.passphrase.noRecoveryBody"
+msgstr "本會及 Google 均不會儲存您的密碼。如忘記密碼，加密備份將無法復原。"
+
+#. js-lingui-explicit-id
 #: src/pages/EmergencyPage.jsx:57
 msgid "emergency.step3Desc"
 msgstr "切勿塞任何物品入口或強行按壓；安全且不勉強用力時，輕輕翻側至復原臥式。"
@@ -2111,7 +2172,7 @@ msgstr "新增記錄"
 
 #. js-lingui-explicit-id
 #: src/components/diary/RecordTimePicker.jsx:269
-#: src/pages/DiaryDashboardPage.jsx:375
+#: src/pages/DiaryDashboardPage.jsx:416
 msgid "diary.calendar.nextMonth"
 msgstr "下個月"
 
@@ -2141,7 +2202,7 @@ msgid "diary.entries.emptyDate"
 msgstr "此日期尚無記錄。"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:258
+#: src/pages/DiaryDashboardPage.jsx:299
 msgid "diary.recent.empty"
 msgstr "尚無記錄 — 點擊右下角 ✏️ 按鈕開始記錄。"
 
@@ -2316,6 +2377,16 @@ msgid "medication.unit.packet"
 msgstr "包"
 
 #. js-lingui-explicit-id
+#: src/components/diary/PassphraseDialog.jsx:198
+msgid "diary.passphrase.fieldLabel"
+msgstr "備份密碼"
+
+#. js-lingui-explicit-id
+#: src/components/diary/PassphraseDialog.jsx:237
+msgid "diary.passphrase.mismatch"
+msgstr "兩次輸入的密碼不一致。"
+
+#. js-lingui-explicit-id
 #: src/components/diary/MedicationSection.jsx:193
 msgid "medication.badge.stopped"
 msgstr "過往"
@@ -2327,7 +2398,7 @@ msgid "medication.pastToggle"
 msgstr "過往 / 已停用藥物 ({0})"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:231
+#: src/pages/DiaryDashboardPage.jsx:272
 msgid "diary.past7"
 msgstr "過去 7 天"
 
@@ -2343,8 +2414,8 @@ msgstr "暫停"
 
 #. js-lingui-explicit-id
 #: src/components/diary/calendarLabel.js:15
-#: src/pages/DiaryDashboardPage.jsx:251
-#: src/pages/DiaryDashboardPage.jsx:424
+#: src/pages/DiaryDashboardPage.jsx:292
+#: src/pages/DiaryDashboardPage.jsx:465
 msgid "diary.legend.period"
 msgstr "生理期"
 
@@ -2355,7 +2426,7 @@ msgid "report.periodIllness"
 msgstr "生理期/疾病"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:269
+#: src/pages/DiaryDashboardPage.jsx:310
 msgid "diary.profile"
 msgstr "個人醫療檔案"
 
@@ -2442,7 +2513,7 @@ msgstr "舊藥停用，提升至目標單藥治療劑量。"
 
 #. js-lingui-explicit-id
 #: src/components/diary/RecordTimePicker.jsx:250
-#: src/pages/DiaryDashboardPage.jsx:356
+#: src/pages/DiaryDashboardPage.jsx:397
 msgid "diary.calendar.prevMonth"
 msgstr "上個月"
 
@@ -2452,7 +2523,7 @@ msgid "profile.surgeries"
 msgstr "曾做過的手術"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:300
+#: src/pages/DiaryDashboardPage.jsx:341
 msgid "diary.privacy"
 msgstr "隱私保障：資料僅儲存於本機或您的雲端，絕不上傳至基金會。"
 
@@ -2460,6 +2531,11 @@ msgstr "隱私保障：資料僅儲存於本機或您的雲端，絕不上傳至
 #: src/components/diary/MedicationSection.jsx:137
 msgid "medication.badge.prn"
 msgstr "急救 PRN"
+
+#. js-lingui-explicit-id
+#: src/components/diary/PassphraseDialog.jsx:283
+msgid "diary.passphrase.working"
+msgstr "處理中…"
 
 #. js-lingui-explicit-id
 #: src/pages/profileMessages.js:8
@@ -2533,13 +2609,13 @@ msgid "report.fixture.ee9f9e7a1b"
 msgstr "更改原因 (Why)"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:254
+#: src/pages/DiaryDashboardPage.jsx:295
 msgid "diary.recentEntries"
 msgstr "近期記錄"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:301
-#: src/pages/DiaryDashboardPage.jsx:301
+#: src/pages/DiaryDashboardPage.jsx:342
+#: src/pages/DiaryDashboardPage.jsx:342
 msgid "diary.emergencyVideo"
 msgstr "紀錄"
 
@@ -2564,7 +2640,7 @@ msgstr "已記錄藥物"
 
 #. js-lingui-explicit-id
 #: src/components/diary/MedicationSection.jsx:120
-#: src/pages/DiaryDashboardPage.jsx:256
+#: src/pages/DiaryDashboardPage.jsx:297
 #: src/pages/DiaryEntriesPage.jsx:140
 #: src/pages/DiaryEntryDetailPage.jsx:117
 #: src/pages/DiaryEntryDetailPage.jsx:253
@@ -2696,7 +2772,7 @@ msgstr "圓形藥丸"
 
 #. js-lingui-explicit-id
 #: src/components/diary/RecordTimePicker.jsx:98
-#: src/pages/DiaryDashboardPage.jsx:223
+#: src/pages/DiaryDashboardPage.jsx:264
 msgid "diary.weekday.sat"
 msgstr "六"
 
@@ -2722,6 +2798,11 @@ msgstr "儲存"
 #: src/components/diary/MedicationFormDialog.jsx:525
 msgid "medication.dialog.save"
 msgstr "儲存藥物"
+
+#. js-lingui-explicit-id
+#: src/components/diary/PassphraseDialog.jsx:123
+msgid "diary.passphrase.saveAction"
+msgstr "儲存密碼"
 
 #. js-lingui-explicit-id
 #: src/components/EmergencyVideoModal.jsx:112
@@ -2811,8 +2892,8 @@ msgstr "無發作天數"
 
 #. js-lingui-explicit-id
 #: src/components/diary/calendarLabel.js:14
-#: src/pages/DiaryDashboardPage.jsx:250
-#: src/pages/DiaryDashboardPage.jsx:423
+#: src/pages/DiaryDashboardPage.jsx:291
+#: src/pages/DiaryDashboardPage.jsx:464
 msgid "diary.legend.event"
 msgstr "發作/頭痛"
 
@@ -2840,6 +2921,11 @@ msgstr "選擇月份"
 #: src/components/diary/YearMonthDial.jsx:104
 msgid "diary.calendar.selectYear"
 msgstr "選擇年份"
+
+#. js-lingui-explicit-id
+#: src/components/diary/PassphraseDialog.jsx:114
+msgid "diary.passphrase.setupTitle"
+msgstr "設定備份密碼"
 
 #. js-lingui-explicit-id
 #: src/pages/MedicationEventPage.jsx:339
@@ -2881,6 +2967,11 @@ msgstr "分享／存至相簿"
 #: src/pages/profileMessages.js:51
 msgid "profile.l3"
 msgstr "購物"
+
+#. js-lingui-explicit-id
+#: src/components/diary/PassphraseDialog.jsx:217
+msgid "diary.passphrase.show"
+msgstr "顯示"
 
 #. js-lingui-explicit-id
 #: src/pages/EventMenuPage.jsx:35
@@ -3065,7 +3156,7 @@ msgstr "建議份量"
 
 #. js-lingui-explicit-id
 #: src/components/diary/RecordTimePicker.jsx:92
-#: src/pages/DiaryDashboardPage.jsx:217
+#: src/pages/DiaryDashboardPage.jsx:258
 msgid "diary.weekday.sun"
 msgstr "日"
 
@@ -3160,9 +3251,14 @@ msgid "emergency.alert5MinDesc"
 msgstr "抽搐已超過 5 分鐘，請立即按下方紅色按鈕致電 999 召喚救護車，並繼續保護患者頭部及保持氣道暢通。"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:133
+#: src/pages/DiaryDashboardPage.jsx:485
+msgid "diary.passphrase.unlockImportDesc"
+msgstr "此備份檔案已加密，請輸入匯出時設定的密碼。"
+
+#. js-lingui-explicit-id
+#: src/pages/DiaryDashboardPage.jsx:130
 msgid "diary.dataRecords.invalidFile"
-msgstr "此檔案不是有效的備份檔（.zip 或 .json）。"
+msgstr "此檔案不是有效的備份檔（.zip、.json 或 .enc）。"
 
 #. js-lingui-explicit-id
 #: src/components/diary/MedicationSection.jsx:232
@@ -3170,13 +3266,13 @@ msgid "medication.delete.usedWarning"
 msgstr "此藥物已有過去的服藥記錄。刪除可能會影響日曆上的漏服記錄統計，建議改用「調整劑量」或「停藥」。現有的日記記錄仍會保留所記錄的藥物資料。"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:232
+#: src/pages/DiaryDashboardPage.jsx:273
 msgid "diary.thisWeek"
 msgstr "本週"
 
 #. js-lingui-explicit-id
 #: src/components/diary/RecordTimePicker.jsx:96
-#: src/pages/DiaryDashboardPage.jsx:221
+#: src/pages/DiaryDashboardPage.jsx:262
 msgid "diary.weekday.thu"
 msgstr "四"
 
@@ -3211,7 +3307,7 @@ msgid "install.fallbackAlert"
 msgstr "請使用瀏覽器的「加入主畫面」選項安裝。"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:368
+#: src/pages/DiaryDashboardPage.jsx:409
 msgid "diary.calendar.today"
 msgstr "今天"
 
@@ -3247,7 +3343,7 @@ msgstr "誘因與生活影響"
 
 #. js-lingui-explicit-id
 #: src/components/diary/RecordTimePicker.jsx:94
-#: src/pages/DiaryDashboardPage.jsx:219
+#: src/pages/DiaryDashboardPage.jsx:260
 msgid "diary.weekday.tue"
 msgstr "二"
 
@@ -3284,6 +3380,11 @@ msgid "medication.field.unit"
 msgstr "單位"
 
 #. js-lingui-explicit-id
+#: src/components/diary/PassphraseDialog.jsx:124
+msgid "diary.passphrase.unlockAction"
+msgstr "解鎖並繼續"
+
+#. js-lingui-explicit-id
 #: src/components/FirstAidPlaylist.jsx:224
 msgid "playlist.unmute"
 msgstr "取消靜音"
@@ -3298,12 +3399,12 @@ msgid "diary.eventLog.unsavedTitle"
 msgstr "尚未儲存"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:120
+#: src/pages/DiaryDashboardPage.jsx:117
 msgid "diary.dataRecords.unsupportedVersion"
 msgstr "不支援的備份版本（{unsupportedVersion}），請更新應用程式後再試。"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:425
+#: src/pages/DiaryDashboardPage.jsx:466
 msgid "diary.monthIllness"
 msgstr "URTI/手術/壓力等"
 
@@ -3346,7 +3447,7 @@ msgstr "天氣轉變"
 
 #. js-lingui-explicit-id
 #: src/components/diary/RecordTimePicker.jsx:95
-#: src/pages/DiaryDashboardPage.jsx:220
+#: src/pages/DiaryDashboardPage.jsx:261
 msgid "diary.weekday.wed"
 msgstr "三"
 
@@ -3376,9 +3477,19 @@ msgid "whatIs.aroundIntro"
 msgstr "當有人在公眾場所發作時，旁人往往因驚慌而走開。「Be Around」呼籲人與人之間的守望與關懷，在患者最脆弱的恢復期提供實質保護："
 
 #. js-lingui-explicit-id
+#: src/components/diary/PassphraseDialog.jsx:178
+msgid "diary.passphrase.whenTitle"
+msgstr "何時會用到密碼："
+
+#. js-lingui-explicit-id
 #: src/utils/medicationDisplay.js:43
 msgid "medication.color.white"
 msgstr "白色"
+
+#. js-lingui-explicit-id
+#: src/components/diary/PassphraseDialog.jsx:171
+msgid "diary.passphrase.whyTitle"
+msgstr "為何設定密碼："
 
 #. js-lingui-explicit-id
 #: src/pages/profileMessages.js:49
@@ -3399,3 +3510,13 @@ msgstr "黃色"
 #: src/pages/MedicationEventPage.jsx:328
 msgid "medication.log.noBaselineDesc"
 msgstr "您可以直接記錄本次服藥，或先到「個人醫療檔案」設定日常藥物與外觀相片，日後即可一鍵打卡。"
+
+#. js-lingui-explicit-id
+#: src/components/diary/PassphraseDialog.jsx:179
+msgid "diary.passphrase.whenBody"
+msgstr "當您在另一部裝置或瀏覽器匯入／還原此備份，或清除瀏覽器資料後，均需輸入此密碼。"
+
+#. js-lingui-explicit-id
+#: src/components/diary/PassphraseDialog.jsx:172
+msgid "diary.passphrase.whyBody"
+msgstr "您的醫療日誌會在儲存或上傳前於本機加密，其他人（即使登入雲端帳戶）如沒有密碼亦無法查閱。"

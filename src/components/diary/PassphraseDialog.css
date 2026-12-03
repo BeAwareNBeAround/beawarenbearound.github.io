@@ -1,0 +1,145 @@
+/* Passphrase setup & unlock modal dialog (PLAN25 M32-003). */
+body.page-dashboard .passphrase-dialog {
+    margin: auto;
+    width: 92%;
+    max-width: 400px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 20px 16px;
+    border: none;
+    border-radius: 16px;
+    background: var(--surface-color);
+    color: var(--text-primary);
+    text-align: left;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+body.page-dashboard .passphrase-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(2px);
+}
+
+body.page-dashboard .passphrase-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+body.page-dashboard .passphrase-dialog-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--efhk-flame);
+    margin: 0;
+}
+
+body.page-dashboard .passphrase-dialog-desc,
+body.page-dashboard .passphrase-dialog-hint {
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+body.page-dashboard .passphrase-toggle-row,
+body.page-dashboard .passphrase-ack-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--text-primary);
+    cursor: pointer;
+}
+
+body.page-dashboard .passphrase-toggle-row input,
+body.page-dashboard .passphrase-ack-row input {
+    margin-top: 2px;
+    accent-color: var(--efhk-flame);
+}
+
+body.page-dashboard .passphrase-guide-box {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--efhk-flame-light);
+    border: 1px solid rgba(245, 124, 0, 0.25);
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--text-primary);
+}
+
+body.page-dashboard .passphrase-guide-item {
+    margin: 0;
+}
+
+body.page-dashboard .passphrase-guide-item.is-warning {
+    color: #b71c1c;
+}
+
+body.page-dashboard .passphrase-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+body.page-dashboard .passphrase-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+body.page-dashboard .passphrase-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+body.page-dashboard .passphrase-input-row {
+    display: flex;
+    gap: 6px;
+}
+
+body.page-dashboard .passphrase-field input {
+    flex: 1;
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 14px;
+    color: var(--text-primary);
+    background: var(--surface-color);
+    font-family: inherit;
+}
+
+body.page-dashboard .passphrase-visibility-btn {
+    padding: 0 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--bg-color);
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+body.page-dashboard .passphrase-inline-error {
+    margin: 2px 0 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: #c62828;
+}
+
+body.page-dashboard .passphrase-dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+body.page-dashboard .passphrase-dialog-actions button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}

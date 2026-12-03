@@ -7,7 +7,7 @@ import { seedDiaryEntries, seedMedications } from './diary-db.js';
 async function seedPhotoBlob(page, { id, bytes, mimeType, updatedAt }) {
   await page.evaluate(async (payload) => {
     await new Promise((resolve, reject) => {
-      const request = indexedDB.open('beaware-diary', 2);
+      const request = indexedDB.open('beaware-diary', 3);
       request.onsuccess = () => {
         const db = request.result;
         const tx = db.transaction('medicationPhotos', 'readwrite');
@@ -32,13 +32,14 @@ async function seedPhotoBlob(page, { id, bytes, mimeType, updatedAt }) {
 async function clearDiaryDb(page) {
   await page.evaluate(async () => {
     await new Promise((resolve, reject) => {
-      const request = indexedDB.open('beaware-diary', 2);
+      const request = indexedDB.open('beaware-diary', 3);
       request.onsuccess = () => {
         const db = request.result;
-        const tx = db.transaction(['entries', 'medications', 'medicationPhotos'], 'readwrite');
+        const tx = db.transaction(['entries', 'medications', 'medicationPhotos', 'tombstones'], 'readwrite');
         tx.objectStore('entries').clear();
         tx.objectStore('medications').clear();
         tx.objectStore('medicationPhotos').clear();
+        tx.objectStore('tombstones').clear();
         tx.oncomplete = () => {
           db.close();
           resolve();
@@ -53,7 +54,7 @@ async function clearDiaryDb(page) {
 async function readPhotoBytes(page, id) {
   return page.evaluate(async (photoId) => {
     const db = await new Promise((resolve, reject) => {
-      const request = indexedDB.open('beaware-diary', 2);
+      const request = indexedDB.open('beaware-diary', 3);
       request.onsuccess = () => resolve(request.result);
       request.onerror = () => reject(request.error);
     });
@@ -70,7 +71,7 @@ async function readPhotoBytes(page, id) {
 }
 
 test.describe('Diary data backup import/export (PLAN24 M31)', () => {
-  test('renders single-column 資料紀錄 buttons, exports a v0.1 zip with photos, and merges back into IndexedDB', async ({ page }) => {
+  test('renders single-column 資料紀錄 buttons, exports a v0.2 zip with photos, and merges back into IndexedDB', async ({ page }) => {
     await page.clock.install({ time: new Date('2026-09-14T12:00:00') });
     mockCounterRoute(page);
 
@@ -134,9 +135,12 @@ test.describe('Diary data backup import/export (PLAN24 M31)', () => {
     await page.reload();
     await expect(page.locator('.recent-entries-list .recent-entry-card')).toHaveCount(2);
 
-    // Export .zip and verify real archive contents
-    const downloadPromise = page.waitForEvent('download');
+    // Export .zip via export dialog and verify real archive contents
     await exportBtn.click();
+    const exportDialog = page.getByRole('dialog', { name: '匯出日記備份' });
+    await expect(exportDialog).toBeVisible();
+    const downloadPromise = page.waitForEvent('download');
+    await exportDialog.getByRole('button', { name: '匯出 (.zip)' }).click();
     const download = await downloadPromise;
     expect(download.suggestedFilename()).toMatch(/^beaware-diary-\d{8}-\d{6}\.zip$/);
 
@@ -145,7 +149,7 @@ test.describe('Diary data backup import/export (PLAN24 M31)', () => {
     const unzipped = unzipSync(zipBytes);
     const manifest = JSON.parse(strFromU8(unzipped['data.json']));
     expect(manifest.app).toBe('beaware-diary');
-    expect(manifest.version).toBe('v0.1');
+    expect(manifest.version).toBe('v0.2');
     expect(manifest.stores.entries).toHaveLength(2);
     expect(manifest.stores.medications).toHaveLength(1);
     expect(Array.from(unzipped['photos/e2e-photo-1.webp'])).toEqual(photoBytes);
@@ -174,7 +178,7 @@ test.describe('Diary data backup import/export (PLAN24 M31)', () => {
 
     const dialog = page.getByRole('dialog', { name: '匯入並合併資料？' });
     await expect(dialog).toBeVisible();
-    await expect(dialog).toContainText('v0.1');
+    await expect(dialog).toContainText('v0.2');
     await expect(dialog).toContainText('2 筆日記記錄');
     await expect(dialog).toContainText('1 項藥物資料');
 
@@ -230,6 +234,74 @@ test.describe('Diary data backup import/export (PLAN24 M31)', () => {
       buffer: Buffer.from([0x50, 0x4b, 0x03, 0x04, 0xde, 0xad, 0xbe, 0xef]),
     });
     await expect(page.getByRole('alert')).toContainText('備份檔');
+    await expect(page.locator('.recent-entries-list .recent-entry-card')).toHaveCount(1);
+  });
+
+  test('exports passphrase-encrypted .beaware.enc backup, rejects wrong passphrase, and restores with right passphrase', async ({ page }) => {
+    await page.clock.install({ time: new Date('2026-09-14T12:00:00') });
+    mockCounterRoute(page);
+    await page.goto('/diary');
+
+    await seedDiaryEntries(page, [
+      {
+        id: 'e2e-enc-1',
+        type: 'seizure',
+        time: '2026-09-14T10:30',
+        createdAt: '2026-09-14T10:30:00.000Z',
+        updatedAt: '2026-09-14T10:30:00.000Z',
+        data: { severity: 'major', pattern: 'single', clusterCount: 2, auras: [], triggers: [], notes: 'Top secret seizure' },
+      },
+    ]);
+    await page.reload();
+    await expect(page.locator('.recent-entries-list .recent-entry-card')).toHaveCount(1);
+
+    await page.getByRole('button', { name: '📤 匯出資料' }).click();
+    const exportDialog = page.getByRole('dialog', { name: '匯出日記備份' });
+    await exportDialog.getByLabel('使用密碼加密備份（選填）').check();
+    await expect(exportDialog).toContainText('為何設定密碼：');
+    await expect(exportDialog).toContainText('何時會用到密碼：');
+    await expect(exportDialog).toContainText('本會及 Google 均不會儲存您的密碼');
+
+    await exportDialog.getByLabel('備份密碼').fill('diary-secret-2026');
+    await exportDialog.getByLabel('確認密碼').fill('diary-secret-2026');
+    await exportDialog.getByLabel('我明白忘記密碼後將無法復原加密備份。').check();
+
+    const downloadPromise = page.waitForEvent('download');
+    await exportDialog.getByRole('button', { name: '加密並匯出 (.enc)' }).click();
+    const download = await downloadPromise;
+    expect(download.suggestedFilename()).toMatch(/^beaware-diary-\d{8}-\d{6}\.beaware\.enc$/);
+
+    const encPath = await download.path();
+    const encBytes = new Uint8Array(await fs.readFile(encPath));
+    // Starts with BAWE magic bytes, not ZIP PK\x03\x04
+    expect(Array.from(encBytes.slice(0, 4))).toEqual([0x42, 0x41, 0x57, 0x45]);
+
+    await clearDiaryDb(page);
+    await page.reload();
+    await expect(page.locator('.recent-entries-list .recent-entry-card')).toHaveCount(0);
+
+    await page.locator('.data-records-card input[type="file"]').setInputFiles({
+      name: download.suggestedFilename(),
+      mimeType: 'application/octet-stream',
+      buffer: Buffer.from(encBytes),
+    });
+
+    const unlockDialog = page.getByRole('dialog', { name: '輸入備份密碼' });
+    await expect(unlockDialog).toBeVisible();
+
+    // Wrong passphrase stays inline with error
+    await unlockDialog.getByLabel('備份密碼').fill('wrong-pass');
+    await unlockDialog.getByRole('button', { name: '解鎖並繼續' }).click();
+    await expect(unlockDialog.getByRole('alert')).toContainText('密碼不正確');
+
+    // Correct passphrase unlocks and opens merge confirm dialog
+    await unlockDialog.getByLabel('備份密碼').fill('diary-secret-2026');
+    await unlockDialog.getByRole('button', { name: '解鎖並繼續' }).click();
+
+    const confirmDialog = page.getByRole('dialog', { name: '匯入並合併資料？' });
+    await expect(confirmDialog).toBeVisible();
+    await confirmDialog.getByRole('button', { name: '合併匯入' }).click();
+
     await expect(page.locator('.recent-entries-list .recent-entry-card')).toHaveCount(1);
   });
 });

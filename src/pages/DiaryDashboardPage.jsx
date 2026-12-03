@@ -7,6 +7,7 @@ import { calendarLabel } from '../components/diary/calendarLabel';
 import ConfirmDialog from '../components/diary/ConfirmDialog';
 import EntryCard from '../components/diary/EntryCard';
 import Modal from '../components/diary/Modal';
+import PassphraseDialog from '../components/diary/PassphraseDialog';
 import YearMonthDial from '../components/diary/YearMonthDial';
 import usePageBodyClass from '../hooks/usePageBodyClass';
 import { useDiaryCalendar } from '../hooks/useDiaryCalendar';
@@ -67,6 +68,8 @@ export default function DiaryDashboardPage() {
   const [monthModalYear, setMonthModalYear] = useState(null);
   const [monthPickerOpen, setMonthPickerOpen] = useState(false);
   const [backupBusy, setBackupBusy] = useState(false);
+  const [exportDialogOpen, setExportDialogOpen] = useState(false);
+  const [pendingEncryptedImport, setPendingEncryptedImport] = useState(null);
   const [pendingImport, setPendingImport] = useState(null);
   const [backupNotice, setBackupNotice] = useState(null);
   const fileInputRef = useRef(null);
@@ -82,11 +85,15 @@ export default function DiaryDashboardPage() {
 
   useEffect(() => () => clearTimeout(noticeTimerRef.current), []);
 
-  const handleExportData = useCallback(async () => {
+  const handleExportSubmit = useCallback(async ({ encrypt, passphrase }) => {
+    setExportDialogOpen(false);
     if (backupBusy) return;
     setBackupBusy(true);
     try {
-      const { blob, filename, version } = await exportDiaryBackup();
+      const result = encrypt
+        ? await exportDiaryBackup(undefined, { passphrase })
+        : await exportDiaryBackup();
+      const { blob, filename, version } = result;
       triggerBlobDownload(blob, filename);
       showBackupNotice(
         'status',
@@ -102,6 +109,32 @@ export default function DiaryDashboardPage() {
     }
   }, [backupBusy, showBackupNotice]);
 
+  const showImportParseError = useCallback((err) => {
+    if (err instanceof BackupError && err.code === 'UNSUPPORTED_VERSION') {
+      const unsupportedVersion = err.version ?? '';
+      showBackupNotice(
+        'error',
+        t({
+          id: 'diary.dataRecords.unsupportedVersion',
+          message: `Unsupported backup version (${unsupportedVersion}). Please update the app and try again.`,
+        }),
+      );
+    } else if (err instanceof BackupError && err.code === 'FILE_TOO_LARGE') {
+      showBackupNotice(
+        'error',
+        t({ id: 'diary.dataRecords.fileTooLarge', message: 'Backup file is too large to import.' }),
+      );
+    } else {
+      showBackupNotice(
+        'error',
+        t({
+          id: 'diary.dataRecords.invalidFile',
+          message: 'This file is not a valid backup archive (.zip, .json, or .enc).',
+        }),
+      );
+    }
+  }, [showBackupNotice]);
+
   const handleImportFileChange = useCallback(async (event) => {
     const file = event.target.files?.[0];
     // Reset so selecting the same filename again still triggers onChange.
@@ -113,33 +146,41 @@ export default function DiaryDashboardPage() {
       const parsed = await parseDiaryBackup(file);
       setPendingImport(parsed);
     } catch (err) {
-      if (err instanceof BackupError && err.code === 'UNSUPPORTED_VERSION') {
-        const unsupportedVersion = err.version ?? '';
-        showBackupNotice(
-          'error',
-          t({
-            id: 'diary.dataRecords.unsupportedVersion',
-            message: `Unsupported backup version (${unsupportedVersion}). Please update the app and try again.`,
-          }),
-        );
-      } else if (err instanceof BackupError && err.code === 'FILE_TOO_LARGE') {
-        showBackupNotice(
-          'error',
-          t({ id: 'diary.dataRecords.fileTooLarge', message: 'Backup file is too large to import.' }),
-        );
+      if (err instanceof BackupError && err.code === 'PASSPHRASE_REQUIRED') {
+        setPendingEncryptedImport({ file, error: '' });
       } else {
-        showBackupNotice(
-          'error',
-          t({
-            id: 'diary.dataRecords.invalidFile',
-            message: 'This file is not a valid backup archive (.zip or .json).',
-          }),
-        );
+        showImportParseError(err);
       }
     } finally {
       setBackupBusy(false);
     }
-  }, [backupBusy, showBackupNotice]);
+  }, [backupBusy, showImportParseError]);
+
+  const handleUnlockEncryptedImport = useCallback(async ({ passphrase }) => {
+    if (!pendingEncryptedImport?.file || backupBusy) return;
+    const { file } = pendingEncryptedImport;
+    setBackupBusy(true);
+    try {
+      const parsed = await parseDiaryBackup(file, { passphrase });
+      setPendingEncryptedImport(null);
+      setPendingImport(parsed);
+    } catch (err) {
+      if (err instanceof BackupError && err.code === 'INVALID_PASSPHRASE') {
+        setPendingEncryptedImport({
+          file,
+          error: t({
+            id: 'diary.passphrase.invalidError',
+            message: 'Incorrect passphrase. Please try again.',
+          }),
+        });
+      } else {
+        setPendingEncryptedImport(null);
+        showImportParseError(err);
+      }
+    } finally {
+      setBackupBusy(false);
+    }
+  }, [backupBusy, pendingEncryptedImport, showImportParseError]);
 
   const handleConfirmImport = useCallback(async () => {
     const parsed = pendingImport;
@@ -284,14 +325,14 @@ export default function DiaryDashboardPage() {
         <button
           type="button"
           disabled={backupBusy}
-          onClick={handleExportData}
+          onClick={() => setExportDialogOpen(true)}
         >
           {t({ id: 'diary.dataRecords.export', message: '📤 Export data' })}
         </button>
         <input
           ref={fileInputRef}
           type="file"
-          accept=".zip,.json,application/zip,application/json"
+          accept=".zip,.json,.enc,application/zip,application/json,application/octet-stream"
           aria-label={t({ id: 'diary.dataRecords.importFile', message: 'Choose backup file to import' })}
           hidden
           onChange={handleImportFileChange}
@@ -427,6 +468,29 @@ export default function DiaryDashboardPage() {
             </>
           )}
         </Modal>
+      )}
+      {exportDialogOpen && (
+        <PassphraseDialog
+          id="exportBackupModal"
+          mode="export"
+          busy={backupBusy}
+          onCancel={() => setExportDialogOpen(false)}
+          onSubmit={handleExportSubmit}
+        />
+      )}
+      {pendingEncryptedImport && (
+        <PassphraseDialog
+          id="unlockBackupModal"
+          mode="unlock"
+          description={t({
+            id: 'diary.passphrase.unlockImportDesc',
+            message: 'This backup file is encrypted. Enter the passphrase used when it was exported.',
+          })}
+          busy={backupBusy}
+          errorMessage={pendingEncryptedImport.error}
+          onCancel={() => setPendingEncryptedImport(null)}
+          onSubmit={handleUnlockEncryptedImport}
+        />
       )}
       {pendingImport && (() => {
         const backupVersion = pendingImport.version;

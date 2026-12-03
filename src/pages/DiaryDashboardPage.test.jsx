@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { I18nProvider } from '@lingui/react';
 import { MemoryRouter, useLocation } from 'react-router-dom';
@@ -461,13 +461,14 @@ test.each([
   expect(card.compareDocumentPosition(privacyNote) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 });
 
-test('exports diary data as a zip download and displays a status toast', async () => {
+test('exports diary data as a standard zip download via export dialog and displays a status toast', async () => {
   const fakeBlob = new Blob(['zip-bytes'], { type: 'application/zip' });
   exportDiaryBackup.mockResolvedValueOnce({
     blob: fakeBlob,
     filename: 'beaware-diary-20260914-120000.zip',
     exportedAt: '2026-09-14T04:00:00.000Z',
-    version: 'v0.1',
+    version: 'v0.2',
+    encrypted: false,
     summary: { entries: 2, medications: 1, photos: 0 },
   });
 
@@ -482,6 +483,9 @@ test('exports diary data as a zip download and displays a status toast', async (
   });
 
   fireEvent.click(screen.getByRole('button', { name: '📤 匯出資料' }));
+  const exportDialog = screen.getByRole('dialog');
+  expect(exportDialog).toBeVisible();
+  fireEvent.click(within(exportDialog).getByRole('button', { name: '匯出 (.zip)' }));
   await act(async () => {
     await Promise.resolve();
     await Promise.resolve();
@@ -496,6 +500,125 @@ test('exports diary data as a zip download and displays a status toast', async (
     vi.advanceTimersByTime(1500);
   });
   expect(revokeObjectURL).toHaveBeenCalledWith('blob:mock-export-url');
+});
+
+test('supports optional passphrase-encrypted export with clear why/when/no-recovery guidance', async () => {
+  const fakeBlob = new Blob(['enc-bytes'], { type: 'application/octet-stream' });
+  exportDiaryBackup.mockResolvedValueOnce({
+    blob: fakeBlob,
+    filename: 'beaware-diary-20260914-120000.beaware.enc',
+    exportedAt: '2026-09-14T04:00:00.000Z',
+    version: 'v0.2',
+    encrypted: true,
+    summary: { entries: 1, medications: 0, photos: 0 },
+  });
+
+  const createObjectURL = vi.fn(() => 'blob:mock-enc-url');
+  const revokeObjectURL = vi.fn();
+  vi.stubGlobal('URL', { ...window.URL, createObjectURL, revokeObjectURL });
+  vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+
+  renderApp('/diary', 'en');
+  await act(async () => {
+    await Promise.resolve();
+  });
+
+  fireEvent.click(screen.getByRole('button', { name: '📤 Export data' }));
+  const dialog = screen.getByRole('dialog');
+
+  fireEvent.click(within(dialog).getByLabelText(/Encrypt backup with a passphrase/i));
+  expect(within(dialog).getByText(/Why set a passphrase/i)).toBeInTheDocument();
+  expect(within(dialog).getByText(/When you will need it/i)).toBeInTheDocument();
+  expect(within(dialog).getByText(/Neither the Foundation nor Google stores your passphrase/i)).toBeInTheDocument();
+
+  const submitBtn = within(dialog).getByRole('button', { name: /Encrypt & export/i });
+  expect(submitBtn).toBeDisabled();
+
+  fireEvent.change(within(dialog).getByLabelText(/^Passphrase$/i), { target: { value: 'my-secret-pass' } });
+  fireEvent.change(within(dialog).getByLabelText(/Confirm passphrase/i), { target: { value: 'mismatch' } });
+  expect(within(dialog).getByText(/do not match/i)).toBeInTheDocument();
+  expect(submitBtn).toBeDisabled();
+
+  fireEvent.change(within(dialog).getByLabelText(/Confirm passphrase/i), { target: { value: 'my-secret-pass' } });
+  expect(submitBtn).toBeDisabled();
+
+  fireEvent.click(within(dialog).getByLabelText(/I understand forgotten passphrases cannot be recovered/i));
+  expect(submitBtn).not.toBeDisabled();
+
+  fireEvent.click(submitBtn);
+  await act(async () => {
+    await Promise.resolve();
+    await Promise.resolve();
+  });
+
+  expect(exportDiaryBackup).toHaveBeenCalledWith(undefined, { passphrase: 'my-secret-pass' });
+  expect(screen.getByRole('status')).toHaveTextContent('beaware-diary-20260914-120000.beaware.enc');
+});
+
+test('prompts for passphrase on encrypted backup import, retries on wrong passphrase, and merges on success', async () => {
+  const parsed = {
+    app: 'beaware-diary',
+    version: 'v0.2',
+    encrypted: true,
+    exportedAt: '2026-09-14T04:00:00.000Z',
+    stores: { entries: [], medications: [], medicationPhotos: [], tombstones: [] },
+    summary: { entries: 2, medications: 1, photos: 0 },
+  };
+  parseDiaryBackup
+    .mockRejectedValueOnce(new BackupError('PASSPHRASE_REQUIRED', 'Encrypted'))
+    .mockRejectedValueOnce(new BackupError('INVALID_PASSPHRASE', 'Wrong'))
+    .mockResolvedValueOnce(parsed);
+  mergeDiaryBackup.mockResolvedValueOnce({
+    entries: { added: 2, updated: 0, skipped: 0 },
+    medications: { added: 1, updated: 0, skipped: 0 },
+    photos: { added: 0, updated: 0, skipped: 0 },
+  });
+
+  const { container } = renderApp('/diary', 'en');
+  await act(async () => {
+    await Promise.resolve();
+  });
+
+  const input = container.querySelector('input[type="file"]');
+  const file = new File(['enc'], 'backup.beaware.enc', { type: 'application/octet-stream' });
+
+  fireEvent.change(input, { target: { files: [file] } });
+  await act(async () => {
+    await Promise.resolve();
+    await Promise.resolve();
+  });
+
+  const unlockDialog = screen.getByRole('dialog');
+  expect(within(unlockDialog).getByRole('heading', { name: /Enter backup passphrase/i })).toBeInTheDocument();
+
+  // Wrong passphrase keeps dialog open with inline error
+  fireEvent.change(within(unlockDialog).getByLabelText(/^Passphrase$/i), { target: { value: 'wrong-pass' } });
+  fireEvent.click(within(unlockDialog).getByRole('button', { name: /Unlock & continue/i }));
+  await act(async () => {
+    await Promise.resolve();
+    await Promise.resolve();
+  });
+
+  expect(parseDiaryBackup).toHaveBeenNthCalledWith(2, file, { passphrase: 'wrong-pass' });
+  expect(within(unlockDialog).getByRole('alert')).toHaveTextContent(/Incorrect passphrase/i);
+
+  // Correct passphrase proceeds to merge ConfirmDialog
+  fireEvent.change(within(unlockDialog).getByLabelText(/^Passphrase$/i), { target: { value: 'right-pass' } });
+  fireEvent.click(within(unlockDialog).getByRole('button', { name: /Unlock & continue/i }));
+  await act(async () => {
+    await Promise.resolve();
+    await Promise.resolve();
+  });
+
+  expect(parseDiaryBackup).toHaveBeenNthCalledWith(3, file, { passphrase: 'right-pass' });
+  expect(screen.getByRole('heading', { name: 'Import and merge data?' })).toBeInTheDocument();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Merge & import' }));
+  await act(async () => {
+    await Promise.resolve();
+    await Promise.resolve();
+  });
+  expect(mergeDiaryBackup).toHaveBeenCalledWith(parsed);
 });
 
 test('validates selected backup file, confirms merge, refreshes dashboard hooks, and shows summary toast', async () => {

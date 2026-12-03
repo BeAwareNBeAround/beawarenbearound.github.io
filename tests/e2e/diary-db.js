@@ -6,7 +6,7 @@
 export async function seedDiaryEntries(page, rows) {
   await page.evaluate(async (entries) => {
     await new Promise((resolve, reject) => {
-      const request = indexedDB.open('beaware-diary', 2);
+      const request = indexedDB.open('beaware-diary', 3);
       request.onupgradeneeded = () => {
         const db = request.result;
         let store;
@@ -26,6 +26,12 @@ export async function seedDiaryEntries(page, rows) {
         }
         if (!db.objectStoreNames.contains('medicationPhotos')) {
           db.createObjectStore('medicationPhotos', { keyPath: 'id' });
+        }
+        if (!db.objectStoreNames.contains('tombstones')) {
+          db.createObjectStore('tombstones', { keyPath: 'key' });
+        }
+        if (!db.objectStoreNames.contains('syncMeta')) {
+          db.createObjectStore('syncMeta', { keyPath: 'key' });
         }
       };
       request.onsuccess = () => {
@@ -46,7 +52,7 @@ export async function seedDiaryEntries(page, rows) {
 export async function seedMedications(page, rows) {
   await page.evaluate(async (medications) => {
     await new Promise((resolve, reject) => {
-      const request = indexedDB.open('beaware-diary', 2);
+      const request = indexedDB.open('beaware-diary', 3);
       request.onupgradeneeded = () => {
         const db = request.result;
         let store;
@@ -66,6 +72,12 @@ export async function seedMedications(page, rows) {
         }
         if (!db.objectStoreNames.contains('medicationPhotos')) {
           db.createObjectStore('medicationPhotos', { keyPath: 'id' });
+        }
+        if (!db.objectStoreNames.contains('tombstones')) {
+          db.createObjectStore('tombstones', { keyPath: 'key' });
+        }
+        if (!db.objectStoreNames.contains('syncMeta')) {
+          db.createObjectStore('syncMeta', { keyPath: 'key' });
         }
       };
       request.onsuccess = () => {
