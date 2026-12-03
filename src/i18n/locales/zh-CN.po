@@ -810,6 +810,11 @@ msgid "setup.androidLabel"
 msgstr "Android："
 
 #. js-lingui-explicit-id
+#: src/components/AppVersionDialog.jsx:133
+msgid "resource.versionDialog.title"
+msgstr "应用程序版本"
+
+#. js-lingui-explicit-id
 #: src/components/diary/SyncConflictDialog.jsx:231
 msgid "diary.sync.conflict.applyAction"
 msgstr "应用并同步"
@@ -890,7 +895,7 @@ msgid "profile.available"
 msgstr "已提供"
 
 #. js-lingui-explicit-id
-#: src/components/AppHeader.jsx:76
+#: src/components/AppHeader.jsx:46
 msgid "emergency.back"
 msgstr "返回"
 
@@ -971,6 +976,11 @@ msgstr "简短说明..."
 #: src/utils/entryPresentation.js:129
 msgid "diary.eventLog.trigger.light"
 msgstr "强光/闪光"
+
+#. js-lingui-explicit-id
+#: src/components/AppVersionDialog.jsx:145
+msgid "resource.versionDialog.builtLabel"
+msgstr "构建时间"
 
 #. js-lingui-explicit-id
 #: src/pages/EmergencyPage.jsx:40
@@ -1065,6 +1075,11 @@ msgid "counter.label"
 msgstr "点击次数"
 
 #. js-lingui-explicit-id
+#: src/components/AppVersionDialog.jsx:176
+msgid "resource.versionDialog.close"
+msgstr "关闭"
+
+#. js-lingui-explicit-id
 #: src/components/FirstAidPlaylist.jsx:332
 #: src/components/InfoPanel.jsx:38
 msgid "dialog.close"
@@ -1150,6 +1165,16 @@ msgstr "联系人 1"
 #: src/pages/DiaryDashboardPage.jsx:909
 msgid "diary.dataRecords.confirmCounts"
 msgstr "包含 {entriesCount} 条日记记录及 {medicationsCount} 项药物资料。"
+
+#. js-lingui-explicit-id
+#: src/components/AppVersionDialog.jsx:157
+msgid "resource.versionDialog.copied"
+msgstr "已复制版本信息"
+
+#. js-lingui-explicit-id
+#: src/components/AppVersionDialog.jsx:168
+msgid "resource.versionDialog.copy"
+msgstr "复制"
 
 #. js-lingui-explicit-id
 #: src/pages/DiaryDashboardPage.jsx:122
@@ -1452,7 +1477,9 @@ msgid "report.fixture.77e94207d6"
 msgstr "EFHK 脑痫日志历史总记录 (接续)"
 
 #. js-lingui-explicit-id
-#: src/components/AppHeader.jsx:102
+#: src/components/AppHeader.jsx:72
+#: src/components/AppVersionDialog.jsx:110
+#: src/components/AppVersionDialog.jsx:136
 msgid "header.brandTitle"
 msgstr "癫痫锦囊"
 
@@ -1483,7 +1510,7 @@ msgid "nav.emergency"
 msgstr "紧急"
 
 #. js-lingui-explicit-id
-#: src/components/AppHeader.jsx:106
+#: src/components/AppHeader.jsx:76
 msgid "emergency.badge"
 msgstr "紧急模式"
 
@@ -1588,7 +1615,7 @@ msgid "diary.dashboard.title"
 msgstr "癫痫及头痛追踪"
 
 #. js-lingui-explicit-id
-#: src/components/AppHeader.jsx:98
+#: src/components/AppHeader.jsx:68
 #: src/components/diary/A4Page.jsx:14
 #: src/pages/ReportLevelAPage.jsx:26
 msgid "organization.logoAlt"
@@ -2023,8 +2050,8 @@ msgid "report.fixture.1c8ebe35b5"
 msgstr "标签对照：[T1]=FAS | [T2]=FIAS | [T3]=Absence | [T4]=Myoclonic | [T5]=GTCS"
 
 #. js-lingui-explicit-id
-#: src/components/AppHeader.jsx:115
-#: src/components/AppHeader.jsx:140
+#: src/components/LanguageMenu.jsx:46
+#: src/components/LanguageMenu.jsx:71
 msgid "language.selectorLabel"
 msgstr "语言"
 
@@ -3681,6 +3708,11 @@ msgid "medication.field.prnDose"
 msgstr "每次急救参考剂量"
 
 #. js-lingui-explicit-id
+#: src/components/AppVersionDialog.jsx:158
+msgid "resource.versionDialog.copyFailed"
+msgstr "无法自动复制"
+
+#. js-lingui-explicit-id
 #: src/components/diary/MedicationFormDialog.jsx:378
 #: src/components/diary/MedicationFormDialog.jsx:450
 #: src/pages/MedicationEventPage.jsx:559
@@ -3720,6 +3752,11 @@ msgstr "URTI/手术/压力等"
 #: src/components/FirstAidPlaylist.jsx:321
 msgid "playlist.deviceVolume"
 msgstr "请使用设备的音量按键调整音量。"
+
+#. js-lingui-explicit-id
+#: src/components/AppVersionDialog.jsx:141
+msgid "resource.versionDialog.versionLabel"
+msgstr "版本"
 
 #. js-lingui-explicit-id
 #: src/components/diary/MedicationPhoto.jsx:68

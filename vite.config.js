@@ -6,6 +6,11 @@ import { lingui } from '@lingui/vite-plugin';
 import babel from '@rolldown/plugin-babel';
 import { VitePWA } from 'vite-plugin-pwa';
 import { fileURLToPath, URL } from 'node:url';
+import { resolveAppVersion, resolveBuildTimestamp } from './scripts/resolveAppVersion.js';
+
+const APP_ROOT = fileURLToPath(new URL('.', import.meta.url));
+const APP_VERSION = resolveAppVersion({ cwd: APP_ROOT });
+const BUILD_TIMESTAMP = resolveBuildTimestamp();
 
 const STATIC_ROUTES = [
   'diary',
@@ -129,6 +134,8 @@ export default defineConfig({
     'import.meta.env.VITE_VISIT_COUNTER_URL': JSON.stringify(
       'https://epilepsy.org.hk/counter/',
     ),
+    'import.meta.env.VITE_APP_VERSION': JSON.stringify(APP_VERSION),
+    'import.meta.env.VITE_BUILD_TIMESTAMP': JSON.stringify(BUILD_TIMESTAMP),
   },
   test: {
     environment: 'jsdom',

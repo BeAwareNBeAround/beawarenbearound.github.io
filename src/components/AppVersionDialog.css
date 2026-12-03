@@ -1,0 +1,113 @@
+.app-version-dialog {
+  margin: auto;
+  width: 92%;
+  max-width: 360px;
+  padding: 20px 18px;
+  border: none;
+  border-radius: 16px;
+  background: var(--surface-color, #ffffff);
+  color: var(--text-primary, #1c1c1e);
+  text-align: left;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  box-sizing: border-box;
+}
+
+.app-version-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(2px);
+}
+
+.app-version-dialog-title {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--efhk-flame, #f57c00);
+}
+
+.app-version-dialog-app {
+  margin: 0 0 14px;
+  font-size: 13px;
+  color: var(--text-secondary, #6e6e73);
+}
+
+.app-version-meta {
+  margin: 0;
+  padding: 12px;
+  border-radius: 10px;
+  background: #fafafa;
+  border: 1px solid var(--border-color, #e5e5ea);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.app-version-meta-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.app-version-meta-row dt {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary, #6e6e73);
+}
+
+.app-version-meta-row dd {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-primary, #1c1c1e);
+  word-break: break-all;
+}
+
+.app-version-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.app-version-copy-status {
+  margin: 10px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: #1b7f3a;
+}
+
+.app-version-copy-status.is-error {
+  color: #c62828;
+}
+
+.app-version-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.app-version-copy-btn {
+  padding: 8px 16px;
+  border: 1px solid var(--efhk-flame, #f57c00);
+  border-radius: 8px;
+  background: var(--efhk-flame-light, #fff0e0);
+  color: var(--efhk-flame, #f57c00);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.app-version-close-btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  background: var(--efhk-flame, #f57c00);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.app-version-copy-btn:focus-visible,
+.app-version-close-btn:focus-visible {
+  outline: 2px solid var(--efhk-flame, #f57c00);
+  outline-offset: 2px;
+}
