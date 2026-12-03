@@ -1,5 +1,6 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
+import { resetCachedAudioBlobUrls } from '../services/audio';
 import { useEmergencyVoiceLoop } from './useEmergencyVoiceLoop';
 
 function VoiceProbe({ locale = 'zh-HK', isOver5Min = false }) {
@@ -169,4 +170,34 @@ test('switches audio source on locale change and cleans up on unmount', () => {
   audio.pause.mockClear();
   unmount();
   expect(audio.pause).toHaveBeenCalled();
+});
+
+test('falls back once to Cache Storage blob URL on error in emergency voice loop', async () => {
+  const fakeBlob = new Blob(['mp3'], { type: 'audio/mpeg' });
+  const match = vi.fn(async () => ({ ok: true, blob: async () => fakeBlob }));
+  vi.stubGlobal('caches', { match });
+  const createObjectURLSpy = vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:http://localhost/emergency-track1');
+  const revokeSpy = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {});
+
+  try {
+    render(<VoiceProbe locale="zh-HK" />);
+    fireEvent.click(screen.getByText('startLoop1'));
+    const audio = window.MockAudioInstances[0];
+    expect(audio.src).toContain('resources/track1-zh-HK.mp3');
+
+    audio.error = { code: 4 };
+    await act(async () => { audio.emit('error'); });
+
+    expect(audio.src).toBe('blob:http://localhost/emergency-track1');
+    expect(screen.getByTestId('phase')).toHaveTextContent('playing');
+
+    // Second error on blob URL stops retrying and drops to idle.
+    await act(async () => { audio.emit('error'); });
+    expect(screen.getByTestId('phase')).toHaveTextContent('idle');
+  } finally {
+    resetCachedAudioBlobUrls();
+    createObjectURLSpy.mockRestore();
+    revokeSpy.mockRestore();
+    vi.unstubAllGlobals();
+  }
 });

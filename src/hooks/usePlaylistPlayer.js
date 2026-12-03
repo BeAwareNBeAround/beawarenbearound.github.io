@@ -1,5 +1,10 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { getActionAudioSource } from '../services/audio';
+import {
+  canLookupCachedAudio,
+  getActionAudioSource,
+  getCachedAudioBlobUrl,
+  isRecoverableMediaError,
+} from '../services/audio';
 
 const TRACK_IDS = [1, 2, 3, 4];
 const REPEAT_MODES = ['off', 'all', 'one', 'once'];
@@ -35,6 +40,9 @@ export function usePlaylistPlayer({ locale }) {
   const audioRef = useRef(null);
   const listenersRef = useRef([]);
   const loadTokenRef = useRef(0);
+  // Tracks which loadToken has already attempted a Cache Storage blob fallback
+  // so a failing fallback never loops infinitely.
+  const fallbackTokenRef = useRef(-1);
   // Source the hook last commanded the element to load; null once that
   // source is invalidated (locale change) or nothing was loaded yet.
   const expectedSrcRef = useRef(null);
@@ -129,6 +137,30 @@ export function usePlaylistPlayer({ locale }) {
       ['error', () => {
         if (!isCurrentSource()) return;
         if (phaseRef.current === 'idle') return;
+        const token = loadTokenRef.current;
+        const failedSource = expectedSrcRef.current;
+        if (
+          failedSource
+          && !failedSource.startsWith('blob:')
+          && fallbackTokenRef.current !== token
+          && canLookupCachedAudio()
+          && isRecoverableMediaError(audio)
+        ) {
+          fallbackTokenRef.current = token;
+          getCachedAudioBlobUrl(failedSource).then((blobUrl) => {
+            if (loadTokenRef.current !== token) return;
+            if (!blobUrl) {
+              applyPhase('error'); stopAnalysis();
+              return;
+            }
+            expectedSrcRef.current = blobUrl;
+            audio.currentTime = 0;
+            audio.src = blobUrl;
+            audio.playbackRate = playbackRateRef.current;
+            requestPlay(audio);
+          });
+          return;
+        }
         // Retryable error state; autoplay/repetition halts until a command
         // retries the selected source.
         applyPhase('error'); stopAnalysis();
@@ -173,9 +205,35 @@ export function usePlaylistPlayer({ locale }) {
   // (new selection, pause, locale change) resolve or reject unheard.
   const requestPlay = (audio) => {
     const token = loadTokenRef.current;
-    audio.play().catch(() => {
+    audio.play().catch((err) => {
       if (loadTokenRef.current !== token) return;
       if (phaseRef.current !== 'loading') return;
+      const failedSource = expectedSrcRef.current;
+      if (
+        failedSource
+        && !failedSource.startsWith('blob:')
+        && fallbackTokenRef.current !== token
+        && canLookupCachedAudio()
+        && isRecoverableMediaError(audio, err)
+      ) {
+        fallbackTokenRef.current = token;
+        getCachedAudioBlobUrl(failedSource).then((blobUrl) => {
+          if (loadTokenRef.current !== token) return;
+          if (!blobUrl) {
+            applyPhase('error');
+            return;
+          }
+          expectedSrcRef.current = blobUrl;
+          audio.currentTime = 0;
+          audio.src = blobUrl;
+          audio.playbackRate = playbackRateRef.current;
+          requestPlay(audio);
+        });
+        return;
+      }
+      // If an async fallback is already in flight for this token (triggered by
+      // the media 'error' event), let that fallback resolve or fail.
+      if (fallbackTokenRef.current === token && failedSource && !failedSource.startsWith('blob:')) return;
       applyPhase('error');
     });
     applyPhase('loading');

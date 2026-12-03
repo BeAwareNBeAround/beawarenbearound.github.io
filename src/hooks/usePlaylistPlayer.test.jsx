@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
 import { act, renderHook } from '@testing-library/react';
 import { expect, test, vi } from 'vitest';
+import { resetCachedAudioBlobUrls } from '../services/audio';
 import { usePlaylistPlayer } from './usePlaylistPlayer';
 
 function renderPlayer(locale = 'zh-HK', options = {}) {
@@ -698,4 +699,38 @@ test('play after the track ended restarts it from zero', () => {
   expect(result.current.phase).toBe('loading');
   expect(result.current.currentTime).toBe(0);
   expect(audio.play).toHaveBeenCalledTimes(playCallsBefore + 1);
+});
+
+test('falls back once to Cache Storage blob URL on error when SW is bypassed, then errors if fallback also fails', async () => {
+  const fakeBlob = new Blob(['mp3'], { type: 'audio/mpeg' });
+  const match = vi.fn(async () => ({ ok: true, blob: async () => fakeBlob }));
+  vi.stubGlobal('caches', { match });
+  const createObjectURLSpy = vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:http://localhost/cached-track1');
+  const revokeSpy = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {});
+
+  try {
+    const { result } = renderPlayer();
+    act(() => { result.current.selectTrack(1); });
+    const audio = latestAudio();
+    expect(audio.src).toBe('/resources/track1-zh-HK.mp3');
+
+    // Simulate network failure (e.g. Hard Reload bypassed SW while server is stopped).
+    audio.error = { code: 4 };
+    await act(async () => { audio.emit('error'); });
+
+    expect(audio.src).toBe('blob:http://localhost/cached-track1');
+    expect(result.current.phase).toBe('loading');
+
+    act(() => { audio.emit('playing'); });
+    expect(result.current.phase).toBe('playing');
+
+    // A second error on the blob URL must NOT retry infinitely; it enters error phase.
+    await act(async () => { audio.emit('error'); });
+    expect(result.current.phase).toBe('error');
+  } finally {
+    resetCachedAudioBlobUrls();
+    createObjectURLSpy.mockRestore();
+    revokeSpy.mockRestore();
+    vi.unstubAllGlobals();
+  }
 });

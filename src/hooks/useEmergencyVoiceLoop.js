@@ -1,5 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { getActionAudioSource } from '../services/audio';
+import {
+  canLookupCachedAudio,
+  getActionAudioSource,
+  getCachedAudioBlobUrl,
+  isRecoverableMediaError,
+} from '../services/audio';
 
 const TRACK_IDS = [1, 2, 3, 4];
 const DEFAULT_GAP_MS = 3800;
@@ -21,6 +26,8 @@ export function useEmergencyVoiceLoop({
 
   const audioRef = useRef(null);
   const listenersRef = useRef([]);
+  const loadTokenRef = useRef(0);
+  const fallbackTokenRef = useRef(-1);
   const expectedSrcRef = useRef(null);
   const isLoopingRef = useRef(false);
   const phaseRef = useRef('idle');
@@ -78,6 +85,29 @@ export function useEmergencyVoiceLoop({
       }],
       ['error', () => {
         if (!isCurrentSource()) return;
+        const token = loadTokenRef.current;
+        const failedSource = expectedSrcRef.current;
+        if (
+          failedSource
+          && !failedSource.startsWith('blob:')
+          && fallbackTokenRef.current !== token
+          && canLookupCachedAudio()
+          && isRecoverableMediaError(audio)
+        ) {
+          fallbackTokenRef.current = token;
+          getCachedAudioBlobUrl(failedSource).then((blobUrl) => {
+            if (loadTokenRef.current !== token) return;
+            if (!blobUrl) {
+              applyPhase('idle');
+              return;
+            }
+            expectedSrcRef.current = blobUrl;
+            audio.currentTime = 0;
+            audio.src = blobUrl;
+            audio.play().catch(() => {});
+          });
+          return;
+        }
         applyPhase('idle');
       }],
     ];
@@ -92,6 +122,7 @@ export function useEmergencyVoiceLoop({
     if (!source) return;
     clearGapTimer();
     const audio = getAudio();
+    loadTokenRef.current += 1;
     audio.pause();
     expectedSrcRef.current = source;
     activeStepIdRef.current = stepId;
@@ -238,6 +269,7 @@ export function useEmergencyVoiceLoop({
 
   useEffect(() => () => {
     clearGapTimer();
+    loadTokenRef.current += 1;
     const audio = audioRef.current;
     if (!audio) return;
     expectedSrcRef.current = null;
