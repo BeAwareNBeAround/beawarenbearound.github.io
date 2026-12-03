@@ -188,7 +188,7 @@ msgid "diary.sync.status.conflict"
 msgstr "有 {conflictsCount} 项冲突待您决定"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:190
+#: src/App.jsx:199
 msgid "diary.flash.saved"
 msgstr "{savedFlashType}已保存"
 
@@ -263,6 +263,11 @@ msgid "diary.recent.moreCount"
 msgstr "+{count} 项"
 
 #. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:230
+msgid "resource.legal.terms.s4Records"
+msgstr "<0>准确性及安全性：</0>您须全权负责所输入记录的准确性、保障个人设备的访问安全，以及通过本地导出或可选的 Google 云端硬盘同步自行维护备份。清除浏览器存储空间、重新安装浏览器或丢失设备均可能永久删除未备份的本地数据。"
+
+#. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:53
 msgid "guide.step2"
 msgstr "观察并保护患者。移开附近危险物品，用软物垫着患者头部。"
@@ -278,14 +283,59 @@ msgid "guide.step1"
 msgstr "保持镇定，记录抽搐开始及持续的时间。"
 
 #. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:216
+msgid "resource.legal.terms.s3Consult"
+msgstr "<0>咨询合资格医疗专业人员：</0>有关诊断、调整药物或癫痫应对方案，请务必咨询您的神经科医生、主治医生或其他合资格医疗专业人员。"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:119
+msgid "resource.legal.privacy.s4ClientOnly"
+msgstr "<0>浏览器直连传输：</0>授权验证及文件传输均直接在您的浏览器与 Google 服务器之间进行，不经过任何香港脑痫基金会中转服务器。OAuth 访问令牌仅暂存于浏览器内存中，不会持久存储或发送至本会。"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:129
+msgid "resource.legal.privacy.s4Revoke"
+msgstr "<0>断开连接及删除云端备份：</0>您可随时在日记页面断开 Google 云端硬盘同步（并可选择删除云端存储的备份快照），或直接在您的 Google 账号安全设置中撤销权限。"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:221
+msgid "resource.legal.terms.s3Emergency"
+msgstr "<0>紧急情况：</0>切勿因使用本应用程序而延误寻求紧急医疗协助。如癫痫发作超过 5 分钟、连续发作而未完全恢复意识、导致受伤、在水中发作、患者怀孕或呼吸困难、首次发作，或有任何疑问，请立即拨打 999（香港）或当地紧急救援服务。"
+
+#. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:55
 msgid "guide.step4"
 msgstr "寻求协助。陪伴患者直至清醒，若超过五分钟请召唤救护车。"
 
 #. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:235
+msgid "resource.legal.terms.s4Passphrase"
+msgstr "<0>加密密语：</0>如您启用可选的备份加密功能，须自行妥善记住密语。本会无法重置密语或解密已加密的备份文件。"
+
+#. js-lingui-explicit-id
 #: src/pages/GuideSubViewPage.jsx:72
 msgid "whatIs.ambulanceFirst"
 msgstr "<0>首次发作（或病史不明）：</0>若患者此前没有癫痫病史，突发抽搐可能是脑卒中（中风）、颅脑外伤或严重感染等其他急危重症的预警信号。"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:124
+msgid "resource.legal.privacy.s4LimitedUse"
+msgstr "<0>Google API 服务用户数据政策：</0>本应用程序使用及传输从 Google API 获取的信息均遵守《Google API 服务用户数据政策》（Google API Services User Data Policy），包括“有限使用”（Limited Use）要求。Google 用户数据仅用于在您的设备之间同步及恢复您的个人日记快照，绝不会与第三方共享、出售，或用于广告、人工智能或机器学习训练。"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:186
+msgid "resource.legal.terms.callout"
+msgstr "<0>重要医疗及紧急提示：</0>本应用程序仅供教育及个人记录之用，<1>并非医疗器械</1>，亦不能替代专业医疗意见或紧急救援服务。遇有紧急医疗情况，请立即<2>拨打 999（香港）</2>或当地紧急求助热线。"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:114
+msgid "resource.legal.privacy.s4Scope"
+msgstr "<0>最小权限访问（drive.appdata）：</0>本应用程序通过 Google Identity Services（OAuth 2.0）仅请求非敏感权限 <1>https://www.googleapis.com/auth/drive.appdata</1>，权限严格限制于您 Google 云端硬盘中专属于本应用程序的隐藏应用数据文件夹。本应用程序无法查看、读取、修改或删除您 Google 云端硬盘中的任何其他文件。"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:211
+msgid "resource.legal.terms.s3NoAdvice"
+msgstr "<0>不构成医疗意见：</0>本应用程序的所有文字、语音提示、动画及报告模板仅供一般教育及自我健康管理参考之用，不构成任何医疗建议、诊断或治疗，亦不会建立医患关系。"
 
 #. js-lingui-explicit-id
 #: src/pages/GuideSubViewPage.jsx:74
@@ -298,9 +348,19 @@ msgid "whatIs.ambulancePregnancy"
 msgstr "<0>孕妇或患有其他严重基础疾病：</0>孕期发作可能影响胎儿供氧，或是子痫等危及生命的并发症表现；糖尿病或心脏病患者发作后同样需要及时接受医疗检查。"
 
 #. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:75
+msgid "resource.legal.privacy.callout"
+msgstr "<0>隐私优先设计：</0>您的癫痫日记记录、药物资料、药物照片、紧急发作录像及个人医疗档案均仅存储于您的个人设备（及由您选择启用的个人 Google 云端硬盘），<1>绝不上传至香港脑痫基金会服务器</1>。"
+
+#. js-lingui-explicit-id
 #: src/pages/GuideSubViewPage.jsx:71
 msgid "whatIs.ambulanceRepeated"
 msgstr "<0>连续发作：</0>患者尚未完全恢复意识便再次发作，大脑得不到任何恢复时间。"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:240
+msgid "resource.legal.terms.s4Video"
+msgstr "<0>尊重隐私的录像原则：</0>如您在紧急模式录制发作视频以供复诊参考，请尊重发作人士的尊严、意愿及隐私，并仅与适当的照护者或医疗专业人员分享视频。"
 
 #. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:54
@@ -404,12 +464,12 @@ msgid "faq.summary"
 msgstr "❓ 常见问题 (FAQ)"
 
 #. js-lingui-explicit-id
-#: src/pages/ResourcePage.jsx:17
+#: src/pages/ResourcePage.jsx:20
 msgid "diary.hub.social"
 msgstr "🌐 社交媒体"
 
 #. js-lingui-explicit-id
-#: src/pages/ResourcePage.jsx:37
+#: src/pages/ResourcePage.jsx:40
 msgid "resource.website"
 msgstr "🏠 香港脑痫基金会 (官方网站)"
 
@@ -417,6 +477,11 @@ msgstr "🏠 香港脑痫基金会 (官方网站)"
 #: src/data/mockReportB.js:44
 msgid "report.fixture.453f85d515"
 msgstr "🏥 2. 临床诊断与病史 (Diagnosis & Medical History)"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourcePage.jsx:116
+msgid "resource.aboutToolkit.version"
+msgstr "🏷️ 版本"
 
 #. js-lingui-explicit-id
 #: src/data/mockReportB.js:43
@@ -429,7 +494,7 @@ msgid "report.fixture.50000f6273"
 msgstr "💊 4. 历年抗脑痫药物资料 (Medication History)"
 
 #. js-lingui-explicit-id
-#: src/pages/ResourcePage.jsx:21
+#: src/pages/ResourcePage.jsx:24
 msgid "diary.hub.donate"
 msgstr "💖 捐款支持"
 
@@ -475,6 +540,11 @@ msgid "report.fixture.cdc6858391"
 msgstr "📁 2026 年 09 月 纪录"
 
 #. js-lingui-explicit-id
+#: src/pages/ResourcePage.jsx:108
+msgid "resource.aboutToolkit.terms"
+msgstr "📄 应用程序使用条款"
+
+#. js-lingui-explicit-id
 #: src/data/mockReportB.js:48
 msgid "report.fixture.d0ecf4d13d"
 msgstr "📅 5. 发作与状态明细 (Comprehensive Daily Ledger) - 历史纪录"
@@ -490,7 +560,7 @@ msgid "diary.fullCalendar"
 msgstr "📅 完整月历 ➔"
 
 #. js-lingui-explicit-id
-#: src/pages/ResourcePage.jsx:18
+#: src/pages/ResourcePage.jsx:21
 msgid "diary.hub.events"
 msgstr "📅 最新活动"
 
@@ -510,12 +580,12 @@ msgid "diary.recent.viewAll"
 msgstr "📋 查看完整记录 ➔"
 
 #. js-lingui-explicit-id
-#: src/pages/ResourcePage.jsx:20
+#: src/pages/ResourcePage.jsx:23
 msgid "diary.hub.courses"
 msgstr "📚 网上课程"
 
 #. js-lingui-explicit-id
-#: src/pages/ResourcePage.jsx:22
+#: src/pages/ResourcePage.jsx:25
 msgid "diary.hub.contact"
 msgstr "📞 联系我们"
 
@@ -591,6 +661,11 @@ msgid "diary.sync.unlockBtn"
 msgstr "🔑 解锁加密备份"
 
 #. js-lingui-explicit-id
+#: src/pages/ResourcePage.jsx:100
+msgid "resource.aboutToolkit.privacy"
+msgstr "🔒 应用程序隐私政策"
+
+#. js-lingui-explicit-id
 #: src/pages/DiaryDashboardPage.jsx:544
 msgid "diary.sync.badgeEncrypted"
 msgstr "🔒 密码加密"
@@ -606,7 +681,7 @@ msgid "footer.linkLabel"
 msgstr "🔗 了解更多 Epilepsy Foundation HK"
 
 #. js-lingui-explicit-id
-#: src/pages/ResourcePage.jsx:82
+#: src/pages/ResourcePage.jsx:85
 msgid "resource.moreLinks"
 msgstr "🔗 更多链接 (More Links)"
 
@@ -636,9 +711,19 @@ msgid "report.fixture.04cdc24e7b"
 msgstr "1 次"
 
 #. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:192
+msgid "resource.legal.terms.s1Title"
+msgstr "1. 接受条款"
+
+#. js-lingui-explicit-id
 #: src/pages/ReportLevelAPage.jsx:44
 msgid "report.basics"
 msgstr "1. 基本资料与 90 天统计"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:81
+msgid "resource.legal.privacy.s1Title"
+msgstr "1. 适用范围及简介"
 
 #. js-lingui-explicit-id
 #: src/components/diary/RecordTimePicker.jsx:198
@@ -654,6 +739,16 @@ msgstr "1985-08-20 / 41岁"
 #: src/components/diary/RecordTimePicker.jsx:204
 msgid "diary.timePicker.1hAgo"
 msgstr "1小时前"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:200
+msgid "resource.legal.terms.s2Title"
+msgstr "2. 关于本应用程序及预期用途"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:89
+msgid "resource.legal.privacy.s2Title"
+msgstr "2. 存储于本地的个人健康及日记数据"
 
 #. js-lingui-explicit-id
 #: src/pages/ReportLevelAPage.jsx:63
@@ -701,6 +796,16 @@ msgid "report.timeline"
 msgstr "3. 重点发作与异常日志 (跨越 90 天)"
 
 #. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:97
+msgid "resource.legal.privacy.s3Title"
+msgstr "3. 手动本地备份及可选加密"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:208
+msgid "resource.legal.terms.s3Title"
+msgstr "3. 医疗免责声明"
+
+#. js-lingui-explicit-id
 #: src/components/diary/RecordTimePicker.jsx:201
 msgid "diary.timePicker.30mAgo"
 msgstr "30分钟前"
@@ -716,9 +821,64 @@ msgid "medication.freq.qid"
 msgstr "每日 4 次 (QID)"
 
 #. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:105
+msgid "resource.legal.privacy.s4Title"
+msgstr "4. 可选的 Google 云端硬盘同步及 Google 用户数据"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:227
+msgid "resource.legal.terms.s4Title"
+msgstr "4. 用户责任及数据备份"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:135
+msgid "resource.legal.privacy.s5Title"
+msgstr "5. 紧急模式相机、录像及语音"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:246
+msgid "resource.legal.terms.s5Title"
+msgstr "5. 第三方服务及外部链接"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:143
+msgid "resource.legal.privacy.s6Title"
+msgstr "6. 匿名使用量及点击次数统计"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:254
+msgid "resource.legal.terms.s6Title"
+msgstr "6. 知识产权及许可用途"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:262
+msgid "resource.legal.terms.s7Title"
+msgstr "7. 免责保证及责任限制"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:151
+msgid "resource.legal.privacy.s7Title"
+msgstr "7. 第三方嵌入内容及外部链接"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:159
+msgid "resource.legal.privacy.s8Title"
+msgstr "8. 数据保留、控制权及您的权利"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:270
+msgid "resource.legal.terms.s8Title"
+msgstr "8. 条款修订、管辖法律及准据语言"
+
+#. js-lingui-explicit-id
 #: src/data/mockReportA.js:21
 msgid "report.fixture.83daed65be"
 msgstr "87 天"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:167
+msgid "resource.legal.privacy.s9Title"
+msgstr "9. 政策更新及准据语言"
 
 #. js-lingui-explicit-id
 #: src/pages/EmergencyPage.jsx:47
@@ -735,6 +895,11 @@ msgstr "腹部 (胃部不适/向上移)"
 #: src/pages/profileMessages.js:41
 msgid "profile.a7"
 msgstr "腹部 (胃部不适向上移)"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourcePage.jsx:92
+msgid "resource.aboutToolkit.title"
+msgstr "关于「癫痫锦囊」"
 
 #. js-lingui-explicit-id
 #: src/pages/GuideSubViewPage.jsx:102
@@ -794,6 +959,11 @@ msgid "diary.entries.filterAll"
 msgstr "全部"
 
 #. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:91
+msgid "resource.legal.privacy.s2Body"
+msgstr "您输入的所有日记记录——包括发作记录、头痛记录、用药时间表、药物照片、副作用、健康状态、删除标记及同步状态元数据——均仅存储于您设备浏览器的本地 IndexedDB（“beaware-diary”）。本应用程序不设患者健康记录后端数据库，香港脑痫基金会无法访问您的日记数据。"
+
+#. js-lingui-explicit-id
 #: src/pages/DiaryEntriesPage.jsx:100
 #: src/pages/DiaryEntryDetailPage.jsx:108
 msgid "diary.entries.title"
@@ -808,6 +978,16 @@ msgstr "急性癫痫发作，本质上是大脑内部一场短暂而剧烈的“
 #: src/pages/GuideSubViewPage.jsx:38
 msgid "setup.androidLabel"
 msgstr "Android："
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:47
+msgid "resource.legal.privacy.title"
+msgstr "应用程序隐私政策"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:48
+msgid "resource.legal.terms.title"
+msgstr "应用程序使用条款"
 
 #. js-lingui-explicit-id
 #: src/components/AppVersionDialog.jsx:133
@@ -825,7 +1005,7 @@ msgid "diary.entry.deletePrompt"
 msgstr "确定要删除这条记录吗？它将从此设备永久移除，无法恢复。"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:211
+#: src/App.jsx:220
 #: src/pages/EventLogPage.jsx:204
 #: src/pages/HealthStatePage.jsx:156
 #: src/pages/MedicationEventPage.jsx:660
@@ -940,6 +1120,11 @@ msgid "app.title"
 msgstr "Be Aware n' Be Around"
 
 #. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:161
+msgid "resource.legal.privacy.s8Body"
+msgstr "由于个人日记记录存储于您的设备本地或个人 Google 云端硬盘，您始终保有完全控制权，可随时编辑、导出、清除浏览器网站数据或删除 Google 云端硬盘应用数据。如对香港《个人资料（私隐）条例》（第 486 章）下的隐私查询或查阅／更正资料要求有任何疑问，请通过以下方式联系本会。"
+
+#. js-lingui-explicit-id
 #: src/components/diary/MedicationFormDialog.jsx:26
 #: src/components/diary/MedicationSection.jsx:24
 #: src/pages/MedicationEventPage.jsx:32
@@ -983,6 +1168,11 @@ msgid "resource.versionDialog.builtLabel"
 msgstr "构建时间"
 
 #. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:194
+msgid "resource.legal.terms.s1Body"
+msgstr "您访问、安装或使用由香港脑痫基金会（“本会”）提供的“癫痫锦囊”（“守望相助”）网页应用程序及渐进式网页应用程序（PWA），即表示同意受本使用条款约束。如您不同意本条款，请停止使用本应用程序。"
+
+#. js-lingui-explicit-id
 #: src/pages/EmergencyPage.jsx:40
 #: src/pages/FirstAidPage.jsx:27
 msgid "action.stay"
@@ -1015,7 +1205,7 @@ msgid "action.stayShort"
 msgstr "守候计时"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:228
+#: src/App.jsx:237
 msgid "emergency.quitCancel"
 msgstr "取消"
 
@@ -1160,6 +1350,11 @@ msgstr "联系人"
 #: src/components/diary/ContactCard.jsx:21
 msgid "profile.contact1"
 msgstr "联系人 1"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:280
+msgid "resource.legal.contactTitle"
+msgstr "联系我们"
 
 #. js-lingui-explicit-id
 #: src/pages/DiaryDashboardPage.jsx:909
@@ -1445,7 +1640,7 @@ msgid "report.fixture.3d4c6cd105"
 msgstr "心脏超声波"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:202
+#: src/App.jsx:211
 #: src/pages/DiaryEntryDetailPage.jsx:111
 msgid "diary.entry.edit"
 msgstr "编辑"
@@ -1484,6 +1679,21 @@ msgid "header.brandTitle"
 msgstr "癫痫锦囊"
 
 #. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:202
+msgid "resource.legal.terms.s2Body"
+msgstr "香港脑痫基金会为香港非营利慈善机构，致力于支持癫痫患者、照护者及推动公众教育。本免费应用程序提供癫痫急救教育（C.A.R.E.）、紧急模式工具（发作计时器、离线循环语音提示、紧急求助快捷键及本地发作录像）、离线优先的癫痫及头痛日记（附可打印摘要）、手动备份、可选的 Google 云端硬盘同步，以及本会资源链接。"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:272
+msgid "resource.legal.terms.s8Body"
+msgstr "香港脑痫基金会可随时更新本使用条款，或修改／停止提供本应用程序的任何功能；条款生效后继续使用即表示同意修订后的条款。本条款受香港特别行政区法律管辖并按其解释。本条款提供繁体中文、简体中文及英文版本；如英文版本与中文版本有任何歧义或不一致之处，概以英文版本为准。"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:169
+msgid "resource.legal.privacy.s9Body"
+msgstr "香港脑痫基金会可不时更新本隐私政策，以配合功能更新或法规要求。本隐私政策提供繁体中文、简体中文及英文版本；如英文版本与中文版本有任何歧义或不一致之处，概以英文版本为准。"
+
+#. js-lingui-explicit-id
 #: src/data/mockReportA.js:56
 msgid "report.fixture.342356a388"
 msgstr "EFHK 医疗日志 PWA 汇出 (Level A)"
@@ -1497,6 +1707,11 @@ msgstr "EFHK 癫痫发作录像记录"
 #: src/components/diary/InvestigationCard.jsx:5
 msgid "profile.eeg"
 msgstr "脑电图 (EEG)"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:289
+msgid "resource.legal.emailLabel"
+msgstr "邮箱："
 
 #. js-lingui-explicit-id
 #: src/pages/EmergencyPage.jsx:62
@@ -1628,6 +1843,21 @@ msgid "report.foundation"
 msgstr "香港脑痫基金会"
 
 #. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:295
+msgid "resource.legal.contactPageLink"
+msgstr "香港脑痫基金会 — 联系我们"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:67
+msgid "resource.legal.privacy.operator"
+msgstr "香港脑痫基金会（EFHK）· 癫痫锦囊（守望相助）"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:178
+msgid "resource.legal.terms.operator"
+msgstr "香港脑痫基金会（EFHK）· 癫痫锦囊（守望相助）"
+
+#. js-lingui-explicit-id
 #: src/data/mockReportB.js:24
 msgid "report.fixture.03446a58f6"
 msgstr "香港脑痫基金会 PWA 汇出 (Page 1)"
@@ -1643,7 +1873,7 @@ msgid "report.fixture.519df040d6"
 msgstr "香港脑痫基金会 PWA 汇出 (Page 3)"
 
 #. js-lingui-explicit-id
-#: src/pages/ResourcePage.jsx:28
+#: src/pages/ResourcePage.jsx:31
 msgid "diary.hub"
 msgstr "香港癫痫基金会 资源中心"
 
@@ -1843,6 +2073,11 @@ msgid "diary.sync.notConfiguredMessage"
 msgstr "此网站尚未正确设置 Google 云端硬盘同步功能，请联系网站管理员协助。"
 
 #. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:107
+msgid "resource.legal.privacy.s4Intro"
+msgstr "Google 云端硬盘同步完全属于自愿功能，除非您主动连接 Google 账号，否则不会启用。启用后："
+
+#. js-lingui-explicit-id
 #: src/pages/DiaryDashboardPage.jsx:850
 msgid "diary.sync.notConfiguredTitle"
 msgstr "Google 云端硬盘同步尚未设置"
@@ -1933,7 +2168,7 @@ msgid "setup.operateHeading"
 msgstr "如何操作"
 
 #. js-lingui-explicit-id
-#: src/pages/ResourcePage.jsx:19
+#: src/pages/ResourcePage.jsx:22
 msgid "diary.hub.about"
 msgstr "ℹ️ 关于我们"
 
@@ -1951,6 +2186,16 @@ msgstr "图标颜色"
 #: src/components/diary/MedicationFormDialog.jsx:238
 msgid "medication.photo.adjustHint"
 msgstr "如新剂量的药丸外观不同，请更换照片（仅存储于本机）。"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:137
+msgid "resource.legal.privacy.s5Body"
+msgstr "如您在紧急模式选择拍摄发作视频以供医生参考，视频会通过您的设备相机录制，并仅暂存于设备的浏览器内存中，直至您主动下载或通过设备分享功能保存。录制视频绝不会上传至本会或任何外部服务器。内置急救语音提示音频文件会由 PWA Service Worker 缓存在本地以支持离线播放。"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:282
+msgid "resource.legal.contactIntro"
+msgstr "如对本文件或“癫痫锦囊”有任何咨询，请联系香港脑痫基金会："
 
 #. js-lingui-explicit-id
 #: src/components/diary/calendarLabel.js:16
@@ -2066,7 +2311,7 @@ msgid "diary.calendar.late"
 msgstr "迟服: {late}"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:213
+#: src/App.jsx:222
 #: src/pages/EventLogPage.jsx:206
 #: src/pages/HealthStatePage.jsx:158
 #: src/pages/MedicationEventPage.jsx:662
@@ -2075,7 +2320,7 @@ msgid "diary.eventLog.leave"
 msgstr "确定离开"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:227
+#: src/App.jsx:236
 msgid "emergency.quitPrompt"
 msgstr "离开紧急模式将停止发作计时器和语音指引。"
 
@@ -2616,6 +2861,11 @@ msgid "profile.medsHint"
 msgstr "点击下方按钮开启完整药物库，设定您的基线药物与服用频率。"
 
 #. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:248
+msgid "resource.legal.terms.s5Body"
+msgstr "可选的 Google 云端硬盘同步受 Google 的使用条款及隐私政策约束。嵌入的 YouTube 视频及外部链接（包括本会社交媒体主页及 Linktree）仅为方便用户而设；本会无法控制亦不对第三方平台的可用性、安全性或内容承担责任。"
+
+#. js-lingui-explicit-id
 #: src/components/diary/MedicationFormDialog.jsx:245
 msgid "medication.icon.label"
 msgstr "或选择图标与颜色"
@@ -2868,12 +3118,12 @@ msgid "diary.timePicker.presets"
 msgstr "快速时间选项"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:229
+#: src/App.jsx:238
 msgid "emergency.quitConfirm"
 msgstr "退出"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:226
+#: src/App.jsx:235
 msgid "emergency.quitTitle"
 msgstr "退出紧急模式？"
 
@@ -3390,7 +3640,7 @@ msgid "report.fixture.252475c9cb"
 msgstr "状态："
 
 #. js-lingui-explicit-id
-#: src/App.jsx:212
+#: src/App.jsx:221
 #: src/pages/EventLogPage.jsx:205
 #: src/pages/HealthStatePage.jsx:157
 #: src/pages/MedicationEventPage.jsx:661
@@ -3566,6 +3816,11 @@ msgid "faq.answer4"
 msgstr "计数器显示所有用户点击过应用动作按钮的总次数。"
 
 #. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:153
+msgid "resource.legal.privacy.s7Body"
+msgstr "急救指南页面嵌入了托管于 YouTube（Google）的教育动画，资源中心亦提供前往 epilepsy.org.hk、Facebook、Instagram 及 Linktree 等外部网站的链接。加载嵌入媒体或访问外部链接时，均受相关第三方服务提供商的隐私政策及 Cookie 政策约束。"
+
+#. js-lingui-explicit-id
 #: src/pages/GuideSubViewPage.jsx:51
 msgid "whatIs.scienceHeading"
 msgstr "癫痫发作背后的科学原理"
@@ -3579,6 +3834,11 @@ msgstr "抽搐已超过 5 分钟，请立即点击下方红色按钮呼叫救护
 #: src/components/diary/SyncConflictDialog.jsx:143
 msgid "diary.sync.conflict.intro"
 msgstr "以下记录同时在此设备与 Google 云端硬盘上被更改。请为每项选择要保留的版本。"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:264
+msgid "resource.legal.terms.s7Body"
+msgstr "本应用程序免费按“现状”及“现有”基础提供，不附带任何明示或暗示保证，包括但不限于适销性、特定用途适用性、服务不中断或数据存储完全无误。在适用法律允许的最大范围内，香港脑痫基金会及其董事、职员、义工及贡献者概不对因使用或无法使用本应用程序而引起的任何直接、间接、附带、特殊或后果性损害、数据丢失或医疗后果承担责任。"
 
 #. js-lingui-explicit-id
 #: src/pages/DiaryDashboardPage.jsx:891
@@ -3599,6 +3859,11 @@ msgstr "此文件不是有效的备份文件（.zip、.json 或 .enc）。"
 #: src/components/diary/MedicationSection.jsx:232
 msgid "medication.delete.usedWarning"
 msgstr "此药物已有过去的服药记录。删除可能会影响日历上的漏服记录统计，建议改用「调整剂量」或「停药」。现有的日记记录仍会保留所记录的药物资料。"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:83
+msgid "resource.legal.privacy.s1Body"
+msgstr "本隐私政策说明香港脑痫基金会（“本会”、“我们”）在您使用“癫痫锦囊”网页应用程序及渐进式网页应用程序（PWA）时——包括癫痫急救指南、紧急模式、癫痫及头痛日记、本地备份及可选的 Google 云端硬盘同步功能——如何处理相关信息。"
 
 #. js-lingui-explicit-id
 #: src/pages/DiaryDashboardPage.jsx:466
@@ -3640,6 +3905,11 @@ msgstr "正在计时……请保持冷静，陪伴患者"
 #: src/pages/FirstAidPage.jsx:92
 msgid "install.fallbackAlert"
 msgstr "请使用浏览器的「加入主屏幕」选项安装。"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:145
+msgid "resource.legal.privacy.s6Body"
+msgstr "为评估本会公众癫痫急救教育的推广成效，打开应用程序及点击急救口诀（C.A.R.E.）教学按钮时，系统会向本会计数服务（epilepsy.org.hk/counter/）发送轻量级请求，记录页面网址、按钮操作代号、随机生成的匿名浏览器安装识别码（存储于浏览器 localStorage）、IP 地址、浏览器 User-Agent 及时间戳。相关请求绝不包含任何日记内容、个人健康资料或 Google 账号信息。计数服务尊重浏览器的“请勿追踪”（Do Not Track / DNT）及“全球隐私控制”（Sec-GPC）信号，若已启用则不会记录访问。"
 
 #. js-lingui-explicit-id
 #: src/pages/DiaryDashboardPage.jsx:745
@@ -3720,6 +3990,11 @@ msgid "medication.field.unit"
 msgstr "单位"
 
 #. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:256
+msgid "resource.legal.terms.s6Body"
+msgstr "除非另有说明，本会名称、标志、急救教育内容、语音录音及设计素材均归香港脑痫基金会所有或获授权使用。本会授予您有限、非专有、可撤销的权利，仅供个人、照护者及非商业教育用途使用本应用程序。未经授权不得作商业利用、篡改以致误导或再分发本会品牌素材。"
+
+#. js-lingui-explicit-id
 #: src/components/diary/PassphraseDialog.jsx:126
 msgid "diary.passphrase.unlockAction"
 msgstr "解锁并继续"
@@ -3730,7 +4005,7 @@ msgid "playlist.unmute"
 msgstr "取消静音"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:210
+#: src/App.jsx:219
 #: src/pages/EventLogPage.jsx:203
 #: src/pages/HealthStatePage.jsx:155
 #: src/pages/MedicationEventPage.jsx:659
@@ -3789,6 +4064,11 @@ msgstr "天气转变"
 #: src/pages/profileMessages.js:48
 msgid "profile.t7"
 msgstr "天气转变"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:293
+msgid "resource.legal.websiteLabel"
+msgstr "网站："
 
 #. js-lingui-explicit-id
 #: src/components/diary/RecordTimePicker.jsx:95
@@ -3855,6 +4135,11 @@ msgstr "黄色"
 #: src/pages/MedicationEventPage.jsx:328
 msgid "medication.log.noBaselineDesc"
 msgstr "您可以直接记录本次服药，或先到“个人医疗档案”设置日常药物与外观照片，日后即可一键打卡。"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:99
+msgid "resource.legal.privacy.s3Body"
+msgstr "您可手动将日记导出或导入为本地 .zip 压缩包或设有密语加密的 .beaware.enc 文件。当您启用可选的客户端加密时，浏览器会通过 Web Crypto API（PBKDF2-SHA256 600,000 次迭代及 AES-256-GCM）在本地加密备份文件。系统只会在本地 IndexedDB 缓存不可导出的衍生加密密钥，以便自动同步时无需重复输入；您的原始密语绝不会存储或传送至任何地方。由于加密完全在客户端进行，本会无法为您找回遗忘的密语。"
 
 #. js-lingui-explicit-id
 #: src/components/diary/PassphraseDialog.jsx:181

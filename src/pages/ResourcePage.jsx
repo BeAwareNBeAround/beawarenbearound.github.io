@@ -1,6 +1,8 @@
+import { useState } from 'react';
 import { t } from '@lingui/core/macro';
 import { useLingui } from '@lingui/react';
 import { useNavigate } from 'react-router-dom';
+import AppVersionDialog from '../components/AppVersionDialog';
 import usePageBodyClass from '../hooks/usePageBodyClass';
 import { hubKeys } from '../data/mockDashboard';
 import { getResourceLinks } from '../data/resourceLinks';
@@ -12,6 +14,7 @@ export default function ResourcePage() {
   usePageBodyClass('page-resource');
   const { i18n } = useLingui();
   const links = getResourceLinks(i18n.locale);
+  const [versionOpen, setVersionOpen] = useState(false);
 
   const hubButtons = {
     social: t({ id: 'diary.hub.social', message: '🌐 Social media' }),
@@ -83,6 +86,42 @@ export default function ResourcePage() {
           <span aria-hidden="true">➔</span>
         </a>
       </div>
+
+      <section className="resource-section" aria-labelledby="resource-about-heading">
+        <h2 id="resource-about-heading" className="resource-section-title">
+          {t({ id: 'resource.aboutToolkit.title', message: 'About EFHK Epilepsy Toolkit' })}
+        </h2>
+        <div className="resource-list">
+          <button
+            type="button"
+            className="resource-item"
+            onClick={() => navigateWithViewTransition(navigate, '/resource/privacy', 'vt-slide-in-right')}
+          >
+            <span>{t({ id: 'resource.aboutToolkit.privacy', message: '🔒 Application Privacy Policy' })}</span>
+            <span aria-hidden="true">➔</span>
+          </button>
+          <button
+            type="button"
+            className="resource-item"
+            onClick={() => navigateWithViewTransition(navigate, '/resource/terms', 'vt-slide-in-right')}
+          >
+            <span>{t({ id: 'resource.aboutToolkit.terms', message: '📄 Application Terms of Service' })}</span>
+            <span aria-hidden="true">➔</span>
+          </button>
+          <button
+            type="button"
+            className="resource-item"
+            onClick={() => setVersionOpen(true)}
+          >
+            <span>{t({ id: 'resource.aboutToolkit.version', message: '🏷️ Version' })}</span>
+            <span aria-hidden="true">➔</span>
+          </button>
+        </div>
+      </section>
+
+      {versionOpen && (
+        <AppVersionDialog onClose={() => setVersionOpen(false)} />
+      )}
     </div>
   );
 }

@@ -188,7 +188,7 @@ msgid "diary.sync.status.conflict"
 msgstr "{conflictsCount} conflict(s) need your decision"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:190
+#: src/App.jsx:199
 msgid "diary.flash.saved"
 msgstr "{savedFlashType} saved"
 
@@ -263,6 +263,11 @@ msgid "diary.recent.moreCount"
 msgstr "+{count} more"
 
 #. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:230
+msgid "resource.legal.terms.s4Records"
+msgstr "<0>Accuracy & Security:</0> You are solely responsible for the accuracy of records you enter, securing access to your device, and maintaining your own backups via local export or optional Google Drive sync. Clearing browser storage, reinstalling the browser, or losing your device may permanently erase unbacked-up local data."
+
+#. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:53
 msgid "guide.step2"
 msgstr "<0>Area Clear</0>: Move away dangerous objects and put something soft under their head."
@@ -278,14 +283,59 @@ msgid "guide.step1"
 msgstr "<0>Calmly Stay</0>: Keep calm, stay close by, and time the seizure."
 
 #. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:216
+msgid "resource.legal.terms.s3Consult"
+msgstr "<0>Consult Qualified Professionals:</0> Always seek the advice of your neurologist, physician, or other qualified healthcare provider regarding diagnosis, medication changes, or seizure action plans."
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:119
+msgid "resource.legal.privacy.s4ClientOnly"
+msgstr "<0>Direct Browser-to-Drive Transfer:</0> Authentication and file transfers occur directly between your browser and Google's servers with no EFHK intermediary server. OAuth access tokens are held only in temporary browser memory and are not stored in persistent storage or sent to EFHK."
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:129
+msgid "resource.legal.privacy.s4Revoke"
+msgstr "<0>Disconnecting & Deleting Cloud Backups:</0> You may disconnect Google Drive sync at any time inside the Diary view (with an option to delete stored cloud backup snapshots) or revoke permissions directly in your Google Account security settings."
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:221
+msgid "resource.legal.terms.s3Emergency"
+msgstr "<0>Emergencies:</0> Never delay seeking emergency medical help because of this application. Call 999 (in Hong Kong) or your local emergency service immediately if a seizure lasts over 5 minutes, repeats without full recovery, involves injury, occurs in water, involves pregnancy or breathing difficulty, is a first-time seizure, or whenever you are in doubt."
+
+#. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:55
 msgid "guide.step4"
 msgstr "<0>Emergency Help</0>: Seek help and call 999 if it lasts over 5 minutes or if they are injured."
 
 #. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:235
+msgid "resource.legal.terms.s4Passphrase"
+msgstr "<0>Encryption Passphrase:</0> If you enable optional backup encryption, you are solely responsible for remembering your passphrase. EFHK cannot reset passphrases or decrypt encrypted backups."
+
+#. js-lingui-explicit-id
 #: src/pages/GuideSubViewPage.jsx:72
 msgid "whatIs.ambulanceFirst"
 msgstr "<0>First-time seizure (or unknown medical history):</0> Without a known history of epilepsy, a seizure can be a warning sign of another urgent medical emergency, such as a stroke, head trauma, or severe infection."
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:124
+msgid "resource.legal.privacy.s4LimitedUse"
+msgstr "<0>Google API Services User Data Policy:</0> The application's use and transfer of information received from Google APIs adheres to the Google API Services User Data Policy, including the Limited Use requirements. Google user data is used solely to synchronize and restore your own diary snapshots across your devices and is never shared with third parties, sold, or used for advertising or AI/ML training."
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:186
+msgid "resource.legal.terms.callout"
+msgstr "<0>Important Medical & Emergency Notice:</0> This application is for educational and personal record-keeping purposes only. It is <1>not a medical device</1> and does not replace professional medical advice or emergency services. In a medical emergency, <2>call 999 (Hong Kong)</2> or your local emergency number immediately."
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:114
+msgid "resource.legal.privacy.s4Scope"
+msgstr "<0>Least-Privilege Access (drive.appdata):</0> The application requests only the non-sensitive <1>https://www.googleapis.com/auth/drive.appdata</1> scope via Google Identity Services (OAuth 2.0). This limits access strictly to a hidden application-data folder reserved for this app inside your own Google Drive. The application cannot view, read, modify, or delete any other files in your Google Drive."
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:211
+msgid "resource.legal.terms.s3NoAdvice"
+msgstr "<0>No Medical Advice:</0> All text, audio prompts, animations, and report templates in this application are provided for general educational and self-management support only. Nothing in this application constitutes medical advice, diagnosis, or treatment, or creates a doctor–patient relationship."
 
 #. js-lingui-explicit-id
 #: src/pages/GuideSubViewPage.jsx:74
@@ -298,9 +348,19 @@ msgid "whatIs.ambulancePregnancy"
 msgstr "<0>Pregnancy or other serious medical conditions:</0> During pregnancy, a seizure can reduce oxygen supply to the baby or signal a life-threatening complication like eclampsia. People with conditions like diabetes or heart disease also need prompt medical evaluation."
 
 #. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:75
+msgid "resource.legal.privacy.callout"
+msgstr "<0>Privacy-First Design:</0> Your epilepsy diary entries, medications, medication photos, emergency seizure videos, and personal profile records stay on your own device (and optionally in your own Google Drive) and are <1>never uploaded to EFHK servers</1>."
+
+#. js-lingui-explicit-id
 #: src/pages/GuideSubViewPage.jsx:71
 msgid "whatIs.ambulanceRepeated"
 msgstr "<0>Repeated seizures:</0> A second seizure starts before the person fully regains consciousness, leaving the brain no time to recover."
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:240
+msgid "resource.legal.terms.s4Video"
+msgstr "<0>Respectful Video Capture:</0> If you use Emergency Mode to record a seizure video for medical consultation, please respect the dignity, consent, and privacy of the individual and share recordings only with appropriate caregivers or healthcare professionals."
 
 #. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:54
@@ -404,12 +464,12 @@ msgid "faq.summary"
 msgstr "❓ Frequently Asked Questions (FAQ)"
 
 #. js-lingui-explicit-id
-#: src/pages/ResourcePage.jsx:17
+#: src/pages/ResourcePage.jsx:20
 msgid "diary.hub.social"
 msgstr "🌐 Social media"
 
 #. js-lingui-explicit-id
-#: src/pages/ResourcePage.jsx:37
+#: src/pages/ResourcePage.jsx:40
 msgid "resource.website"
 msgstr "🏠 Epilepsy Foundation of Hong Kong (Official Website)"
 
@@ -417,6 +477,11 @@ msgstr "🏠 Epilepsy Foundation of Hong Kong (Official Website)"
 #: src/data/mockReportB.js:44
 msgid "report.fixture.453f85d515"
 msgstr "🏥 2. Diagnosis & Medical History"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourcePage.jsx:116
+msgid "resource.aboutToolkit.version"
+msgstr "🏷️ Version"
 
 #. js-lingui-explicit-id
 #: src/data/mockReportB.js:43
@@ -429,7 +494,7 @@ msgid "report.fixture.50000f6273"
 msgstr "💊 4. Medication History"
 
 #. js-lingui-explicit-id
-#: src/pages/ResourcePage.jsx:21
+#: src/pages/ResourcePage.jsx:24
 msgid "diary.hub.donate"
 msgstr "💖 Donate"
 
@@ -475,6 +540,11 @@ msgid "report.fixture.cdc6858391"
 msgstr "📁 September 2026 records"
 
 #. js-lingui-explicit-id
+#: src/pages/ResourcePage.jsx:108
+msgid "resource.aboutToolkit.terms"
+msgstr "📄 Application Terms of Service"
+
+#. js-lingui-explicit-id
 #: src/data/mockReportB.js:48
 msgid "report.fixture.d0ecf4d13d"
 msgstr "📅 5. Comprehensive Daily Ledger - Historical records"
@@ -490,7 +560,7 @@ msgid "diary.fullCalendar"
 msgstr "📅 Full calendar ➔"
 
 #. js-lingui-explicit-id
-#: src/pages/ResourcePage.jsx:18
+#: src/pages/ResourcePage.jsx:21
 msgid "diary.hub.events"
 msgstr "📅 Latest events"
 
@@ -510,12 +580,12 @@ msgid "diary.recent.viewAll"
 msgstr "📋 View all entries ➔"
 
 #. js-lingui-explicit-id
-#: src/pages/ResourcePage.jsx:20
+#: src/pages/ResourcePage.jsx:23
 msgid "diary.hub.courses"
 msgstr "📚 Online courses"
 
 #. js-lingui-explicit-id
-#: src/pages/ResourcePage.jsx:22
+#: src/pages/ResourcePage.jsx:25
 msgid "diary.hub.contact"
 msgstr "📞 Contact us"
 
@@ -591,6 +661,11 @@ msgid "diary.sync.unlockBtn"
 msgstr "🔑 Unlock encrypted backup"
 
 #. js-lingui-explicit-id
+#: src/pages/ResourcePage.jsx:100
+msgid "resource.aboutToolkit.privacy"
+msgstr "🔒 Application Privacy Policy"
+
+#. js-lingui-explicit-id
 #: src/pages/DiaryDashboardPage.jsx:544
 msgid "diary.sync.badgeEncrypted"
 msgstr "🔒 Passphrase encrypted"
@@ -606,7 +681,7 @@ msgid "footer.linkLabel"
 msgstr "🔗 Learn more about Epilepsy Foundation HK"
 
 #. js-lingui-explicit-id
-#: src/pages/ResourcePage.jsx:82
+#: src/pages/ResourcePage.jsx:85
 msgid "resource.moreLinks"
 msgstr "🔗 More Links"
 
@@ -636,9 +711,19 @@ msgid "report.fixture.04cdc24e7b"
 msgstr "1 missed dose"
 
 #. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:192
+msgid "resource.legal.terms.s1Title"
+msgstr "1. Acceptance of Terms"
+
+#. js-lingui-explicit-id
 #: src/pages/ReportLevelAPage.jsx:44
 msgid "report.basics"
 msgstr "1. Personal details and 90-day statistics"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:81
+msgid "resource.legal.privacy.s1Title"
+msgstr "1. Scope & Overview"
 
 #. js-lingui-explicit-id
 #: src/components/diary/RecordTimePicker.jsx:198
@@ -654,6 +739,16 @@ msgstr "1985-08-20 / 41 years"
 #: src/components/diary/RecordTimePicker.jsx:204
 msgid "diary.timePicker.1hAgo"
 msgstr "1h ago"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:200
+msgid "resource.legal.terms.s2Title"
+msgstr "2. About the Application & Intended Use"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:89
+msgid "resource.legal.privacy.s2Title"
+msgstr "2. Personal Health & Diary Data Stored Locally"
 
 #. js-lingui-explicit-id
 #: src/pages/ReportLevelAPage.jsx:63
@@ -701,6 +796,16 @@ msgid "report.timeline"
 msgstr "3. Key seizures and unusual events (90 days)"
 
 #. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:97
+msgid "resource.legal.privacy.s3Title"
+msgstr "3. Manual Local Backups & Optional Encryption"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:208
+msgid "resource.legal.terms.s3Title"
+msgstr "3. Medical Disclaimer"
+
+#. js-lingui-explicit-id
 #: src/components/diary/RecordTimePicker.jsx:201
 msgid "diary.timePicker.30mAgo"
 msgstr "30m ago"
@@ -716,9 +821,64 @@ msgid "medication.freq.qid"
 msgstr "4 times daily (QID)"
 
 #. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:105
+msgid "resource.legal.privacy.s4Title"
+msgstr "4. Optional Google Drive Sync & Google User Data"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:227
+msgid "resource.legal.terms.s4Title"
+msgstr "4. User Responsibilities & Data Backups"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:135
+msgid "resource.legal.privacy.s5Title"
+msgstr "5. Emergency Mode Camera, Video & Audio"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:246
+msgid "resource.legal.terms.s5Title"
+msgstr "5. Third-Party Services & External Links"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:143
+msgid "resource.legal.privacy.s6Title"
+msgstr "6. Anonymous Usage & Click Counter Analytics"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:254
+msgid "resource.legal.terms.s6Title"
+msgstr "6. Intellectual Property & Permitted Use"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:262
+msgid "resource.legal.terms.s7Title"
+msgstr "7. Disclaimer of Warranties & Limitation of Liability"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:151
+msgid "resource.legal.privacy.s7Title"
+msgstr "7. Third-Party Embeds & External Links"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:159
+msgid "resource.legal.privacy.s8Title"
+msgstr "8. Data Retention, Control & Your Rights"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:270
+msgid "resource.legal.terms.s8Title"
+msgstr "8. Modifications, Governing Law & Prevailing Language"
+
+#. js-lingui-explicit-id
 #: src/data/mockReportA.js:21
 msgid "report.fixture.83daed65be"
 msgstr "87 days"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:167
+msgid "resource.legal.privacy.s9Title"
+msgstr "9. Policy Updates & Prevailing Language"
 
 #. js-lingui-explicit-id
 #: src/pages/EmergencyPage.jsx:47
@@ -735,6 +895,11 @@ msgstr "Abdominal (discomfort/rising sensation)"
 #: src/pages/profileMessages.js:41
 msgid "profile.a7"
 msgstr "Abdominal (rising discomfort)"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourcePage.jsx:92
+msgid "resource.aboutToolkit.title"
+msgstr "About EFHK Epilepsy Toolkit"
 
 #. js-lingui-explicit-id
 #: src/pages/GuideSubViewPage.jsx:102
@@ -794,6 +959,11 @@ msgid "diary.entries.filterAll"
 msgstr "All"
 
 #. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:91
+msgid "resource.legal.privacy.s2Body"
+msgstr "All diary records you enter—including seizure logs, headache logs, medication schedules, medication photos, side effects, health states, deletion tombstones, and sync state metadata—are stored exclusively in your browser's local IndexedDB storage (\"beaware-diary\") on your device. This application does not run a backend database for patient health records, and EFHK has no access to your diary data."
+
+#. js-lingui-explicit-id
 #: src/pages/DiaryEntriesPage.jsx:100
 #: src/pages/DiaryEntryDetailPage.jsx:108
 msgid "diary.entries.title"
@@ -808,6 +978,16 @@ msgstr "An acute seizure is a temporary, intense \"electrical storm\" in the bra
 #: src/pages/GuideSubViewPage.jsx:38
 msgid "setup.androidLabel"
 msgstr "Android:"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:47
+msgid "resource.legal.privacy.title"
+msgstr "Application Privacy Policy"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:48
+msgid "resource.legal.terms.title"
+msgstr "Application Terms of Service"
 
 #. js-lingui-explicit-id
 #: src/components/AppVersionDialog.jsx:133
@@ -825,7 +1005,7 @@ msgid "diary.entry.deletePrompt"
 msgstr "Are you sure you want to delete this entry? It will be permanently removed from this device."
 
 #. js-lingui-explicit-id
-#: src/App.jsx:211
+#: src/App.jsx:220
 #: src/pages/EventLogPage.jsx:204
 #: src/pages/HealthStatePage.jsx:156
 #: src/pages/MedicationEventPage.jsx:660
@@ -940,6 +1120,11 @@ msgid "app.title"
 msgstr "Be Aware n' Be Around"
 
 #. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:161
+msgid "resource.legal.privacy.s8Body"
+msgstr "Because personal diary records are stored locally on your device or in your own Google Drive, you remain in full control and may edit, export, clear your browser site data, or delete Google Drive app data at any time. For inquiries or data access/correction requests under Hong Kong's Personal Data (Privacy) Ordinance (Cap. 486), please contact EFHK using the details below."
+
+#. js-lingui-explicit-id
 #: src/components/diary/MedicationFormDialog.jsx:26
 #: src/components/diary/MedicationSection.jsx:24
 #: src/pages/MedicationEventPage.jsx:32
@@ -983,6 +1168,11 @@ msgid "resource.versionDialog.builtLabel"
 msgstr "Built"
 
 #. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:194
+msgid "resource.legal.terms.s1Body"
+msgstr "By accessing, installing, or using the EFHK Epilepsy Toolkit (\"Be Aware n' Be Around\") web application and Progressive Web App (PWA) provided by the Epilepsy Foundation of Hong Kong (\"EFHK\"), you agree to be bound by these Terms of Service. If you do not agree, please discontinue use of the application."
+
+#. js-lingui-explicit-id
 #: src/pages/EmergencyPage.jsx:40
 #: src/pages/FirstAidPage.jsx:27
 msgid "action.stay"
@@ -1015,7 +1205,7 @@ msgid "action.stayShort"
 msgstr "Calmly"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:228
+#: src/App.jsx:237
 msgid "emergency.quitCancel"
 msgstr "Cancel"
 
@@ -1160,6 +1350,11 @@ msgstr "Contact"
 #: src/components/diary/ContactCard.jsx:21
 msgid "profile.contact1"
 msgstr "Contact 1"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:280
+msgid "resource.legal.contactTitle"
+msgstr "Contact Us"
 
 #. js-lingui-explicit-id
 #: src/pages/DiaryDashboardPage.jsx:909
@@ -1445,7 +1640,7 @@ msgid "report.fixture.3d4c6cd105"
 msgstr "Echocardiogram"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:202
+#: src/App.jsx:211
 #: src/pages/DiaryEntryDetailPage.jsx:111
 msgid "diary.entry.edit"
 msgstr "Edit"
@@ -1484,6 +1679,21 @@ msgid "header.brandTitle"
 msgstr "EFHK Epilepsy Toolkit"
 
 #. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:202
+msgid "resource.legal.terms.s2Body"
+msgstr "EFHK is a non-profit charitable organization in Hong Kong dedicated to supporting people with epilepsy, their caregivers, and public education. This free application provides seizure first-aid education (C.A.R.E.), Emergency Mode tools (seizure timer, offline looping voice reminders, emergency call shortcut, and local seizure video capture), an offline-first Epilepsy & Headache Diary with printable summaries, manual backup, optional Google Drive sync, and EFHK resource links."
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:272
+msgid "resource.legal.terms.s8Body"
+msgstr "EFHK may update these Terms of Service or modify or discontinue features of the application at any time. Continued use after changes take effect constitutes acceptance of the revised Terms. These Terms are governed by and construed in accordance with the laws of the Hong Kong Special Administrative Region. These Terms are provided in Traditional Chinese, Simplified Chinese, and English; in the event of any inconsistency or discrepancy between the English and Chinese versions, the English version shall prevail."
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:169
+msgid "resource.legal.privacy.s9Body"
+msgstr "EFHK may update this Privacy Policy from time to time to reflect feature updates or legal requirements. This Privacy Policy is provided in Traditional Chinese, Simplified Chinese, and English; in the event of any inconsistency or discrepancy between the English and Chinese versions, the English version shall prevail."
+
+#. js-lingui-explicit-id
 #: src/data/mockReportA.js:56
 msgid "report.fixture.342356a388"
 msgstr "EFHK Medical Diary PWA export (Level A)"
@@ -1497,6 +1707,11 @@ msgstr "EFHK Seizure Video Record"
 #: src/components/diary/InvestigationCard.jsx:5
 msgid "profile.eeg"
 msgstr "Electroencephalogram (EEG)"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:289
+msgid "resource.legal.emailLabel"
+msgstr "Email:"
 
 #. js-lingui-explicit-id
 #: src/pages/EmergencyPage.jsx:62
@@ -1628,6 +1843,21 @@ msgid "report.foundation"
 msgstr "Epilepsy Foundation of Hong Kong"
 
 #. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:295
+msgid "resource.legal.contactPageLink"
+msgstr "Epilepsy Foundation of Hong Kong — Contact Us"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:67
+msgid "resource.legal.privacy.operator"
+msgstr "Epilepsy Foundation of Hong Kong (EFHK) · EFHK Epilepsy Toolkit (Be Aware n' Be Around)"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:178
+msgid "resource.legal.terms.operator"
+msgstr "Epilepsy Foundation of Hong Kong (EFHK) · EFHK Epilepsy Toolkit (Be Aware n' Be Around)"
+
+#. js-lingui-explicit-id
 #: src/data/mockReportB.js:24
 msgid "report.fixture.03446a58f6"
 msgstr "Epilepsy Foundation of Hong Kong PWA export (Page 1)"
@@ -1643,7 +1873,7 @@ msgid "report.fixture.519df040d6"
 msgstr "Epilepsy Foundation of Hong Kong PWA export (Page 3)"
 
 #. js-lingui-explicit-id
-#: src/pages/ResourcePage.jsx:28
+#: src/pages/ResourcePage.jsx:31
 msgid "diary.hub"
 msgstr "Epilepsy Foundation of Hong Kong Resource Centre"
 
@@ -1843,6 +2073,11 @@ msgid "diary.sync.notConfiguredMessage"
 msgstr "Google Drive sync has not been set up properly on this website yet. Please contact the website administrator for assistance."
 
 #. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:107
+msgid "resource.legal.privacy.s4Intro"
+msgstr "Google Drive sync is entirely optional and disabled unless you explicitly connect your Google Account. When enabled:"
+
+#. js-lingui-explicit-id
 #: src/pages/DiaryDashboardPage.jsx:850
 msgid "diary.sync.notConfiguredTitle"
 msgstr "Google Drive sync not configured"
@@ -1933,7 +2168,7 @@ msgid "setup.operateHeading"
 msgstr "How to Operate"
 
 #. js-lingui-explicit-id
-#: src/pages/ResourcePage.jsx:19
+#: src/pages/ResourcePage.jsx:22
 msgid "diary.hub.about"
 msgstr "ℹ️ About us"
 
@@ -1951,6 +2186,16 @@ msgstr "Icon color"
 #: src/components/diary/MedicationFormDialog.jsx:238
 msgid "medication.photo.adjustHint"
 msgstr "If the new dose looks different, update the photo. Stored on this device only."
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:137
+msgid "resource.legal.privacy.s5Body"
+msgstr "If you choose to record a seizure video in Emergency Mode to show a doctor, the video is captured via your device camera and stays strictly in temporary browser memory on your device until you explicitly download or share it through your device's share sheet. Recorded videos are never uploaded to EFHK or any external server. Built-in first-aid voice guidance audio is cached locally by the PWA service worker for offline playback."
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:282
+msgid "resource.legal.contactIntro"
+msgstr "If you have any questions regarding this document or the EFHK Epilepsy Toolkit, please contact the Epilepsy Foundation of Hong Kong:"
 
 #. js-lingui-explicit-id
 #: src/components/diary/calendarLabel.js:16
@@ -2066,7 +2311,7 @@ msgid "diary.calendar.late"
 msgstr "Late: {late}"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:213
+#: src/App.jsx:222
 #: src/pages/EventLogPage.jsx:206
 #: src/pages/HealthStatePage.jsx:158
 #: src/pages/MedicationEventPage.jsx:662
@@ -2075,7 +2320,7 @@ msgid "diary.eventLog.leave"
 msgstr "Leave"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:227
+#: src/App.jsx:236
 msgid "emergency.quitPrompt"
 msgstr "Leaving Emergency Mode will stop the seizure timer and voice guide."
 
@@ -2616,6 +2861,11 @@ msgid "profile.medsHint"
 msgstr "Open the medication library to set baseline medications and frequency."
 
 #. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:248
+msgid "resource.legal.terms.s5Body"
+msgstr "Optional Google Drive synchronization is governed by Google's own Terms of Service and Privacy Policy. Embedded YouTube videos and external links (including EFHK social media channels and Linktree) are provided for convenience; EFHK does not control and is not responsible for the availability, security, or content of third-party platforms."
+
+#. js-lingui-explicit-id
 #: src/components/diary/MedicationFormDialog.jsx:245
 msgid "medication.icon.label"
 msgstr "Or choose an icon & color"
@@ -2868,12 +3118,12 @@ msgid "diary.timePicker.presets"
 msgstr "Quick time presets"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:229
+#: src/App.jsx:238
 msgid "emergency.quitConfirm"
 msgstr "Quit"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:226
+#: src/App.jsx:235
 msgid "emergency.quitTitle"
 msgstr "Quit Emergency Mode?"
 
@@ -3390,7 +3640,7 @@ msgid "report.fixture.252475c9cb"
 msgstr "Status:"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:212
+#: src/App.jsx:221
 #: src/pages/EventLogPage.jsx:205
 #: src/pages/HealthStatePage.jsx:157
 #: src/pages/MedicationEventPage.jsx:661
@@ -3566,6 +3816,11 @@ msgid "faq.answer4"
 msgstr "The counter shows the total number of times the app's action buttons have been clicked, across all users."
 
 #. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:153
+msgid "resource.legal.privacy.s7Body"
+msgstr "The First Aid page embeds an educational animation hosted on YouTube (Google), and the Resource view links to external websites including epilepsy.org.hk, Facebook, Instagram, and Linktree. Loading embedded media or following external links is subject to the privacy policies and cookie practices of those third-party providers."
+
+#. js-lingui-explicit-id
 #: src/pages/GuideSubViewPage.jsx:51
 msgid "whatIs.scienceHeading"
 msgstr "The Science Behind the Seizure"
@@ -3579,6 +3834,11 @@ msgstr "The seizure has lasted over 5 minutes. Tap the red CALL 999 button immed
 #: src/components/diary/SyncConflictDialog.jsx:143
 msgid "diary.sync.conflict.intro"
 msgstr "These records were changed on both this device and Google Drive. Choose which version to keep for each item."
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:264
+msgid "resource.legal.terms.s7Body"
+msgstr "This application is provided free of charge on an \"as is\" and \"as available\" basis without warranties of any kind, whether express or implied, including merchantability, fitness for a particular purpose, uninterrupted operation, or error-free storage. To the fullest extent permitted by applicable law, EFHK, its directors, staff, volunteers, and contributors shall not be liable for any direct, indirect, incidental, special, or consequential damages, data loss, or medical outcomes arising from your use of or inability to use the application."
 
 #. js-lingui-explicit-id
 #: src/pages/DiaryDashboardPage.jsx:891
@@ -3599,6 +3859,11 @@ msgstr "This file is not a valid backup archive (.zip, .json, or .enc)."
 #: src/components/diary/MedicationSection.jsx:232
 msgid "medication.delete.usedWarning"
 msgstr "This medication has already been used in past medication records. Deleting it may affect past missed-dose tracking on your calendar. We recommend using \"Adjust dose\" or \"Stop\" instead. Existing diary entries will still keep their recorded medicine details."
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:83
+msgid "resource.legal.privacy.s1Body"
+msgstr "This Privacy Policy explains how the EFHK Epilepsy Toolkit web application and Progressive Web App (PWA), operated by the Epilepsy Foundation of Hong Kong (\"EFHK\", \"we\", \"us\"), handles information when you use its seizure first-aid guide, Emergency Mode, Epilepsy & Headache Diary, local backup, and optional Google Drive sync features."
 
 #. js-lingui-explicit-id
 #: src/pages/DiaryDashboardPage.jsx:466
@@ -3640,6 +3905,11 @@ msgstr "Timing active... Stay calm and keep them safe"
 #: src/pages/FirstAidPage.jsx:92
 msgid "install.fallbackAlert"
 msgstr "To install, use your browser's Add to Home Screen option."
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:145
+msgid "resource.legal.privacy.s6Body"
+msgstr "To measure the reach of EFHK's public seizure first-aid education, opening the application and tapping the First Aid C.A.R.E. guidance buttons send a lightweight request to EFHK's counter service (epilepsy.org.hk/counter/). This service records the page URL, button action identifier, a randomly generated anonymous browser installation ID (stored in your browser's localStorage), IP address, browser User-Agent, and timestamp. No diary entries, personal health details, or Google account information are ever included. The counter honors browser Do Not Track (DNT) and Global Privacy Control (Sec-GPC) signals to opt out of visit logging."
 
 #. js-lingui-explicit-id
 #: src/pages/DiaryDashboardPage.jsx:745
@@ -3720,6 +3990,11 @@ msgid "medication.field.unit"
 msgstr "Unit"
 
 #. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:256
+msgid "resource.legal.terms.s6Body"
+msgstr "Unless otherwise stated, the EFHK name, logo, first-aid educational copy, voice recordings, and design materials are owned by or licensed to the Epilepsy Foundation of Hong Kong. You are granted a limited, non-exclusive, revocable right to use the application for personal, caregiving, and non-commercial educational purposes. Unauthorized commercial exploitation, modification for misrepresentation, or redistribution of EFHK branding is prohibited."
+
+#. js-lingui-explicit-id
 #: src/components/diary/PassphraseDialog.jsx:126
 msgid "diary.passphrase.unlockAction"
 msgstr "Unlock & continue"
@@ -3730,7 +4005,7 @@ msgid "playlist.unmute"
 msgstr "Unmute"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:210
+#: src/App.jsx:219
 #: src/pages/EventLogPage.jsx:203
 #: src/pages/HealthStatePage.jsx:155
 #: src/pages/MedicationEventPage.jsx:659
@@ -3789,6 +4064,11 @@ msgstr "Weather changes"
 #: src/pages/profileMessages.js:48
 msgid "profile.t7"
 msgstr "Weather changes"
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:293
+msgid "resource.legal.websiteLabel"
+msgstr "Website:"
 
 #. js-lingui-explicit-id
 #: src/components/diary/RecordTimePicker.jsx:95
@@ -3855,6 +4135,11 @@ msgstr "Yellow"
 #: src/pages/MedicationEventPage.jsx:328
 msgid "medication.log.noBaselineDesc"
 msgstr "You can log this dose right away, or set up your regular medications and photos in your Medical Profile for one-tap check-ins."
+
+#. js-lingui-explicit-id
+#: src/pages/ResourceLegalPage.jsx:99
+msgid "resource.legal.privacy.s3Body"
+msgstr "You may manually export or import your diary as a local .zip archive or a passphrase-encrypted .beaware.enc file. When you enable optional client-side encryption, your browser encrypts backup archives locally using the Web Crypto API (PBKDF2-SHA256 with 600,000 iterations and AES-256-GCM). Only a non-extractable derived cryptographic key is cached locally in IndexedDB so auto-sync can operate without re-prompting; your raw passphrase is never stored or transmitted anywhere. Because encryption is strictly client-side, EFHK cannot recover a forgotten passphrase."
 
 #. js-lingui-explicit-id
 #: src/components/diary/PassphraseDialog.jsx:181

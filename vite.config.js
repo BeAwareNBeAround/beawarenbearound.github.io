@@ -30,6 +30,8 @@ const STATIC_ROUTES = [
   'resource',
   'resource/social',
   'resource/courses',
+  'resource/privacy',
+  'resource/terms',
   'guide/setup',
   'guide/what-is',
   'guide/faq',
