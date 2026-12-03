@@ -1,0 +1,120 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import {
+  GOOGLE_DRIVE_APPDATA_SCOPE,
+  GoogleAuthError,
+  TOKEN_EXPIRY_BUFFER_MS,
+  createGoogleAuthAdapter,
+} from './googleAuth';
+
+describe('googleAuth adapter (PLAN25 M33-001)', () => {
+  beforeEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  afterEach(() => {
+    delete globalThis.__BEAWARE_GOOGLE_AUTH_MOCK__;
+  });
+
+  it('reports unconfigured and rejects with NOT_CONFIGURED when clientId is blank', async () => {
+    const auth = createGoogleAuthAdapter({ clientId: '' });
+    expect(auth.isConfigured()).toBe(false);
+    expect(auth.getCachedToken()).toBeNull();
+    await expect(auth.requestAccessToken()).rejects.toSatisfy(
+      (err) => err instanceof GoogleAuthError && err.code === 'NOT_CONFIGURED',
+    );
+  });
+
+  it('rejects cleanly with OFFLINE when navigator is offline', async () => {
+    const auth = createGoogleAuthAdapter({
+      clientId: 'test-client.apps.googleusercontent.com',
+      isOnline: () => false,
+    });
+    expect(auth.isConfigured()).toBe(true);
+    await expect(auth.requestAccessToken()).rejects.toSatisfy(
+      (err) => err instanceof GoogleAuthError && err.code === 'OFFLINE',
+    );
+  });
+
+  it('lazily loads GIS script once, caches token with 60s expiry margin, and revokes cleanly', async () => {
+    let nowMs = 1_000_000;
+    const revoke = vi.fn((_token, done) => done?.());
+    let capturedConfig = null;
+    const requestAccessTokenSpy = vi.fn(() => {
+      capturedConfig.callback({ access_token: 'tok-abc', expires_in: 3600 });
+    });
+    const fakeGis = {
+      accounts: {
+        oauth2: {
+          initTokenClient: vi.fn((cfg) => {
+            capturedConfig = cfg;
+            return { requestAccessToken: requestAccessTokenSpy };
+          }),
+          revoke,
+        },
+      },
+    };
+    const scriptLoader = vi.fn(async () => fakeGis);
+
+    const auth = createGoogleAuthAdapter({
+      clientId: 'client-123.apps.googleusercontent.com',
+      scriptLoader,
+      isOnline: () => true,
+      now: () => nowMs,
+    });
+
+    const token = await auth.requestAccessToken({ prompt: 'select_account' });
+    expect(token).toEqual({
+      accessToken: 'tok-abc',
+      expiresAt: nowMs + 3600 * 1000,
+    });
+    expect(scriptLoader).toHaveBeenCalledTimes(1);
+    expect(fakeGis.accounts.oauth2.initTokenClient).toHaveBeenCalledWith(expect.objectContaining({
+      client_id: 'client-123.apps.googleusercontent.com',
+      scope: GOOGLE_DRIVE_APPDATA_SCOPE,
+    }));
+    expect(requestAccessTokenSpy).toHaveBeenCalledWith({ prompt: 'select_account' });
+    expect(auth.getCachedToken()).toEqual(token);
+
+    // Within 60s expiry margin -> getCachedToken returns null
+    nowMs += 3600 * 1000 - TOKEN_EXPIRY_BUFFER_MS + 1;
+    expect(auth.getCachedToken()).toBeNull();
+
+    // Second request reuses loaded GIS without reloading script
+    nowMs = 2_000_000;
+    await auth.requestAccessToken();
+    expect(scriptLoader).toHaveBeenCalledTimes(1);
+
+    await auth.revokeAndDisconnect();
+    expect(revoke).toHaveBeenCalledWith('tok-abc', expect.any(Function));
+    expect(auth.getCachedToken()).toBeNull();
+  });
+
+  it('maps GIS popup_closed, popup_failed_to_open, and access_denied errors to typed GoogleAuthError codes', async () => {
+    const makeAdapter = (trigger) => createGoogleAuthAdapter({
+      clientId: 'client-123.apps.googleusercontent.com',
+      isOnline: () => true,
+      scriptLoader: async () => ({
+        accounts: {
+          oauth2: {
+            initTokenClient: (cfg) => ({
+              requestAccessToken: () => trigger(cfg),
+            }),
+            revoke: vi.fn(),
+          },
+        },
+      }),
+    });
+
+    await expect(
+      makeAdapter((cfg) => cfg.error_callback({ type: 'popup_closed' })).requestAccessToken(),
+    ).rejects.toMatchObject({ code: 'USER_CANCELLED' });
+
+    await expect(
+      makeAdapter((cfg) => cfg.error_callback({ type: 'popup_failed_to_open' })).requestAccessToken(),
+    ).rejects.toMatchObject({ code: 'POPUP_BLOCKED' });
+
+    await expect(
+      makeAdapter((cfg) => cfg.callback({ error: 'access_denied' })).requestAccessToken(),
+    ).rejects.toMatchObject({ code: 'ACCESS_DENIED' });
+  });
+});
