@@ -288,12 +288,13 @@ export function createDiarySyncCoordinator({
       if (err instanceof GoogleAuthError && err.code === 'USER_CANCELLED') {
         return { status: 'cancelled' };
       }
+      const nextStatus = err instanceof GoogleAuthError && err.code === 'OFFLINE' ? 'offline' : 'error';
       emit({
-        status: err instanceof GoogleAuthError && err.code === 'OFFLINE' ? 'offline' : 'error',
+        status: nextStatus,
         errorCode: err?.code || 'AUTH_ERROR',
         errorMessage: err?.message || 'Google sign-in failed',
       });
-      return { status: 'error', error: err };
+      return { status: nextStatus, error: err };
     }
   }
 
@@ -392,24 +393,29 @@ export function createDiarySyncCoordinator({
 
   function start() {
     if (activeCleanup) return activeCleanup;
+    if (!auth.isConfigured()) {
+      return () => {};
+    }
+
+    let running = true;
 
     const unsubChanges = subscribeDiaryChanges((detail) => {
-      if (detail?.action === 'sync') return;
+      if (!running || detail?.action === 'sync') return;
       refreshStateFromStorage().then(() => {
-        scheduleDebouncedAutoSync();
+        if (running) scheduleDebouncedAutoSync();
       });
     });
 
     const handleOnline = () => {
-      maybeBackgroundSync();
+      if (running) maybeBackgroundSync();
     };
     const handleOffline = () => {
-      if (state.connected) {
+      if (running && state.connected) {
         emit({ status: 'offline' });
       }
     };
     const handleVisibility = () => {
-      if (typeof document !== 'undefined' && document.visibilityState === 'visible') {
+      if (running && typeof document !== 'undefined' && document.visibilityState === 'visible') {
         maybeBackgroundSync();
       }
     };
@@ -423,10 +429,11 @@ export function createDiarySyncCoordinator({
     }
 
     refreshStateFromStorage().then(() => {
-      maybeBackgroundSync();
+      if (running) maybeBackgroundSync();
     });
 
     activeCleanup = () => {
+      running = false;
       clearTimeout(debounceTimer);
       debounceTimer = null;
       unsubChanges();
