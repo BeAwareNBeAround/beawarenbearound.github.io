@@ -5,7 +5,10 @@ import {
   ENTRIES_STORE,
   MEDICATION_PHOTOS_STORE,
   MEDICATIONS_STORE,
+  TOMBSTONES_STORE,
+  notifyDiaryChanged,
   openDiaryDb,
+  tombstoneKey,
 } from './diaryDb';
 
 const MAX_PHOTO_DIM = 512;
@@ -62,9 +65,13 @@ export async function saveMedicationPhoto(blob, factory) {
   };
   const db = await openDiaryDb(factory);
   return new Promise((resolve, reject) => {
-    const tx = db.transaction(MEDICATION_PHOTOS_STORE, 'readwrite');
+    const tx = db.transaction([MEDICATION_PHOTOS_STORE, TOMBSTONES_STORE], 'readwrite');
     tx.objectStore(MEDICATION_PHOTOS_STORE).put(record);
-    tx.oncomplete = () => resolve(record);
+    tx.objectStore(TOMBSTONES_STORE).delete(tombstoneKey(MEDICATION_PHOTOS_STORE, record.id));
+    tx.oncomplete = () => {
+      notifyDiaryChanged({ store: MEDICATION_PHOTOS_STORE, action: 'add', id: record.id });
+      resolve(record);
+    };
     tx.onerror = () => reject(tx.error);
     tx.onabort = () => reject(tx.error);
   });
@@ -84,9 +91,27 @@ export async function deleteMedicationPhoto(id, factory) {
   if (!id) return;
   const db = await openDiaryDb(factory);
   return new Promise((resolve, reject) => {
-    const tx = db.transaction(MEDICATION_PHOTOS_STORE, 'readwrite');
-    tx.objectStore(MEDICATION_PHOTOS_STORE).delete(id);
-    tx.oncomplete = () => resolve();
+    const tx = db.transaction([MEDICATION_PHOTOS_STORE, TOMBSTONES_STORE], 'readwrite');
+    const store = tx.objectStore(MEDICATION_PHOTOS_STORE);
+    let existed = false;
+    const req = store.get(id);
+    req.onsuccess = () => {
+      if (!req.result) return;
+      existed = true;
+      store.delete(id);
+      tx.objectStore(TOMBSTONES_STORE).put({
+        key: tombstoneKey(MEDICATION_PHOTOS_STORE, id),
+        id,
+        store: MEDICATION_PHOTOS_STORE,
+        deletedAt: new Date().toISOString(),
+      });
+    };
+    tx.oncomplete = () => {
+      if (existed) {
+        notifyDiaryChanged({ store: MEDICATION_PHOTOS_STORE, action: 'delete', id });
+      }
+      resolve();
+    };
     tx.onerror = () => reject(tx.error);
     tx.onabort = () => reject(tx.error);
   });
@@ -98,21 +123,33 @@ export async function deletePhotoIfUnused(photoId, factory) {
   if (!photoId) return false;
   const db = await openDiaryDb(factory);
   return new Promise((resolve, reject) => {
-    const tx = db.transaction([MEDICATIONS_STORE, ENTRIES_STORE, MEDICATION_PHOTOS_STORE], 'readwrite');
+    const tx = db.transaction(
+      [MEDICATIONS_STORE, ENTRIES_STORE, MEDICATION_PHOTOS_STORE, TOMBSTONES_STORE],
+      'readwrite',
+    );
     let meds = [];
     let entries = [];
+    let photoExists = false;
     let medsDone = false;
     let entriesDone = false;
+    let photoDone = false;
     let deleted = false;
 
     function maybeCleanup() {
-      if (!medsDone || !entriesDone) return;
+      if (!medsDone || !entriesDone || !photoDone) return;
+      if (!photoExists) return;
       const usedByMed = meds.some((m) => m.photoId === photoId);
       const usedByEntry = entries.some(
         (e) => e.type === 'medication' && Array.isArray(e.data?.items) && e.data.items.some((item) => item.photoId === photoId),
       );
       if (!usedByMed && !usedByEntry) {
         tx.objectStore(MEDICATION_PHOTOS_STORE).delete(photoId);
+        tx.objectStore(TOMBSTONES_STORE).put({
+          key: tombstoneKey(MEDICATION_PHOTOS_STORE, photoId),
+          id: photoId,
+          store: MEDICATION_PHOTOS_STORE,
+          deletedAt: new Date().toISOString(),
+        });
         deleted = true;
       }
     }
@@ -131,7 +168,19 @@ export async function deletePhotoIfUnused(photoId, factory) {
       maybeCleanup();
     };
 
-    tx.oncomplete = () => resolve(deleted);
+    const photoReq = tx.objectStore(MEDICATION_PHOTOS_STORE).get(photoId);
+    photoReq.onsuccess = () => {
+      photoExists = Boolean(photoReq.result);
+      photoDone = true;
+      maybeCleanup();
+    };
+
+    tx.oncomplete = () => {
+      if (deleted) {
+        notifyDiaryChanged({ store: MEDICATION_PHOTOS_STORE, action: 'delete', id: photoId });
+      }
+      resolve(deleted);
+    };
     tx.onerror = () => reject(tx.error);
     tx.onabort = () => reject(tx.error);
   });

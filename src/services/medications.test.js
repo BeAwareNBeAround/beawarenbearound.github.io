@@ -9,6 +9,7 @@ import {
   stopMedication,
   updateMedication,
 } from './medications';
+import { MEDICATIONS_STORE, listTombstones, subscribeDiaryChanges, tombstoneKey } from './diaryDb';
 
 function sampleMed(overrides = {}) {
   return {
@@ -126,10 +127,25 @@ describe('medications service', () => {
     expect(stopped.outcomeNotes).toBe('Tremor improved');
   });
 
-  it('deleteMedication removes the record', async () => {
-    const created = await addMedication(sampleMed(), factory);
-    await deleteMedication(created.id, factory);
-    await expect(getMedication(created.id, factory)).resolves.toBeUndefined();
+  it('deleteMedication removes the record, records a tombstone, and notifies change subscribers', async () => {
+    const events = [];
+    const unsubscribe = subscribeDiaryChanges((ev) => events.push(ev));
+    try {
+      const created = await addMedication(sampleMed(), factory);
+      await deleteMedication(created.id, factory);
+      await expect(getMedication(created.id, factory)).resolves.toBeUndefined();
+
+      const tombstones = await listTombstones(factory);
+      expect(tombstones).toHaveLength(1);
+      expect(tombstones[0]).toMatchObject({
+        key: tombstoneKey(MEDICATIONS_STORE, created.id),
+        id: created.id,
+        store: MEDICATIONS_STORE,
+      });
+      expect(events.map((e) => e.action)).toEqual(['add', 'delete']);
+    } finally {
+      unsubscribe();
+    }
   });
 
   it('rejects when database cannot open', async () => {

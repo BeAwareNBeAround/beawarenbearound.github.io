@@ -10,8 +10,8 @@ import {
   mergeDiaryBackup,
   parseDiaryBackup,
 } from './diaryBackup';
-import { ENTRIES_STORE, openDiaryDb } from './diaryDb';
-import { addEntry, listEntries } from './diaryEntries';
+import { ENTRIES_STORE, listTombstones, openDiaryDb, setSyncMeta, tombstoneKey } from './diaryDb';
+import { addEntry, deleteEntry, listEntries } from './diaryEntries';
 import { addMedication, adjustMedicationDose, listMedications } from './medications';
 import { getMedicationPhoto, saveMedicationPhoto } from './medicationPhotos';
 
@@ -51,7 +51,8 @@ describe('diaryBackup service (PLAN24 M31-001)', () => {
     vi.unstubAllGlobals();
   });
 
-  it('exports an empty diary database as a valid v0.1 zip containing data.json', async () => {
+  it('exports an empty diary database as a valid v0.2 zip containing data.json (excluding syncMeta)', async () => {
+    await setSyncMeta('syncState', { connected: true, secretLocal: 'never-exported' }, factory);
     const { blob, filename, summary } = await exportDiaryBackup(factory);
 
     expect(filename).toMatch(/^beaware-diary-\d{8}-\d{6}\.zip$/);
@@ -68,12 +69,13 @@ describe('diaryBackup service (PLAN24 M31-001)', () => {
     const payload = JSON.parse(strFromU8(files['data.json']));
     expect(payload.app).toBe(BACKUP_APP_ID);
     expect(payload.version).toBe(CURRENT_BACKUP_VERSION);
-    expect(payload.version).toBe('v0.1');
+    expect(payload.version).toBe('v0.2');
     expect(typeof payload.exportedAt).toBe('string');
     expect(payload.stores).toEqual({
       entries: [],
       medications: [],
       medicationPhotos: [],
+      tombstones: [],
     });
   });
 
@@ -161,7 +163,7 @@ describe('diaryBackup service (PLAN24 M31-001)', () => {
     // Parse and merge into a brand new IndexedDB instance
     const targetFactory = new IDBFactory();
     const parsed = await parseDiaryBackup(exported.blob);
-    expect(parsed.version).toBe('v0.1');
+    expect(parsed.version).toBe('v0.2');
     expect(parsed.summary).toEqual({ entries: 5, medications: 2, photos: 1 });
 
     const result = await mergeDiaryBackup(parsed, targetFactory);
@@ -362,12 +364,93 @@ describe('diaryBackup service (PLAN24 M31-001)', () => {
           medicationPhotos: [],
         },
       }),
+      'v0.1': (raw) => ({
+        ...raw,
+        version: 'v0.2',
+        stores: {
+          ...raw.stores,
+          tombstones: [],
+        },
+      }),
     };
 
     const parsed = await parseDiaryBackup(legacyZip, { migrations });
-    expect(parsed.version).toBe('v0.1');
+    expect(parsed.version).toBe('v0.2');
     expect(parsed.stores.entries).toHaveLength(1);
     expect(parsed.stores.entries[0].id).toBe('legacy-1');
+    expect(parsed.stores.tombstones).toEqual([]);
+  });
+
+  it('migrates real v0.1 backups automatically to v0.2 and merges tombstones without resurrecting deleted entries', async () => {
+    // 1) Legacy v0.1 backup migrates cleanly with built-in MIGRATIONS
+    const v01Json = JSON.stringify({
+      app: BACKUP_APP_ID,
+      version: 'v0.1',
+      exportedAt: '2026-12-01T00:00:00.000Z',
+      stores: {
+        entries: [
+          {
+            id: 'e-to-delete',
+            type: 'seizure',
+            time: '2026-11-10T10:00',
+            createdAt: '2026-11-10T10:00:00.000Z',
+            updatedAt: '2026-11-10T10:00:00.000Z',
+            data: { severity: 'minor', notes: 'initial' },
+          },
+          {
+            id: 'e-to-update',
+            type: 'headache',
+            time: '2026-11-11T10:00',
+            createdAt: '2026-11-11T10:00:00.000Z',
+            updatedAt: '2026-11-11T10:00:00.000Z',
+            data: { severity: 'minor', notes: 'initial' },
+          },
+        ],
+        medications: [],
+        medicationPhotos: [],
+      },
+    });
+    const parsedV01 = await parseDiaryBackup(v01Json);
+    expect(parsedV01.version).toBe('v0.2');
+    expect(parsedV01.stores.tombstones).toEqual([]);
+    await mergeDiaryBackup(parsedV01, factory);
+
+    // 2) Incoming v0.2 backup with a newer tombstone deletes e-to-delete on target
+    const v02WithTombstone = await parseDiaryBackup(JSON.stringify({
+      app: BACKUP_APP_ID,
+      version: 'v0.2',
+      exportedAt: '2026-12-02T00:00:00.000Z',
+      stores: {
+        entries: [],
+        medications: [],
+        medicationPhotos: [],
+        tombstones: [
+          {
+            key: tombstoneKey(ENTRIES_STORE, 'e-to-delete'),
+            id: 'e-to-delete',
+            store: ENTRIES_STORE,
+            deletedAt: '2026-11-15T12:00:00.000Z',
+          },
+        ],
+      },
+    }));
+    await mergeDiaryBackup(v02WithTombstone, factory);
+
+    let allEntries = await listEntries({ limit: 20 }, factory);
+    expect(allEntries.map((e) => e.id)).toEqual(['e-to-update']);
+    let tombstones = await listTombstones(factory);
+    expect(tombstones.map((t) => t.id)).toEqual(['e-to-delete']);
+
+    // 3) Re-importing the older v0.1 backup does NOT resurrect e-to-delete
+    await mergeDiaryBackup(parsedV01, factory);
+    allEntries = await listEntries({ limit: 20 }, factory);
+    expect(allEntries.map((e) => e.id)).toEqual(['e-to-update']);
+
+    // 4) Deleting locally records tombstone that is included in exported v0.2 zip
+    await deleteEntry('e-to-update', factory);
+    const exported = await exportDiaryBackup(factory);
+    const exportedParsed = await parseDiaryBackup(exported.blob);
+    expect(exportedParsed.stores.tombstones.map((t) => t.id).sort()).toEqual(['e-to-delete', 'e-to-update']);
   });
 
   it('rejects corrupt zip files, invalid JSON, wrong app id, and invalid record shapes', async () => {

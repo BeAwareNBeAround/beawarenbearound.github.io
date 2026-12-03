@@ -1,24 +1,43 @@
-// Device-local diary backup & merge-restore service (PLAN24 M31-001).
-// Exports all persisted `beaware-diary` IndexedDB stores (`entries`,
-// `medications`, `medicationPhotos`) into a versioned (`v0.1`) standard `.zip`
-// archive (`data.json` + raw binary `photos/<id>.<ext>`), and merges imported
-// `.zip` or plain `.json` backups atomically in one multi-store transaction.
+// Device-local diary backup & merge-restore service (PLAN24 M31-001 + PLAN25 M32-002).
+// Exports all persisted `beaware-diary` IndexedDB data stores (`entries`,
+// `medications`, `medicationPhotos`, `tombstones` — excluding local-only `syncMeta`)
+// into a versioned (`v0.2`) standard `.zip` archive (`data.json` + raw binary
+// `photos/<id>.<ext>`), and merges imported `.zip` or plain `.json` backups
+// atomically in one multi-store transaction.
 import { strFromU8, strToU8, unzipSync, zipSync } from 'fflate';
 import {
   ENTRIES_STORE,
   MEDICATION_PHOTOS_STORE,
   MEDICATIONS_STORE,
+  TOMBSTONE_STORES,
+  TOMBSTONES_STORE,
+  notifyDiaryChanged,
   openDiaryDb,
+  tombstoneKey,
 } from './diaryDb';
 
 export const BACKUP_APP_ID = 'beaware-diary';
-export const CURRENT_BACKUP_VERSION = 'v0.1';
+export const CURRENT_BACKUP_VERSION = 'v0.2';
 export const MAX_BACKUP_BYTES = 50 * 1024 * 1024; // 50 MiB safety cap
 
-// Ordered version migration registry for future schema bumps (e.g. 'v0.1' -> 'v0.2').
-export const MIGRATIONS = Object.freeze({});
+function migrateV01ToV02(payload) {
+  return {
+    ...payload,
+    version: 'v0.2',
+    stores: {
+      ...(payload.stores ?? {}),
+      tombstones: Array.isArray(payload.stores?.tombstones) ? payload.stores.tombstones : [],
+    },
+  };
+}
+
+// Ordered version migration registry for schema bumps ('v0.1' -> 'v0.2', etc.).
+export const MIGRATIONS = Object.freeze({
+  'v0.1': migrateV01ToV02,
+});
 
 const VALID_ENTRY_TYPES = new Set(['seizure', 'headache', 'medication', 'sideEffects', 'health']);
+const VALID_TOMBSTONE_STORES = new Set(TOMBSTONE_STORES);
 const SAFE_PHOTO_PATH_RE = /^photos\/[A-Za-z0-9._-]+$/;
 
 export class BackupError extends Error {
@@ -87,10 +106,14 @@ function isSafePhotoPath(filePath) {
 
 function readAllStores(db) {
   return new Promise((resolve, reject) => {
-    const tx = db.transaction([ENTRIES_STORE, MEDICATIONS_STORE, MEDICATION_PHOTOS_STORE], 'readonly');
+    const tx = db.transaction(
+      [ENTRIES_STORE, MEDICATIONS_STORE, MEDICATION_PHOTOS_STORE, TOMBSTONES_STORE],
+      'readonly',
+    );
     let entries = [];
     let medications = [];
     let medicationPhotos = [];
+    let tombstones = [];
 
     tx.objectStore(ENTRIES_STORE).getAll().onsuccess = (event) => {
       entries = event.target.result ?? [];
@@ -101,8 +124,11 @@ function readAllStores(db) {
     tx.objectStore(MEDICATION_PHOTOS_STORE).getAll().onsuccess = (event) => {
       medicationPhotos = event.target.result ?? [];
     };
+    tx.objectStore(TOMBSTONES_STORE).getAll().onsuccess = (event) => {
+      tombstones = event.target.result ?? [];
+    };
 
-    tx.oncomplete = () => resolve({ entries, medications, medicationPhotos });
+    tx.oncomplete = () => resolve({ entries, medications, medicationPhotos, tombstones });
     tx.onerror = () => reject(tx.error ?? new Error('Failed to read diary database'));
     tx.onabort = () => reject(tx.error ?? new Error('Diary database read aborted'));
   });
@@ -110,7 +136,7 @@ function readAllStores(db) {
 
 export async function exportDiaryBackup(factory) {
   const db = await openDiaryDb(factory);
-  const { entries, medications, medicationPhotos } = await readAllStores(db);
+  const { entries, medications, medicationPhotos, tombstones } = await readAllStores(db);
 
   const zipFiles = {};
   const photoManifest = [];
@@ -140,6 +166,7 @@ export async function exportDiaryBackup(factory) {
       entries,
       medications,
       medicationPhotos: photoManifest,
+      tombstones,
     },
   };
 
@@ -205,8 +232,14 @@ function validateAndNormalizePayload(payload, zipEntries) {
   const rawEntries = stores.entries;
   const rawMedications = stores.medications;
   const rawPhotos = stores.medicationPhotos ?? [];
+  const rawTombstones = stores.tombstones ?? [];
 
-  if (!Array.isArray(rawEntries) || !Array.isArray(rawMedications) || !Array.isArray(rawPhotos)) {
+  if (
+    !Array.isArray(rawEntries)
+    || !Array.isArray(rawMedications)
+    || !Array.isArray(rawPhotos)
+    || !Array.isArray(rawTombstones)
+  ) {
     throw new BackupError('INVALID_FORMAT', 'Backup stores must be arrays');
   }
 
@@ -262,6 +295,28 @@ function validateAndNormalizePayload(payload, zipEntries) {
     });
   }
 
+  const tombstones = [];
+  for (const item of rawTombstones) {
+    if (
+      !item
+      || typeof item !== 'object'
+      || typeof item.id !== 'string'
+      || !item.id.trim()
+      || typeof item.store !== 'string'
+      || !VALID_TOMBSTONE_STORES.has(item.store)
+      || typeof item.deletedAt !== 'string'
+      || !item.deletedAt.trim()
+    ) {
+      throw new BackupError('INVALID_FORMAT', 'Backup contains an invalid tombstone record');
+    }
+    tombstones.push({
+      key: tombstoneKey(item.store, item.id),
+      id: item.id,
+      store: item.store,
+      deletedAt: item.deletedAt,
+    });
+  }
+
   return {
     app: BACKUP_APP_ID,
     version: CURRENT_BACKUP_VERSION,
@@ -270,6 +325,7 @@ function validateAndNormalizePayload(payload, zipEntries) {
       entries,
       medications,
       medicationPhotos,
+      tombstones,
     },
     summary: {
       entries: entries.length,
@@ -374,17 +430,42 @@ function isIncomingNewer(existing, incoming) {
   return incomingUpdated > existingUpdated;
 }
 
-function mergeStoreRecords(store, existingRecords, incomingRecords) {
+function mergeStoreRecords(
+  storeName,
+  store,
+  existingRecords,
+  incomingRecords,
+  tombstoneStore,
+  tombstonesByKey,
+) {
   const existingById = new Map(existingRecords.map((item) => [item.id, item]));
   const counts = { added: 0, updated: 0, skipped: 0 };
 
   for (const incoming of incomingRecords) {
+    const tKey = tombstoneKey(storeName, incoming.id);
+    const localTombstone = tombstonesByKey.get(tKey);
+    const incomingUpdated = typeof incoming?.updatedAt === 'string' ? incoming.updatedAt : '';
+
+    // Do not resurrect a record that was deleted more recently (or at same timestamp) locally.
+    if (localTombstone && localTombstone.deletedAt >= incomingUpdated) {
+      counts.skipped += 1;
+      continue;
+    }
+
     const existing = existingById.get(incoming.id);
     if (!existing) {
+      if (localTombstone) {
+        tombstoneStore.delete(tKey);
+        tombstonesByKey.delete(tKey);
+      }
       store.put(incoming);
       existingById.set(incoming.id, incoming);
       counts.added += 1;
     } else if (isIncomingNewer(existing, incoming)) {
+      if (localTombstone) {
+        tombstoneStore.delete(tKey);
+        tombstonesByKey.delete(tKey);
+      }
       store.put(incoming);
       existingById.set(incoming.id, incoming);
       counts.updated += 1;
@@ -393,7 +474,46 @@ function mergeStoreRecords(store, existingRecords, incomingRecords) {
     }
   }
 
-  return counts;
+  return { counts, recordsById: existingById };
+}
+
+function mergeTombstones(tombstoneStore, tombstonesByKey, incomingTombstones, storeHandles, recordsByStore) {
+  for (const incoming of incomingTombstones) {
+    const tKey = tombstoneKey(incoming.store, incoming.id);
+    const recordMap = recordsByStore[incoming.store];
+    const storeHandle = storeHandles[incoming.store];
+    if (!recordMap || !storeHandle) continue;
+
+    const currentRecord = recordMap.get(incoming.id);
+    const currentUpdated = typeof currentRecord?.updatedAt === 'string' ? currentRecord.updatedAt : '';
+    if (currentRecord) {
+      if (incoming.deletedAt > currentUpdated) {
+        storeHandle.delete(incoming.id);
+        recordMap.delete(incoming.id);
+        const mergedTombstone = {
+          key: tKey,
+          id: incoming.id,
+          store: incoming.store,
+          deletedAt: incoming.deletedAt,
+        };
+        tombstoneStore.put(mergedTombstone);
+        tombstonesByKey.set(tKey, mergedTombstone);
+      }
+      continue;
+    }
+
+    const existingTombstone = tombstonesByKey.get(tKey);
+    if (!existingTombstone || incoming.deletedAt > existingTombstone.deletedAt) {
+      const mergedTombstone = {
+        key: tKey,
+        id: incoming.id,
+        store: incoming.store,
+        deletedAt: incoming.deletedAt,
+      };
+      tombstoneStore.put(mergedTombstone);
+      tombstonesByKey.set(tKey, mergedTombstone);
+    }
+  }
 }
 
 export async function mergeDiaryBackup(parsedBackup, factory) {
@@ -403,26 +523,78 @@ export async function mergeDiaryBackup(parsedBackup, factory) {
 
   const db = await openDiaryDb(factory);
   return new Promise((resolve, reject) => {
-    const tx = db.transaction([ENTRIES_STORE, MEDICATIONS_STORE, MEDICATION_PHOTOS_STORE], 'readwrite');
+    const tx = db.transaction(
+      [ENTRIES_STORE, MEDICATIONS_STORE, MEDICATION_PHOTOS_STORE, TOMBSTONES_STORE],
+      'readwrite',
+    );
     const entriesStore = tx.objectStore(ENTRIES_STORE);
     const medsStore = tx.objectStore(MEDICATIONS_STORE);
     const photosStore = tx.objectStore(MEDICATION_PHOTOS_STORE);
+    const tombstonesStore = tx.objectStore(TOMBSTONES_STORE);
 
     let existingEntries = null;
     let existingMeds = null;
     let existingPhotos = null;
+    let existingTombstones = null;
     let result = null;
     let failedError = null;
 
     function maybeMerge() {
-      if (existingEntries === null || existingMeds === null || existingPhotos === null) {
+      if (
+        existingEntries === null
+        || existingMeds === null
+        || existingPhotos === null
+        || existingTombstones === null
+      ) {
         return;
       }
       try {
+        const tombstonesByKey = new Map(existingTombstones.map((item) => [item.key, item]));
+        const entriesRes = mergeStoreRecords(
+          ENTRIES_STORE,
+          entriesStore,
+          existingEntries,
+          parsedBackup.stores.entries ?? [],
+          tombstonesStore,
+          tombstonesByKey,
+        );
+        const medsRes = mergeStoreRecords(
+          MEDICATIONS_STORE,
+          medsStore,
+          existingMeds,
+          parsedBackup.stores.medications ?? [],
+          tombstonesStore,
+          tombstonesByKey,
+        );
+        const photosRes = mergeStoreRecords(
+          MEDICATION_PHOTOS_STORE,
+          photosStore,
+          existingPhotos,
+          parsedBackup.stores.medicationPhotos ?? [],
+          tombstonesStore,
+          tombstonesByKey,
+        );
+
+        mergeTombstones(
+          tombstonesStore,
+          tombstonesByKey,
+          parsedBackup.stores.tombstones ?? [],
+          {
+            [ENTRIES_STORE]: entriesStore,
+            [MEDICATIONS_STORE]: medsStore,
+            [MEDICATION_PHOTOS_STORE]: photosStore,
+          },
+          {
+            [ENTRIES_STORE]: entriesRes.recordsById,
+            [MEDICATIONS_STORE]: medsRes.recordsById,
+            [MEDICATION_PHOTOS_STORE]: photosRes.recordsById,
+          },
+        );
+
         result = {
-          entries: mergeStoreRecords(entriesStore, existingEntries, parsedBackup.stores.entries ?? []),
-          medications: mergeStoreRecords(medsStore, existingMeds, parsedBackup.stores.medications ?? []),
-          photos: mergeStoreRecords(photosStore, existingPhotos, parsedBackup.stores.medicationPhotos ?? []),
+          entries: entriesRes.counts,
+          medications: medsRes.counts,
+          photos: photosRes.counts,
         };
       } catch (err) {
         failedError = err;
@@ -446,8 +618,15 @@ export async function mergeDiaryBackup(parsedBackup, factory) {
       existingPhotos = event.target.result ?? [];
       maybeMerge();
     };
+    tombstonesStore.getAll().onsuccess = (event) => {
+      existingTombstones = event.target.result ?? [];
+      maybeMerge();
+    };
 
-    tx.oncomplete = () => resolve(result);
+    tx.oncomplete = () => {
+      notifyDiaryChanged({ store: 'all', action: 'import' });
+      resolve(result);
+    };
     tx.onerror = () => reject(failedError ?? tx.error ?? new Error('Diary backup merge failed'));
     tx.onabort = () => reject(failedError ?? tx.error ?? new Error('Diary backup merge aborted'));
   });

@@ -9,6 +9,7 @@ import {
   listRecent,
   updateEntry,
 } from './diaryEntries';
+import { ENTRIES_STORE, listTombstones, subscribeDiaryChanges, tombstoneKey } from './diaryDb';
 
 // Each test gets a fresh fake IndexedDB factory; the service is called with
 // it explicitly. listEntries builds IDBKeyRange bounds, so the fake Range
@@ -78,14 +79,31 @@ describe('diaryEntries', () => {
   });
 
   describe('deleteEntry', () => {
-    it('removes the record', async () => {
-      const created = await addEntry(entry(), factory);
-      await deleteEntry(created.id, factory);
-      await expect(getEntry(created.id, factory)).resolves.toBeUndefined();
+    it('removes the record, writes a tombstone atomically, and notifies change subscribers', async () => {
+      const events = [];
+      const unsubscribe = subscribeDiaryChanges((ev) => events.push(ev));
+      try {
+        const created = await addEntry(entry(), factory);
+        await deleteEntry(created.id, factory);
+        await expect(getEntry(created.id, factory)).resolves.toBeUndefined();
+
+        const tombstones = await listTombstones(factory);
+        expect(tombstones).toHaveLength(1);
+        expect(tombstones[0]).toMatchObject({
+          key: tombstoneKey(ENTRIES_STORE, created.id),
+          id: created.id,
+          store: ENTRIES_STORE,
+        });
+        expect(typeof tombstones[0].deletedAt).toBe('string');
+        expect(events.map((e) => e.action)).toEqual(['add', 'delete']);
+      } finally {
+        unsubscribe();
+      }
     });
 
-    it('is a no-op for a missing id', async () => {
+    it('is a no-op for a missing id and does not write a tombstone', async () => {
       await expect(deleteEntry('does-not-exist', factory)).resolves.not.toThrow();
+      expect(await listTombstones(factory)).toEqual([]);
     });
   });
 

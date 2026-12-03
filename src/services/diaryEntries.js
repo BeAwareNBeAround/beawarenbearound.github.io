@@ -6,7 +6,10 @@ import {
   ENTRIES_BY_TIME_INDEX,
   ENTRIES_BY_TYPE_TIME_INDEX,
   ENTRIES_STORE,
+  TOMBSTONES_STORE,
+  notifyDiaryChanged,
   openDiaryDb,
+  tombstoneKey,
 } from './diaryDb';
 import { addDays, effectiveEntryDate } from '../utils/diaryCalendar';
 
@@ -15,9 +18,13 @@ export async function addEntry({ type, time, data }, factory) {
   const entry = { id: crypto.randomUUID(), type, time, createdAt: now, updatedAt: now, data };
   const db = await openDiaryDb(factory);
   return new Promise((resolve, reject) => {
-    const transaction = db.transaction(ENTRIES_STORE, 'readwrite');
+    const transaction = db.transaction([ENTRIES_STORE, TOMBSTONES_STORE], 'readwrite');
     transaction.objectStore(ENTRIES_STORE).put(entry);
-    transaction.oncomplete = () => resolve(entry);
+    transaction.objectStore(TOMBSTONES_STORE).delete(tombstoneKey(ENTRIES_STORE, entry.id));
+    transaction.oncomplete = () => {
+      notifyDiaryChanged({ store: ENTRIES_STORE, action: 'add', id: entry.id });
+      resolve(entry);
+    };
     transaction.onerror = () => reject(transaction.error);
     transaction.onabort = () => reject(transaction.error);
   });
@@ -35,7 +42,7 @@ export async function getEntry(id, factory) {
 export async function updateEntry(id, { time, data }, factory) {
   const db = await openDiaryDb(factory);
   return new Promise((resolve, reject) => {
-    const transaction = db.transaction(ENTRIES_STORE, 'readwrite');
+    const transaction = db.transaction([ENTRIES_STORE, TOMBSTONES_STORE], 'readwrite');
     const store = transaction.objectStore(ENTRIES_STORE);
     // Read-modify-write in one transaction: id, type and createdAt can never
     // be overwritten by callers.
@@ -51,8 +58,14 @@ export async function updateEntry(id, { time, data }, factory) {
         updatedAt: new Date().toISOString(),
       };
       store.put(updated);
+      transaction.objectStore(TOMBSTONES_STORE).delete(tombstoneKey(ENTRIES_STORE, id));
     };
-    transaction.oncomplete = () => resolve(updated);
+    transaction.oncomplete = () => {
+      if (updated) {
+        notifyDiaryChanged({ store: ENTRIES_STORE, action: 'update', id });
+      }
+      resolve(updated);
+    };
     transaction.onerror = () => reject(transaction.error);
     transaction.onabort = () => reject(transaction.error);
   });
@@ -61,9 +74,27 @@ export async function updateEntry(id, { time, data }, factory) {
 export async function deleteEntry(id, factory) {
   const db = await openDiaryDb(factory);
   return new Promise((resolve, reject) => {
-    const transaction = db.transaction(ENTRIES_STORE, 'readwrite');
-    transaction.objectStore(ENTRIES_STORE).delete(id);
-    transaction.oncomplete = () => resolve();
+    const transaction = db.transaction([ENTRIES_STORE, TOMBSTONES_STORE], 'readwrite');
+    const store = transaction.objectStore(ENTRIES_STORE);
+    let existed = false;
+    const req = store.get(id);
+    req.onsuccess = () => {
+      if (!req.result) return;
+      existed = true;
+      store.delete(id);
+      transaction.objectStore(TOMBSTONES_STORE).put({
+        key: tombstoneKey(ENTRIES_STORE, id),
+        id,
+        store: ENTRIES_STORE,
+        deletedAt: new Date().toISOString(),
+      });
+    };
+    transaction.oncomplete = () => {
+      if (existed) {
+        notifyDiaryChanged({ store: ENTRIES_STORE, action: 'delete', id });
+      }
+      resolve();
+    };
     transaction.onerror = () => reject(transaction.error);
     transaction.onabort = () => reject(transaction.error);
   });

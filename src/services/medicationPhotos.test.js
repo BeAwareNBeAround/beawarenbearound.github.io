@@ -8,6 +8,7 @@ import {
 } from './medicationPhotos';
 import { addMedication } from './medications';
 import { addEntry } from './diaryEntries';
+import { MEDICATION_PHOTOS_STORE, listTombstones, tombstoneKey } from './diaryDb';
 
 describe('medicationPhotos service', () => {
   let factory;
@@ -34,6 +35,13 @@ describe('medicationPhotos service', () => {
 
     await deleteMedicationPhoto(saved.id, factory);
     await expect(getMedicationPhoto(saved.id, factory)).resolves.toBeUndefined();
+    const tombstones = await listTombstones(factory);
+    expect(tombstones).toHaveLength(1);
+    expect(tombstones[0]).toMatchObject({
+      key: tombstoneKey(MEDICATION_PHOTOS_STORE, saved.id),
+      id: saved.id,
+      store: MEDICATION_PHOTOS_STORE,
+    });
   });
 
   it('deletePhotoIfUnused keeps the photo while referenced by a medication or entry, and deletes once unreferenced', async () => {
