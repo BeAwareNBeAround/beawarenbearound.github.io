@@ -580,4 +580,38 @@ describe('diaryBackup service (PLAN24 M31-001)', () => {
     const remainingMeds = await listMedications(factory);
     expect(remainingMeds).toEqual([]);
   });
+
+  it('round-trips a passphrase-encrypted v0.2 backup and rejects missing/wrong passphrase cleanly', async () => {
+    const saved = await addEntry({
+      type: 'seizure',
+      time: '2026-12-01T14:00',
+      data: { severity: 'major', notes: 'Encrypted note' },
+    }, factory);
+
+    const exported = await exportDiaryBackup(factory, {
+      passphrase: 'strong-passphrase-123',
+      kdfIterations: 1000,
+    });
+    expect(exported.encrypted).toBe(true);
+    expect(exported.filename).toMatch(/^beaware-diary-\d{8}-\d{6}\.beaware\.enc$/);
+    expect(exported.blob.type).toBe('application/octet-stream');
+
+    const rawBytes = await blobToBytes(exported.blob);
+    // Starts with BAWE magic, NOT PK zip header
+    expect(Array.from(rawBytes.slice(0, 4))).toEqual([0x42, 0x41, 0x57, 0x45]);
+
+    await expect(parseDiaryBackup(exported.blob)).rejects.toMatchObject({
+      code: 'PASSPHRASE_REQUIRED',
+    });
+    await expect(parseDiaryBackup(exported.blob, { passphrase: 'wrong' })).rejects.toMatchObject({
+      code: 'INVALID_PASSPHRASE',
+    });
+
+    const parsed = await parseDiaryBackup(exported.blob, { passphrase: 'strong-passphrase-123' });
+    expect(parsed.version).toBe('v0.2');
+    expect(parsed.encrypted).toBe(true);
+    expect(parsed.stores.entries).toHaveLength(1);
+    expect(parsed.stores.entries[0].id).toBe(saved.id);
+    expect(parsed.stores.entries[0].data.notes).toBe('Encrypted note');
+  });
 });

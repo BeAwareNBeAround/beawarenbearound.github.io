@@ -5,6 +5,12 @@
 // `photos/<id>.<ext>`), and merges imported `.zip` or plain `.json` backups
 // atomically in one multi-store transaction.
 import { strFromU8, strToU8, unzipSync, zipSync } from 'fflate';
+import { BackupError } from './backupError';
+import {
+  decryptBackupBytes,
+  encryptBackupBytes,
+  isEncryptedBackupBytes,
+} from './diaryCrypto';
 import {
   ENTRIES_STORE,
   MEDICATION_PHOTOS_STORE,
@@ -15,6 +21,8 @@ import {
   openDiaryDb,
   tombstoneKey,
 } from './diaryDb';
+
+export { BackupError };
 
 export const BACKUP_APP_ID = 'beaware-diary';
 export const CURRENT_BACKUP_VERSION = 'v0.2';
@@ -40,27 +48,20 @@ const VALID_ENTRY_TYPES = new Set(['seizure', 'headache', 'medication', 'sideEff
 const VALID_TOMBSTONE_STORES = new Set(TOMBSTONE_STORES);
 const SAFE_PHOTO_PATH_RE = /^photos\/[A-Za-z0-9._-]+$/;
 
-export class BackupError extends Error {
-  constructor(code, message, extra = {}) {
-    super(message);
-    this.name = 'BackupError';
-    this.code = code;
-    Object.assign(this, extra);
-  }
-}
-
 function pad2(value) {
   return String(value).padStart(2, '0');
 }
 
-export function formatBackupFilename(date = new Date()) {
+export function formatBackupFilename(date = new Date(), { encrypted = false } = {}) {
   const y = date.getFullYear();
   const m = pad2(date.getMonth() + 1);
   const d = pad2(date.getDate());
   const hh = pad2(date.getHours());
   const mm = pad2(date.getMinutes());
   const ss = pad2(date.getSeconds());
-  return `beaware-diary-${y}${m}${d}-${hh}${mm}${ss}.zip`;
+  return encrypted
+    ? `beaware-diary-${y}${m}${d}-${hh}${mm}${ss}.beaware.enc`
+    : `beaware-diary-${y}${m}${d}-${hh}${mm}${ss}.zip`;
 }
 
 function extensionForMimeType(mimeType) {
@@ -134,7 +135,10 @@ function readAllStores(db) {
   });
 }
 
-export async function exportDiaryBackup(factory) {
+export async function exportDiaryBackup(
+  factory,
+  { passphrase, keyHandle, kdfIterations } = {},
+) {
   const db = await openDiaryDb(factory);
   const { entries, medications, medicationPhotos, tombstones } = await readAllStores(db);
 
@@ -172,13 +176,26 @@ export async function exportDiaryBackup(factory) {
 
   zipFiles['data.json'] = [strToU8(JSON.stringify(payload, null, 2)), { level: 6 }];
   const archiveBytes = zipSync(zipFiles);
-  const blob = new Blob([archiveBytes], { type: 'application/zip' });
+
+  const encrypted = Boolean(keyHandle?.key || (typeof passphrase === 'string' && passphrase.length > 0));
+  const outputBytes = encrypted
+    ? await encryptBackupBytes(archiveBytes, {
+        passphrase,
+        keyHandle,
+        ...(kdfIterations ? { iterations: kdfIterations } : {}),
+      })
+    : archiveBytes;
+  const blob = new Blob([outputBytes], {
+    type: encrypted ? 'application/octet-stream' : 'application/zip',
+  });
 
   return {
     blob,
-    filename: formatBackupFilename(now),
+    bytes: outputBytes,
+    filename: formatBackupFilename(now, { encrypted }),
     exportedAt: payload.exportedAt,
     version: CURRENT_BACKUP_VERSION,
+    encrypted,
     summary: {
       entries: entries.length,
       medications: medications.length,
@@ -341,6 +358,8 @@ export async function parseDiaryBackup(
     migrations = MIGRATIONS,
     maxBytes = MAX_BACKUP_BYTES,
     maxUncompressedBytes = MAX_BACKUP_BYTES,
+    passphrase,
+    keyHandle,
   } = {},
 ) {
   let bytes;
@@ -355,6 +374,15 @@ export async function parseDiaryBackup(
 
   if (bytes.byteLength > maxBytes) {
     throw new BackupError('FILE_TOO_LARGE', 'Backup file exceeds the maximum allowed size');
+  }
+
+  let encrypted = false;
+  if (isEncryptedBackupBytes(bytes)) {
+    encrypted = true;
+    bytes = await decryptBackupBytes(bytes, { passphrase, keyHandle });
+    if (bytes.byteLength > maxBytes) {
+      throw new BackupError('FILE_TOO_LARGE', 'Decrypted backup exceeds the maximum allowed size');
+    }
   }
 
   let jsonText;
@@ -419,7 +447,10 @@ export async function parseDiaryBackup(
   }
 
   const migrated = applyMigrations(rawPayload, migrations);
-  return validateAndNormalizePayload(migrated, zipEntries);
+  return {
+    ...validateAndNormalizePayload(migrated, zipEntries),
+    encrypted,
+  };
 }
 
 function isIncomingNewer(existing, incoming) {
