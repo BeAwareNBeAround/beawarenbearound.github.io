@@ -111,7 +111,7 @@ msgid "whatIs.awareHeading"
 msgstr "\"Be Aware\" – The Power of Knowledge"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:310
+#: src/pages/DiaryDashboardPage.jsx:464
 msgid "diary.profileDesc"
 msgstr "(Optional) Add comprehensive diagnostic information, seizure types, EEG and other data to help generate a more accurate and complete PDF report for your doctor."
 
@@ -183,7 +183,7 @@ msgid "medication.field.slotTime"
 msgstr "{0} Time"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:174
+#: src/App.jsx:190
 msgid "diary.flash.saved"
 msgstr "{savedFlashType} saved"
 
@@ -363,6 +363,11 @@ msgid "emergency.btnStart"
 msgstr "▶ Start Seizure Timer"
 
 #. js-lingui-explicit-id
+#: src/pages/DiaryDashboardPage.jsx:502
+msgid "diary.sync.connectBtn"
+msgstr "☁️ Connect Google Drive sync"
+
+#. js-lingui-explicit-id
 #: src/pages/EmergencyPage.jsx:261
 msgid "emergency.dontsStrip"
 msgstr "⚠️ Nothing in mouth · Do NOT restrain · Gently roll to side"
@@ -371,6 +376,11 @@ msgstr "⚠️ Nothing in mouth · Do NOT restrain · Gently roll to side"
 #: src/pages/EmergencyPage.jsx:86
 msgid "emergency.timerAlert"
 msgstr "⚠️ OVER 5 MINUTES! CALL 999 IMMEDIATELY!"
+
+#. js-lingui-explicit-id
+#: src/pages/DiaryDashboardPage.jsx:529
+msgid "diary.sync.resolveConflictsBtn"
+msgstr "⚠️ Resolve sync conflicts ({conflictsCount})"
 
 #. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:43
@@ -460,7 +470,7 @@ msgid "report.fixture.0344073394"
 msgstr "📅 5. Comprehensive Daily Ledger - Recent records"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:276
+#: src/pages/DiaryDashboardPage.jsx:430
 msgid "diary.fullCalendar"
 msgstr "📅 Full calendar ➔"
 
@@ -470,17 +480,17 @@ msgid "diary.hub.events"
 msgstr "📅 Latest events"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:313
+#: src/pages/DiaryDashboardPage.jsx:467
 msgid "diary.reportA"
 msgstr "📊 Clinic report (Level A)"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:314
+#: src/pages/DiaryDashboardPage.jsx:468
 msgid "diary.reportB"
 msgstr "📋 Historical summary (Level B)"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:306
+#: src/pages/DiaryDashboardPage.jsx:460
 msgid "diary.recent.viewAll"
 msgstr "📋 View all entries ➔"
 
@@ -495,12 +505,12 @@ msgid "diary.hub.contact"
 msgstr "📞 Contact us"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:330
+#: src/pages/DiaryDashboardPage.jsx:484
 msgid "diary.dataRecords.export"
 msgstr "📤 Export data"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:323
+#: src/pages/DiaryDashboardPage.jsx:477
 msgid "diary.dataRecords.import"
 msgstr "📥 Import data"
 
@@ -529,6 +539,46 @@ msgstr "📹 Record Seizure Video (For Doctor)"
 #: src/components/EmergencyVideoModal.jsx:82
 msgid "emergency.videoModalTitle"
 msgstr "📹 Seizure Video Recorded"
+
+#. js-lingui-explicit-id
+#: src/pages/DiaryDashboardPage.jsx:553
+msgid "diary.sync.syncNowBtn"
+msgstr "🔄 Sync with Google Drive now"
+
+#. js-lingui-explicit-id
+#: src/pages/DiaryDashboardPage.jsx:552
+msgid "diary.sync.syncingBtn"
+msgstr "🔄 Syncing…"
+
+#. js-lingui-explicit-id
+#: src/pages/DiaryDashboardPage.jsx:573
+msgid "diary.sync.disconnectBtn"
+msgstr "🔌 Disconnect Google Drive"
+
+#. js-lingui-explicit-id
+#: src/pages/DiaryDashboardPage.jsx:564
+msgid "diary.sync.managePassphraseBtn"
+msgstr "🔐 Change or disable backup passphrase"
+
+#. js-lingui-explicit-id
+#: src/pages/DiaryDashboardPage.jsx:565
+msgid "diary.sync.setPassphraseBtn"
+msgstr "🔐 Set backup passphrase (optional)"
+
+#. js-lingui-explicit-id
+#: src/pages/DiaryDashboardPage.jsx:542
+msgid "diary.sync.unlockBtn"
+msgstr "🔑 Unlock encrypted backup"
+
+#. js-lingui-explicit-id
+#: src/pages/DiaryDashboardPage.jsx:518
+msgid "diary.sync.badgeEncrypted"
+msgstr "🔒 Passphrase encrypted"
+
+#. js-lingui-explicit-id
+#: src/pages/DiaryDashboardPage.jsx:519
+msgid "diary.sync.badgeUnencrypted"
+msgstr "🔓 Not encrypted"
 
 #. js-lingui-explicit-id
 #: src/pages/FirstAidPage.jsx:188
@@ -733,12 +783,17 @@ msgid "setup.androidLabel"
 msgstr "Android:"
 
 #. js-lingui-explicit-id
+#: src/components/diary/SyncConflictDialog.jsx:231
+msgid "diary.sync.conflict.applyAction"
+msgstr "Apply & sync"
+
+#. js-lingui-explicit-id
 #: src/pages/DiaryEntryDetailPage.jsx:244
 msgid "diary.entry.deletePrompt"
 msgstr "Are you sure you want to delete this entry? It will be permanently removed from this device."
 
 #. js-lingui-explicit-id
-#: src/App.jsx:195
+#: src/App.jsx:211
 #: src/pages/EventLogPage.jsx:204
 #: src/pages/HealthStatePage.jsx:156
 #: src/pages/MedicationEventPage.jsx:660
@@ -783,6 +838,16 @@ msgid "diary.eventLog.auras"
 msgstr "Auras (select all that apply)"
 
 #. js-lingui-explicit-id
+#: src/pages/DiaryDashboardPage.jsx:752
+msgid "diary.sync.disconnectPrompt"
+msgstr "Automatic cloud backup will stop on this device. Your local diary records and existing Google Drive backups will not be deleted."
+
+#. js-lingui-explicit-id
+#: src/pages/DiaryDashboardPage.jsx:505
+msgid "diary.sync.connectHint"
+msgstr "Automatic two-way backup stored privately in your Google Drive hidden app folder."
+
+#. js-lingui-explicit-id
 #: src/utils/entryPresentation.js:116
 msgid "diary.eventLog.aura.autonomic"
 msgstr "Autonomic (palpitations/sweating)"
@@ -808,17 +873,27 @@ msgid "emergency.videoModalClose"
 msgstr "Back"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:125
+#: src/pages/DiaryDashboardPage.jsx:311
+msgid "diary.sync.passphraseRemoved"
+msgstr "Backup encryption disabled."
+
+#. js-lingui-explicit-id
+#: src/pages/DiaryDashboardPage.jsx:140
 msgid "diary.dataRecords.fileTooLarge"
 msgstr "Backup file is too large to import."
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:502
+#: src/pages/DiaryDashboardPage.jsx:298
+msgid "diary.sync.passphraseSaved"
+msgstr "Backup passphrase saved on this device."
+
+#. js-lingui-explicit-id
+#: src/pages/DiaryDashboardPage.jsx:784
 msgid "diary.dataRecords.confirmMeta"
 msgstr "Backup version: {backupVersion}"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:501
+#: src/pages/DiaryDashboardPage.jsx:783
 msgid "diary.dataRecords.confirmMetaDated"
 msgstr "Backup version: {backupVersion} ({exportedAtText})"
 
@@ -882,7 +957,7 @@ msgid "header.slogan"
 msgstr "C A R E"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:271
+#: src/pages/DiaryDashboardPage.jsx:425
 msgid "diary.calendarView"
 msgstr "Calendar view"
 
@@ -903,13 +978,15 @@ msgid "action.stayShort"
 msgstr "Calmly"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:212
+#: src/App.jsx:228
 msgid "emergency.quitCancel"
 msgstr "Cancel"
 
 #. js-lingui-explicit-id
-#: src/components/diary/PassphraseDialog.jsx:275
-#: src/pages/DiaryDashboardPage.jsx:516
+#: src/components/diary/PassphraseDialog.jsx:292
+#: src/components/diary/SyncConflictDialog.jsx:226
+#: src/pages/DiaryDashboardPage.jsx:756
+#: src/pages/DiaryDashboardPage.jsx:798
 msgid "diary.dataRecords.cancel"
 msgstr "Cancel"
 
@@ -946,7 +1023,7 @@ msgid "profile.l5"
 msgstr "Childcare"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:336
+#: src/pages/DiaryDashboardPage.jsx:490
 msgid "diary.dataRecords.importFile"
 msgstr "Choose backup file to import"
 
@@ -1023,7 +1100,7 @@ msgid "diary.calendar.dialConfirm"
 msgstr "Confirm"
 
 #. js-lingui-explicit-id
-#: src/components/diary/PassphraseDialog.jsx:225
+#: src/components/diary/PassphraseDialog.jsx:227
 msgid "diary.passphrase.confirmLabel"
 msgstr "Confirm passphrase"
 
@@ -1038,17 +1115,17 @@ msgid "profile.contact1"
 msgstr "Contact 1"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:503
+#: src/pages/DiaryDashboardPage.jsx:785
 msgid "diary.dataRecords.confirmCounts"
 msgstr "Contains {entriesCount} diary entries and {medicationsCount} medications."
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:105
+#: src/pages/DiaryDashboardPage.jsx:120
 msgid "diary.dataRecords.exportError"
 msgstr "Could not export diary data. Please try again."
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:207
+#: src/pages/DiaryDashboardPage.jsx:222
 msgid "diary.dataRecords.importError"
 msgstr "Could not import diary data. Existing data was not changed."
 
@@ -1059,6 +1136,11 @@ msgstr "Could not import diary data. Existing data was not changed."
 #: src/pages/SideEffectsPage.jsx:219
 msgid "diary.eventLog.saveError"
 msgstr "Could not save the record. Storage is unavailable on this device."
+
+#. js-lingui-explicit-id
+#: src/pages/DiaryDashboardPage.jsx:266
+msgid "diary.sync.toastError"
+msgstr "Could not sync with Google Drive. Please try again."
 
 #. js-lingui-explicit-id
 #: src/components/diary/InvestigationCard.jsx:7
@@ -1087,17 +1169,22 @@ msgid "report.modeColor"
 msgstr "Current mode: Color"
 
 #. js-lingui-explicit-id
+#: src/pages/DiaryDashboardPage.jsx:259
+msgid "diary.sync.toastOffline"
+msgstr "Currently offline. Changes will sync once connected."
+
+#. js-lingui-explicit-id
 #: src/pages/profileMessages.js:34
 msgid "profile.lifeLabel"
 msgstr "Daily activities that are difficult or impossible:"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:270
+#: src/pages/DiaryDashboardPage.jsx:424
 msgid "diary.daily"
 msgstr "Daily records"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:316
+#: src/pages/DiaryDashboardPage.jsx:470
 msgid "diary.dataRecords"
 msgstr "Data records"
 
@@ -1164,6 +1251,16 @@ msgid "medication.delete.title"
 msgstr "Delete medication?"
 
 #. js-lingui-explicit-id
+#: src/components/diary/SyncConflictDialog.jsx:26
+msgid "diary.sync.conflict.deleted"
+msgstr "Deleted"
+
+#. js-lingui-explicit-id
+#: src/components/diary/SyncConflictDialog.jsx:25
+msgid "diary.sync.conflict.deletedAt"
+msgstr "Deleted ({deletedTime})"
+
+#. js-lingui-explicit-id
 #: src/data/mockReportB.js:169
 msgid "report.fixture.070954405d"
 msgstr "Detailed notes on triggers, side effects and health"
@@ -1177,6 +1274,26 @@ msgstr "Diagnosis:"
 #: src/components/BottomNav.jsx:36
 msgid "nav.diary"
 msgstr "Diary"
+
+#. js-lingui-explicit-id
+#: src/components/diary/PassphraseDialog.jsx:283
+msgid "diary.passphrase.removeAction"
+msgstr "Disable encryption"
+
+#. js-lingui-explicit-id
+#: src/pages/DiaryDashboardPage.jsx:757
+msgid "diary.sync.disconnectConfirm"
+msgstr "Disconnect"
+
+#. js-lingui-explicit-id
+#: src/pages/DiaryDashboardPage.jsx:751
+msgid "diary.sync.disconnectTitle"
+msgstr "Disconnect Google Drive?"
+
+#. js-lingui-explicit-id
+#: src/pages/DiaryDashboardPage.jsx:323
+msgid "diary.sync.toastDisconnected"
+msgstr "Disconnected Google Drive. Local records were kept."
 
 #. js-lingui-explicit-id
 #: src/utils/entryPresentation.js:88
@@ -1271,7 +1388,7 @@ msgid "report.fixture.3d4c6cd105"
 msgstr "Echocardiogram"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:186
+#: src/App.jsx:202
 #: src/pages/DiaryEntryDetailPage.jsx:111
 msgid "diary.entry.edit"
 msgstr "Edit"
@@ -1359,14 +1476,19 @@ msgid "diary.profile.contactEmergencyMsg"
 msgstr "Emergency notice: I may currently be experiencing a seizure, please assist me."
 
 #. js-lingui-explicit-id
-#: src/components/diary/PassphraseDialog.jsx:120
+#: src/components/diary/PassphraseDialog.jsx:122
 msgid "diary.passphrase.encryptAndExport"
 msgstr "Encrypt & export (.enc)"
 
 #. js-lingui-explicit-id
-#: src/components/diary/PassphraseDialog.jsx:155
+#: src/components/diary/PassphraseDialog.jsx:157
 msgid "diary.passphrase.encryptToggle"
 msgstr "Encrypt backup with a passphrase (optional)"
+
+#. js-lingui-explicit-id
+#: src/pages/DiaryDashboardPage.jsx:341
+msgid "diary.sync.status.passphraseRequired"
+msgstr "Encrypted cloud backup · Enter passphrase to unlock"
 
 #. js-lingui-explicit-id
 #: src/data/mockReportB.js:91
@@ -1379,7 +1501,7 @@ msgid "diary.healthState.notesPlaceholder"
 msgstr "Enter any additional physiological or health remarks..."
 
 #. js-lingui-explicit-id
-#: src/components/diary/PassphraseDialog.jsx:115
+#: src/components/diary/PassphraseDialog.jsx:117
 msgid "diary.passphrase.unlockTitle"
 msgstr "Enter backup passphrase"
 
@@ -1429,7 +1551,7 @@ msgid "diary.eventLog.saved"
 msgstr "Entry saved!"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:268
+#: src/pages/DiaryDashboardPage.jsx:422
 msgid "diary.dashboard.title"
 msgstr "Epilepsy and Headache Tracking"
 
@@ -1490,7 +1612,7 @@ msgid "profile.l2"
 msgstr "Exercise"
 
 #. js-lingui-explicit-id
-#: src/components/diary/PassphraseDialog.jsx:121
+#: src/components/diary/PassphraseDialog.jsx:123
 msgid "diary.passphrase.exportStandard"
 msgstr "Export (.zip)"
 
@@ -1510,17 +1632,17 @@ msgid "report.fixture.5b4fadcf5c"
 msgstr "Export date: 2026-09-20 | Page: 3 / 3"
 
 #. js-lingui-explicit-id
-#: src/components/diary/PassphraseDialog.jsx:112
+#: src/components/diary/PassphraseDialog.jsx:114
 msgid "diary.passphrase.exportTitle"
 msgstr "Export diary backup"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:100
+#: src/pages/DiaryDashboardPage.jsx:115
 msgid "diary.dataRecords.exportSuccess"
 msgstr "Exported {filename} ({version})"
 
 #. js-lingui-explicit-id
-#: src/components/diary/PassphraseDialog.jsx:161
+#: src/components/diary/PassphraseDialog.jsx:163
 msgid "diary.passphrase.standardExportHint"
 msgstr "Exports a standard .zip file that can be imported directly without a passphrase."
 
@@ -1612,7 +1734,7 @@ msgstr "Frequency"
 
 #. js-lingui-explicit-id
 #: src/components/diary/RecordTimePicker.jsx:97
-#: src/pages/DiaryDashboardPage.jsx:263
+#: src/pages/DiaryDashboardPage.jsx:417
 msgid "diary.weekday.fri"
 msgstr "Fri"
 
@@ -1640,6 +1762,26 @@ msgstr "Getting up"
 #: src/pages/profileMessages.js:56
 msgid "profile.l8"
 msgstr "Going out with friends"
+
+#. js-lingui-explicit-id
+#: src/components/diary/SyncConflictDialog.jsx:177
+msgid "diary.sync.conflict.googleDrive"
+msgstr "Google Drive"
+
+#. js-lingui-explicit-id
+#: src/pages/DiaryDashboardPage.jsx:252
+msgid "diary.sync.toastSynced"
+msgstr "Google Drive sync complete."
+
+#. js-lingui-explicit-id
+#: src/pages/DiaryDashboardPage.jsx:364
+msgid "diary.sync.status.synced"
+msgstr "Google Drive synced"
+
+#. js-lingui-explicit-id
+#: src/pages/DiaryDashboardPage.jsx:363
+msgid "diary.sync.status.syncedAt"
+msgstr "Google Drive synced · {lastSyncedLabel}"
 
 #. js-lingui-explicit-id
 #: src/utils/medicationDisplay.js:53
@@ -1697,7 +1839,7 @@ msgid "diary.entry.healthTitle"
 msgstr "Health conditions recorded"
 
 #. js-lingui-explicit-id
-#: src/components/diary/PassphraseDialog.jsx:216
+#: src/components/diary/PassphraseDialog.jsx:218
 msgid "diary.passphrase.hide"
 msgstr "Hide"
 
@@ -1732,7 +1874,7 @@ msgid "diary.hub.about"
 msgstr "ℹ️ About us"
 
 #. js-lingui-explicit-id
-#: src/components/diary/PassphraseDialog.jsx:252
+#: src/components/diary/PassphraseDialog.jsx:254
 msgid "diary.passphrase.ackNoRecovery"
 msgstr "I understand forgotten passphrases cannot be recovered."
 
@@ -1748,32 +1890,33 @@ msgstr "If the new dose looks different, update the photo. Stored on this device
 
 #. js-lingui-explicit-id
 #: src/components/diary/calendarLabel.js:16
-#: src/pages/DiaryDashboardPage.jsx:293
+#: src/pages/DiaryDashboardPage.jsx:447
 msgid "diary.legend.illness"
 msgstr "Illness/Stress"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:514
+#: src/pages/DiaryDashboardPage.jsx:796
 msgid "diary.dataRecords.confirmTitle"
 msgstr "Import and merge data?"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:199
+#: src/pages/DiaryDashboardPage.jsx:214
 msgid "diary.dataRecords.importSuccess"
 msgstr "Import complete: {added} added, {updated} updated, {skipped} skipped"
 
 #. js-lingui-explicit-id
-#: src/components/diary/PassphraseDialog.jsx:185
+#: src/components/diary/PassphraseDialog.jsx:187
 msgid "diary.passphrase.noRecoveryTitle"
 msgstr "Important:"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:507
+#: src/pages/DiaryDashboardPage.jsx:789
 msgid "diary.dataRecords.confirmMergeNote"
 msgstr "Imported records will be merged with existing data on this device; when IDs match, the newer version is kept."
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:171
+#: src/pages/DiaryDashboardPage.jsx:186
+#: src/pages/DiaryDashboardPage.jsx:238
 msgid "diary.passphrase.invalidError"
 msgstr "Incorrect passphrase. Please try again."
 
@@ -1813,6 +1956,31 @@ msgid "setup.iosLabel"
 msgstr "iPhone (iOS):"
 
 #. js-lingui-explicit-id
+#: src/components/diary/SyncConflictDialog.jsx:155
+msgid "diary.sync.conflict.keepAllRemote"
+msgstr "Keep all from Google Drive"
+
+#. js-lingui-explicit-id
+#: src/components/diary/SyncConflictDialog.jsx:152
+msgid "diary.sync.conflict.keepAllLocal"
+msgstr "Keep all from this device"
+
+#. js-lingui-explicit-id
+#: src/components/diary/SyncConflictDialog.jsx:215
+msgid "diary.sync.conflict.keepBoth"
+msgstr "Keep both"
+
+#. js-lingui-explicit-id
+#: src/components/diary/SyncConflictDialog.jsx:204
+msgid "diary.sync.conflict.keepRemote"
+msgstr "Keep Google Drive"
+
+#. js-lingui-explicit-id
+#: src/components/diary/SyncConflictDialog.jsx:194
+msgid "diary.sync.conflict.keepLocal"
+msgstr "Keep this device"
+
+#. js-lingui-explicit-id
 #: src/data/mockReportA.js:55
 msgid "report.fixture.1c8ebe35b5"
 msgstr "Key: [T1]=FAS | [T2]=FIAS | [T3]=Absence | [T4]=Myoclonic | [T5]=GTCS"
@@ -1829,7 +1997,7 @@ msgid "diary.calendar.late"
 msgstr "Late: {late}"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:197
+#: src/App.jsx:213
 #: src/pages/EventLogPage.jsx:206
 #: src/pages/HealthStatePage.jsx:158
 #: src/pages/MedicationEventPage.jsx:662
@@ -1838,7 +2006,7 @@ msgid "diary.eventLog.leave"
 msgstr "Leave"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:211
+#: src/App.jsx:227
 msgid "emergency.quitPrompt"
 msgstr "Leaving Emergency Mode will stop the seizure timer and voice guide."
 
@@ -1919,7 +2087,13 @@ msgid "report.fixture.62f790cc83"
 msgstr "Medication"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:290
+#. placeholder {0}: sample.name || conflict.id
+#: src/components/diary/SyncConflictDialog.jsx:54
+msgid "diary.sync.conflict.medHeading"
+msgstr "Medication · {0}"
+
+#. js-lingui-explicit-id
+#: src/pages/DiaryDashboardPage.jsx:444
 msgid "diary.legend.meds"
 msgstr "Medication (green=taken/orange=late/yellow=missed)"
 
@@ -1961,6 +2135,17 @@ msgstr "Medication name"
 #: src/components/diary/MedicationPhoto.jsx:81
 msgid "medication.photo.preview"
 msgstr "Medication photo"
+
+#. js-lingui-explicit-id
+#: src/components/diary/SyncConflictDialog.jsx:56
+msgid "diary.sync.conflict.photoHeading"
+msgstr "Medication photo"
+
+#. js-lingui-explicit-id
+#. placeholder {0}: record.mimeType || 'image'
+#: src/components/diary/SyncConflictDialog.jsx:43
+msgid "diary.sync.conflict.photoSummary"
+msgstr "Medication photo ({0})"
 
 #. js-lingui-explicit-id
 #: src/components/diary/MedicationFormDialog.jsx:211
@@ -2022,7 +2207,7 @@ msgid "profile.t4"
 msgstr "Menstruation"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:517
+#: src/pages/DiaryDashboardPage.jsx:799
 msgid "diary.dataRecords.confirmAction"
 msgstr "Merge & import"
 
@@ -2073,7 +2258,7 @@ msgstr "Missing medication"
 
 #. js-lingui-explicit-id
 #: src/components/diary/RecordTimePicker.jsx:93
-#: src/pages/DiaryDashboardPage.jsx:259
+#: src/pages/DiaryDashboardPage.jsx:413
 msgid "diary.weekday.mon"
 msgstr "Mon"
 
@@ -2121,7 +2306,7 @@ msgid "report.fixture.fd5436428e"
 msgstr "Mrs. Chan (Wife)"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:463
+#: src/pages/DiaryDashboardPage.jsx:700
 msgid "diary.monthMeds"
 msgstr "Multiple medications (green/orange/yellow)"
 
@@ -2131,7 +2316,7 @@ msgid "playlist.mute"
 msgstr "Mute"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:308
+#: src/pages/DiaryDashboardPage.jsx:462
 msgid "diary.medicalData"
 msgstr "My medical information"
 
@@ -2156,7 +2341,7 @@ msgid "diary.sideEffects.gi"
 msgstr "Nausea/GI upset"
 
 #. js-lingui-explicit-id
-#: src/components/diary/PassphraseDialog.jsx:186
+#: src/components/diary/PassphraseDialog.jsx:188
 msgid "diary.passphrase.noRecoveryBody"
 msgstr "Neither the Foundation nor Google stores your passphrase. If you forget it, encrypted backups cannot be recovered."
 
@@ -2172,7 +2357,7 @@ msgstr "New Entry"
 
 #. js-lingui-explicit-id
 #: src/components/diary/RecordTimePicker.jsx:269
-#: src/pages/DiaryDashboardPage.jsx:416
+#: src/pages/DiaryDashboardPage.jsx:653
 msgid "diary.calendar.nextMonth"
 msgstr "Next month"
 
@@ -2202,7 +2387,7 @@ msgid "diary.entries.emptyDate"
 msgstr "No entries on this date."
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:299
+#: src/pages/DiaryDashboardPage.jsx:453
 msgid "diary.recent.empty"
 msgstr "No entries yet — tap the ✏️ button below to record your first one."
 
@@ -2317,6 +2502,16 @@ msgid "report.fixture.cf20cd9e7a"
 msgstr "Occurred on waking. Worsening hand tremor from Valproate made fine instrument work difficult and caused significant stress."
 
 #. js-lingui-explicit-id
+#: src/pages/DiaryDashboardPage.jsx:347
+msgid "diary.sync.status.offlinePending"
+msgstr "Offline · {unsyncedCount} unsynced change(s) will sync when online"
+
+#. js-lingui-explicit-id
+#: src/pages/DiaryDashboardPage.jsx:351
+msgid "diary.sync.status.offline"
+msgstr "Offline · Connected to Google Drive"
+
+#. js-lingui-explicit-id
 #: src/components/diary/MedicationFormDialog.jsx:355
 msgid "medication.freq.qd"
 msgstr "Once daily (QD)"
@@ -2377,12 +2572,12 @@ msgid "medication.unit.packet"
 msgstr "packet"
 
 #. js-lingui-explicit-id
-#: src/components/diary/PassphraseDialog.jsx:198
+#: src/components/diary/PassphraseDialog.jsx:200
 msgid "diary.passphrase.fieldLabel"
 msgstr "Passphrase"
 
 #. js-lingui-explicit-id
-#: src/components/diary/PassphraseDialog.jsx:237
+#: src/components/diary/PassphraseDialog.jsx:239
 msgid "diary.passphrase.mismatch"
 msgstr "Passphrases do not match."
 
@@ -2398,7 +2593,7 @@ msgid "medication.pastToggle"
 msgstr "Past / Discontinued ({0})"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:272
+#: src/pages/DiaryDashboardPage.jsx:426
 msgid "diary.past7"
 msgstr "Past 7 days"
 
@@ -2414,8 +2609,8 @@ msgstr "Pause"
 
 #. js-lingui-explicit-id
 #: src/components/diary/calendarLabel.js:15
-#: src/pages/DiaryDashboardPage.jsx:292
-#: src/pages/DiaryDashboardPage.jsx:465
+#: src/pages/DiaryDashboardPage.jsx:446
+#: src/pages/DiaryDashboardPage.jsx:702
 msgid "diary.legend.period"
 msgstr "Period"
 
@@ -2426,7 +2621,7 @@ msgid "report.periodIllness"
 msgstr "Period/illness"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:310
+#: src/pages/DiaryDashboardPage.jsx:464
 msgid "diary.profile"
 msgstr "Personal medical profile"
 
@@ -2513,7 +2708,7 @@ msgstr "Previous drug discontinued; increased to target monotherapy dose."
 
 #. js-lingui-explicit-id
 #: src/components/diary/RecordTimePicker.jsx:250
-#: src/pages/DiaryDashboardPage.jsx:397
+#: src/pages/DiaryDashboardPage.jsx:634
 msgid "diary.calendar.prevMonth"
 msgstr "Previous month"
 
@@ -2523,7 +2718,7 @@ msgid "profile.surgeries"
 msgstr "Previous surgeries"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:341
+#: src/pages/DiaryDashboardPage.jsx:578
 msgid "diary.privacy"
 msgstr "Privacy: data is stored only on your device or in your cloud, never uploaded to the Foundation."
 
@@ -2533,7 +2728,8 @@ msgid "medication.badge.prn"
 msgstr "PRN"
 
 #. js-lingui-explicit-id
-#: src/components/diary/PassphraseDialog.jsx:283
+#: src/components/diary/PassphraseDialog.jsx:300
+#: src/components/diary/SyncConflictDialog.jsx:230
 msgid "diary.passphrase.working"
 msgstr "Processing…"
 
@@ -2583,12 +2779,12 @@ msgid "diary.timePicker.presets"
 msgstr "Quick time presets"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:213
+#: src/App.jsx:229
 msgid "emergency.quitConfirm"
 msgstr "Quit"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:210
+#: src/App.jsx:226
 msgid "emergency.quitTitle"
 msgstr "Quit Emergency Mode?"
 
@@ -2609,13 +2805,13 @@ msgid "report.fixture.ee9f9e7a1b"
 msgstr "Reason for change"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:295
+#: src/pages/DiaryDashboardPage.jsx:449
 msgid "diary.recentEntries"
 msgstr "Recent entries"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:342
-#: src/pages/DiaryDashboardPage.jsx:342
+#: src/pages/DiaryDashboardPage.jsx:579
+#: src/pages/DiaryDashboardPage.jsx:579
 msgid "diary.emergencyVideo"
 msgstr "Record"
 
@@ -2640,7 +2836,7 @@ msgstr "Recorded medications"
 
 #. js-lingui-explicit-id
 #: src/components/diary/MedicationSection.jsx:120
-#: src/pages/DiaryDashboardPage.jsx:297
+#: src/pages/DiaryDashboardPage.jsx:451
 #: src/pages/DiaryEntriesPage.jsx:140
 #: src/pages/DiaryEntryDetailPage.jsx:117
 #: src/pages/DiaryEntryDetailPage.jsx:253
@@ -2740,9 +2936,19 @@ msgid "emergency.btnReset"
 msgstr "Reset"
 
 #. js-lingui-explicit-id
+#: src/components/diary/SyncConflictDialog.jsx:140
+msgid "diary.sync.conflict.title"
+msgstr "Resolve sync conflicts"
+
+#. js-lingui-explicit-id
 #: src/components/BottomNav.jsx:40
 msgid "nav.resource"
 msgstr "Resource"
+
+#. js-lingui-explicit-id
+#: src/pages/DiaryDashboardPage.jsx:251
+msgid "diary.sync.toastRestored"
+msgstr "Restored diary backup from Google Drive."
 
 #. js-lingui-explicit-id
 #: src/components/diary/InvestigationCard.jsx:48
@@ -2772,7 +2978,7 @@ msgstr "Round pill"
 
 #. js-lingui-explicit-id
 #: src/components/diary/RecordTimePicker.jsx:98
-#: src/pages/DiaryDashboardPage.jsx:264
+#: src/pages/DiaryDashboardPage.jsx:418
 msgid "diary.weekday.sat"
 msgstr "Sat"
 
@@ -2800,7 +3006,7 @@ msgid "medication.dialog.save"
 msgstr "Save medication"
 
 #. js-lingui-explicit-id
-#: src/components/diary/PassphraseDialog.jsx:123
+#: src/components/diary/PassphraseDialog.jsx:125
 msgid "diary.passphrase.saveAction"
 msgstr "Save passphrase"
 
@@ -2892,8 +3098,8 @@ msgstr "Seizure-free days"
 
 #. js-lingui-explicit-id
 #: src/components/diary/calendarLabel.js:14
-#: src/pages/DiaryDashboardPage.jsx:291
-#: src/pages/DiaryDashboardPage.jsx:464
+#: src/pages/DiaryDashboardPage.jsx:445
+#: src/pages/DiaryDashboardPage.jsx:701
 msgid "diary.legend.event"
 msgstr "Seizure/Headache"
 
@@ -2923,7 +3129,17 @@ msgid "diary.calendar.selectYear"
 msgstr "Select year"
 
 #. js-lingui-explicit-id
-#: src/components/diary/PassphraseDialog.jsx:114
+#: src/pages/DiaryDashboardPage.jsx:358
+msgid "diary.sync.status.pendingAuth"
+msgstr "Session expired — tap Sync now to reconnect"
+
+#. js-lingui-explicit-id
+#: src/pages/DiaryDashboardPage.jsx:354
+msgid "diary.sync.status.pendingAuthCount"
+msgstr "Session expired · {unsyncedCount} unsynced change(s) — tap Sync now"
+
+#. js-lingui-explicit-id
+#: src/components/diary/PassphraseDialog.jsx:116
 msgid "diary.passphrase.setupTitle"
 msgstr "Set backup passphrase"
 
@@ -2969,7 +3185,7 @@ msgid "profile.l3"
 msgstr "Shopping"
 
 #. js-lingui-explicit-id
-#: src/components/diary/PassphraseDialog.jsx:217
+#: src/components/diary/PassphraseDialog.jsx:219
 msgid "diary.passphrase.show"
 msgstr "Show"
 
@@ -3085,7 +3301,7 @@ msgid "report.fixture.252475c9cb"
 msgstr "Status:"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:196
+#: src/App.jsx:212
 #: src/pages/EventLogPage.jsx:205
 #: src/pages/HealthStatePage.jsx:157
 #: src/pages/MedicationEventPage.jsx:661
@@ -3156,7 +3372,7 @@ msgstr "Suggested amounts"
 
 #. js-lingui-explicit-id
 #: src/components/diary/RecordTimePicker.jsx:92
-#: src/pages/DiaryDashboardPage.jsx:258
+#: src/pages/DiaryDashboardPage.jsx:412
 msgid "diary.weekday.sun"
 msgstr "Sun"
 
@@ -3169,6 +3385,21 @@ msgstr "Sun"
 #: src/utils/entryPresentation.js:102
 msgid "diary.healthState.surgery"
 msgstr "Surgery"
+
+#. js-lingui-explicit-id
+#: src/pages/DiaryDashboardPage.jsx:360
+msgid "diary.sync.status.error"
+msgstr "Sync error — tap Sync now to retry"
+
+#. js-lingui-explicit-id
+#: src/pages/DiaryDashboardPage.jsx:336
+msgid "diary.sync.status.conflict"
+msgstr "Sync paused · {conflictsCount} conflict(s) need your decision"
+
+#. js-lingui-explicit-id
+#: src/pages/DiaryDashboardPage.jsx:334
+msgid "diary.sync.status.syncing"
+msgstr "Syncing with Google Drive…"
 
 #. js-lingui-explicit-id
 #: src/data/mockReportB.js:213
@@ -3251,12 +3482,22 @@ msgid "emergency.alert5MinDesc"
 msgstr "The seizure has lasted over 5 minutes. Tap the red CALL 999 button immediately and keep protecting their head and airway."
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:485
+#: src/components/diary/SyncConflictDialog.jsx:143
+msgid "diary.sync.conflict.intro"
+msgstr "These records were changed on both this device and Google Drive. Choose which version to keep for each item."
+
+#. js-lingui-explicit-id
+#: src/pages/DiaryDashboardPage.jsx:767
 msgid "diary.passphrase.unlockImportDesc"
 msgstr "This backup file is encrypted. Enter the passphrase used when it was exported."
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:130
+#: src/components/diary/SyncConflictDialog.jsx:170
+msgid "diary.sync.conflict.thisDevice"
+msgstr "This device"
+
+#. js-lingui-explicit-id
+#: src/pages/DiaryDashboardPage.jsx:145
 msgid "diary.dataRecords.invalidFile"
 msgstr "This file is not a valid backup archive (.zip, .json, or .enc)."
 
@@ -3266,13 +3507,13 @@ msgid "medication.delete.usedWarning"
 msgstr "This medication has already been used in past medication records. Deleting it may affect past missed-dose tracking on your calendar. We recommend using \"Adjust dose\" or \"Stop\" instead. Existing diary entries will still keep their recorded medicine details."
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:273
+#: src/pages/DiaryDashboardPage.jsx:427
 msgid "diary.thisWeek"
 msgstr "This week"
 
 #. js-lingui-explicit-id
 #: src/components/diary/RecordTimePicker.jsx:96
-#: src/pages/DiaryDashboardPage.jsx:262
+#: src/pages/DiaryDashboardPage.jsx:416
 msgid "diary.weekday.thu"
 msgstr "Thu"
 
@@ -3307,7 +3548,7 @@ msgid "install.fallbackAlert"
 msgstr "To install, use your browser's Add to Home Screen option."
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:409
+#: src/pages/DiaryDashboardPage.jsx:646
 msgid "diary.calendar.today"
 msgstr "Today"
 
@@ -3343,7 +3584,7 @@ msgstr "Triggers and impact on daily life"
 
 #. js-lingui-explicit-id
 #: src/components/diary/RecordTimePicker.jsx:94
-#: src/pages/DiaryDashboardPage.jsx:260
+#: src/pages/DiaryDashboardPage.jsx:414
 msgid "diary.weekday.tue"
 msgstr "Tue"
 
@@ -3380,7 +3621,7 @@ msgid "medication.field.unit"
 msgstr "Unit"
 
 #. js-lingui-explicit-id
-#: src/components/diary/PassphraseDialog.jsx:124
+#: src/components/diary/PassphraseDialog.jsx:126
 msgid "diary.passphrase.unlockAction"
 msgstr "Unlock & continue"
 
@@ -3390,7 +3631,7 @@ msgid "playlist.unmute"
 msgstr "Unmute"
 
 #. js-lingui-explicit-id
-#: src/App.jsx:194
+#: src/App.jsx:210
 #: src/pages/EventLogPage.jsx:203
 #: src/pages/HealthStatePage.jsx:155
 #: src/pages/MedicationEventPage.jsx:659
@@ -3399,12 +3640,12 @@ msgid "diary.eventLog.unsavedTitle"
 msgstr "Unsaved changes"
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:117
+#: src/pages/DiaryDashboardPage.jsx:132
 msgid "diary.dataRecords.unsupportedVersion"
 msgstr "Unsupported backup version ({unsupportedVersion}). Please update the app and try again."
 
 #. js-lingui-explicit-id
-#: src/pages/DiaryDashboardPage.jsx:466
+#: src/pages/DiaryDashboardPage.jsx:703
 msgid "diary.monthIllness"
 msgstr "URTI/surgery/stress etc."
 
@@ -3447,7 +3688,7 @@ msgstr "Weather changes"
 
 #. js-lingui-explicit-id
 #: src/components/diary/RecordTimePicker.jsx:95
-#: src/pages/DiaryDashboardPage.jsx:261
+#: src/pages/DiaryDashboardPage.jsx:415
 msgid "diary.weekday.wed"
 msgstr "Wed"
 
@@ -3477,7 +3718,7 @@ msgid "whatIs.aroundIntro"
 msgstr "When a seizure happens in public, bystanders often panic or walk away. \"Be Around\" is a call for human connection and physical protection during the body's vulnerable recovery phase:"
 
 #. js-lingui-explicit-id
-#: src/components/diary/PassphraseDialog.jsx:178
+#: src/components/diary/PassphraseDialog.jsx:180
 msgid "diary.passphrase.whenTitle"
 msgstr "When you will need it:"
 
@@ -3487,7 +3728,7 @@ msgid "medication.color.white"
 msgstr "White"
 
 #. js-lingui-explicit-id
-#: src/components/diary/PassphraseDialog.jsx:171
+#: src/components/diary/PassphraseDialog.jsx:173
 msgid "diary.passphrase.whyTitle"
 msgstr "Why set a passphrase:"
 
@@ -3512,11 +3753,16 @@ msgid "medication.log.noBaselineDesc"
 msgstr "You can log this dose right away, or set up your regular medications and photos in your Medical Profile for one-tap check-ins."
 
 #. js-lingui-explicit-id
-#: src/components/diary/PassphraseDialog.jsx:179
+#: src/components/diary/PassphraseDialog.jsx:181
 msgid "diary.passphrase.whenBody"
 msgstr "You will need this exact passphrase whenever you import or restore this backup on another device or browser, or after clearing browser data."
 
 #. js-lingui-explicit-id
-#: src/components/diary/PassphraseDialog.jsx:172
+#: src/pages/DiaryDashboardPage.jsx:723
+msgid "diary.sync.unlockDesc"
+msgstr "Your Google Drive backup is encrypted. Enter your backup passphrase to unlock and sync on this device."
+
+#. js-lingui-explicit-id
+#: src/components/diary/PassphraseDialog.jsx:174
 msgid "diary.passphrase.whyBody"
 msgstr "Your medical diary is encrypted on this device before saving or uploading, so no one else — not even your cloud provider — can read it without the passphrase."

@@ -12,6 +12,32 @@ import {
   mergeDiaryBackup,
   parseDiaryBackup,
 } from '../services/diaryBackup';
+import { useDiarySync } from '../hooks/useDiarySync';
+
+const defaultSyncMock = () => ({
+  configured: false,
+  initialized: true,
+  connected: false,
+  status: 'idle',
+  lastSyncedAt: null,
+  unsyncedCount: 0,
+  encryptionEnabled: false,
+  pendingConflicts: [],
+  remoteChangeSeq: 0,
+  errorCode: null,
+  errorMessage: '',
+  connectAndSync: vi.fn(async () => ({ status: 'synced' })),
+  syncNow: vi.fn(async () => ({ status: 'synced' })),
+  resolveConflictsAndSync: vi.fn(async () => ({ status: 'synced' })),
+  unlockWithPassphrase: vi.fn(async () => ({ status: 'synced' })),
+  setupPassphrase: vi.fn(async () => ({ status: 'synced' })),
+  disablePassphrase: vi.fn(async () => ({ status: 'synced' })),
+  disconnect: vi.fn(async () => {}),
+});
+
+vi.mock('../hooks/useDiarySync', () => ({
+  useDiarySync: vi.fn(() => defaultSyncMock()),
+}));
 
 vi.mock('../services/diaryBackup', async () => {
   const actual = await vi.importActual('../services/diaryBackup');
@@ -706,4 +732,73 @@ test('shows localized error message for unsupported version or invalid backup fi
     await Promise.resolve();
   });
   expect(screen.getByRole('alert')).toHaveTextContent(/valid backup/i);
+});
+
+test('renders inline Google Drive connect button when configured and handles connected sync, conflict, passphrase, and disconnect flows', async () => {
+  const mockSync = {
+    ...defaultSyncMock(),
+    configured: true,
+    connected: false,
+  };
+  useDiarySync.mockImplementation(() => mockSync);
+
+  const { rerender } = renderApp('/diary', 'en');
+  await act(async () => {
+    await Promise.resolve();
+  });
+
+  const connectBtn = screen.getByRole('button', { name: /Connect Google Drive sync/i });
+  expect(connectBtn).toBeInTheDocument();
+  fireEvent.click(connectBtn);
+  await act(async () => {
+    await Promise.resolve();
+  });
+  expect(mockSync.connectAndSync).toHaveBeenCalledTimes(1);
+
+  // Switch to connected state with pending auth + conflict
+  mockSync.connected = true;
+  mockSync.status = 'conflict';
+  mockSync.unsyncedCount = 2;
+  mockSync.pendingConflicts = [
+    {
+      key: 'entries:c1',
+      store: 'entries',
+      id: 'c1',
+      kind: 'edit-edit',
+      localRecord: { id: 'c1', type: 'seizure', time: '2026-09-14T10:00', updatedAt: '2026-09-14T10:05:00.000Z', data: { notes: 'Local' } },
+      remoteRecord: { id: 'c1', type: 'seizure', time: '2026-09-14T10:00', updatedAt: '2026-09-14T10:06:00.000Z', data: { notes: 'Drive' } },
+      localDeletedAt: null,
+      remoteDeletedAt: null,
+    },
+  ];
+
+  rerender(
+    <I18nProvider i18n={i18n}>
+      <MemoryRouter initialEntries={['/diary']}>
+        <AppRoutes />
+      </MemoryRouter>
+    </I18nProvider>,
+  );
+
+  expect(screen.getByText(/1 conflict\(s\) need your decision/i)).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: /Resolve sync conflicts \(1\)/i }));
+  const conflictDialog = screen.getByRole('dialog');
+  fireEvent.click(within(conflictDialog).getByRole('radio', { name: 'Keep both' }));
+  fireEvent.click(within(conflictDialog).getByRole('button', { name: 'Apply & sync' }));
+  await act(async () => {
+    await Promise.resolve();
+  });
+  expect(mockSync.resolveConflictsAndSync).toHaveBeenCalledWith({ 'entries:c1': 'keep-both' });
+
+  // Disconnect confirmation
+  fireEvent.click(screen.getByRole('button', { name: /Disconnect Google Drive/i }));
+  const discDialog = screen.getByRole('dialog');
+  fireEvent.click(within(discDialog).getByRole('button', { name: 'Disconnect' }));
+  await act(async () => {
+    await Promise.resolve();
+  });
+  expect(mockSync.disconnect).toHaveBeenCalledTimes(1);
+
+  // Restore default unconfigured mock
+  useDiarySync.mockImplementation(() => defaultSyncMock());
 });

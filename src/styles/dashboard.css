@@ -115,6 +115,20 @@ body.page-dashboard .report-card button { flex: 1; background: var(--surface-col
 body.page-dashboard .data-records-card { display: flex; flex-direction: column; gap: 8px; margin: 0 16px 8px; }
 body.page-dashboard .data-records-card button { width: 100%; background: var(--surface-color); border: 1px solid var(--border-color); border-radius: 8px; padding: 10px 6px; color: var(--efhk-flame); font-weight: 700; cursor: pointer; }
 body.page-dashboard .data-records-card button:disabled { opacity: 0.6; cursor: default; }
+body.page-dashboard .cloud-sync-block { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; padding-top: 10px; border-top: 1px dashed var(--border-color); }
+body.page-dashboard .cloud-sync-hint { font-size: 11px; line-height: 1.4; color: var(--text-secondary); padding: 0 2px; }
+body.page-dashboard .cloud-sync-status { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border-radius: 8px; background: var(--surface-color); border: 1px solid var(--border-color); font-size: 12px; color: var(--text-primary); }
+body.page-dashboard .cloud-sync-status.is-synced { border-color: rgba(52, 199, 89, 0.45); background: #f3fbf5; }
+body.page-dashboard .cloud-sync-status.is-pending-auth,
+body.page-dashboard .cloud-sync-status.is-offline { border-color: rgba(245, 124, 0, 0.45); background: var(--efhk-flame-light); }
+body.page-dashboard .cloud-sync-status.is-conflict,
+body.page-dashboard .cloud-sync-status.is-passphrase-required,
+body.page-dashboard .cloud-sync-status.is-error { border-color: rgba(255, 59, 48, 0.45); background: #fff5f5; }
+body.page-dashboard .cloud-sync-status-text { font-weight: 700; line-height: 1.35; }
+body.page-dashboard .cloud-sync-encryption-badge { font-size: 11px; color: var(--text-secondary); }
+body.page-dashboard .data-records-card button.cloud-sync-primary-btn { border-color: var(--efhk-flame); background: var(--efhk-flame-light); }
+body.page-dashboard .data-records-card button.cloud-sync-alert-btn { border-color: var(--record-red); background: #fff5f5; color: #c62828; }
+body.page-dashboard .data-records-card button.cloud-sync-disconnect-btn { color: var(--text-secondary); font-weight: 600; }
 body.page-dashboard .backup-status-toast { position: fixed; bottom: calc(80px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); max-width: calc(100vw - 24px); background: #1c1c1e; color: #ffffff; padding: 10px 16px; border-radius: 10px; font-size: 13px; font-weight: 600; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22); z-index: 3000; text-align: center; }
 body.page-dashboard .backup-status-toast.is-error { background: #c62828; }
 body.page-dashboard .legend-line { width: 12px; height: 3px; }

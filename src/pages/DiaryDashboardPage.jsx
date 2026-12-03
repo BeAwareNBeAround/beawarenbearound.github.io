@@ -8,9 +8,11 @@ import ConfirmDialog from '../components/diary/ConfirmDialog';
 import EntryCard from '../components/diary/EntryCard';
 import Modal from '../components/diary/Modal';
 import PassphraseDialog from '../components/diary/PassphraseDialog';
+import SyncConflictDialog from '../components/diary/SyncConflictDialog';
 import YearMonthDial from '../components/diary/YearMonthDial';
 import usePageBodyClass from '../hooks/usePageBodyClass';
 import { useDiaryCalendar } from '../hooks/useDiaryCalendar';
+import { useDiarySync } from '../hooks/useDiarySync';
 import { useRecentEntries } from '../hooks/useRecentEntries';
 import {
   BackupError,
@@ -72,10 +74,23 @@ export default function DiaryDashboardPage() {
   const [pendingEncryptedImport, setPendingEncryptedImport] = useState(null);
   const [pendingImport, setPendingImport] = useState(null);
   const [backupNotice, setBackupNotice] = useState(null);
+  const [syncConflictOpen, setSyncConflictOpen] = useState(false);
+  const [cloudPassphraseMode, setCloudPassphraseMode] = useState(null); // 'setup' | 'unlock' | null
+  const [cloudPassphraseError, setCloudPassphraseError] = useState('');
+  const [disconnectConfirmOpen, setDisconnectConfirmOpen] = useState(false);
+  const sync = useDiarySync();
+  const prevRemoteSeqRef = useRef(sync.remoteChangeSeq);
   const fileInputRef = useRef(null);
   const noticeTimerRef = useRef(null);
   const { todayStr, past7Days, thisWeekDays, monthGrid } = useDiaryCalendar(monthModalYear, refreshKey);
   const todayParts = parseDateParts(todayStr);
+
+  useEffect(() => {
+    if (sync.remoteChangeSeq !== prevRemoteSeqRef.current) {
+      prevRemoteSeqRef.current = sync.remoteChangeSeq;
+      setRefreshKey((k) => k + 1);
+    }
+  }, [sync.remoteChangeSeq]);
 
   const showBackupNotice = useCallback((type, message) => {
     clearTimeout(noticeTimerRef.current);
@@ -211,6 +226,145 @@ export default function DiaryDashboardPage() {
     }
   }, [pendingImport, showBackupNotice]);
 
+  const handleSyncResultFeedback = useCallback((result) => {
+    if (!result) return;
+    if (result.status === 'conflict') {
+      setSyncConflictOpen(true);
+      return;
+    }
+    if (result.status === 'passphrase-required' || result.status === 'invalid-passphrase') {
+      setCloudPassphraseError(
+        result.status === 'invalid-passphrase'
+          ? t({ id: 'diary.passphrase.invalidError', message: 'Incorrect passphrase. Please try again.' })
+          : '',
+      );
+      setCloudPassphraseMode('unlock');
+      return;
+    }
+    if (result.status === 'synced') {
+      setCloudPassphraseMode(null);
+      setCloudPassphraseError('');
+      setSyncConflictOpen(false);
+      showBackupNotice(
+        'status',
+        result.restored
+          ? t({ id: 'diary.sync.toastRestored', message: 'Restored diary backup from Google Drive.' })
+          : t({ id: 'diary.sync.toastSynced', message: 'Google Drive sync complete.' }),
+      );
+      return;
+    }
+    if (result.status === 'offline') {
+      showBackupNotice(
+        'error',
+        t({ id: 'diary.sync.toastOffline', message: 'Currently offline. Changes will sync once connected.' }),
+      );
+      return;
+    }
+    if (result.status === 'error') {
+      showBackupNotice(
+        'error',
+        t({ id: 'diary.sync.toastError', message: 'Could not sync with Google Drive. Please try again.' }),
+      );
+    }
+  }, [showBackupNotice]);
+
+  const handleConnectGoogleDrive = useCallback(async () => {
+    const res = await sync.connectAndSync();
+    handleSyncResultFeedback(res);
+  }, [sync, handleSyncResultFeedback]);
+
+  const handleSyncNow = useCallback(async () => {
+    const res = await sync.syncNow();
+    handleSyncResultFeedback(res);
+  }, [sync, handleSyncResultFeedback]);
+
+  const handleResolveConflicts = useCallback(async (resolutions) => {
+    setSyncConflictOpen(false);
+    const res = await sync.resolveConflictsAndSync(resolutions);
+    handleSyncResultFeedback(res);
+  }, [sync, handleSyncResultFeedback]);
+
+  const handleCloudPassphraseSubmit = useCallback(async ({ passphrase }) => {
+    if (cloudPassphraseMode === 'unlock') {
+      const res = await sync.unlockWithPassphrase(passphrase);
+      handleSyncResultFeedback(res);
+      return;
+    }
+    setCloudPassphraseMode(null);
+    const res = await sync.setupPassphrase(passphrase);
+    if (res?.status === 'saved') {
+      showBackupNotice(
+        'status',
+        t({ id: 'diary.sync.passphraseSaved', message: 'Backup passphrase saved on this device.' }),
+      );
+    } else {
+      handleSyncResultFeedback(res);
+    }
+  }, [cloudPassphraseMode, sync, handleSyncResultFeedback, showBackupNotice]);
+
+  const handleDisableCloudPassphrase = useCallback(async () => {
+    setCloudPassphraseMode(null);
+    const res = await sync.disablePassphrase();
+    if (res?.status === 'disabled') {
+      showBackupNotice(
+        'status',
+        t({ id: 'diary.sync.passphraseRemoved', message: 'Backup encryption disabled.' }),
+      );
+    } else {
+      handleSyncResultFeedback(res);
+    }
+  }, [sync, handleSyncResultFeedback, showBackupNotice]);
+
+  const handleDisconnectGoogleDrive = useCallback(async () => {
+    setDisconnectConfirmOpen(false);
+    await sync.disconnect();
+    showBackupNotice(
+      'status',
+      t({ id: 'diary.sync.toastDisconnected', message: 'Disconnected Google Drive. Local records were kept.' }),
+    );
+  }, [sync, showBackupNotice]);
+
+  const syncBusy = sync.status === 'syncing';
+  const lastSyncedLabel = formatExportedTimestamp(sync.lastSyncedAt);
+  const unsyncedCount = sync.unsyncedCount;
+  const conflictsCount = sync.pendingConflicts.length;
+  let syncStatusText = '';
+  if (sync.connected) {
+    if (sync.status === 'syncing') {
+      syncStatusText = t({ id: 'diary.sync.status.syncing', message: 'Syncing with Google Drive…' });
+    } else if (sync.status === 'conflict') {
+      syncStatusText = t({
+        id: 'diary.sync.status.conflict',
+        message: `Sync paused · ${conflictsCount} conflict(s) need your decision`,
+      });
+    } else if (sync.status === 'passphrase-required') {
+      syncStatusText = t({
+        id: 'diary.sync.status.passphraseRequired',
+        message: 'Encrypted cloud backup · Enter passphrase to unlock',
+      });
+    } else if (sync.status === 'offline') {
+      syncStatusText = unsyncedCount > 0
+        ? t({
+            id: 'diary.sync.status.offlinePending',
+            message: `Offline · ${unsyncedCount} unsynced change(s) will sync when online`,
+          })
+        : t({ id: 'diary.sync.status.offline', message: 'Offline · Connected to Google Drive' });
+    } else if (sync.status === 'pending-auth') {
+      syncStatusText = unsyncedCount > 0
+        ? t({
+            id: 'diary.sync.status.pendingAuthCount',
+            message: `Session expired · ${unsyncedCount} unsynced change(s) — tap Sync now`,
+          })
+        : t({ id: 'diary.sync.status.pendingAuth', message: 'Session expired — tap Sync now to reconnect' });
+    } else if (sync.status === 'error') {
+      syncStatusText = t({ id: 'diary.sync.status.error', message: 'Sync error — tap Sync now to retry' });
+    } else {
+      syncStatusText = lastSyncedLabel
+        ? t({ id: 'diary.sync.status.syncedAt', message: `Google Drive synced · ${lastSyncedLabel}` })
+        : t({ id: 'diary.sync.status.synced', message: 'Google Drive synced' });
+    }
+  }
+
   const openMonthlyModal = useCallback(() => {
     setMonthPickerOpen(false);
     setMonthModalYear({ year: todayParts.year, month: todayParts.monthIndex });
@@ -317,14 +471,14 @@ export default function DiaryDashboardPage() {
       <div className="data-records-card">
         <button
           type="button"
-          disabled={backupBusy}
+          disabled={backupBusy || syncBusy}
           onClick={() => fileInputRef.current?.click()}
         >
           {t({ id: 'diary.dataRecords.import', message: '📥 Import data' })}
         </button>
         <button
           type="button"
-          disabled={backupBusy}
+          disabled={backupBusy || syncBusy}
           onClick={() => setExportDialogOpen(true)}
         >
           {t({ id: 'diary.dataRecords.export', message: '📤 Export data' })}
@@ -337,6 +491,89 @@ export default function DiaryDashboardPage() {
           hidden
           onChange={handleImportFileChange}
         />
+        {sync.configured && !sync.connected && (
+          <div className="cloud-sync-block">
+            <button
+              type="button"
+              className="cloud-sync-connect-btn"
+              disabled={backupBusy || syncBusy}
+              onClick={handleConnectGoogleDrive}
+            >
+              {t({ id: 'diary.sync.connectBtn', message: '☁️ Connect Google Drive sync' })}
+            </button>
+            <p className="cloud-sync-hint">
+              {t({
+                id: 'diary.sync.connectHint',
+                message: 'Automatic two-way backup stored privately in your Google Drive hidden app folder.',
+              })}
+            </p>
+          </div>
+        )}
+        {sync.configured && sync.connected && (
+          <div className="cloud-sync-block is-connected">
+            <div className={`cloud-sync-status is-${sync.status}`} role="status">
+              <span className="cloud-sync-status-text">{syncStatusText}</span>
+              <span className="cloud-sync-encryption-badge">
+                {sync.encryptionEnabled
+                  ? t({ id: 'diary.sync.badgeEncrypted', message: '🔒 Passphrase encrypted' })
+                  : t({ id: 'diary.sync.badgeUnencrypted', message: '🔓 Not encrypted' })}
+              </span>
+            </div>
+            {conflictsCount > 0 && (
+              <button
+                type="button"
+                className="cloud-sync-alert-btn"
+                disabled={syncBusy}
+                onClick={() => setSyncConflictOpen(true)}
+              >
+                {t({ id: 'diary.sync.resolveConflictsBtn', message: `⚠️ Resolve sync conflicts (${conflictsCount})` })}
+              </button>
+            )}
+            {sync.status === 'passphrase-required' && (
+              <button
+                type="button"
+                className="cloud-sync-alert-btn"
+                disabled={syncBusy}
+                onClick={() => {
+                  setCloudPassphraseError('');
+                  setCloudPassphraseMode('unlock');
+                }}
+              >
+                {t({ id: 'diary.sync.unlockBtn', message: '🔑 Unlock encrypted backup' })}
+              </button>
+            )}
+            <button
+              type="button"
+              className={unsyncedCount > 0 || sync.status === 'pending-auth' ? 'cloud-sync-primary-btn' : undefined}
+              disabled={backupBusy || syncBusy}
+              onClick={handleSyncNow}
+            >
+              {syncBusy
+                ? t({ id: 'diary.sync.syncingBtn', message: '🔄 Syncing…' })
+                : t({ id: 'diary.sync.syncNowBtn', message: '🔄 Sync with Google Drive now' })}
+            </button>
+            <button
+              type="button"
+              disabled={backupBusy || syncBusy}
+              onClick={() => {
+                setCloudPassphraseError('');
+                setCloudPassphraseMode('setup');
+              }}
+            >
+              {sync.encryptionEnabled
+                ? t({ id: 'diary.sync.managePassphraseBtn', message: '🔐 Change or disable backup passphrase' })
+                : t({ id: 'diary.sync.setPassphraseBtn', message: '🔐 Set backup passphrase (optional)' })}
+            </button>
+            <button
+              type="button"
+              className="cloud-sync-disconnect-btn"
+              disabled={backupBusy || syncBusy}
+              onClick={() => setDisconnectConfirmOpen(true)}
+            >
+              {t({ id: 'diary.sync.disconnectBtn', message: '🔌 Disconnect Google Drive' })}
+            </button>
+          </div>
+        )}
       </div>
       <div className="privacy-note"><span aria-hidden="true">🔒</span><span>{t({ id: 'diary.privacy', message: 'Privacy: data is stored only on your device or in your cloud, never uploaded to the Foundation.' })}</span></div>
       <button type="button" className="fab-record" id="fabRecord" title={t({ id: 'diary.emergencyVideo', message: 'Record' })} aria-label={t({ id: 'diary.emergencyVideo', message: 'Record' })} onClick={openEventMenu}>
@@ -476,6 +713,51 @@ export default function DiaryDashboardPage() {
           busy={backupBusy}
           onCancel={() => setExportDialogOpen(false)}
           onSubmit={handleExportSubmit}
+        />
+      )}
+      {cloudPassphraseMode && (
+        <PassphraseDialog
+          id="cloudPassphraseModal"
+          mode={cloudPassphraseMode}
+          description={cloudPassphraseMode === 'unlock'
+            ? t({
+                id: 'diary.sync.unlockDesc',
+                message: 'Your Google Drive backup is encrypted. Enter your backup passphrase to unlock and sync on this device.',
+              })
+            : undefined}
+          busy={syncBusy}
+          errorMessage={cloudPassphraseError}
+          canRemove={cloudPassphraseMode === 'setup' && sync.encryptionEnabled}
+          onRemove={handleDisableCloudPassphrase}
+          onCancel={() => {
+            setCloudPassphraseMode(null);
+            setCloudPassphraseError('');
+          }}
+          onSubmit={handleCloudPassphraseSubmit}
+        />
+      )}
+      {syncConflictOpen && sync.pendingConflicts.length > 0 && (
+        <SyncConflictDialog
+          id="syncConflictModal"
+          conflicts={sync.pendingConflicts}
+          busy={syncBusy}
+          onCancel={() => setSyncConflictOpen(false)}
+          onResolve={handleResolveConflicts}
+        />
+      )}
+      {disconnectConfirmOpen && (
+        <ConfirmDialog
+          id="disconnectGoogleDriveModal"
+          title={t({ id: 'diary.sync.disconnectTitle', message: 'Disconnect Google Drive?' })}
+          prompt={t({
+            id: 'diary.sync.disconnectPrompt',
+            message: 'Automatic cloud backup will stop on this device. Your local diary records and existing Google Drive backups will not be deleted.',
+          })}
+          cancelLabel={t({ id: 'diary.dataRecords.cancel', message: 'Cancel' })}
+          confirmLabel={t({ id: 'diary.sync.disconnectConfirm', message: 'Disconnect' })}
+          confirmVariant="destructive"
+          onCancel={() => setDisconnectConfirmOpen(false)}
+          onConfirm={handleDisconnectGoogleDrive}
         />
       )}
       {pendingEncryptedImport && (

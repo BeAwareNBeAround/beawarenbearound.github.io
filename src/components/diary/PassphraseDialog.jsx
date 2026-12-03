@@ -21,6 +21,8 @@ export default function PassphraseDialog({
   description,
   busy = false,
   errorMessage = '',
+  canRemove = false,
+  onRemove,
   onCancel,
   onSubmit,
 }) {
@@ -266,6 +268,21 @@ export default function PassphraseDialog({
         )}
 
         <div className="passphrase-dialog-actions">
+          {mode === 'setup' && canRemove && onRemove && (
+            <button
+              type="button"
+              className="confirm-destructive-btn"
+              style={{ marginRight: 'auto' }}
+              disabled={busy}
+              onClick={() => {
+                resolvedRef.current = true;
+                dialogRef.current?.close();
+                onRemove();
+              }}
+            >
+              {t({ id: 'diary.passphrase.removeAction', message: 'Disable encryption' })}
+            </button>
+          )}
           <button
             type="button"
             className="confirm-cancel-btn"
